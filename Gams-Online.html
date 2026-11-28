@@ -280,6 +280,8 @@ button{font-family:inherit}
      refreshes it immediately after a push; the long form can serve a stale
      copy for a few minutes. */
   var RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/';
+  /* Old menus and saved pages link to the long form. Accept both. */
+  var RAW_LONG = 'https://raw.githubusercontent.com/' + REPO + '/refs/heads/main/';
 
   /* ?base=… is only for testing a local folder; it must end with a slash. */
   try {
@@ -297,6 +299,10 @@ button{font-family:inherit}
   var PAGE_TITLES = {
     menu: 'Menu', music: 'Music', about: 'About', zaka: 'Zaka', settings: 'Settings'
   };
+
+  /* Bump when the shell changes how it prepares pages. Saved pages carrying an
+     older stamp are re-downloaded instead of being served stale. */
+  var SHELL_VERSION = 3;
 
   var el = function (id) { return document.getElementById(id); };
   var bar = el('bar'), stage = el('stage'), page = el('page'), saved = el('saved');
@@ -331,8 +337,11 @@ button{font-family:inherit}
 
   function rawPath(url) {
     try {
-      var abs = new URL(url, RAW).href;
-      if (abs.indexOf(RAW) === 0) return abs.slice(RAW.length);
+      var abs = new URL(url, RAW).href.replace(/[?#].*$/, '');
+      var bases = [RAW, RAW_LONG];
+      for (var i = 0; i < bases.length; i++) {
+        if (abs.indexOf(bases[i]) === 0) return abs.slice(bases[i].length);
+      }
     } catch (e) { /* ignore */ }
     return null;
   }
@@ -408,15 +417,18 @@ button{font-family:inherit}
     if (dbPromise) return dbPromise;
     dbPromise = new Promise(function (resolve, reject) {
       var req;
-      try { req = indexedDB.open(DB_NAME, DB_VERSION); } catch (e) { reject(e); return; }
+      var timer = setTimeout(function () {
+        reject(new Error('IndexedDB timeout'));
+      }, 3000);
+      try { req = indexedDB.open(DB_NAME, DB_VERSION); } catch (e) { clearTimeout(timer); reject(e); return; }
       req.onupgradeneeded = function () {
         var db = req.result;
         if (!db.objectStoreNames.contains(DOCS)) db.createObjectStore(DOCS, { keyPath: 'path' });
         if (!db.objectStoreNames.contains(FILES)) db.createObjectStore(FILES, { keyPath: 'path' });
       };
-      req.onsuccess = function () { resolve(req.result); };
-      req.onerror = function () { reject(req.error || new Error('IndexedDB refused')); };
-      req.onblocked = function () { reject(new Error('IndexedDB blocked')); };
+      req.onsuccess = function () { clearTimeout(timer); resolve(req.result); };
+      req.onerror = function () { clearTimeout(timer); reject(req.error || new Error('IndexedDB refused')); };
+      req.onblocked = function () { clearTimeout(timer); reject(new Error('IndexedDB blocked')); };
     });
     return dbPromise;
   }
@@ -445,6 +457,12 @@ button{font-family:inherit}
           return raw ? JSON.parse(raw) : undefined;
         } catch (e) { return undefined; }
       });
+  }
+
+  /* A saved page is only reused when it was written by this version of the
+     shell; otherwise an old menu would keep sending games to the wrapper. */
+  function pageUsable(hit) {
+    return !!(hit && hit.html && (hit.kind !== 'page' || hit.v === SHELL_VERSION));
   }
 
   function docPut(item) {
@@ -517,8 +535,12 @@ button{font-family:inherit}
   function hookFor(path) {
     var dir = RAW + dirOf(path);
     return '(function(){' +
-      'var RAW=' + JSON.stringify(RAW) + ',DIR=' + JSON.stringify(dir) + ';' +
+      'var RAW=' + JSON.stringify(RAW) + ',RAW_LONG=' + JSON.stringify(RAW_LONG) + ',DIR=' + JSON.stringify(dir) + ';' +
       'window.__GAMS_RAW__=true;' +
+      /* Path inside the repo, for either raw URL shape, or null. */
+      'function __gamsRel(u){try{var x=new URL(u,document.baseURI).href.replace(/[?#].*$/,"");' +
+        'if(x.indexOf(RAW)===0)return x.slice(RAW.length);' +
+        'if(x.indexOf(RAW_LONG)===0)return x.slice(RAW_LONG.length);}catch(e){}return null;}' +
       /* musica.js / playlist-engine.js work out the site root from their own
          <script src>; inlined scripts have none, so hand it over. */
       'window.CG=window.CG||{};window.CG.root=RAW;' +
@@ -530,7 +552,7 @@ button{font-family:inherit}
       'window.__gamsGo=function(u){' +
         'try{if(!window.__gamsOpenGame)return false;' +
         'var url=new URL(u,document.baseURI).href;' +
-        'if(url.indexOf(RAW)!==0)return false;' +
+        'if(__gamsRel(url)===null)return false;' +
         'window.__gamsOpenGame(url,"","");return true;}catch(e){return false;}' +
       '};' +
       /* Anchors inside a game: keep them in the shell when they point at the repo. */
@@ -539,19 +561,19 @@ button{font-family:inherit}
         'var h=a.getAttribute("href");if(!h||/^(#|javascript:|mailto:|tel:)/i.test(h))return;' +
         'if(a.target&&a.target!==""&&a.target!=="_self")return;' +
         'var url;try{url=new URL(h,document.baseURI).href;}catch(err){return;}' +
-        'if(url.indexOf(RAW)!==0)return;' +
+        'if(__gamsRel(url)===null)return;' +
         'e.preventDefault();e.stopPropagation();' +
         'try{parent.__gamsOpen(url,(a.textContent||"").trim().slice(0,80),"");}catch(err){}' +
       '},true);' +
       'var __gamsOldOpen=window.open;' +
       'window.open=function(u){' +
         'if(u){var url;try{url=new URL(u,document.baseURI).href;}catch(e){}' +
-        'if(url&&url.indexOf(RAW)===0){try{parent.__gamsOpen(url,"","");return null;}catch(e){}}}' +
+        'if(url&&__gamsRel(url)!==null){try{parent.__gamsOpen(url,"","");return null;}catch(e){}}}' +
         'return __gamsOldOpen.apply(window,arguments);' +
       '};' +
       'window.__gamsLoadDataFile=function(file,cb){' +
         'var url;try{url=new URL(file,document.baseURI).href;}catch(e){url=String(file);}' +
-        'var rel=url.indexOf(RAW)===0?url.slice(RAW.length):"";' +
+        'var rel=__gamsRel(url)||"";' +
         'function run(txt){try{(0,eval)(txt);}catch(e){console.warn("[gams] data file failed",file,e);}' +
           'if(cb){try{cb();}catch(e){console.warn(e);}}}' +
         'if(!rel){var s=document.createElement("script");s.src=url;' +
@@ -717,7 +739,7 @@ button{font-family:inherit}
     var ready = cached ? Promise.resolve(cached) : (opts.fresh ? Promise.resolve(null) : docGet(path));
 
     return ready.then(function (hit) {
-      if (hit && hit.html) return hit;
+      if (pageUsable(hit)) return hit;
       pageLoading(true, opts.label || PAGE_TITLES[key] || shortName(path));
       return fetchText(path, function (shown, total) {
         if (pageLoaderOn) ploadFill.style.width = setPct(shown, total) + '%';
@@ -731,9 +753,15 @@ button{font-family:inherit}
       writeTo('page', hit.html, hit.path);
       current.path = path;
       current.html = hit.html;
+      try {
+        current.title = page.contentDocument.title || opts.label || PAGE_TITLES[key] || shortName(path);
+      } catch (e) {
+        current.title = opts.label || PAGE_TITLES[key] || shortName(path);
+      }
       pageLoading(false);
       updateSavePageButton();
       finishBoot();
+      setHash(key);
     }).catch(function (err) {
       pageLoading(false);
       showOffline(err);
@@ -746,7 +774,21 @@ button{font-family:inherit}
   window.__gamsOpen = function (url, name, icon) {
     var abs;
     try { abs = new URL(url, RAW).href; } catch (e) { return; }
-    var path = rawPath(abs);
+
+    /* Old menus hand over g/g/Gam.html?src=…, the wrapper that frames the real
+       game. Fetch the game itself; the wrapper URL is worthless here. */
+    var first = rawPath(abs);
+    if (first && /(^|\/)Gam\.html$/i.test(first)) {
+      var params = null;
+      try { params = new URL(abs).searchParams; } catch (e) { params = null; }
+      var src = params && params.get('src');
+      if (src) {
+        window.__gamsOpen(src, params.get('name') || name, params.get('icon') || icon);
+        return;
+      }
+    }
+
+    var path = first;
 
     if (!path) {                       // something outside the repo
       window.open(abs, '_blank', 'noopener');
@@ -815,14 +857,16 @@ button{font-family:inherit}
   function saveCurrentPage() {
     if (!current.path || !current.html) return Promise.resolve(false);
     var key = current.key;
+    var isNav = PAGES[key] === current.path;
     var item = {
       path: current.path,
-      title: PAGE_TITLES[key] || shortName(current.path),
+      title: isNav ? PAGE_TITLES[key] : (current.title || shortName(current.path)),
       icon: RAW + 'img/' + (key === 'music' ? 'music.png' : key === 'zaka' ? 'zaka.png' : 'gams-g.png'),
       html: current.html,
       bytes: current.html.length,
       savedAt: Date.now(),
-      kind: 'page'
+      kind: isNav ? 'page' : 'game',
+      v: SHELL_VERSION
     };
     return docPut(item).then(function () { return true; });
   }
@@ -869,7 +913,7 @@ button{font-family:inherit}
 
     var sub = document.createElement('p');
     sub.className = 'sub';
-    sub.textContent = 'Everything on this page is kept in this browser. Saved pages open instantly instead of downloading again, and saved games keep working when GitHub is unreachable.';
+    sub.textContent = 'Everything here is kept in this browser. Saved pages open instantly instead of downloading again. A saved game keeps its page, so single-file games play with no connection; games that pull in extra files (images, audio, wasm) still fetch those from GitHub.';
     saved.appendChild(sub);
 
     var warn = storageWarning();
@@ -901,7 +945,7 @@ button{font-family:inherit}
             return docPut({
               path: path, title: PAGE_TITLES[key],
               icon: RAW + 'img/' + (key === 'music' ? 'music.png' : key === 'zaka' ? 'zaka.png' : 'gams-g.png'),
-              html: out, bytes: out.length, savedAt: Date.now(), kind: 'page'
+              html: out, bytes: out.length, savedAt: Date.now(), kind: 'page', v: SHELL_VERSION
             });
           })
           .catch(function () { /* keep going */ })
@@ -984,7 +1028,7 @@ button{font-family:inherit}
           return docPut({
             path: path, title: PAGE_TITLES[key],
             icon: RAW + 'img/' + (key === 'music' ? 'music.png' : key === 'zaka' ? 'zaka.png' : 'gams-g.png'),
-            html: out, bytes: out.length, savedAt: Date.now(), kind: 'page'
+            html: out, bytes: out.length, savedAt: Date.now(), kind: 'page', v: SHELL_VERSION
           });
         })
         .then(renderSaved)
@@ -1075,6 +1119,13 @@ button{font-family:inherit}
     Array.prototype.forEach.call(document.querySelectorAll('#bar nav button'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-nav') === key);
     });
+  }
+
+  function setHash(key) {    if (!key) return;
+    try {
+      var want = '#' + key;
+      if (location.hash !== want) history.replaceState(null, '', location.pathname + location.search + want);
+    } catch (e) { /* ignore */ }
   }
 
   function nav(key) {
