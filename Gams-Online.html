@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Gams</title>
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAV9SURBVFhHxVdZSFVrFD5l5snh2LGMtEJxyJw1lAShHCAUQUXUTEEDFQcUHyQUjMAXRZyORoV5HR7EFB/Uh8QBxQGzIMQQTdAQsQfBkWYlWZdvXf7N2bt91NvDvQsWe+9//3ut71//Wt/6t8bOzi5Br9cb/i/V6PX6vy5cuEB2dnb/mcKfjY0NXbp0iQDAgEG9Xv/Hev78eUmV75SKOWfOnCE/Pz/y9fX9cwDnzp0jjUbDamZmRlqtls6ePUunTp3iMVytra2l+fBhZWXFczMzMykpKYlsbW3/PQCgh3EvLy/Kzs6m58+f06tXr2h6epomJiaop6eHampqKDk5mRwdHen06dPsHI5xbWtro6KiIjI3N2d7JwKA91gNVhYaGkrd3d307ds3Ok62t7eptLSUv7t58yatrKxQRUUFP2MrYPdYAHiH0Op0OjIYDHR4eKj0Y1LW1tbo7t27lJ6eTj9//qTh4WF2jtAL20cCwDhCfu3aNXr9+rXS/pGCUDs5OVF9fT0/7+/vk4+PjxT6YwFgDInl4OBACwsLSvsy+fz5M339+pXv4SgjI4Mz/N27d9IcRAM2UX4nAoCQI/Sjo6NGruTS0dHBIcb3/f399PHjR84RhPzHjx+yuQcHBxQQEMCLOhYAv9Bo6PHjxzIjxlJQUCCV4Z07d7gaQDDXr19XTpUkPDz8ZFsAlJ6envT9+3elDZbKykp2jHBeuXKFoqOjuUpQas7OzrxaNQkLCzsZABhvbm5Wfs+ytLTEzgTJXLx4kQkGmY1tA72+fPmSRkZGOOuhuB8YGODoYO6RACwtLcnV1ZW+fPmi9M2Sl5fHAJWghaK+sUpUj1IF0CMBwDiYSk2Q7VevXmVD+AYrFnlgSuEYdsX2uLm58XeqAIAe1Dk4OKj0zdLS0sI0jLkwgv1HyT148ICvxoqx/Px8SklJYSBRUVGc1Pb29qaJCCuD0a2tLaVvKisr4+0R6GEUjo6ST58+ceYjom/fvuXooYmZ3AIYTU1NlRlZXV2l27dvU3x8PNexSCLMbWpqks01lhcvXjATPnv2jJ9RqsrckQFAWLBfxpSLbMa+1dbWMsMhOUUioQQ/fPhg5PIfQZO6f/8+BQYG0tzcHI+hEsTWGasEAARivPpfv35RTk4Ot1y0Wcj79+8l5wgj3m1sbNDm5iY3GsjMzAx5e3tTVlaWjAsEaZkEAMOo5729Pa7zoKAgunfvnsTvkLGxMS4vcfJBMiE66BWIBLYDz6BnY0H3vHXrFtO6KgCdTmdA6MHlyH4PDw9p34xldnaWGVJksKj3tLQ0TkZ/f3/uBUrBGOaL5P0NgFarNeTm5lJ5eTmHCT1fTUDLaKcilACCJBNjWICa4PCiFn4JgLu7uyEkJISJAhMfPnyotCHJ+Pg47zE+Bl9AEZWEhATa2dlRTmcpLCw8GoCtra1B8DqMYUWmmglkcXGRP0SODA0N0fLysnKKTLA4tf2XAKhRMU4zaoIDJxpKXV2d8pWqAKxoUkrnJgGA7S5fvkzz8/OSIWQyaPXGjRs0OTkpc2JK+vr6yN3dXcZ8SlUFgHtkN2gTIcYqEMbExEST5wMhKNve3l6KiYnhnLKwsJAxn1JVAYgX4scD7NfV1cUOkBtwAiC7u7u0vr5Ob968odbWViYfREgk50n+kkwCwL4hceLi4mhqaoo6OzspNjaWOQJOUAkuLi68VcZ/SFA8I5nFFYptxTMiIlSM/QYAzkWWP3r0iCkXhrEqfCAU7Il+IPoCAOGAGhwczB0QVywgMjKS+0JERAQ3NPyWgfJxPEOTAwDZ3zFCB0pFtotTzHF/zyhjMGFxcTH/+VRVVVF7ezs1NjZSdXU1lZSUsOMnT55QQ0MDkx7OlU+fPqW/AY8bNTE4vujfAAAAAElFTkSuQmCC">
-<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJSSURBVDhPlVMxSKpRFP7NJNFMfw2FSAykJQOnRkFEBBVEbHCIhtY2EUpEEqd+UIR4IIqTS+AgCIKDIi4NgRBCIDSFWyhIDZEI8j3Oec9bvu1dONz/v/ec73z3++6VZFkOms1mxWQy/VcYjUZFr9crkizLvywWC8xmswj6N5lMUKvVkCQJKpWKZ4qdnR0Oo9EIt9sNidCoSJZlDvqmQoPBgFgshmKxiPv7e1SrVSSTSRwcHHDe5eUljo6O1gFopi4ejweDwQD/jo+PD1xfX6PVasHv90Oj0XwDUBDVQCCAr68vUfT8/IzJZMKA2WwWb29veHp64kbccAWg0+lgt9s5eTVubm5Yi3A4jHg8LtZfX1+xvb3NewKAEO/u7kRSu93mNU6SJBwfH6NWq3HkcjluKBiQqjabba17KBTiQtLGarXyTEV0TOrudDq/GWxsbCAYDHLh5+cnFEXhZLLz8fER4/EY0+kU/X4fiUSC3djd3f0DQBeCOnU6HYxGI7bt9vYWm5ub8Pl8ghEVFwoFZun1etnqv0eXlLOzM/R6PeTzeby/v6PZbDJ9h8OBVCqFSqXCsVwu8fLygq2tLe7OAC6XS4lEIshkMqIb2UT0V7fvp7jlcllowwB7e3t8hJ820Uin07i4uOBLs1gsxPr5+TkLKQBIA6Kj1WrRaDQwm81QKpXQ7XbXAOfzOR+DmJFrAoBcoEW9Xs8bV1dXDDQcDvHw8IB6vc7KHx4eMnUSlxwiHaipeI3E4uTkhG/d/v4+b3KCJLFl5Eg0GuV9egck/OnpKX4DBfEAl1i86r0AAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" sizes="32x32" href="img/gams-g.png">
 <style>
 :root{
   --bg:#080a0d;
@@ -27,28 +26,149 @@ body{
   overflow:hidden;
   -webkit-font-smoothing:antialiased;
 }
-#app{position:fixed;inset:0}
-#frame{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  border:0;
-  background:#080a0d;
-  opacity:0;
-  transition:opacity .35s;
-}
-#frame.ready{opacity:1}
+button{font-family:inherit}
 
-#splash{
-  position:absolute;
-  inset:0;
-  z-index:5;
-  display:flex;
-  flex-direction:column;
+/* ---------------------------------------------------------------- */
+/* shell chrome                                                      */
+/* ---------------------------------------------------------------- */
+#bar{
+  position:fixed;
+  top:0; left:0; right:0;
+  height:52px;
+  z-index:40;
+  display:none;
   align-items:center;
-  justify-content:center;
-  gap:20px;
+  gap:18px;
+  padding:0 16px;
+  background:rgba(9,12,16,.92);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(8px);
+}
+#bar.show{display:flex}
+#bar .brand{
+  font-weight:900;
+  letter-spacing:.26em;
+  font-size:15px;
+  background:linear-gradient(100deg,#fff 20%, var(--accent) 90%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  user-select:none;
+}
+#bar nav{display:flex;gap:4px;flex:1;overflow:auto}
+#bar nav button{
+  border:1px solid transparent;
+  background:none;
+  color:var(--tx-2);
+  padding:7px 13px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+}
+#bar nav button:hover{color:var(--tx);background:#151b23}
+#bar nav button.on{color:var(--tx);background:#1b2430;border-color:#2c3947}
+#bar .right{display:flex;align-items:center;gap:10px}
+#savePage{
+  border:1px solid #2f3a47;background:#1b2430;color:var(--tx);
+  border-radius:9px;padding:7px 14px;font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap;
+}
+#savePage:hover{border-color:var(--accent)}
+#savePage:disabled{opacity:.6;cursor:default}
+#net{font-size:11px;color:#5b6675;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+#stage{position:fixed;inset:52px 0 0 0;display:none}
+#stage.show{display:block}
+#page{
+  width:100%;height:100%;border:0;background:#0b0e12;display:block;
+}
+
+/* page-level loading screen: only for pages that are not saved yet */
+#pload{
+  position:absolute;inset:0;z-index:5;
+  display:none;align-items:center;justify-content:center;
+  background:var(--bg);
+}
+#pload.show{display:flex}
+#pload .box{display:flex;flex-direction:column;align-items:center;gap:14px}
+#pload .t{font-size:13px;color:#9aa7b6}
+#pload .track{width:min(320px,70vw);height:8px;border-radius:99px;background:#161d26;border:1px solid #232c37;overflow:hidden}
+#pload .fill{height:100%;width:0;background:linear-gradient(90deg,#2f7dff,#66c8ff);transition:width .15s}
+
+/* ---------------------------------------------------------------- */
+/* saved screen                                                      */
+/* ---------------------------------------------------------------- */
+#saved{display:none;height:100%;overflow:auto;padding:26px 22px 60px}
+#saved.show{display:block}
+#saved h1{font-size:20px;margin:0 0 4px}
+#saved h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6f7b8a;margin:28px 0 12px;font-weight:700}
+#saved .sub{color:var(--tx-2);font-size:13px;margin:0 0 14px;line-height:1.6;max-width:760px}
+#saved .warn{
+  border:1px solid #4a3a1c;background:#1e1a12;color:#e8c37a;
+  padding:12px 14px;border-radius:10px;font-size:12.5px;line-height:1.6;margin:0 0 20px;max-width:760px;
+}
+#saved .empty{color:#5f6b7a;font-size:13px;padding:8px 0 14px}
+#saved .tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+#saved .tools button{
+  border:1px solid #2f3a47;background:#1b2430;color:var(--tx);
+  border-radius:9px;padding:8px 15px;font-size:12.5px;font-weight:650;cursor:pointer;
+}
+#saved .tools button:hover{border-color:var(--accent)}
+.savrow{
+  display:flex;align-items:center;gap:14px;
+  border:1px solid var(--line);background:var(--panel);
+  border-radius:12px;padding:12px 14px;margin-bottom:10px;
+}
+.savrow img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#0b0e12}
+.savrow .meta{flex:1;min-width:0}
+.savrow .nm{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.savrow .dt{font-size:11.5px;color:#66727f;margin-top:3px}
+.savrow button{
+  border:1px solid #2f3a47;background:#1b2430;color:var(--tx);
+  border-radius:9px;padding:8px 15px;font-size:12.5px;font-weight:650;cursor:pointer;
+}
+.savrow button:hover{border-color:var(--accent)}
+.savrow button.rm{background:none;color:#8d99a8}
+.savrow button.rm:hover{border-color:#7a3030;color:#ff9a9a}
+
+/* ---------------------------------------------------------------- */
+/* game overlay + its loading bar                                    */
+/* ---------------------------------------------------------------- */
+#overlay{
+  position:fixed;inset:0;z-index:50;display:none;background:#000;
+}
+#overlay.show{display:block}
+#game{width:100%;height:100%;border:0;display:block;background:#000}
+#tools{
+  position:fixed;top:0;left:0;right:0;height:44px;z-index:52;
+  display:flex;align-items:center;gap:8px;padding:0 10px;
+  background:linear-gradient(180deg,rgba(6,8,11,.95),rgba(6,8,11,0));
+  opacity:.28;transition:opacity .2s;
+}
+#tools:hover{opacity:1}
+#tools button{
+  border:1px solid #2f3a47;background:rgba(20,26,34,.9);color:var(--tx);
+  border-radius:8px;padding:6px 13px;font-size:12.5px;font-weight:650;cursor:pointer;
+}
+#tools button:hover{border-color:var(--accent)}
+#tools .nm{color:#9aa7b6;font-size:12px;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gload{
+  position:fixed;inset:0;z-index:53;display:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  background:rgba(6,8,11,.94);
+}
+#gload.show{display:flex}
+#gload .t{font-size:13px;color:#9aa7b6}
+#gload .track{width:min(360px,70vw);height:8px;border-radius:99px;background:#161d26;border:1px solid #232c37;overflow:hidden}
+#gload .fill{height:100%;width:0;background:linear-gradient(90deg,#2f7dff,#66c8ff);transition:width .15s}
+
+/* ---------------------------------------------------------------- */
+/* splash                                                            */
+/* ---------------------------------------------------------------- */
+#splash{
+  position:fixed;inset:0;z-index:60;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
   background:
     radial-gradient(55% 45% at 50% 35%, rgba(59,157,255,.16), transparent 70%),
     var(--bg);
@@ -56,120 +176,91 @@ body{
 }
 #splash.gone{opacity:0;pointer-events:none}
 .logo{
-  font-weight:900;
-  letter-spacing:.42em;
-  padding-left:.42em;
+  font-weight:900;letter-spacing:.42em;padding-left:.42em;
   font-size:clamp(38px,8vw,74px);
   background:linear-gradient(100deg,#ffffff 15%, var(--accent) 85%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  user-select:none;
+  -webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;
 }
-.progress{
-  width:min(380px, 74vw);
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.track{
-  height:10px;
-  border-radius:999px;
-  background:#161d26;
-  border:1px solid #232c37;
-  overflow:hidden;
-}
-.fill{
-  height:100%;
-  width:0%;
-  border-radius:999px;
-  background:linear-gradient(90deg,#2f7dff,#66c8ff);
-  box-shadow:0 0 14px rgba(70,150,255,.45);
-  transition:width .22s ease;
-}
-.meta{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  font-size:11px;
-  letter-spacing:.05em;
-  color:#6f7b8a;
-  min-height:14px;
-}
-.meta .step{text-transform:none;letter-spacing:0}
+.progress{width:min(380px,74vw);display:flex;flex-direction:column;gap:8px}
+.track{height:10px;border-radius:999px;background:#161d26;border:1px solid #232c37;overflow:hidden}
+.fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#2f7dff,#66c8ff);box-shadow:0 0 14px rgba(70,150,255,.45);transition:width .22s ease}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.05em;color:#6f7b8a;min-height:14px}
 .meta .pct{font-variant-numeric:tabular-nums;color:#8fa0b4}
-.msg{
-  min-height:22px;
-  font-size:13px;
-  color:var(--tx-2);
-  text-align:center;
-  max-width:440px;
-  padding:0 24px;
-  line-height:1.55;
-}
+.msg{min-height:22px;font-size:13px;color:var(--tx-2);text-align:center;max-width:460px;padding:0 24px;line-height:1.55}
 .card{
-  display:none;
-  width:min(470px, calc(100vw - 40px));
-  border:1px solid var(--line);
-  background:var(--panel);
-  border-radius:16px;
-  padding:24px;
-  text-align:center;
-  box-shadow:0 24px 70px rgba(0,0,0,.5);
+  display:none;width:min(470px, calc(100vw - 40px));
+  border:1px solid var(--line);background:var(--panel);border-radius:16px;
+  padding:24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.5);
 }
 .card.show{display:block}
 .card h1{margin:0 0 8px;font-size:19px;font-weight:750}
 .card p{margin:0 0 18px;font-size:13px;color:var(--tx-2);line-height:1.6}
 .card p.lead{margin:0 0 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6f7b8a}
-.card ol.reasons{margin:0 0 20px;padding-left:20px;text-align:left;font-size:13px;color:var(--tx-2);line-height:1.65}
-.card ol.reasons li{margin-bottom:9px}
-.card ol.reasons li:last-child{margin-bottom:0}
+.card ol{margin:0 0 20px;padding-left:20px;text-align:left;font-size:13px;color:var(--tx-2);line-height:1.65}
+.card ol li{margin-bottom:9px}
 .card .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .card button{
-  border:1px solid #2f3a47;
-  background:#1b2430;
-  color:var(--tx);
-  border-radius:10px;
-  padding:10px 22px;
-  font-size:14px;
-  font-weight:650;
-  cursor:pointer;
-  font-family:inherit;
+  border:1px solid #2f3a47;background:#1b2430;color:var(--tx);
+  border-radius:10px;padding:10px 22px;font-size:14px;font-weight:650;cursor:pointer;
 }
-.card button:hover{border-color:var(--accent);background:#1f2a38}
-.card button:active{transform:translateY(1px)}
-.hint{font-size:11px;color:#5b6675;margin-top:16px}
-@media (prefers-reduced-motion: reduce){
-  .fill{transition:none}
-  #splash,#frame{transition:none}
-}
+.card button:hover{border-color:var(--accent)}
+@media (prefers-reduced-motion: reduce){ .fill,#splash{transition:none} }
 </style>
 </head>
 <body>
-<div id="app">
-  <iframe id="frame" title="Gams" allow="autoplay; gamepad; clipboard-read; clipboard-write; encrypted-media; picture-in-picture" referrerpolicy="no-referrer"></iframe>
 
-  <div id="splash">
-    <div class="logo">GAMS</div>
-    <div class="progress" id="progress">
-      <div class="track"><div class="fill" id="progressFill"></div></div>
-      <div class="meta"><span class="step" id="progressStep">Starting…</span><span class="pct" id="progressPct">0%</span></div>
-    </div>
-    <div class="msg" id="msg">Connecting…</div>
+<div id="bar">
+  <div class="brand">GAMS</div>
+  <nav>
+    <button type="button" data-nav="menu">Menu</button>
+    <button type="button" data-nav="saved">Saved</button>
+    <button type="button" data-nav="music">Music</button>
+    <button type="button" data-nav="about">About</button>
+    <button type="button" data-nav="zaka">Zaka</button>
+  </nav>
+  <div class="right">
+    <button type="button" id="savePage">Save page</button>
+    <span id="net"></span>
+  </div>
+</div>
 
-    <div class="card" id="errorCard">
-      <h1>Gams is currently offline</h1>
-      <p class="lead">Reasons why this could have happened</p>
-      <ol class="reasons">
-        <li>You don't have an internet connection.</li>
-        <li>GitHub is briefly rate-limiting or down. Reloading in a few minutes usually fixes it.</li>
-        <li>An extension or firewall is blocking the page.</li>
-      </ol>
-      <div class="actions">
-        <button id="retry" type="button">Try again</button>
-        <button id="playSaved" type="button">Play saved games</button>
-      </div>
-      <div class="hint" id="hint">Nothing is wrong with your browser.</div>
+<div id="stage">
+  <iframe id="page" title="Gams" allow="autoplay; gamepad; clipboard-read; clipboard-write; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="no-referrer"></iframe>
+  <div id="pload"><div class="box">
+    <div class="t" id="ploadTxt">Loading&hellip;</div>
+    <div class="track"><div class="fill" id="ploadFill"></div></div>
+  </div></div>
+  <section id="saved"></section>
+</div>
+
+<div id="overlay">
+  <iframe id="game" title="Game" allow="autoplay; gamepad; clipboard-read; clipboard-write; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="no-referrer"></iframe>
+  <div id="tools">
+    <button type="button" id="back">&larr; Back</button>
+    <button type="button" id="saveBtn">Save</button>
+    <span class="nm" id="gameName"></span>
+  </div>
+  <div id="gload"><div class="t" id="gloadTxt">Loading&hellip;</div><div class="track"><div class="fill" id="gloadFill"></div></div></div>
+</div>
+
+<div id="splash">
+  <div class="logo">GAMS</div>
+  <div class="progress">
+    <div class="track"><div class="fill" id="pFill"></div></div>
+    <div class="meta"><span id="pStep">Starting.</span><span class="pct" id="pPct">0%</span></div>
+  </div>
+  <div class="msg" id="pMsg">Connecting&hellip;</div>
+  <div class="card" id="errCard">
+    <h1>Gams is currently offline</h1>
+    <p class="lead">Reasons why this could have happened</p>
+    <ol>
+      <li>You don't have an internet connection.</li>
+      <li>GitHub is briefly rate-limiting or down. Reloading in a few minutes usually fixes it.</li>
+      <li>An extension or firewall is blocking the request.</li>
+    </ol>
+    <div class="actions">
+      <button type="button" id="retry">Try again</button>
+      <button type="button" id="goSaved">Play saved games</button>
     </div>
   </div>
 </div>
@@ -178,248 +269,877 @@ body{
 (function () {
   'use strict';
 
-  /* The site lives on GitHub Pages. Everything the menu asks for is relative
-     to this origin (g/…, img/…, r/…), so this one constant moves the app. */
-  var _svc = 'https://vitalskink.github.io/i-q-C-U-t-o-I-g-Q-u-P-M-K-Z-Y-G-B-v-b-k-r-s-E-c-x';
+  /* ------------------------------------------------------------------
+     Where the bytes come from.
+     Everything is pulled from the public repo over raw.githubusercontent.com
+     and re-served to the browser from memory, because raw sends HTML as
+     text/plain and browsers refuse to run that.
+     ------------------------------------------------------------------ */
+  var REPO = 'Vitalskink/i-q-C-U-t-o-I-g-Q-u-P-M-K-Z-Y-G-B-v-b-k-r-s-E-c-x';
+  var RAW = 'https://raw.githubusercontent.com/' + REPO + '/refs/heads/main/';
 
-  var frame = document.getElementById('frame');
-  var splash = document.getElementById('splash');
-  var msg = document.getElementById('msg');
-  var card = document.getElementById('errorCard');
-  var hint = document.getElementById('hint');
-  var retry = document.getElementById('retry');
-  var playSaved = document.getElementById('playSaved');
-  var progress = document.getElementById('progress');
-  var progressFill = document.getElementById('progressFill');
-  var progressPct = document.getElementById('progressPct');
-  var progressStep = document.getElementById('progressStep');
+  /* ?base=… is only for testing a local folder; it must end with a slash. */
+  try {
+    var q = new URLSearchParams(location.search).get('base');
+    if (q && /^https?:\/\//i.test(q)) RAW = q.replace(/\/*$/, '/');
+  } catch (e) { /* ignore */ }
 
-  var state = 'loading';   // loading | ready | offline
-  var savedOnly = false;
-  var slowTimer = null;
-  var failTimer = null;
-  var loadTimer = null;
-  var nonce = 1;
+  var PAGES = {
+    menu: 'Gams.html',
+    music: 'Music.html',
+    about: 'g/about.html',
+    zaka: 'g/g/Zake.html',
+    settings: 'Settings.html'
+  };
+  var PAGE_TITLES = {
+    menu: 'Menu', music: 'Music', about: 'About', zaka: 'Zaka', settings: 'Settings'
+  };
 
-  /* The splash bar advances through the actual startup steps: connection
-     probe, menu download, then the menu's own "ready" message. It creeps
-     slowly in between so a slow tunnel still looks alive. */
-  var shownPct = 0;
-  var targetPct = 0;
-  var creepCap = 45;
-  var creepTimer = null;
+  var el = function (id) { return document.getElementById(id); };
+  var bar = el('bar'), stage = el('stage'), page = el('page'), saved = el('saved');
+  var overlay = el('overlay'), game = el('game'), gameName = el('gameName');
+  var gload = el('gload'), gloadTxt = el('gloadTxt'), gloadFill = el('gloadFill');
+  var splash = el('splash'), pFill = el('pFill'), pPct = el('pPct');
+  var pStep = el('pStep'), pMsg = el('pMsg'), errCard = el('errCard'), net = el('net');
+  var pload = el('pload'), ploadTxt = el('ploadTxt'), ploadFill = el('ploadFill');
+  var savePageBtn = el('savePage');
 
-  function paintPct(value) {
-    shownPct = Math.max(shownPct, Math.min(100, Number(value) || 0));
-    progressFill.style.width = shownPct.toFixed(1) + '%';
-    progressPct.textContent = Math.round(shownPct) + '%';
+  var current = { path: '', html: '', key: '', game: null };
+  var booted = false;
+
+  /* ------------------------------------------------------------------ */
+  /* tiny helpers                                                        */
+  /* ------------------------------------------------------------------ */
+  function setPct(shown, total) {
+    var v = total ? Math.min(100, Math.round((shown / total) * 100)) : 0;
+    pFill.style.width = v + '%';
+    pPct.textContent = v + '%';
+    return v;
   }
 
-  function setStage(pct, label, cap) {
-    targetPct = Math.min(100, Number(pct) || 0);
-    if (typeof label === 'string' && label) progressStep.textContent = label;
-    if (typeof cap === 'number') creepCap = cap;
-    if (shownPct > targetPct) paintPct(targetPct);
-    if (targetPct >= 100) paintPct(100);
-    startCreep();
+  function gamePct(shown, total) {
+    var v = total ? Math.min(100, Math.round((shown / total) * 100)) : 0;
+    gloadFill.style.width = v + '%';
   }
 
-  function startCreep() {
-    if (creepTimer) return;
-    creepTimer = setInterval(function () {
-      if (state !== 'loading') return;
-      if (shownPct < targetPct) paintPct(Math.min(targetPct, shownPct + 2));
-      else if (shownPct < creepCap) paintPct(Math.min(creepCap, shownPct + 0.4));
-    }, 260);
+  function shortName(path) {
+    return String(path || '').split('/').pop().replace(/\.html?$/i, '').replace(/[-_]+/g, ' ');
   }
 
-  function stopCreep() {
-    if (creepTimer) { clearInterval(creepTimer); creepTimer = null; }
+  function rawPath(url) {
+    try {
+      var abs = new URL(url, RAW).href;
+      if (abs.indexOf(RAW) === 0) return abs.slice(RAW.length);
+    } catch (e) { /* ignore */ }
+    return null;
   }
 
-  function resetPct() {
-    shownPct = 0;
-    targetPct = 0;
-    progressFill.style.width = '0%';
-    progressPct.textContent = '0%';
+  function dirOf(path) {
+    var i = path.lastIndexOf('/');
+    return i < 0 ? '' : path.slice(0, i + 1);
   }
 
-  function showOffline() {
-    if (state === 'ready') return;
-    state = 'offline';
-    clearTimeout(slowTimer);
-    clearTimeout(failTimer);
-    clearTimeout(loadTimer);
-    stopCreep();
-    progress.style.display = 'none';
-    msg.textContent = '';
-    card.classList.add('show');
-    frame.classList.remove('ready');
-    try { frame.src = 'about:blank'; } catch (e) {}
+  function keyForPath(path) {
+    for (var k in PAGES) if (PAGES[k] === path) return k;
+    return null;
   }
 
-  function markReady() {
-    if (state === 'ready') return;
-    state = 'ready';
-    clearTimeout(slowTimer);
-    clearTimeout(failTimer);
-    clearTimeout(loadTimer);
-    stopCreep();
-    paintPct(100);
-    progressStep.textContent = 'Ready';
-    card.classList.remove('show');
-    frame.classList.add('ready');
-    setTimeout(function () { splash.classList.add('gone'); }, 220);
-    handOverLocalSaves();
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
 
-  function resetTimers() {
-    clearTimeout(slowTimer);
-    clearTimeout(failTimer);
-    clearTimeout(loadTimer);
-    slowTimer = setTimeout(function () {
-      if (state === 'loading') msg.textContent = 'Still connecting… this can take a moment.';
-    }, 9000);
-    failTimer = setTimeout(showOffline, 28000);
+  function bytesLabel(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(1) + ' MB';
   }
 
-  /* No health probe any more: the menu lives on GitHub Pages, so loading the
-     iframe is the check. If it cannot load, the load/fail timers take over and
-     show the offline card. */
-  function startFrame() {
-    setStage(48, savedOnly ? 'Opening your saved games…' : 'Loading the menu…', 92);
-    frame.src = _svc + '/Gams.html?client=1&v=' + (nonce++) + (savedOnly ? '&saved=1' : '');
-  }
-
-  function load() {
-    savedOnly = false;
-    begin();
-    startFrame();
-  }
-
-  /* The server is away, but the menu itself (and any game saved to this
-     browser) is still in the offline cache. Ask the menu for the saved-games
-     screen only. */
-  function loadSaved() {
-    savedOnly = true;
-    begin();
-    startFrame();
-  }
-
-  function begin() {
-    state = 'loading';
-    card.classList.remove('show');
-    progress.style.display = '';
-    resetPct();
-    progressStep.textContent = savedOnly ? 'Opening your saved games…' : 'Starting…';
-    setStage(savedOnly ? 24 : 6, null, savedOnly ? 70 : 40);
-    msg.textContent = savedOnly ? 'Opening your saved games…' : 'Connecting…';
-    resetTimers();
-    frame.classList.remove('ready');
+  /* ------------------------------------------------------------------ */
+  /* fetching                                                           */
+  /* ------------------------------------------------------------------ */
+  function fetchText(path, onProgress) {
+    var url = RAW + path;
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + path);
+      var total = Number(res.headers.get('content-length')) || 0;
+      if (!res.body || !res.body.getReader) return res.text();
+      var reader = res.body.getReader();
+      var chunks = [];
+      var got = 0;
+      function pump() {
+        return reader.read().then(function (step) {
+          if (step.done) {
+            var all = new Uint8Array(got);
+            var at = 0;
+            for (var i = 0; i < chunks.length; i++) { all.set(chunks[i], at); at += chunks[i].length; }
+            return new TextDecoder('utf-8').decode(all);
+          }
+          chunks.push(step.value);
+          got += step.value.length;
+          if (onProgress) onProgress(got, total || got * 2);
+          return pump();
+        });
+      }
+      return pump();
+    });
   }
 
   /* ------------------------------------------------------------------
-     Game saves from local play
-     Opening Gams-Online.html from disk gives this page the file:// origin,
-     which it shares with any game page opened straight from this folder.
-     The menu runs on the game service's origin and cannot see those saves,
-     which is why games appeared to start over online. Hand them over once
-     and they are written on the menu's side, where the games look.
+     Storage.
+       docs  - prepared pages and saved games ("what the Saved screen lists")
+       files - the extra scripts a page pulls in later (About needs ~56 MB
+               of pageData*.js, which raw refuses to run from a <script src>)
+     Both live in IndexedDB; file:// falls back to localStorage, which is
+     tiny, so opening from disk only holds small pages.
      ------------------------------------------------------------------ */
-  var SAVES_FLAG = 'gamsSavesMovedOnline';
-  var handedOver = false;
+  var DB_NAME = 'gams_saved';
+  var DOCS = 'docs';
+  var FILES = 'files';
+  var DB_VERSION = 2;
+  var dbPromise = null;
 
-  function localGameSaves() {
-    var items = [];
-    var total = 0;
-    var MAX_TOTAL = 1500000;
-    var MAX_ONE = 400000;
-    var count = 0;
-    try { count = localStorage.length; } catch (e) { return items; }
-    for (var i = 0; i < count; i++) {
-      var key = null, value = null;
-      try { key = localStorage.key(i); } catch (e) { break; }
-      if (!key || /^gams/i.test(key)) continue;   // the app's own settings
-      try { value = localStorage.getItem(key); } catch (e) { continue; }
-      if (!value || value.length > MAX_ONE) continue;
-      if (total + value.length > MAX_TOTAL) break;
-      total += value.length;
-      items.push({ key: key, value: value });
-    }
-    return items;
+  function idb() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (resolve, reject) {
+      var req;
+      try { req = indexedDB.open(DB_NAME, DB_VERSION); } catch (e) { reject(e); return; }
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(DOCS)) db.createObjectStore(DOCS, { keyPath: 'path' });
+        if (!db.objectStoreNames.contains(FILES)) db.createObjectStore(FILES, { keyPath: 'path' });
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error('IndexedDB refused')); };
+      req.onblocked = function () { reject(new Error('IndexedDB blocked')); };
+    });
+    return dbPromise;
   }
 
-  function handOverLocalSaves() {
-    if (handedOver) return;
-    if (location.protocol !== 'file:') return;
-    try {
-      if (localStorage.getItem(SAVES_FLAG) === '1') return;
-    } catch (e) { return; }
-    var items = localGameSaves();
-    if (!items.length) {
-      try { localStorage.setItem(SAVES_FLAG, '1'); } catch (e) {}
+  function idbOp(store, mode, run) {
+    return idb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(store, mode);
+        var req;
+        try { req = run(tx.objectStore(store)); } catch (e) { reject(e); return; }
+        tx.oncomplete = function () { resolve(req ? req.result : undefined); };
+        tx.onerror = function () { reject(tx.error); };
+        tx.onabort = function () { reject(tx.error || new Error('aborted')); };
+      });
+    });
+  }
+
+  function lsKey(path) { return 'gams.saved.' + path; }
+  function lsFileKey(path) { return 'gams.file.' + path; }
+
+  function docGet(path) {
+    return idbOp(DOCS, 'readonly', function (s) { return s.get(path); })
+      .catch(function () {
+        try {
+          var raw = localStorage.getItem(lsKey(path));
+          return raw ? JSON.parse(raw) : undefined;
+        } catch (e) { return undefined; }
+      });
+  }
+
+  function docPut(item) {
+    return idbOp(DOCS, 'readwrite', function (s) { return s.put(item); })
+      .catch(function () {
+        var text = JSON.stringify(item);
+        if (text.length > 4000000) throw new Error('too big for file://');
+        localStorage.setItem(lsKey(item.path), text);
+        return item;
+      });
+  }
+
+  function docDel(path) {
+    return idbOp(DOCS, 'readwrite', function (s) { return s.delete(path); })
+      .catch(function () { try { localStorage.removeItem(lsKey(path)); } catch (e) {} });
+  }
+
+  function docAll() {
+    return idbOp(DOCS, 'readonly', function (s) { return s.getAll(); })
+      .catch(function () {
+        var out = [];
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf('gams.saved.') === 0) out.push(JSON.parse(localStorage.getItem(k)));
+          }
+        } catch (e) { /* ignore */ }
+        return out;
+      })
+      .then(function (list) { return (list || []).sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); }); });
+  }
+
+  function fileGet(path) {
+    return idbOp(FILES, 'readonly', function (s) { return s.get(path); })
+      .then(function (hit) { return hit && typeof hit.text === 'string' ? hit.text : null; })
+      .catch(function () {
+        try { return localStorage.getItem(lsFileKey(path)); } catch (e) { return null; }
+      });
+  }
+
+  function filePut(path, text) {
+    return idbOp(FILES, 'readwrite', function (s) {
+      return s.put({ path: path, text: text, bytes: text.length, savedAt: Date.now() });
+    }).catch(function () {
+      try { localStorage.setItem(lsFileKey(path), text); } catch (e) { /* no room, fine */ }
+    });
+  }
+
+  function storageWarning() {
+    return location.protocol === 'file:'
+      ? 'Opened straight from disk, the browser gives this page no database, so saving falls back to a tiny 5 MB store and large pages will not fit. Serve this file from a local server (http://localhost:8082/Gams-Online.html) or keep it on any http(s) address and saving works properly.'
+      : '';
+  }
+
+  /* Handed to pages running in memory: they cannot read IndexedDB of their
+     own store key namespace through a different window, and raw blocks their
+     extra <script src>, so they ask the shell instead. */
+  window.__gamsDataText = function (path) { return fileGet(path); };
+  window.__gamsFetchText = function (path) {
+    return fetchText(path).then(function (text) { filePut(path, text); return text; });
+  };
+
+  /* ------------------------------------------------------------------
+     Turn a fetched page into something that runs from memory.
+       - every <script src> and <link rel=stylesheet> pointing at the repo is
+         inlined, because raw serves those as text/plain + nosniff
+       - <base> makes images, audio, fonts and fetch() hit raw directly
+       - a small hook teaches the page who its parent is
+     ------------------------------------------------------------------ */
+  function hookFor(path) {
+    var dir = RAW + dirOf(path);
+    return '(function(){' +
+      'var RAW=' + JSON.stringify(RAW) + ',DIR=' + JSON.stringify(dir) + ';' +
+      'window.__GAMS_RAW__=true;' +
+      /* musica.js / playlist-engine.js work out the site root from their own
+         <script src>; inlined scripts have none, so hand it over. */
+      'window.CG=window.CG||{};window.CG.root=RAW;' +
+      'window.__GAMS_HOME__=DIR;' +
+      'window.__gamsOpenGame=function(u,n,p){try{parent.__gamsOpen(u,n,p);}catch(e){console.warn(e);}};' +
+      'window.__gamsLoadDataFile=function(file,cb){' +
+        'var url;try{url=new URL(file,document.baseURI).href;}catch(e){url=String(file);}' +
+        'var rel=url.indexOf(RAW)===0?url.slice(RAW.length):"";' +
+        'function run(txt){try{(0,eval)(txt);}catch(e){console.warn("[gams] data file failed",file,e);}' +
+          'if(cb){try{cb();}catch(e){console.warn(e);}}}' +
+        'if(!rel){var s=document.createElement("script");s.src=url;' +
+          's.onload=function(){if(cb)cb();};s.onerror=function(){if(cb)try{cb();}catch(e){}};' +
+          'document.head.appendChild(s);return;}' +
+        'var ask=null;try{ask=parent.__gamsDataText(rel);}catch(e){}' +
+        'Promise.resolve(ask).then(function(t){return t!=null?t:parent.__gamsFetchText(rel);})' +
+          '.then(run).catch(function(e){console.warn("[gams] could not load",rel,e);});' +
+      '};' +
+    '})();';
+  }
+
+  function prepare(html, path) {
+    var dirUrl = RAW + dirOf(path);
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var jobs = [];
+
+    Array.prototype.forEach.call(doc.querySelectorAll('link[rel~="stylesheet"][href]'), function (link) {
+      var href = link.getAttribute('href');
+      var abs;
+      try { abs = new URL(href, dirUrl).href; } catch (e) { return; }
+      var rel = rawPath(abs);
+      if (!rel) return;
+      jobs.push(fetchText(rel).then(function (css) {
+        var style = doc.createElement('style');
+        if (link.media) style.media = link.media;
+        style.textContent = css.replace(/<\/style/gi, '<\\/style');
+        if (link.parentNode) link.parentNode.replaceChild(style, link);
+      }).catch(function () { /* leave the link alone */ }));
+    });
+
+    Array.prototype.forEach.call(doc.querySelectorAll('script[src]'), function (script) {
+      var src = script.getAttribute('src');
+      var abs;
+      try { abs = new URL(src, dirUrl).href; } catch (e) { return; }
+      var rel = rawPath(abs);
+      if (!rel) return;
+      jobs.push(fetchText(rel).then(function (js) {
+        var inline = doc.createElement('script');
+        for (var i = 0; i < script.attributes.length; i++) {
+          var a = script.attributes[i];
+          if (a.name === 'src' || a.name === 'defer' || a.name === 'async') continue;
+          inline.setAttribute(a.name, a.value);
+        }
+        /* Inlining loses document.currentScript.src; give scripts that ask
+           for it the address they would have had. */
+        inline.textContent =
+          '(function(){var s=document.createElement("script");s.src=' + JSON.stringify(abs) + ';' +
+          'try{Object.defineProperty(document,"currentScript",{configurable:true,get:function(){return s;}});}catch(e){}' +
+          '})();\n' + js.replace(/<\/script/gi, '<\\/script') +
+          '\ntry{delete document.currentScript;}catch(e){}';
+        if (script.parentNode) script.parentNode.replaceChild(inline, script);
+      }).catch(function () { /* leave it; it just will not run */ }));
+    });
+
+    return Promise.all(jobs).then(function () {
+      var base = doc.querySelector('base');
+      if (!base) {
+        base = doc.createElement('base');
+        base.href = dirUrl;
+        if (doc.head.firstChild) doc.head.insertBefore(base, doc.head.firstChild);
+        else doc.head.appendChild(base);
+      }
+
+      /* about.html drags in pageData*.js through a helper that appends
+         <script src>; raw refuses those (nosniff), so route them through
+         the shell's cache instead. */
+      if (/function\s+loadDataFile\s*\(/.test(html)) {
+        Array.prototype.forEach.call(doc.querySelectorAll('script:not([src])'), function (s) {
+          if (s.textContent.indexOf('loadDataFile') !== -1) {
+            /* rename the declaration first, or the call-site rewrite below
+               turns `function loadDataFile(` into `function window.…(` */
+            s.textContent = s.textContent
+              .replace(/(function\s+)loadDataFile\s*\(/g, '$1__gamsPlainLoadDataFile(')
+              .replace(/\bloadDataFile\s*\(/g, 'window.__gamsLoadDataFile(');
+          }
+        });
+      }
+
+      var hook = doc.createElement('script');
+      hook.textContent = hookFor(path);
+      if (doc.head.firstChild) doc.head.insertBefore(hook, doc.head.firstChild);
+      else doc.head.appendChild(hook);
+
+      return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* rendering a page in the frame                                       */
+  /* ------------------------------------------------------------------ */
+  function writeTo(frameId, html, path) {
+    /* Reusing a frame breaks on the second write: `const`/`let` globals from
+       the previous document survive in the same window and throw
+       "already been declared". A brand new frame gives a brand new window. */
+    var old = frameId === 'game' ? game : page;
+    var f = document.createElement('iframe');
+    f.id = old.id;
+    f.title = old.title || '';
+    f.referrerPolicy = 'no-referrer';
+    f.setAttribute('allow', old.getAttribute('allow') || '');
+    old.parentNode.replaceChild(f, old);
+    if (frameId === 'game') game = f; else page = f;
+
+    var doc = f.contentDocument || f.contentWindow.document;
+    doc.open();
+    doc.write(html);
+    doc.close();
+
+    /* If the shell and the files live on the same origin (the local server),
+       give the document its real address so games that read location.href
+       still resolve their assets. Cross-origin (raw.githubusercontent.com)
+       throws and is ignored; the injected <base> covers those. */
+    if (path) {
+      try { f.contentWindow.history.replaceState(null, '', RAW + path); } catch (e) { /* cross-origin */ }
+    }
+    return f;
+  }
+
+  var pageTimer = null, pageLoaderOn = false;
+
+  function pageLoading(on, label) {
+    clearTimeout(pageTimer);
+    if (on) {
+      ploadTxt.textContent = 'Loading ' + label + '\u2026';
+      ploadFill.style.width = '0%';
+      pageTimer = setTimeout(function () {
+        pageLoaderOn = true;
+        pload.classList.add('show');
+      }, 140);
+    } else {
+      if (!pageLoaderOn) return;
+      pageLoaderOn = false;
+      pload.classList.remove('show');
+    }
+  }
+
+  function showStage() {
+    stage.classList.add('show');
+    saved.classList.remove('show');
+    page.style.display = '';
+  }
+
+  function loadPage(key, opts) {
+    opts = opts || {};
+    var path = PAGES[key];
+    if (!path) return Promise.resolve();
+    navHighlight(key);
+    showStage();
+    updateSavePageButton();
+    current.key = key;
+
+    var cached = opts.cached || null;
+    var ready = cached ? Promise.resolve(cached) : (opts.fresh ? Promise.resolve(null) : docGet(path));
+
+    return ready.then(function (hit) {
+      if (hit && hit.html) return hit;
+      pageLoading(true, PAGE_TITLES[key] || shortName(path));
+      return fetchText(path, function (shown, total) {
+        if (pageLoaderOn) ploadFill.style.width = setPct(shown, total) + '%';
+        else pFill.style.width = setPct(shown, total) + '%';
+      }).then(function (html) {
+        return prepare(html, path).then(function (out) {
+          return { path: path, html: out, fresh: true };
+        });
+      });
+    }).then(function (hit) {
+      writeTo('page', hit.html, hit.path);
+      current.path = path;
+      current.html = hit.html;
+      pageLoading(false);
+      updateSavePageButton();
+      finishBoot();
+    }).catch(function (err) {
+      pageLoading(false);
+      showOffline(err);
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* opening a game / page from the menu                                 */
+  /* ------------------------------------------------------------------ */
+  window.__gamsOpen = function (url, name, icon) {
+    var abs;
+    try { abs = new URL(url, RAW).href; } catch (e) { return; }
+    var path = rawPath(abs);
+
+    if (!path) {                       // something outside the repo
+      window.open(abs, '_blank', 'noopener');
       return;
     }
-    handedOver = true;
-    try {
-      frame.contentWindow.postMessage({ type: 'gams-import', items: items }, '*');
-    } catch (e) {
-      handedOver = false;
-    }
-  }
 
-  frame.addEventListener('load', function () {
-    if (state !== 'loading') return;
-    setStage(72, 'Preparing the menu…', 96);
-    clearTimeout(loadTimer);
-    loadTimer = setTimeout(function () {
-      if (state === 'loading') showOffline();
-    }, 6000);
-  });
-
-  window.addEventListener('message', function (event) {
-    if (event.source !== frame.contentWindow) return;
-    var data = event.data;
-    if (!data || typeof data !== 'object') return;
-    if (data.type === 'gams-import-done') {
-      try { localStorage.setItem(SAVES_FLAG, '1'); } catch (e) { /* ignore */ }
+    var pageKey = keyForPath(path);
+    if (pageKey) {                     // About / Music / Zaka / Settings tiles
+      finishBoot();
+      loadPage(pageKey);
       return;
     }
-    if (data.type !== 'gams-ready') return;
-    markReady();
-  });
 
-  /* Settings/About/Music run inside the frame. When a disguise preset is
-     chosen there, they tell us so the real browser tab follows along. */
-  var defaultIcon = (document.querySelector('link[rel*="icon"]') || {}).href || '';
+    var title = name || shortName(path);
+    gameName.textContent = title;
+    overlay.classList.add('show');
+    gload.classList.add('show');
+    gloadTxt.textContent = 'Loading ' + title + '\u2026';
+    gloadFill.style.width = '0%';
+    game.src = 'about:blank';
+    current.game = null;
 
-  function setFavicon(href) {
-    var old = document.querySelectorAll('link[rel*="icon"]');
-    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
-    var link = document.createElement('link');
-    link.rel = 'icon';
-    link.type = 'image/png';
-    link.href = href;
-    document.head.appendChild(link);
+    docGet(path).then(function (hit) {
+      if (hit && hit.html) return hit.html;
+      return fetchText(path, function (shown, total) { gamePct(shown, total); })
+        .then(function (html) { return prepare(html, path); });
+    }).then(function (html) {
+      writeTo('game', html, path);
+      gload.classList.remove('show');
+      current.game = {
+        path: path, html: html, title: title,
+        icon: icon || (RAW + 'img/gams-g.png')
+      };
+    }).catch(function (err) {
+      gload.classList.remove('show');
+      writeTo('game',
+        '<!doctype html><meta charset="utf-8">' +
+        '<body style="margin:0;background:#0b0e12;color:#eef2f7;font:14px/1.6 system-ui;padding:40px">' +
+        '<h2 style="margin:0 0 10px;font-size:18px">' + escapeHtml(title) + ' could not be loaded</h2>' +
+        '<p style="color:#8d99a8;margin:0">' + escapeHtml(String((err && err.message) || err)) + '</p>' +
+        '<p style="color:#8d99a8;margin:18px 0 0">' +
+        'If this game has a folder of assets, open it from the menu again \u2014 some pages need a connection on every launch.</p>' +
+        '</body>');
+    });
+  };
+
+  function closeGame() {
+    overlay.classList.remove('show');
+    gload.classList.remove('show');
+    game.src = 'about:blank';
+    current.game = null;
   }
 
+  /* ------------------------------------------------------------------ */
+  /* saving                                                              */
+  /* ------------------------------------------------------------------ */
+  function saveCurrentPage() {
+    if (!current.path || !current.html) return Promise.resolve(false);
+    var key = current.key;
+    var item = {
+      path: current.path,
+      title: PAGE_TITLES[key] || shortName(current.path),
+      icon: RAW + 'img/' + (key === 'music' ? 'music.png' : key === 'zaka' ? 'zaka.png' : 'gams-g.png'),
+      html: current.html,
+      bytes: current.html.length,
+      savedAt: Date.now(),
+      kind: 'page'
+    };
+    return docPut(item).then(function () { return true; });
+  }
+
+  function updateSavePageButton() {
+    if (!current.path) { savePageBtn.disabled = true; return; }
+    docGet(current.path).then(function (hit) {
+      var isPage = !hit || hit.kind === 'page';
+      savePageBtn.disabled = false;
+      savePageBtn.textContent = hit && isPage ? 'Page saved' : 'Save page';
+    }).catch(function () {
+      savePageBtn.disabled = false;
+      savePageBtn.textContent = 'Save page';
+    });
+  }
+
+  savePageBtn.addEventListener('click', function () {
+    savePageBtn.disabled = true;
+    savePageBtn.textContent = 'Saving\u2026';
+    saveCurrentPage().then(function (ok) {
+      savePageBtn.textContent = ok ? 'Page saved' : 'Save page';
+      savePageBtn.disabled = false;
+    }).catch(function () {
+      savePageBtn.textContent = 'No room';
+      setTimeout(updateSavePageButton, 2000);
+    });
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* saved screen                                                        */
+  /* ------------------------------------------------------------------ */
+  function renderSaved() {
+    stage.classList.add('show');
+    page.style.display = 'none';
+    saved.classList.add('show');
+    navHighlight('saved');
+    savePageBtn.disabled = true;
+    savePageBtn.textContent = 'Save page';
+
+    saved.innerHTML = '';
+    var h1 = document.createElement('h1');
+    h1.textContent = 'Saved';
+    saved.appendChild(h1);
+
+    var sub = document.createElement('p');
+    sub.className = 'sub';
+    sub.textContent = 'Everything on this page is kept in this browser. Saved pages open instantly instead of downloading again, and saved games keep working when GitHub is unreachable.';
+    saved.appendChild(sub);
+
+    var warn = storageWarning();
+    if (warn) {
+      var w = document.createElement('p');
+      w.className = 'warn';
+      w.textContent = warn;
+      saved.appendChild(w);
+    }
+
+    var tools = document.createElement('div');
+    tools.className = 'tools';
+    var all = document.createElement('button');
+    all.type = 'button';
+    all.textContent = 'Save all pages';
+    var allState = document.createElement('span');
+    allState.style.cssText = 'font-size:12px;color:#66727f;align-self:center';
+    all.addEventListener('click', function () {
+      var keys = Object.keys(PAGES);
+      var i = 0;
+      all.disabled = true;
+      function next() {
+        if (i >= keys.length) { all.disabled = false; all.textContent = 'Save all pages'; renderSaved(); return; }
+        var key = keys[i++];
+        allState.textContent = 'Saving ' + PAGE_TITLES[key] + '\u2026 (' + i + '/' + keys.length + ')';
+        var path = PAGES[key];
+        fetchText(path).then(function (html) { return prepare(html, path); })
+          .then(function (out) {
+            return docPut({
+              path: path, title: PAGE_TITLES[key],
+              icon: RAW + 'img/' + (key === 'music' ? 'music.png' : key === 'zaka' ? 'zaka.png' : 'gams-g.png'),
+              html: out, bytes: out.length, savedAt: Date.now(), kind: 'page'
+            });
+          })
+          .catch(function () { /* keep going */ })
+          .then(next);
+      }
+      next();
+    });
+    tools.appendChild(all);
+    tools.appendChild(allState);
+    saved.appendChild(tools);
+
+    docAll().then(function (list) {
+      var byPath = {};
+      list.forEach(function (item) { byPath[item.path] = item; });
+
+      /* ---- pages -------------------------------------------------- */
+      var h2 = document.createElement('h2');
+      h2.textContent = 'Pages';
+      saved.appendChild(h2);
+
+      Object.keys(PAGES).forEach(function (key) {
+        var path = PAGES[key];
+        saved.appendChild(pageRow(key, path, byPath[path]));
+      });
+
+      /* ---- games -------------------------------------------------- */
+      var h2b = document.createElement('h2');
+      h2b.textContent = 'Games';
+      saved.appendChild(h2b);
+
+      var games = list.filter(function (item) { return item.kind !== 'page'; });
+      if (!games.length) {
+        var empty = document.createElement('p');
+        empty.className = 'empty';
+        empty.textContent = 'Nothing saved yet. Open a game and press Save.';
+        saved.appendChild(empty);
+        return;
+      }
+      games.forEach(function (item) { saved.appendChild(gameRow(item)); });
+    });
+  }
+
+  function pageRow(key, path, hit) {
+    var row = document.createElement('div');
+    row.className = 'savrow';
+
+    var img = document.createElement('img');
+    img.alt = '';
+    img.src = RAW + 'img/' + (key === 'music' ? 'music.png' : key === 'zaka' ? 'zaka.png' : 'gams-g.png');
+    row.appendChild(img);
+
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    var nm = document.createElement('div');
+    nm.className = 'nm';
+    nm.textContent = PAGE_TITLES[key];
+    var dt = document.createElement('div');
+    dt.className = 'dt';
+    dt.textContent = hit
+      ? 'Saved ' + new Date(hit.savedAt || Date.now()).toLocaleString() + (hit.bytes ? ' \u00b7 ' + bytesLabel(hit.bytes) : '')
+      : 'Not saved \u2014 opens with a loading screen';
+    meta.appendChild(nm);
+    meta.appendChild(dt);
+    row.appendChild(meta);
+
+    var open = document.createElement('button');
+    open.type = 'button';
+    open.textContent = 'Open';
+    open.addEventListener('click', function () { loadPage(key); });
+    row.appendChild(open);
+
+    var save = document.createElement('button');
+    save.type = 'button';
+    save.textContent = hit ? 'Refresh' : 'Save';
+    save.addEventListener('click', function () {
+      save.disabled = true;
+      save.textContent = '\u2026';
+      fetchText(path).then(function (html) { return prepare(html, path); })
+        .then(function (out) {
+          return docPut({
+            path: path, title: PAGE_TITLES[key],
+            icon: RAW + 'img/' + (key === 'music' ? 'music.png' : key === 'zaka' ? 'zaka.png' : 'gams-g.png'),
+            html: out, bytes: out.length, savedAt: Date.now(), kind: 'page'
+          });
+        })
+        .then(renderSaved)
+        .catch(function () { save.disabled = false; save.textContent = 'Failed'; });
+    });
+    row.appendChild(save);
+
+    if (hit) {
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'rm';
+      rm.textContent = 'Delete';
+      rm.addEventListener('click', function () { docDel(path).then(renderSaved); });
+      row.appendChild(rm);
+    }
+
+    return row;
+  }
+
+  function gameRow(item) {
+    var row = document.createElement('div');
+    row.className = 'savrow';
+
+    var img = document.createElement('img');
+    img.alt = '';
+    img.src = item.icon || (RAW + 'img/gams-g.png');
+    row.appendChild(img);
+
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    var nm = document.createElement('div');
+    nm.className = 'nm';
+    nm.textContent = item.title || shortName(item.path);
+    var dt = document.createElement('div');
+    dt.className = 'dt';
+    dt.textContent = (item.bytes ? bytesLabel(item.bytes) + ' \u00b7 ' : '') +
+      new Date(item.savedAt || Date.now()).toLocaleString();
+    meta.appendChild(nm);
+    meta.appendChild(dt);
+    row.appendChild(meta);
+
+    var open = document.createElement('button');
+    open.type = 'button';
+    open.textContent = 'Open';
+    open.addEventListener('click', function () {
+      overlay.classList.add('show');
+      gload.classList.remove('show');
+      gameName.textContent = item.title || shortName(item.path);
+      writeTo('game', item.html, item.path);
+      current.game = item;
+    });
+    row.appendChild(open);
+
+    var refresh = document.createElement('button');
+    refresh.type = 'button';
+    refresh.textContent = 'Refresh';
+    refresh.addEventListener('click', function () {
+      refresh.disabled = true;
+      refresh.textContent = '\u2026';
+      fetchText(item.path).then(function (html) {
+        return prepare(html, item.path).then(function (out) { return out; });
+      }).then(function (out) {
+        item.html = out;
+        item.bytes = out.length;
+        item.savedAt = Date.now();
+        return docPut(item);
+      }).then(function () { renderSaved(); })
+        .catch(function () { refresh.disabled = false; refresh.textContent = 'Refresh'; });
+    });
+    row.appendChild(refresh);
+
+    var rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'rm';
+    rm.textContent = 'Delete';
+    rm.addEventListener('click', function () {
+      docDel(item.path).then(renderSaved);
+    });
+    row.appendChild(rm);
+
+    return row;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* chrome                                                              */
+  /* ------------------------------------------------------------------ */
+  function navHighlight(key) {
+    Array.prototype.forEach.call(document.querySelectorAll('#bar nav button'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-nav') === key);
+    });
+  }
+
+  function nav(key) {
+    if (key === 'saved') { renderSaved(); return; }
+    finishBoot();
+    loadPage(key);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#bar nav button'), function (b) {
+    b.addEventListener('click', function () { nav(b.getAttribute('data-nav')); });
+  });
+
+  el('back').addEventListener('click', closeGame);
+  el('saveBtn').addEventListener('click', function () {
+    if (!current.game) return;
+    var item = {
+      path: current.game.path,
+      title: current.game.title,
+      icon: current.game.icon,
+      html: current.game.html,
+      bytes: current.game.html.length,
+      savedAt: Date.now(),
+      kind: 'game'
+    };
+    docPut(item).then(function () {
+      current.game.savedAt = item.savedAt;
+      el('saveBtn').textContent = 'Saved';
+      setTimeout(function () { el('saveBtn').textContent = 'Save'; }, 1400);
+    }).catch(function (err) {
+      el('saveBtn').textContent = 'No room';
+      setTimeout(function () { el('saveBtn').textContent = 'Save'; }, 2200);
+      console.warn('save failed', err);
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.keyCode === 27) && overlay.classList.contains('show')) closeGame();
+  });
+
+  /* Zaka / Settings can rename the tab and swap the icon. */
   window.addEventListener('message', function (event) {
-    var data = event.data;
-    if (!data || typeof data !== 'object' || !data.gamsDisguise) return;
-    var title = typeof data.gamsDisguise.title === 'string' ? data.gamsDisguise.title : '';
-    var icon = typeof data.gamsDisguise.icon === 'string' ? data.gamsDisguise.icon : '';
-    document.title = title || 'Gams';
-    setFavicon(icon || defaultIcon);
+    var d = event.data && event.data.gamsDisguise;
+    if (!d) return;
+    if (typeof d.title === 'string') document.title = d.title || 'Gams';
+    if (typeof d.icon === 'string' && d.icon) {
+      var link = document.querySelector('link[rel~="icon"]');
+      if (link) link.href = d.icon;
+    }
   });
 
-  retry.addEventListener('click', function () { load(); });
-  playSaved.addEventListener('click', function () { loadSaved(); });
+  window.addEventListener('online', function () { net.textContent = ''; });
+  window.addEventListener('offline', function () { net.textContent = 'offline'; });
 
-  window.addEventListener('online', function () {
-    if (state !== 'ready') load();
+  /* ------------------------------------------------------------------ */
+  /* boot                                                                */
+  /* ------------------------------------------------------------------ */
+  function showOffline(err) {
+    splash.classList.remove('gone');
+    pMsg.textContent = '';
+    pStep.textContent = 'Could not reach GitHub';
+    errCard.classList.add('show');
+    console.warn(err);
+  }
+
+  function finishBoot() {
+    if (booted) { splash.classList.add('gone'); return; }
+    booted = true;
+    pFill.style.width = '100%';
+    pPct.textContent = '100%';
+    pStep.textContent = 'Ready';
+    bar.classList.add('show');
+    stage.classList.add('show');
+    setTimeout(function () { splash.classList.add('gone'); }, 200);
+  }
+
+  function boot() {
+    bar.classList.add('show');
+    stage.classList.add('show');
+
+    var hash = String(location.hash || '').replace('#', '');
+    if (hash === 'saved') {
+      finishBoot();
+      renderSaved();
+      return;
+    }
+    var key = PAGES[hash] ? hash : 'menu';
+    pMsg.textContent = 'Loading the menu\u2026';
+    pStep.textContent = 'Checking the connection.';
+    setPct(0, 1);
+    booted = false;
+    loadPage(key);
+  }
+
+  el('retry').addEventListener('click', function () {
+    errCard.classList.remove('show');
+    splash.classList.remove('gone');
+    boot();
+  });
+  el('goSaved').addEventListener('click', function () {
+    errCard.classList.remove('show');
+    finishBoot();
+    renderSaved();
   });
 
-  load();
+  window.addEventListener('hashchange', function () {
+    var hash = String(location.hash || '').replace('#', '');
+    if (hash === 'saved') renderSaved();
+    else nav(PAGES[hash] ? hash : 'menu');
+  });
+
+  boot();
 })();
 </script>
 </body>

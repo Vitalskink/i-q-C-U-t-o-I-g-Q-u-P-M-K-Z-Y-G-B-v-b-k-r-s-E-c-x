@@ -1066,7 +1066,7 @@ function getServerVersion() {
 /* The GitHub Pages copy is a plain static site. There is no /version.txt to
    poll and nothing to update there, so the badge just states the pinned
    version. The local server build keeps the full check. */
-var STATIC_HOST = /(^|\.)github\.io$/i.test(location.hostname);
+var STATIC_HOST = /(^|\.)github\.io$/i.test(location.hostname) || !!window.__GAMS_RAW__;
 
 if (!STATIC_HOST) getServerVersion().then(function (serverVersion) {
  /* The download card should name the version the server is handing out. */
@@ -2050,6 +2050,14 @@ function linkLike(el, url) {
  function go(event) {
   event.preventDefault();
   event.stopPropagation();
+  /* Inside the single-file shell every page is rendered from memory, so a
+     plain location change would leave the shell behind. */
+  if (window.__GAMS_RAW__ && window.__gamsOpenGame) {
+   var box = el.querySelector('.name');
+   var ico = el.querySelector('img');
+   window.__gamsOpenGame(url, box ? box.textContent : '', ico ? ico.src : '');
+   return;
+  }
   location.href = url;
  }
  el.addEventListener('click', go);
@@ -2227,6 +2235,13 @@ var href = (this.getElementsByClassName("href")[0].href);
 var name = (this.getElementsByClassName("name")[0].innerText);
 var modeX = (this.getElementsByClassName("modeX")[0].innerText);
 var pic = (this.getElementsByClassName("img")[0].src);
+
+/* Single-file shell: hand the game to the parent instead of navigating. */
+if (window.__GAMS_RAW__ && window.__gamsOpenGame) {
+ window.__gamsOpenGame(href, name, pic);
+ return;
+}
+
 var wrapper = 'g/g/Gam.html?icon=' + encodeURIComponent(pic) + '&name=' + encodeURIComponent(name) + '&src=' + encodeURIComponent(href);
 
 mode = getStoredJSON('gams', {key: 'gamMode'});
