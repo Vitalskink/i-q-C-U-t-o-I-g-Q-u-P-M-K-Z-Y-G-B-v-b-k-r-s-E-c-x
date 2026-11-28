@@ -506,7 +506,7 @@ applyDisguise();
     if (!back) return;
     function go(event) {
         event.preventDefault();
-        location.href = 'Gams.html';
+        if (!(window.__gamsGo && window.__gamsGo('Gams.html'))) location.href = 'Gams.html';
     }
     back.addEventListener('click', go);
     back.addEventListener('keydown', function (event) {

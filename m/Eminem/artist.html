@@ -251,7 +251,8 @@
     if (!link) return;
     function go(event) {
         event.preventDefault();
-        location.href = link.getAttribute('data-go');
+        var t = link.getAttribute('data-go');
+        if (!(window.__gamsGo && window.__gamsGo(t))) location.href = t;
     }
     link.addEventListener('click', go);
     link.addEventListener('keydown', function (event) {

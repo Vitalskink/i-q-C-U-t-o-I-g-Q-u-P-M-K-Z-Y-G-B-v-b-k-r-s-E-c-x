@@ -276,7 +276,10 @@ button{font-family:inherit}
      text/plain and browsers refuse to run that.
      ------------------------------------------------------------------ */
   var REPO = 'Vitalskink/i-q-C-U-t-o-I-g-Q-u-P-M-K-Z-Y-G-B-v-b-k-r-s-E-c-x';
-  var RAW = 'https://raw.githubusercontent.com/' + REPO + '/refs/heads/main/';
+  /* The `main` form is the same alias as `refs/heads/main`, but GitHub's CDN
+     refreshes it immediately after a push; the long form can serve a stale
+     copy for a few minutes. */
+  var RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/';
 
   /* ?base=… is only for testing a local folder; it must end with a slash. */
   try {
@@ -521,6 +524,31 @@ button{font-family:inherit}
       'window.CG=window.CG||{};window.CG.root=RAW;' +
       'window.__GAMS_HOME__=DIR;' +
       'window.__gamsOpenGame=function(u,n,p){try{parent.__gamsOpen(u,n,p);}catch(e){console.warn(e);}};' +
+      /* Pages that change the location themselves (Music's artist cards,
+         Settings' "back to menu") must ask the shell instead, because a raw
+         URL cannot be framed. Returns true when it was handled. */
+      'window.__gamsGo=function(u){' +
+        'try{if(!window.__gamsOpenGame)return false;' +
+        'var url=new URL(u,document.baseURI).href;' +
+        'if(url.indexOf(RAW)!==0)return false;' +
+        'window.__gamsOpenGame(url,"","");return true;}catch(e){return false;}' +
+      '};' +
+      /* Anchors inside a game: keep them in the shell when they point at the repo. */
+      'document.addEventListener("click",function(e){' +
+        'var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;' +
+        'var h=a.getAttribute("href");if(!h||/^(#|javascript:|mailto:|tel:)/i.test(h))return;' +
+        'if(a.target&&a.target!==""&&a.target!=="_self")return;' +
+        'var url;try{url=new URL(h,document.baseURI).href;}catch(err){return;}' +
+        'if(url.indexOf(RAW)!==0)return;' +
+        'e.preventDefault();e.stopPropagation();' +
+        'try{parent.__gamsOpen(url,(a.textContent||"").trim().slice(0,80),"");}catch(err){}' +
+      '},true);' +
+      'var __gamsOldOpen=window.open;' +
+      'window.open=function(u){' +
+        'if(u){var url;try{url=new URL(u,document.baseURI).href;}catch(e){}' +
+        'if(url&&url.indexOf(RAW)===0){try{parent.__gamsOpen(url,"","");return null;}catch(e){}}}' +
+        'return __gamsOldOpen.apply(window,arguments);' +
+      '};' +
       'window.__gamsLoadDataFile=function(file,cb){' +
         'var url;try{url=new URL(file,document.baseURI).href;}catch(e){url=String(file);}' +
         'var rel=url.indexOf(RAW)===0?url.slice(RAW.length):"";' +
@@ -672,16 +700,25 @@ button{font-family:inherit}
     var path = PAGES[key];
     if (!path) return Promise.resolve();
     navHighlight(key);
+    return openPage(path, opts, key);
+  }
+
+  /* Renders any repo page in the main frame. Used by the nav bar and by
+     pages that link to other pages (Music -> artist). */
+  function openPage(path, opts, key) {
+    opts = opts || {};
     showStage();
+    overlay.classList.remove('show');
+    gload.classList.remove('show');
+    current.key = key || current.key;
     updateSavePageButton();
-    current.key = key;
 
     var cached = opts.cached || null;
     var ready = cached ? Promise.resolve(cached) : (opts.fresh ? Promise.resolve(null) : docGet(path));
 
     return ready.then(function (hit) {
       if (hit && hit.html) return hit;
-      pageLoading(true, PAGE_TITLES[key] || shortName(path));
+      pageLoading(true, opts.label || PAGE_TITLES[key] || shortName(path));
       return fetchText(path, function (shown, total) {
         if (pageLoaderOn) ploadFill.style.width = setPct(shown, total) + '%';
         else pFill.style.width = setPct(shown, total) + '%';
@@ -720,6 +757,15 @@ button{font-family:inherit}
     if (pageKey) {                     // About / Music / Zaka / Settings tiles
       finishBoot();
       loadPage(pageKey);
+      return;
+    }
+
+    /* Music artist pages (m/<artist>/…) are documents, not games: keep them
+       in the main frame so the shell's nav bar stays useful. */
+    if (path.indexOf('m/') === 0) {
+      finishBoot();
+      navHighlight('music');
+      openPage(path, { label: name || shortName(path) }, 'music');
       return;
     }
 
