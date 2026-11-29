@@ -1009,6 +1009,10 @@ button{font-family:inherit}
         return prepare(html, path).then(function (out) {
           return { path: path, html: out, fresh: true };
         });
+      }).catch(function (err) {
+        /* Offline with an older snapshot: play it rather than nothing. */
+        if (hit && hit.html) return hit;
+        throw err;
       });
     }).then(function (hit) {
       writeTo('page', hit.html, hit.path);
@@ -1087,7 +1091,11 @@ button{font-family:inherit}
       if (search) hit = null;           // ?q=… differs from a plain visit
       if (pageUsable(hit)) return hit.html;
       return fetchText(path, function (shown, total) { gamePct(shown, total); })
-        .then(function (html) { return prepare(html, path, search); });
+        .then(function (html) { return prepare(html, path, search); })
+        .catch(function (err) {
+          if (hit && hit.html) return hit.html;   // older saved copy, offline
+          throw err;
+        });
     }).then(function (html) {
       writeTo('game', html, path);
       gload.classList.remove('show');
