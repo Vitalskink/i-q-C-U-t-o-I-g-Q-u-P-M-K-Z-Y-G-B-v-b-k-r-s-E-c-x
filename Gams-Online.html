@@ -302,7 +302,7 @@ button{font-family:inherit}
 
   /* Bump when the shell changes how it prepares pages. Saved pages carrying an
      older stamp are re-downloaded instead of being served stale. */
-  var SHELL_VERSION = 3;
+  var SHELL_VERSION = 4;
 
   var el = function (id) { return document.getElementById(id); };
   var bar = el('bar'), stage = el('stage'), page = el('page'), saved = el('saved');
@@ -459,10 +459,11 @@ button{font-family:inherit}
       });
   }
 
-  /* A saved page is only reused when it was written by this version of the
-     shell; otherwise an old menu would keep sending games to the wrapper. */
+  /* A cached document is only reused when it was written by this version of
+     the shell; otherwise an old menu would keep sending games to the wrapper,
+     or an old game would keep its broken helpers forever. */
   function pageUsable(hit) {
-    return !!(hit && hit.html && (hit.kind !== 'page' || hit.v === SHELL_VERSION));
+    return !!(hit && hit.html && hit.v === SHELL_VERSION);
   }
 
   function docPut(item) {
@@ -532,15 +533,260 @@ button{font-family:inherit}
        - <base> makes images, audio, fonts and fetch() hit raw directly
        - a small hook teaches the page who its parent is
      ------------------------------------------------------------------ */
-  function hookFor(path) {
+  /* ------------------------------------------------------------------
+     Child frames the game writes itself (slope2 builds an iframe, some
+     players write popups) are separate JavaScript realms: the page hook's
+     prototype patches do not exist there. This function is serialised with
+     toString() and evaluated inside each such window, so raw's text/plain
+     scripts and CSS are routed through the shell there too.
+     ------------------------------------------------------------------ */
+  function childHook(RAW, RAW_LONG, DIR, SEARCH) {
+    var w = window;
+    try {
+      if (w.__gamsChildInstalled) return;
+      Object.defineProperty(w, '__gamsChildInstalled', { value: true });
+    } catch (e) { return; }
+
+    /* An about:blank frame has no address of its own, so a game that was
+       opened as page.html?core=…&rom=… cannot read location.search. The shell
+       hands the query over instead, and code that reads or rewrites it is
+       pointed at this variable. */
+    w.__GAMS_SEARCH = SEARCH || '';
+    function fixSearch(t) {
+      return String(t).replace(/(?:window\.|document\.)?location\.search/g, 'window.__GAMS_SEARCH');
+    }
+    try {
+      var rs = history.replaceState;
+      history.replaceState = function (a, b, u) {
+        if (typeof u === 'string' && u.charAt(0) === '?') { w.__GAMS_SEARCH = u; return; }
+        try { return rs.call(history, a, b, u); } catch (e) {}
+      };
+    } catch (e) {}
+
+    function docDir() {
+      try {
+        var b = document.baseURI.replace(/[^\/]*$/, '');
+        if (b.indexOf(RAW) === 0 || b.indexOf(RAW_LONG) === 0) return b;
+      } catch (e) { /* ignore */ }
+      return DIR;
+    }
+
+    function rel(u) {
+      var tries = [], i, x;
+      try { tries.push(new URL(u, document.baseURI).href); } catch (e) {}
+      try { tries.push(new URL(u, docDir()).href); } catch (e) {}
+      for (i = 0; i < tries.length; i++) {
+        x = tries[i].replace(/[?#].*$/, '');
+        if (x.indexOf(RAW) === 0) return x.slice(RAW.length);
+        if (x.indexOf(RAW_LONG) === 0) return x.slice(RAW_LONG.length);
+      }
+      return null;
+    }
+
+    function fetchText(p) {
+      try { return parent.__gamsFetchText(p); } catch (e) { return Promise.reject(e); }
+    }
+
+    var scDesc = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src');
+    var scSetAttr = HTMLScriptElement.prototype.setAttribute;
+    function loadScript(el, value) {
+      el.__gamsSrc = String(value);
+      var p = rel(value);
+      if (p === null) { scDesc.set.call(el, value); return; }
+      fetchText(p).then(function (txt) {
+        txt = fixSearch(txt);
+        var blob = new Blob([txt + '\n//# sourceURL=' + String(value)], { type: 'text/javascript' });
+        scDesc.set.call(el, URL.createObjectURL(blob));
+      }, function () {
+        setTimeout(function () { try { el.dispatchEvent(new Event('error')); } catch (e) {} }, 0);
+      });
+    }
+    try {
+      Object.defineProperty(HTMLScriptElement.prototype, 'src', {
+        configurable: true, enumerable: true,
+        get: function () { return this.__gamsSrc !== undefined ? this.__gamsSrc : scDesc.get.call(this); },
+        set: function (v) { loadScript(this, v); }
+      });
+      HTMLScriptElement.prototype.setAttribute = function (n, v) {
+        if (String(n).toLowerCase() === 'src') { loadScript(this, v); return; }
+        return scSetAttr.call(this, n, v);
+      };
+    } catch (e) {}
+
+    function cssNow(p) {
+      try {
+        var x = new XMLHttpRequest();
+        x.open('GET', RAW + p, false);
+        x.send(null);
+        if (x.status >= 200 && x.status < 300) return x.responseText;
+      } catch (e) { /* offline or blocked */ }
+      return null;
+    }
+    function guardDoc(d) {
+      if (!d) return d;
+      try {
+        if (d.__gamsGuarded) return d;
+        Object.defineProperty(d, '__gamsGuarded', { value: true });
+      } catch (e) { return d; }
+      var dw = d.write;
+      d.write = function (markup) {
+        var args = Array.prototype.slice.call(arguments);
+        var html = args[0];
+        if (typeof html === 'string') {
+          html = html.replace(/<link\b[^>]*>/gi, function (tag) {
+            if (!/rel\s*=\s*["']?stylesheet/i.test(tag)) return tag;
+            var m = /href\s*=\s*["']([^"']+)["']/i.exec(tag);
+            if (!m) return tag;
+            var p = rel(m[1]);
+            if (p === null) return tag;
+            var css = cssNow(p);
+            if (css === null) return tag;
+            return '<style>' + css.replace(/<\/style/gi, '<\\/style') + '</style>';
+          });
+          if (/<\s*(?:!doctype|html|head)\b/i.test(html) && !/<base\b/i.test(html)) {
+            var b = '<base href="' + docDir() + '">';
+            html = /<head\b[^>]*>/i.test(html) ? html.replace(/<head\b[^>]*>/i, function (h) { return h + b; }) : b + html;
+          }
+          args[0] = html;
+        }
+        return dw.apply(d, args);
+      };
+      return d;
+    }
+    guardDoc(document);
+
+    function install(win) {
+      try {
+        if (!win || win === w || win.__gamsChildInstalled) return;
+        win.eval('(' + childHook.toString() + ')(' + JSON.stringify(RAW) + ',' +
+          JSON.stringify(RAW_LONG) + ',' + JSON.stringify(DIR) + ',' +
+          JSON.stringify(SEARCH || '') + ')');
+        guardDoc(win.document);
+      } catch (e) { /* cross-origin */ }
+    }
+    try {
+      var cw = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'contentWindow');
+      var cd = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'contentDocument');
+      if (cw && cw.get) Object.defineProperty(HTMLIFrameElement.prototype, 'contentWindow', {
+        configurable: true, enumerable: cw.enumerable,
+        get: function () { var x = cw.get.call(this); install(x); return x; }
+      });
+      if (cd && cd.get) Object.defineProperty(HTMLIFrameElement.prototype, 'contentDocument', {
+        configurable: true, enumerable: cd.enumerable,
+        get: function () { var x = cd.get.call(this); guardDoc(x); return x; }
+      });
+    } catch (e) {}
+  }
+
+  function hookFor(path, search) {
     var dir = RAW + dirOf(path);
     return '(function(){' +
       'var RAW=' + JSON.stringify(RAW) + ',RAW_LONG=' + JSON.stringify(RAW_LONG) + ',DIR=' + JSON.stringify(dir) + ';' +
       'window.__GAMS_RAW__=true;' +
-      /* Path inside the repo, for either raw URL shape, or null. */
-      'function __gamsRel(u){try{var x=new URL(u,document.baseURI).href.replace(/[?#].*$/,"");' +
-        'if(x.indexOf(RAW)===0)return x.slice(RAW.length);' +
-        'if(x.indexOf(RAW_LONG)===0)return x.slice(RAW_LONG.length);}catch(e){}return null;}' +
+      /* Child windows (and the shell one level up) need the same helpers. */
+      'window.__GAMS_DIR=DIR;' +
+      'window.__GAMS_SEARCH=' + JSON.stringify(search || '') + ';' +
+      'window.__gamsFixSearch=function(t){return String(t).replace(/(?:window\\.|document\\.)?location\\.search/g,"window.__GAMS_SEARCH");};' +
+      'try{var __rs=history.replaceState;history.replaceState=function(a,b,u){' +
+        'if(typeof u==="string"&&u.charAt(0)==="?"){window.__GAMS_SEARCH=u;return;}' +
+        'try{return __rs.call(history,a,b,u);}catch(e){}};}catch(e){}' +
+      'window.__gamsFetchText=function(p){return parent.__gamsFetchText(p);};' +
+      'window.__gamsChild=' + childHook.toString() + ';' +
+      /* Path inside the repo, for either raw URL shape, or null. Relative
+         URLs are resolved against the document, falling back to the page's
+         own folder while the <base> tag is still being parsed. */
+      'function __gamsAbs(u){' +
+        'try{return new URL(u,document.baseURI).href;}catch(e){}' +
+        'try{return new URL(u,DIR).href;}catch(e){}return String(u);}' +
+      'function __gamsRel(u){' +
+        'var tries=[],i,x;' +
+        'try{tries.push(new URL(u,document.baseURI).href);}catch(e){}' +
+        'try{tries.push(new URL(u,DIR).href);}catch(e){}' +
+        'for(i=0;i<tries.length;i++){x=tries[i].replace(/[?#].*$/,"");' +
+          'if(x.indexOf(RAW)===0)return x.slice(RAW.length);' +
+          'if(x.indexOf(RAW_LONG)===0)return x.slice(RAW_LONG.length);}' +
+        'return null;}' +
+      /* Raw serves .js as text/plain + nosniff, so a <script src> created at
+         runtime never runs. Fetch the text through the shell and hand the
+         browser a blob instead; the element keeps its original src, so code
+         that reads it back still sees the repo address. */
+      'var __scDesc=Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype,"src");' +
+      'var __scSetAttr=HTMLScriptElement.prototype.setAttribute;' +
+      'function __gamsLoadScript(el,value){' +
+        'el.__gamsSrc=String(value);' +
+        'var rel=__gamsRel(value);' +
+        'if(rel===null){__scDesc.set.call(el,value);return;}' +
+        'parent.__gamsFetchText(rel).then(function(txt){' +
+          'txt=window.__gamsFixSearch(txt);' +
+          'var blob=new Blob([txt+"\\n//# sourceURL="+String(value)],{type:"text/javascript"});' +
+          '__scDesc.set.call(el,URL.createObjectURL(blob));' +
+        '},function(){setTimeout(function(){try{el.dispatchEvent(new Event("error"));}catch(e){}},0);});' +
+      '}' +
+      'try{' +
+        'Object.defineProperty(HTMLScriptElement.prototype,"src",{configurable:true,enumerable:true,' +
+          'get:function(){return this.__gamsSrc!==undefined?this.__gamsSrc:__scDesc.get.call(this);},' +
+          'set:function(v){__gamsLoadScript(this,v);}});' +
+        'HTMLScriptElement.prototype.setAttribute=function(n,v){' +
+          'if(String(n).toLowerCase()==="src"){__gamsLoadScript(this,v);return;}' +
+          'return __scSetAttr.call(this,n,v);' +
+        '};' +
+      '}catch(e){}' +
+      /* Games that build their own document (slope2 writes an iframe, bitlife
+         document.open()s itself) lose our <base> and every relative URL then
+         points at the shell. Patch write() so those documents get a base and
+         their raw stylesheets are fetched through the shell too. */
+      'function __gamsGuardDoc(d){' +
+        'if(!d)return d;' +
+        'try{if(d.__gamsGuarded)return d;Object.defineProperty(d,"__gamsGuarded",{value:true});}catch(e){return d;}' +
+        'var dw=d.write;' +
+        'd.write=function(markup){' +
+          'var args=Array.prototype.slice.call(arguments);' +
+          'var html=args[0];' +
+          'if(typeof html==="string"){' +
+            'html=html.replace(/<link\\b[^>]*>/gi,function(tag){' +
+              'if(!/rel\\s*=\\s*["\']?stylesheet/i.test(tag))return tag;' +
+              'var m=/href\\s*=\\s*["\']([^"\']+)["\']/i.exec(tag);if(!m)return tag;' +
+              'var rel=__gamsRel(m[1]);if(rel===null)return tag;' +
+              'var css=__gamsCssNow(rel);if(css===null)return tag;' +
+              'return "<style>"+css.replace(/<\\/style/gi,"<\\\\/style")+"</style>";' +
+            '});' +
+            'if(/<\\s*(?:!doctype|html|head)\\b/i.test(html)&&!/<base\\b/i.test(html)){' +
+              'var b="<base href=\\""+DIR+"\\">";' +
+              'html=/<head\\b[^>]*>/i.test(html)?html.replace(/<head\\b[^>]*>/i,function(h){return h+b;}):b+html;' +
+            '}' +
+            'args[0]=html;' +
+          '}' +
+          'return dw.apply(d,args);' +
+        '};' +
+        'return d;' +
+      '}' +
+      /* Stylesheets are small, so a synchronous read is fine and makes them
+         apply before the written document starts painting. */
+      'function __gamsCssNow(rel){' +
+        'try{var x=new XMLHttpRequest();x.open("GET",RAW+rel,false);x.send(null);' +
+          'if(x.status>=200&&x.status<300)return x.responseText;}catch(e){}' +
+        'return null;' +
+      '}' +
+      'function __gamsGuardWin(w){' +
+        'try{' +
+          'if(!w||w===window)return w;' +
+          /* A written frame is its own realm; give it the child hook so its
+             dynamic scripts and stylesheets also come through the shell. */
+          'if(!w.__gamsChildInstalled){' +
+            'w.eval("("+window.__gamsChild.toString()+")("+JSON.stringify(RAW)+","+JSON.stringify(RAW_LONG)+","+JSON.stringify(DIR)+","+JSON.stringify(window.__GAMS_SEARCH||"")+")");' +
+          '}' +
+        '}catch(e){}' +
+        'return w;' +
+      '}' +
+      'try{__gamsGuardDoc(document);}catch(e){}' +
+      'try{' +
+        'var __cwD=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,"contentWindow");' +
+        'var __cdD=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,"contentDocument");' +
+        'if(__cwD&&__cwD.get)Object.defineProperty(HTMLIFrameElement.prototype,"contentWindow",{configurable:true,enumerable:__cwD.enumerable,' +
+          'get:function(){return __gamsGuardWin(__cwD.get.call(this));}});' +
+        'if(__cdD&&__cdD.get)Object.defineProperty(HTMLIFrameElement.prototype,"contentDocument",{configurable:true,enumerable:__cdD.enumerable,' +
+          'get:function(){return __gamsGuardDoc(__cdD.get.call(this));}});' +
+      '}catch(e){}' +
       /* musica.js / playlist-engine.js work out the site root from their own
          <script src>; inlined scripts have none, so hand it over. */
       'window.CG=window.CG||{};window.CG.root=RAW;' +
@@ -569,7 +815,9 @@ button{font-family:inherit}
       'window.open=function(u){' +
         'if(u){var url;try{url=new URL(u,document.baseURI).href;}catch(e){}' +
         'if(url&&__gamsRel(url)!==null){try{parent.__gamsOpen(url,"","");return null;}catch(e){}}}' +
-        'return __gamsOldOpen.apply(window,arguments);' +
+        'var w=__gamsOldOpen.apply(window,arguments);' +
+        'try{__gamsGuardWin(w);}catch(e){}' +
+        'return w;' +
       '};' +
       'window.__gamsLoadDataFile=function(file,cb){' +
         'var url;try{url=new URL(file,document.baseURI).href;}catch(e){url=String(file);}' +
@@ -586,8 +834,10 @@ button{font-family:inherit}
     '})();';
   }
 
-  function prepare(html, path) {
+  function prepare(html, path, search) {
     var dirUrl = RAW + dirOf(path);
+    var q = search || '';
+    if (q && q.charAt(0) !== '?') q = '?' + q;
     var doc = new DOMParser().parseFromString(html, 'text/html');
     var jobs = [];
 
@@ -621,7 +871,8 @@ button{font-family:inherit}
         /* Inlining loses document.currentScript.src; give scripts that ask
            for it the address they would have had. */
         inline.textContent =
-          '(function(){var s=document.createElement("script");s.src=' + JSON.stringify(abs) + ';' +
+          '(function(){var s=document.createElement("script");' +
+          'Object.defineProperty(s,"src",{value:' + JSON.stringify(abs) + ',configurable:true});' +
           'try{Object.defineProperty(document,"currentScript",{configurable:true,get:function(){return s;}});}catch(e){}' +
           '})();\n' + js.replace(/<\/script/gi, '<\\/script') +
           '\ntry{delete document.currentScript;}catch(e){}';
@@ -653,8 +904,18 @@ button{font-family:inherit}
         });
       }
 
+      /* A document written into about:blank has no query string of its own,
+         so point every script that reads location.search at the value the
+         shell was given. */
+      Array.prototype.forEach.call(doc.querySelectorAll('script:not([src])'), function (s) {
+        if (s.textContent.indexOf('location.search') !== -1) {
+          s.textContent = s.textContent.replace(
+            /(?:window\.|document\.)?location\.search/g, 'window.__GAMS_SEARCH');
+        }
+      });
+
       var hook = doc.createElement('script');
-      hook.textContent = hookFor(path);
+      hook.textContent = hookFor(path, q);
       if (doc.head.firstChild) doc.head.insertBefore(hook, doc.head.firstChild);
       else doc.head.appendChild(hook);
 
@@ -789,6 +1050,8 @@ button{font-family:inherit}
     }
 
     var path = first;
+    var search = '';
+    try { search = new URL(abs).search || ''; } catch (e) { search = ''; }
 
     if (!path) {                       // something outside the repo
       window.open(abs, '_blank', 'noopener');
@@ -821,9 +1084,10 @@ button{font-family:inherit}
     current.game = null;
 
     docGet(path).then(function (hit) {
-      if (hit && hit.html) return hit.html;
+      if (search) hit = null;           // ?q=… differs from a plain visit
+      if (pageUsable(hit)) return hit.html;
       return fetchText(path, function (shown, total) { gamePct(shown, total); })
-        .then(function (html) { return prepare(html, path); });
+        .then(function (html) { return prepare(html, path, search); });
     }).then(function (html) {
       writeTo('game', html, path);
       gload.classList.remove('show');
@@ -1094,6 +1358,7 @@ button{font-family:inherit}
         item.html = out;
         item.bytes = out.length;
         item.savedAt = Date.now();
+        item.v = SHELL_VERSION;
         return docPut(item);
       }).then(function () { renderSaved(); })
         .catch(function () { refresh.disabled = false; refresh.textContent = 'Refresh'; });
