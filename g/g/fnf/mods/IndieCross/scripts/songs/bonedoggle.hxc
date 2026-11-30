@@ -1,0 +1,546 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.math.FlxBasePoint;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.util.FlxTimer;
+import funkin.Conductor;
+import funkin.graphics.adobeanimate.FlxAtlasSprite;
+import funkin.graphics.FunkinSprite;
+import funkin.Paths;
+import funkin.data.song.SongRegistry;
+import funkin.play.GameOverSubState;
+import funkin.play.PlayState;
+import funkin.play.song.Song;
+import funkin.play.stage.StageProp;
+import funkin.save.Save;
+import funkin.audio.FunkinSound;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+import funkin.play.PlayStatePlaylist;
+import funkin.modding.module.ScriptedModule;
+import funkin.modding.module.Module;
+import funkin.modding.module.ModuleHandler;
+import funkin.data.stage.StageRegistry;
+import funkin.play.notes.Strumline;
+import funkin.data.notestyle.NoteStyleRegistry;
+import funkin.play.notes.notestyle.NoteStyle;
+import funkin.util.Constants;
+import funkin.Preferences;
+import funkin.util.GRhythmUtil;
+
+class BonedoggleSong extends Song {
+	public function new() {
+		super('bonedoggle');
+
+    player3Strumline = null;
+    altAnim = false;
+    altAnim2 = false;
+	}
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    player3Strumline = null;
+    altAnim = false;
+    altAnim2 = false;
+  }
+
+	public var player3Strumline:Strumline;
+
+	function onCountdownStart(event:CountdownScriptEvent)
+	{
+		super.onCountdownStart(event);
+
+		altAnim = false;
+		altAnim2 = false;
+
+		PlayState.instance.currentStage.getDad().danceEvery = 1;
+		PlayState.instance.currentStage.getDad().idleSuffix = '';
+		if(PlayState.instance.currentStage.getGirlfriend() != null)
+		{
+		PlayState.instance.currentStage.getGirlfriend().danceEvery = 1;
+		PlayState.instance.currentStage.getGirlfriend().idleSuffix = '';
+		}
+
+if (!FlxG.onMobile)
+{
+    PlayState.instance.opponentStrumline.x = Constants.STRUMLINE_X_OFFSET;
+
+    PlayState.instance.playerStrumline.x = FlxG.width / 2 + Constants.STRUMLINE_X_OFFSET;
+}
+
+if(player3Strumline != null)
+{
+    var player3NoteData:Array<SongNoteData> = [];
+
+    var builtNoteData = PlayState.instance.currentChart.notes.copy();
+    for (songNote in builtNoteData)
+    {
+          if(songNote.kind == 'player3')
+          player3NoteData.push(songNote);
+    }
+    player3Strumline.applyNoteData(player3NoteData);
+
+    var opponentNoteData:Array<SongNoteData> = [];
+
+    for (songNote in builtNoteData)
+    {
+      switch (songNote.getStrumlineIndex())
+      {
+        case 1:
+          if(songNote.kind != 'player3')
+          opponentNoteData.push(songNote);
+      }
+    }
+    PlayState.instance.opponentStrumline.applyNoteData(opponentNoteData); 
+}
+
+    if (player3Strumline != null) return player3Strumline.x = -524;
+    var noteStyleId:String = PlayState.instance.currentChart.noteStyle;
+    var noteStyle:NoteStyle = NoteStyleRegistry.instance.fetchEntry(noteStyleId);
+    if (noteStyle == null) noteStyle = NoteStyleRegistry.instance.fetchDefault();
+
+    player3Strumline = new Strumline(noteStyle, false);
+    PlayState.instance.add(player3Strumline);
+    player3Strumline.alpha = 0.00001;
+
+    player3Strumline.x = -524;
+    player3Strumline.y = Preferences.downscroll ? FlxG.height - player3Strumline.height - Constants.STRUMLINE_Y_OFFSET : Constants.STRUMLINE_Y_OFFSET;
+    player3Strumline.zIndex = 1001;
+    player3Strumline.cameras = [PlayState.instance.camHUD];
+
+    var player3NoteData:Array<SongNoteData> = [];
+
+    var builtNoteData = PlayState.instance.currentChart.notes.copy();
+    for (songNote in builtNoteData)
+    {
+          if(songNote.kind == 'player3')
+          player3NoteData.push(songNote);
+    }
+    player3Strumline.applyNoteData(player3NoteData);
+
+    var opponentNoteData:Array<SongNoteData> = [];
+
+    for (songNote in builtNoteData)
+    {
+      switch (songNote.getStrumlineIndex())
+      {
+        case 1:
+          if(songNote.kind != 'player3')
+          opponentNoteData.push(songNote);
+      }
+    }
+    PlayState.instance.opponentStrumline.applyNoteData(opponentNoteData);
+	}
+
+	var overridePlayer3Anim:Bool = false;
+
+	var altAnim = false;
+	var altAnim2 = false;
+
+	function onStepHit(event:SongTimeScriptEvent)
+	{
+		super.onStepHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+		if(event.step == 16)
+		{
+						strumToggle('player3', false);
+		}
+
+		if(event.step == 192)
+		{
+						FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom + 0.3}, 4);
+						sansBar();
+						strumToggle('player3', true, 1);
+		}
+
+		if(event.step == 240)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('fallasleep', true, true);
+						strumToggle('player3', false, 1);
+		}
+
+		if(event.step == 248)
+		{
+						PlayState.instance.currentCameraZoom = PlayState.instance.currentStage.camZoom;
+		}
+
+		if(event.step == 252)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('ohyoumotherfucker', true, true);
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('camFocus', 'dad');
+						play.scriptSet('camFocus2', 'dad');
+						play.scriptCall('triggerCamMovement',[]);
+						FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom - 0.15}, .5);
+		}
+
+		if(event.step == 256)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('sleep', true, true);
+						PlayState.instance.currentStage.getGirlfriend().danceEvery = 0;
+		}
+
+		if(event.step == 268)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('idle-alt', true, true);
+		}
+
+		if(event.step == 284)
+		{
+						PlayState.instance.currentStage.getDad().danceEvery = 0;
+		}
+
+		if(event.step == 297)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('wakeup', true, true);
+						PlayState.instance.currentStage.getGirlfriend().danceEvery = 1;
+		}
+
+		if(event.step == 300)
+		{
+						strumToggle('player3', true);
+		}
+
+		if(event.step == 320)
+		{
+						PlayState.instance.currentStage.getDad().danceEvery = 1;
+						PlayState.instance.currentCameraZoom = PlayState.instance.currentStage.camZoom;
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('idle', true, true);
+		}
+
+		if(event.step == 352)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('maboi', true, true);
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('camFocus', 'dad');
+						play.scriptSet('camFocus2', 'dad');
+						play.scriptCall('triggerCamMovement',[]);
+		}
+
+		if(event.step == 416)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('idle', true, true);
+		}
+
+		if(event.step == 684)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('takeout', false, false);
+						PlayState.instance.currentStage.getGirlfriend().danceEvery = 0;
+						PlayState.instance.currentStage.getDad().danceEvery = 0;
+						FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom - 0.1}, .5);
+		}
+
+		if(event.step == 688)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('idle-alt', false, false);
+						PlayState.instance.currentStage.getDad().playAnimation('singUP-alt', true, true);
+		}
+
+					// papyrus freaks the fuck out
+		if(event.step == 695 || event.step == 701 || event.step == 702)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('singUP-alt', true, true);
+		}
+
+		if(event.step == 689 || event.step == 690 || event.step == 694 || event.step == 698 || event.step == 703)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('singRIGHT-alt', true, true);
+		}
+
+		if(event.step == 691 || event.step == 692 || event.step == 697 || event.step == 700)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('singLEFT-alt', true, true);
+		}
+
+		if(event.step == 693 || event.step == 696 || event.step == 699)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('singDOWN-alt', true, true);
+		}
+
+		if(event.step == 688)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('idle-alt', true, true);
+						PlayState.instance.currentStage.getDad().playAnimation('singUP-alt', true, true);
+		}
+
+		if(event.step == 704)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('bruh', true, false);
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('camFocus', 'player3');
+						play.scriptSet('camFocus2', 'player3');
+						play.scriptCall('triggerCamMovement',[]);
+						PlayState.instance.currentStage.getGirlfriend().danceEvery = 1;
+		}
+
+		/*
+		if(event.step == 736 || event.step == 752)
+		{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('camFocus', 'dad');
+						play.scriptSet('camFocus2', 'dad');
+						play.scriptCall('triggerCamMovement',[]);
+		}
+		*/
+
+		if(event.step == 768)
+		{
+						PlayState.instance.currentStage.getDad().danceEvery = 1;
+						PlayState.instance.currentStage.getDad().playAnimation('idle-alt', true, true);
+						PlayState.instance.currentCameraZoom = PlayState.instance.currentStage.camZoom;
+		}
+
+		if(event.step == 772)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('idle-alt', true, true);
+		}
+
+		if(event.step == 812)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('putin', true, true);
+						PlayState.instance.currentStage.getDad().playAnimation('maboi', true, true);
+						PlayState.instance.currentStage.getGirlfriend().danceEvery = 0;
+		}
+
+		if(event.step == 824)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('letsgo', true, true);
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('camFocus', 'player3');
+						play.scriptSet('camFocus2', 'player3');
+						play.scriptCall('triggerCamMovement',[]);
+		}
+
+		if(event.step == 828)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('letsgo', true, true);
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('camFocus', 'dad');
+						play.scriptSet('camFocus2', 'dad');
+						play.scriptCall('triggerCamMovement',[]);
+		}
+
+		if(event.step == 832)
+		{
+						PlayState.instance.currentStage.getGirlfriend().danceEvery = 1;
+		}
+
+		if(event.step == 1152)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('singDOWN', true, false);
+						PlayState.instance.currentStage.getGirlfriend().danceEvery = 0;
+		}
+
+		if(event.step == 1232)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('fallasleep', true, true);
+		}
+
+		if(event.step == 1244)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('bruh', true, true);
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('camFocus', 'dad');
+						play.scriptSet('camFocus2', 'dad');
+						play.scriptCall('triggerCamMovement',[]);
+						PlayState.instance.camHUD.visible = false;
+		}
+
+		if(event.step == 1248)
+		{
+						var player3 = PlayState.instance.currentStage.getGirlfriend();
+						player3.playAnimation('sleep', true, true);
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('camFocus', 'dad');
+						play.scriptSet('camFocus2', 'dad');
+						play.scriptCall('triggerCamMovement',[]);
+		}
+
+		if(event.step == 1264 || event.step == 1280)
+		{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('camFocus', 'dad');
+						play.scriptSet('camFocus2', 'dad');
+						play.scriptCall('triggerCamMovement',[]);
+		}
+
+		if(event.step == 256)
+		{
+		altAnim = true;
+		PlayState.instance.currentStage.getDad().idleSuffix = '-alt';
+		}
+
+		if(event.step == 304)
+		{
+		altAnim = false;
+		PlayState.instance.currentStage.getDad().idleSuffix = '';
+		}
+
+		if(event.step == 688)
+		{
+		altAnim = true;
+		PlayState.instance.currentStage.getDad().idleSuffix = '-alt';
+		altAnim2 = true;
+		PlayState.instance.currentStage.getGirlfriend().idleSuffix = '-alt';
+		}
+
+		if(event.step == 832)
+		{
+		altAnim = false;
+		PlayState.instance.currentStage.getDad().idleSuffix = '';
+		altAnim2 = false;
+		PlayState.instance.currentStage.getGirlfriend().idleSuffix = '';
+		}
+	}
+
+	function onNoteHit(event:HitNoteScriptEvent)
+	{
+	if (event.note.noteData.kind == 'player3') {
+	var player3 = PlayState.instance.currentStage.getGirlfriend();
+	player3.playSingAnimation(event.note.noteData.getDirection(), false);
+	player3.holdTimer = 0;
+	}
+
+		if (!event.note.noteData.getMustHitNote()) {
+		if(altAnim)
+		{
+		PlayState.instance.currentStage.getDad().playSingAnimation(event.note.noteData.getDirection(), false, 'alt');
+		event.note.kind = 'noanim';
+		}
+		}
+	}
+
+	function onUpdate(event:UpdateScriptEvent)
+	{
+		super.onUpdate(event);
+
+    if (!PlayState.instance.isInCutscene) processNotes(event.elapsed);
+	}
+
+  function processNotes(elapsed:Float):Void
+  {
+    if (player3Strumline.notes.members == null) return;
+
+    // Process notes on the opponent's side.
+    for (note in player3Strumline.notes.members)
+    {
+      if (note == null) continue;
+      var r = GRhythmUtil.processWindow(note, false);
+      if (r.botplayHit)
+      {
+        // Command the opponent to hit the note on time.
+        // NOTE: This is what handles the strumline and cleaning up the note itself!
+        var player3 = PlayState.instance.currentStage.getGirlfriend();
+        player3.playSingAnimation(note.noteData.getDirection(), false);
+        if(altAnim2)
+        player3.playSingAnimation(note.noteData.getDirection(), false, 'alt');
+        player3.holdTimer = 0;
+
+			var play = ModuleHandler.getModule('IndieCrossPlay');
+			if(play.scriptGet('canCameraMove')) {
+			if (play.scriptGet('camFocus') == 'player3')
+			{
+			play.scriptCall('triggerCamMovement',[Math.abs(note.direction % 4)]);
+			}
+			}
+
+        player3Strumline.hitNote(note);
+
+        if (note.holdNoteSprite != null)
+        {
+          player3Strumline.playNoteHoldCover(note.holdNoteSprite);
+        }
+      }
+    }
+
+    // Process hold notes on the opponent's side.
+    for (holdNote in player3Strumline.holdNotes.members)
+    {
+      if (holdNote == null || !holdNote.alive) continue;
+
+      // While the hold note is being hit, and there is length on the hold note...
+      if (holdNote.hitNote && !holdNote.missedNote && holdNote.sustainLength > 0)
+      {
+        // Make sure the opponent keeps singing while the note is held.
+        if (PlayState.instance.currentStage != null && PlayState.instance.currentStage.getGirlfriend() != null && PlayState.instance.currentStage.getGirlfriend().isSinging())
+        {
+          PlayState.instance.currentStage.getGirlfriend().holdTimer = 0;
+        }
+      }
+
+      if (holdNote.missedNote && !holdNote.handledMiss)
+      {
+        // When the opponent drops a hold note.
+        holdNote.handledMiss = true;
+
+        // We dropped a hold note.
+        // Play miss animation, but don't penalize.
+        PlayState.instance.currentStage.getGirlfriend().playSingAnimation(holdNote.noteData.getDirection(), true);
+      }
+    }
+  }
+
+	function sansBar()
+	{
+		if (FlxG.onMobile) return;
+		// This is a really buns way to code this, but im sleepy so bleh - BLVKAROT
+		FlxTween.tween(PlayState.instance.opponentStrumline, {x: 436}, 1, {ease: FlxEase.quadInOut});
+
+		FlxTween.tween(PlayState.instance.playerStrumline, {x: 857}, 1, {ease: FlxEase.quadInOut});
+
+		FlxTween.tween(player3Strumline, {x: 15}, 1, {ease: FlxEase.quadInOut});
+	}
+
+	function strumToggle(player:String, visible:Bool, ?fade:Float = 0.05)
+	{
+		switch (player)
+		{
+			case 'dad':
+				if (!visible)
+				{
+					FlxTween.tween(PlayState.instance.opponentStrumline, {alpha: 0}, fade);
+				}
+				else
+				{
+					FlxTween.tween(PlayState.instance.opponentStrumline, {alpha: 1}, fade);
+				}
+
+			case 'bf':
+				if (!visible)
+				{
+					FlxTween.tween(PlayState.instance.playerStrumline, {alpha: 0}, fade);
+				}
+				else
+				{
+					FlxTween.tween(PlayState.instance.playerStrumline, {alpha: 1}, fade);
+				}
+
+			case 'player3':
+				if (!visible)
+				{
+					FlxTween.tween(player3Strumline, {alpha: 0}, fade);
+				}
+				else
+				{
+					FlxTween.tween(player3Strumline, {alpha: 1}, fade);
+				}
+		}
+	}
+}

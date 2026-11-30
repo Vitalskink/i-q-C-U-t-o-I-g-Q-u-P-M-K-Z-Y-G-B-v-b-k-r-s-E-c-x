@@ -1,0 +1,38 @@
+{
+  "version": "2.2.2",
+  "songName": "Despair",
+  "artist": "CDMusic, Joan Atlas & Rozebud",
+  "looped": false,
+  "offsets": {},
+  "playData": {
+    "songVariations": [
+      "pico"
+    ],
+    "difficulties": [
+      "nightmare"
+    ],
+    "characters": {
+      "player": "bfNightmareBendynew",
+      "opponent": "bendyNightmare",
+      "altInstrumentals": [
+        "pico"
+      ]
+    },
+    "stage": "factory",
+    "noteStyle": "funkin",
+    "ratings": {
+      "nightmare": 11
+    },
+    "album": "indiecross",
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+  "generatedBy": "FelixBand's Legacy Chart Converter",
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "bpm": 187.5
+    }
+  ]
+}

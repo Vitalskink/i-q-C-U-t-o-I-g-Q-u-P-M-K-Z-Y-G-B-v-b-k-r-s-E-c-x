@@ -1,0 +1,162 @@
+import flixel.util.FlxTimer;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import funkin.Paths;
+import funkin.util.tools.StringTools;
+
+class HudIcon extends FlxSprite
+{
+    public var type:String;
+    public var daZoom:Float = 1;
+
+    var idle = [0, 0];
+    var five = [0, 0];
+    var four = [0, 0];
+    var three = [0, 0];
+    var two = [0, 0];
+    var one = [0, 0];
+    var fadeBack = [0, 0];
+    var fuck = [0, 0];
+
+    public function new(x:Float, y:Float, type2:String)
+    {
+        super(x, y);
+        type = type2;
+
+        offset.set(0, 0);
+
+        switch (type)
+        {
+            case "attack":
+                frames = Paths.getSparrowAtlas("Notmobilegameanymore", "shared");
+
+                animation.addByPrefix("idle", "Attack instance 1", 24, false);
+                animation.addByIndices('5', 'AttackNA instance 1', [0], "", 24, true);
+                animation.addByIndices('4', 'AttackNA instance 1', [29], "", 24, true);
+                animation.addByIndices('3', 'AttackNA instance 1', [59], "", 24, true);
+                animation.addByIndices('2', 'AttackNA instance 1', [90], "", 24, true);
+                animation.addByIndices('1', 'AttackNA instance 1', [119], "", 24, true);
+                animation.addByPrefix('fadeBack', 'Attack Click instance 1', 24, false);
+
+                addOffset('idle', 0, 0);
+                addOffset('5', -10, 30);
+                addOffset('4', -10, 30);
+                addOffset('3', -10, 30);
+                addOffset('2', -10, 30);
+                addOffset('1', -10, 30);
+                addOffset('fadeBack', -12, -8);
+        
+                playAnim("idle");
+
+                setZoom(0.5);
+            case "dodge":
+                frames = Paths.getSparrowAtlas("Notmobilegameanymore", "shared");
+                animation.addByPrefix("idle", "Dodge instance 1", 24, false);
+                animation.addByPrefix("fuck", "Dodge click instance 1", 24, false);
+
+                addOffset('idle', 0, 0);
+                addOffset('fuck', -10, -10);
+        
+                playAnim("idle");
+
+                setZoom(0.5);
+            case "attackUT":
+                loadGraphic(Paths.image('undertaleActions1', 'shared'));
+                setZoom(1.5);
+            case "dodgeUT":
+                loadGraphic(Paths.image('undertaleActions2', 'shared'));
+                setZoom(1.5);
+        }
+
+        antialiasing = true && !StringTools.stripSuffix(type, 'UT');
+
+        scrollFactor.set();
+
+        alpha = 0.6;
+    }
+
+    public function useHUD()
+    {
+        switch (type)
+        {
+            case 'attack':
+            {
+                playAnim("fadeBack");
+                animation.finishCallback = function(name)
+                {
+                    playAnim("idle");
+                };
+            }
+            case 'dodge':
+            {
+                playAnim("fuck");
+                animation.finishCallback = function(name:String)
+                {
+                    playAnim("idle");
+                };
+            }
+            case 'attackUT':
+                var oldColor = color;
+                color = 0xFFFFFF00;
+                new FlxTimer().start(0.3, function(timer:FlxTimer) {
+                    color = oldColor;
+                });
+            
+            case 'dodgeUT':
+                var oldColor = color;
+                color = 0xFFFFFF00;
+                new FlxTimer().start(0.3, function(timer:FlxTimer) {
+                    color = oldColor;
+                });
+        }
+    }
+
+    public function setZoom(?toChange:Float = 1):Void
+    {
+        daZoom = toChange;
+        scale.set(toChange, toChange);
+    }
+
+    public function playAnim(AnimName:String, Force:Bool = false, Reversed:Bool = false, Frame:Int = 0):Void
+    {
+        animation.play(AnimName, Force, Reversed, Frame);
+
+        offset.set(0, 0);
+        if(AnimName == 'idle')
+        offset.set(idle[0] * daZoom, idle[1] * daZoom);
+        if(AnimName == '5')
+        offset.set(five[0] * daZoom, five[1] * daZoom);
+        if(AnimName == '4')
+        offset.set(four[0] * daZoom, four[1] * daZoom);
+        if(AnimName == '3')
+        offset.set(three[0] * daZoom, three[1] * daZoom);
+        if(AnimName == '2')
+        offset.set(two[0] * daZoom, two[1] * daZoom);
+        if(AnimName == '1')
+        offset.set(one[0] * daZoom, one[1] * daZoom);
+        if(AnimName == 'fadeBack')
+        offset.set(fadeBack[0] * daZoom, fadeBack[1] * daZoom);
+        if(AnimName == 'fuck')
+        offset.set(fuck[0] * daZoom, fuck[1] * daZoom);
+    }
+
+    public function addOffset(name:String, offsetx:Float = 0, offsety:Float = 0)
+    {
+    if(name == 'idle')
+    idle = [offsetx, offsety];
+    if(name == '5')
+    five = [offsetx, offsety];
+    if(name == '4')
+    four = [offsetx, offsety];
+    if(name == '3')
+    three = [offsetx, offsety];
+    if(name == '2')
+    two = [offsetx, offsety];
+    if(name == '1')
+    one = [offsetx, offsety];
+    if(name == 'fadeBack')
+    fadeBack = [offsetx, offsety];
+    if(name == 'fuck')
+    fuck = [offsetx, offsety];
+    }
+}

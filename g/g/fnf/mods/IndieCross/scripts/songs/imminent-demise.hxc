@@ -1,0 +1,264 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.math.FlxBasePoint;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.util.FlxTimer;
+import funkin.Conductor;
+import funkin.graphics.adobeanimate.FlxAtlasSprite;
+import funkin.graphics.FunkinSprite;
+import funkin.modding.base.ScriptedFlxAtlasSprite;
+import funkin.Paths;
+import funkin.data.song.SongRegistry;
+import funkin.play.GameOverSubState;
+import funkin.play.PlayState;
+import funkin.play.song.Song;
+import funkin.play.stage.StageProp;
+import funkin.save.Save;
+import funkin.audio.FunkinSound;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+import funkin.play.PlayStatePlaylist;
+import funkin.modding.module.ScriptedModule;
+import funkin.modding.module.Module;
+import funkin.modding.module.ModuleHandler;
+import funkin.graphics.video.FunkinVideoSprite;
+import funkin.data.stage.StageRegistry;
+import funkin.play.character.CharacterDataParser;
+import funkin.play.character.CharacterType;
+import flixel.FlxCamera;
+import flixel.math.FlxMath;
+import funkin.data.song.SongEventDataRaw;
+import funkin.modding.events.SongEventScriptEvent;
+
+class ImminentDemiseSong extends Song {
+  var hasPlayedCutscene:Bool;
+  var videoName = 'bendy/1';
+  var bgSprite:FunkinSprite;
+	public function new() {
+		super('imminent-demise');
+
+    hasPlayedCutscene = false;
+    iconP2alt = null;
+    bgSprite = null;
+	}
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    hasPlayedCutscene = false;
+    iconP2alt = null;
+    bgSprite = null;
+
+	if(iconP2alt == null)
+	{
+	iconP2alt = new FlxSprite();
+	iconP2alt.loadGraphic(Paths.image('BendyIcon'));
+			iconP2alt.x -= 5;
+			iconP2alt.y = PlayState.instance.healthBar.y - (iconP2alt.height / 2);
+			iconP2alt.scrollFactor.set(0, 0);
+	iconP2alt.zIndex = PlayState.instance.iconP2.zIndex;
+	iconP2alt.cameras = [PlayState.instance.camHUD];
+	PlayState.instance.add(iconP2alt);
+	}
+
+	camOVERLAY = new FlxCamera();
+	FlxG.cameras.add(camOVERLAY, false);
+	camOVERLAY.visible = false;
+
+	var video = new FunkinVideoSprite(0, 0);
+	if (video.load(Paths.videos('bendy/15')))
+	{
+	//video.play();
+	}
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void {
+		super.onCountdownStart(event);
+
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						if(factory.scriptGet('bendo').visible == false)
+						{
+						factory.scriptGet('light').visible = true;
+
+						PlayState.instance.currentStage.getDad().alpha = 0;
+						factory.scriptGet('bendo').visible = true;
+						factory.scriptGet('speaker').visible = true;
+						factory.scriptGet('postDemise').alpha = 0;
+						factory.scriptGet('pillar').visible = true;
+
+						PlayState.instance.iconP2.visible = false;
+						iconP2alt.visible = true;
+
+						PlayState.instance.currentCameraZoom = 0.55;
+						}
+
+    if (!PlayStatePlaylist.isStoryMode){
+      hasPlayedCutscene = true;
+    }
+
+    if (!hasPlayedCutscene) {
+      trace('Pausing countdown to play a video cutscene (`' + videoName +  '`)');
+
+      hasPlayedCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      startVideo();
+
+      FlxG.sound.pause();
+
+      return;
+    }
+      if(bgSprite != null)
+      bgSprite.visible = false;
+	}
+
+	public var iconP2alt:FlxSprite; // bendys icon kept ending up behind the health bar lol
+
+	function onSongLoaded(event:SongLoadScriptEvent):Void
+	{
+		super.onSongLoaded(event);
+
+	PlayState.instance.iconP2.visible = false;
+
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						if(factory.scriptGet('bendo').visible == false)
+						{
+						PlayState.instance.currentStage.remove(PlayState.instance.currentStage.getBoyfriend());
+							var newboyfriend = CharacterDataParser.fetchCharacter('bf-bendo');
+							if (newboyfriend != null) {
+							newboyfriend.set_characterType(CharacterType.BF);
+							newboyfriend.initHealthIcon(false);
+							PlayState.instance.currentStage.addCharacter(newboyfriend, CharacterType.BF);
+							}
+						PlayState.instance.currentStage.getBoyfriend().setPosition(760, 450);
+						}
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+		if (PlayState.instance == null) return;
+
+		if (iconP2alt != null)
+		{
+		iconP2alt.x = PlayState.instance.iconP2.x;
+		}
+	}
+
+	var video:FunkinVideoSprite;
+	var camOVERLAY:FlxCamera;
+
+	function onStepHit(event:SongTimeScriptEvent)
+	{
+		super.onStepHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+		if(event.step == 940)
+		{
+						PlayState.instance.mayPauseGame = false;
+
+						video = new FunkinVideoSprite(0, 0);
+						if (video.load(Paths.videos('bendy/15')))
+						{
+						video.play();
+						}
+						camOVERLAY.visible = true;
+						video.cameras = [camOVERLAY];
+						video.bitmap.onEndReached.add(finishVideo);
+						PlayState.instance.add(video);
+
+						video.bitmap.onFormatSetup.add(function():Void {
+						if (video == null) return;
+						video.setGraphicSize(FlxG.initialWidth, FlxG.initialHeight);
+						video.updateHitbox();
+						video.screenCenter();
+						});
+
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptGet('light').visible = false;
+		}
+
+		if(event.step == 1088)
+		{
+						PlayState.instance.currentCameraZoom = 0.45;
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						var dad = PlayState.instance.currentStage.getDad();
+						var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+						play.scriptGet('dadPos')[1] = dad.getMidpoint().y - 40 + play.scriptGet('offsetY') + play.scriptGet('enYOff');
+						play.scriptGet('dadPos')[0] = dad.getMidpoint().x + 460 + play.scriptGet('offsetX') + play.scriptGet('enXOff');
+						play.scriptGet('bfPos')[0] = boyfriend.getMidpoint().x - 700 + play.scriptGet('offsetX') + play.scriptGet('pXOff');
+
+						PlayState.instance.iconP2.visible = true;
+						if(iconP2alt != null)
+						iconP2alt.visible = false;
+
+						PlayState.instance.currentStage.remove(PlayState.instance.currentStage.getBoyfriend());
+							var newboyfriend = CharacterDataParser.fetchCharacter('bfwhoareyou');
+							if (newboyfriend != null) {
+							newboyfriend.set_characterType(CharacterType.BF);
+							newboyfriend.initHealthIcon(false);
+							PlayState.instance.currentStage.addCharacter(newboyfriend, CharacterType.BF);
+							}
+						PlayState.instance.currentStage.getBoyfriend().x = 720;
+						PlayState.instance.currentStage.getBoyfriend().y = 465;
+
+						trace('boyfriend x: ' + PlayState.instance.currentStage.getBoyfriend().x);
+						trace('boyfriend y: ' + PlayState.instance.currentStage.getBoyfriend().y);
+
+						PlayState.instance.currentStage.getDad().alpha = 1;
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptGet('bendo').visible = false;
+						factory.scriptGet('speaker').visible = false;
+						factory.scriptGet('postDemise').alpha = 1.0;
+						factory.scriptGet('pillar').visible = false;
+		}
+
+		if(event.step == 1209)
+		{
+						finishVideo();
+						PlayState.instance.mayPauseGame = true;
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('defaultBrightVal',-0.05);
+						play.scriptSet('brightSpeed',0.05);
+						play.scriptSet('brightMagnitude',0.05);
+		}
+
+		if(event.step == 672)
+		{
+		var eventEvent:SongEventScriptEvent = new SongEventScriptEvent(new SongEventDataRaw(FlxG.sound.music.time, 'FocusCamera', {char: 1}));
+		PlayState.instance.dispatchEvent(eventEvent);
+		}
+	}
+
+  function startVideo() {
+			if(bgSprite == null)
+			{
+			// trace('Adding black background behind cutscene over UI');
+			bgSprite = new FunkinSprite(0, 0);
+			bgSprite.makeSolidColor(2000, 2500, 0xFF000000);
+			bgSprite.cameras = [PlayState.instance.camCutscene]; // Show over the HUD but below the video.
+			// this
+			bgSprite.zIndex = -10000;
+			PlayState.instance.add(bgSprite);
+			PlayState.instance.refresh();
+			}
+			bgSprite.visible = true;
+
+    VideoCutscene.play(Paths.videos(videoName));
+  }
+
+  public function finishVideo()
+  {
+    if (video != null)
+    {
+      video.stop();
+      PlayState.instance.remove(video);
+    }
+    camOVERLAY.visible = false;
+  }
+}

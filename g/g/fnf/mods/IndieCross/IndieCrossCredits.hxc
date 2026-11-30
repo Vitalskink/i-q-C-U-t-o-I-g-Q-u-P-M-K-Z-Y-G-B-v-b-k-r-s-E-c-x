@@ -1,0 +1,244 @@
+import funkin.modding.module.Module;
+import funkin.ui.credits.CreditsState;
+import funkin.ui.credits.CreditsDataHandler;
+import flixel.FlxG;
+import funkin.audio.FunkinSound;
+import funkin.util.ReflectUtil;
+
+// ORIGINAL SCRIPT IS FROM GOOEY MIX
+class IndieCrossCredits extends Module {
+	public function new() {
+		super("IndieCrossCredits");
+	}
+
+	public function onCreate(event:ScriptEvent) // The categories have to be reversed due to the unshift sending it to the top
+	{
+		super.onCreate(event);
+
+		CreditsDataHandler.CREDITS_DATA.entries.unshift( // for example this one is on the bottom
+			{
+				header: "---------------------------------------",
+				body: [
+					{
+						line: "",
+					}
+				]
+			});
+		CreditsDataHandler.CREDITS_DATA.entries.unshift({
+			header: "",
+			body: [
+				{
+					line: "UniqueGeese",
+				},
+				{
+					line: "StickyBM",
+				},
+				{
+					line: "Woops",
+				},
+				{
+					line: "Rayzord",
+				},
+				{
+					line: "8owser16",
+				},
+				{
+					line: "Core",
+				},
+				{
+					line: "VaporTheGamer",
+				},
+				{
+					line: "8-BitRyan",
+				},
+				{
+					line: "Dawko",
+				},
+				{
+					line: "Niffirg",
+				},
+				{
+					line: "Mikeeey",
+				}
+			]
+		});
+		CreditsDataHandler.CREDITS_DATA.entries.unshift({
+			header: "Special Thanks",
+			body: [
+				{
+					line: "James Dijit",
+				},
+				{
+					line: "Dextermanning",
+				},
+				{
+					line: "Fliper",
+				},
+				{
+					line: "Oblivionfall",
+				},
+				{
+					line: "Mashed:Tim Bender",
+				},
+				{
+					line: "J-Bug And Yamahearted",
+				},
+				{
+					line: "Salterino",
+				},
+				{
+					line: "SrPelo",
+				},
+				{
+					line: "Axelorca",
+				},
+				{
+					line: "Tentarj/Firubii",
+				}
+			]
+		});
+		CreditsDataHandler.CREDITS_DATA.entries.unshift({
+			header: "Charters",
+			body: [
+				{
+					line: "Kal",
+				},
+				{
+					line: "Cerbera",
+				},
+				{
+					line: "DJ",
+				},
+				{
+					line: "Cval",
+				}
+			]
+		});
+		CreditsDataHandler.CREDITS_DATA.entries.unshift({
+			header: "Composers",
+			body: [
+				{
+					line: "Sastar",
+				},
+				{
+					line: "Saru",
+				},
+				{
+					line: "Tenzu",
+				},
+				{
+					line: "TheInnuendo",
+				},
+				{
+					line: "Orenji",
+				},
+				{
+					line: "YingYang48",
+				},
+				{
+					line: "Rozebud",
+				},
+				{
+					line: "Will DaGames Ryan",
+				},
+				{
+					line: "BLVKAROT",
+				},
+				{
+					line: "Joan Atlas",
+				},
+				{
+					line: "Mike Geno",
+				},
+				{
+					line: "CDMusic",
+				},
+				{
+					line: "BBPanzu",
+				},
+				{
+					line: "Brandxn",
+				}
+			]
+		});
+		CreditsDataHandler.CREDITS_DATA.entries.unshift({
+			header: "Coders",
+			body: [
+				{
+					line: "Brightfyre",
+				},
+				{
+					line: "Sector",
+				},
+				{
+					line: "ShadowFi",
+				},
+				{
+					line: "Gedehari",
+				},
+				{
+					line: "Perez",
+				},
+				{
+					line: "PolyProxy",
+				},
+				{
+					line: "Smokey",
+				},
+				{
+					line: "Hexar",
+				},
+				{
+					line: "Ash",
+				},
+				{
+					line: "Taeyai",
+				},
+				{
+					line: "Isophoro",
+				}
+			]
+		});
+		CreditsDataHandler.CREDITS_DATA.entries.unshift({
+			header: "Art/Animation",
+			body: [
+				{
+					line: "Moro",
+				},
+				{
+					line: "Jzboy",
+				},
+				{
+					line: "Iku Aldena",
+				},
+				{
+					line: "Crae",
+				},
+				{
+					line: "Diavololi",
+				},
+				{
+					line: "SugarRatio",
+				},
+				{
+					line: "Cally3D",
+				},
+				{
+					line: "River",
+				},
+				{
+					line: "Nonsense",
+				}
+			]
+		});
+		CreditsDataHandler.CREDITS_DATA.entries.unshift( // and this is on da top
+			{
+				header: "Indie Cross",
+				body: [
+					{
+						line: ""
+					}
+				]
+			});
+	}
+}

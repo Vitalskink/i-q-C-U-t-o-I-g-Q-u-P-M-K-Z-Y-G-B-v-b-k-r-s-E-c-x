@@ -1,0 +1,480 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.math.FlxBasePoint;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.util.FlxTimer;
+import funkin.Conductor;
+import funkin.graphics.adobeanimate.FlxAtlasSprite;
+import funkin.graphics.FunkinSprite;
+import funkin.modding.base.ScriptedFlxAtlasSprite;
+import funkin.Paths;
+import funkin.data.song.SongRegistry;
+import funkin.play.GameOverSubState;
+import funkin.play.PlayState;
+import funkin.play.song.Song;
+import funkin.play.stage.StageProp;
+import funkin.save.Save;
+import funkin.audio.FunkinSound;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+import funkin.play.PlayStatePlaylist;
+import funkin.modding.module.ScriptedModule;
+import funkin.modding.module.Module;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.character.CharacterDataParser;
+import funkin.play.character.CharacterType;
+import funkin.data.stage.StageRegistry;
+import funkin.data.song.SongEventDataRaw;
+import funkin.modding.events.SongEventScriptEvent;
+import flixel.math.FlxPoint;
+import funkin.play.Countdown;
+import funkin.ui.freeplay.FreeplayState;
+import funkin.Highscore;
+import funkin.util.Constants;
+import flixel.math.FlxMath;
+
+class BurningInHellSong extends Song {
+  var hasPlayedCutscene:Bool;
+  var hasPlayedCutscene2:Bool;
+  var hasPlayedCutscene3:Bool;
+  var videoName = 'sans/3b';
+  var videoName2 = 'sans/4b';
+  var videoName3 = 'indiecross/credits';
+	public static var playCutscene:Bool = false;
+  var bgSprite:FunkinSprite;
+  var deathCounter:Int = 0;
+  var zoom = 0;
+	public function new() {
+		super('burning-in-hell');
+
+    hasPlayedCutscene = false;
+    hasPlayedCutscene2 = false;
+    hasPlayedCutscene3 = false;
+    playCutscene = false;
+    forceAlt = false;
+    bgSprite = null;
+    deathCounter = 0;
+    zoom = 0;
+	}
+
+  function onCreate(event:ScriptEvent):Void
+  {
+PlayState.instance.currentDifficulty = 'hard';
+PlayState.instance.opponentStrumline.clean();
+PlayState.instance.playerStrumline.clean();
+    super.onCreate(event);
+
+    hasPlayedCutscene = false;
+    hasPlayedCutscene2 = false;
+    hasPlayedCutscene3 = false;
+    playCutscene = false;
+    forceAlt = false;
+    bgSprite = null;
+    deathCounter = 0;
+    zoom = 0;
+  }
+
+	function onSongLoaded(event:SongLoadScriptEvent):Void
+	{
+		event.notes = this.getDifficulty('hard', PlayState.instance.currentVariation).notes.copy();
+		super.onSongLoaded(event);
+
+					var newboyfriend = CharacterDataParser.fetchCharacter('sansbattle');
+					var newdad = CharacterDataParser.fetchCharacter('charabattle');
+
+					FlxG.bitmap.add(Paths.image('characters/CharaUT', 'shared'));
+					FlxG.bitmap.add(Paths.image('characters/Sans_but_Rip_colors', 'shared'));
+
+					// Pico Mix: preload the Chara Pico so the battle swap doesn't hitch
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('(pico mix)') != -1)
+					{
+						var newpico = CharacterDataParser.fetchCharacter('picochara');
+					}
+	}
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void {
+		super.onCountdownStart(event);
+
+    FlxTween.cancelTweensOf(PlayState.instance.camHUD);
+    PlayState.instance.camHUD.alpha = 1;
+
+    if(PlayState.instance.currentStage.getDad() != null)
+    PlayState.instance.currentStage.getDad().idleSuffix = '';
+
+    PlayState.instance.camGame.visible = true;
+
+    forceAlt = false;
+
+    var hall = StageRegistry.instance.fetchEntry("hall");
+    if(hall.scriptGet('battle').alpha == 1)
+    {
+      var play = ModuleHandler.getModule('IndieCrossPlay');
+      play.scriptCall('transToSansStage');
+    }
+      if(hall.scriptGet('ball') != null)
+      {
+      FlxTween.cancelTweensOf(hall.scriptGet('ball'));
+      hall.scriptGet('ball').alpha = 0.0001;
+      hall.scriptGet('ball').setPosition(hall.scriptGet('battle').x + 940, hall.scriptGet('battle').y + 1560);
+      }
+
+    if (!PlayStatePlaylist.isStoryMode){
+      hasPlayedCutscene = true;
+      playCutscene = true;
+    }
+
+    if (!hasPlayedCutscene) {
+      trace('Pausing countdown to play a video cutscene (`' + videoName +  '`)');
+
+      hasPlayedCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      startVideo();
+
+      var camPos:FlxPoint;
+
+      var play = ModuleHandler.getModule('IndieCrossPlay');
+      camPos = new FlxPoint((play.scriptGet('dadPos')[0] + play.scriptGet('bfPos')[0]) / 2, (play.scriptGet('dadPos')[1] + play.scriptGet('bfPos')[1]) / 2);
+      PlayState.instance.cameraFollowPoint.setPosition(camPos.x, camPos.y);
+      PlayState.instance.resetCamera(false, false);
+
+      FlxG.sound.pause();
+      return;
+    }
+
+    if (!playCutscene) {
+      trace('sans cutscene shit');
+
+      playCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      FlxG.sound.pause();
+
+      startDialogue();
+
+      var play = ModuleHandler.getModule('IndieCrossPlay');
+      play.scriptSet('sansTalking', true);
+    }
+
+						if (deathCounter != PlayState.instance.deathCounter && PlayStatePlaylist.isStoryMode)
+						{
+						deathCounter = PlayState.instance.deathCounter;
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('sansTalking', true);
+						event.cancel(); // CANCEL THE COUNTDOWN!
+						Conductor.instance.update(PlayState.instance.startTimestamp + Conductor.instance.beatLengthMs * -5);
+						PlayState.instance.isInCutscene = true;
+						PlayState.instance.startingSong = true;
+						PlayState.instance.isInCountdown = false;
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						if (play.scriptGet('mechanicsEnabled'))
+						{
+							switch (PlayState.instance.deathCounter)
+							{
+								case 1:
+									PlayState.instance.startConversation('theDialogue1mechanicsEnabled');
+								case 2:
+									PlayState.instance.startConversation('theDialogue2mechanicsEnabled');
+								case 3:
+									PlayState.instance.startConversation('theDialogue3mechanicsEnabled');
+								case 4:
+									PlayState.instance.startConversation('theDialogue4mechanicsEnabled');
+								case 5:
+									PlayState.instance.startConversation('theDialogue5mechanicsEnabled');
+								case 6:
+									PlayState.instance.startConversation('theDialogue6mechanicsEnabled');
+								case 7:
+									PlayState.instance.startConversation('theDialogue7mechanicsEnabled');
+								case 8:
+									PlayState.instance.startConversation('theDialogue8mechanicsEnabled');
+								case 9:
+									PlayState.instance.startConversation('theDialogue9mechanicsEnabled');
+								case 10:
+									PlayState.instance.startConversation('theDialogue10mechanicsEnabled');
+								case 11:
+									PlayState.instance.startConversation('theDialogue11mechanicsEnabled');
+								default:
+									PlayState.instance.startConversation('theDialoguedefaultmechanicsEnabled');
+							}
+						}
+						else
+						{
+							switch (PlayState.instance.deathCounter)
+							{
+								case 1:
+									PlayState.instance.startConversation('theDialogue1');
+								case 2:
+									PlayState.instance.startConversation('theDialogue2');
+								case 20:
+									PlayState.instance.startConversation('theDialogue20');
+								default:
+									PlayState.instance.startConversation('theDialoguedefault');
+							}
+						}
+						}
+	}
+
+  public function hasBeatenLevel(levelId:String, ?difficultyList:Array<String>):Bool
+  {
+    if (difficultyList == null)
+    {
+      difficultyList = ['easy', 'normal', 'hard'];
+    }
+    for (difficulty in difficultyList)
+    {
+      var score:Null<SaveScoreData> = Save.instance.getLevelScore(levelId, difficulty);
+      if (score != null)
+      {
+        if (score.score > 0)
+        {
+          // Level has score data, which means we cleared it!
+          return true;
+        }
+        else
+        {
+          // Level has score data, but the score is 0.
+          continue;
+        }
+      }
+    }
+    return false;
+  }
+
+  public override function onSongEnd(event:ScriptEvent):Void {
+		super.onSongEnd(event);
+
+    if (!PlayStatePlaylist.isStoryMode){
+      hasPlayedCutscene2 = true;
+      hasPlayedCutscene3 = true;
+    }
+
+    if (hasBeatenLevel('0cuphead') && hasBeatenLevel('1sans') && hasBeatenLevel('4bendy')){
+    }
+    else
+    {
+      hasPlayedCutscene3 = true;
+    }
+
+    if (!hasPlayedCutscene2) {
+      trace('Pausing countdown to play a video cutscene (`' + videoName2 +  '`)');
+
+      hasPlayedCutscene2 = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      startVideo2();
+
+      FlxG.sound.pause();
+
+      return;
+    }
+
+    if (!hasPlayedCutscene3) {
+      trace('Pausing countdown to play a video cutscene (`' + videoName3 +  '`)');
+
+      hasPlayedCutscene3 = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      startVideo3();
+
+      FlxG.sound.pause();
+
+      var play = ModuleHandler.getModule('IndieCrossPlay');
+      play.scriptCall('pushToAchievementIDS', ["The End", true, true]);
+    }
+
+if(!event.eventCanceled && PlayStatePlaylist.isStoryMode)
+{
+new FlxTimer().start(0.0, function(tmr:FlxTimer)
+{
+PlayState.instance.currentDifficulty = PlayStatePlaylist.campaignDifficulty;
+});
+}
+	}
+
+	var forceAlt:Bool = false;
+
+	function onStepHit(event:SongTimeScriptEvent)
+	{
+		super.onStepHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+					if(event.step == 368)
+					{
+						PlayState.instance.currentStage.getDad().playAnimation('snap', true, true);
+					}
+					if(event.step == 377 || event.step == 379 || event.step == 1148 || event.step == 1150)
+					{
+						PlayState.instance.camGame.visible = false;
+					}
+					if(event.step == 380 || event.step == 1151)
+					{
+						PlayState.instance.camGame.visible = true;
+					}
+					if(event.step == 378 || event.step == 1149)
+					{
+						PlayState.instance.camGame.visible = true;
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptCall('transToCombatUI');
+					}
+					if(event.step == 384 || event.step == 1537)
+					{
+						PlayState.instance.cameraZoomRate = 1;
+					}
+					if(event.step == 640 || event.step == 1521)
+					{
+						PlayState.instance.cameraZoomRate = 4;
+					}
+					if(event.step == 895)
+					{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptCall('transToSansStage');
+					}
+					if(event.step == 1408)
+					{
+						PlayState.instance.cameraZoomRate = 1;
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptCall('transToSansStage');
+					}
+					if(event.step == 1664)
+					{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('forceAlt', true);
+						forceAlt = true;
+						PlayState.instance.currentStage.getDad().idleSuffix = '-alt';
+						zoom += 0.2;
+						FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom + 0.3}, 14, {ease: FlxEase.quadInOut});
+						PlayState.instance.cameraZoomRate = 4;
+					}
+					if(event.step == 1902)
+					{
+						zoom += 0.2;
+						FlxTween.tween(PlayState.instance.camHUD, {alpha: 0.0}, 4.5, {ease: FlxEase.quadInOut});
+						FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom + 0.15}, 4.5, {ease: FlxEase.quadInOut});
+						PlayState.instance.cameraZoomRate = 64;
+					}
+					if(event.step == 1519)
+					{
+						forceAlt = true;
+						PlayState.instance.currentStage.getDad().idleSuffix = '-alt';
+					}
+					if(event.step == 384)
+					{
+		var eventEvent:SongEventScriptEvent = new SongEventScriptEvent(new SongEventDataRaw(FlxG.sound.music.time, 'FocusCamera', {char: 1}));
+		PlayState.instance.dispatchEvent(eventEvent);
+					}
+					if(event.step == 511)
+					{
+		var eventEvent:SongEventScriptEvent = new SongEventScriptEvent(new SongEventDataRaw(FlxG.sound.music.time, 'FocusCamera', {char: 0}));
+		PlayState.instance.dispatchEvent(eventEvent);
+					}
+					if(event.step == 639)
+					{
+		var eventEvent:SongEventScriptEvent = new SongEventScriptEvent(new SongEventDataRaw(FlxG.sound.music.time, 'FocusCamera', {char: 1}));
+		PlayState.instance.dispatchEvent(eventEvent);
+					}
+					if(event.step == 511)
+					{
+		var eventEvent:SongEventScriptEvent = new SongEventScriptEvent(new SongEventDataRaw(FlxG.sound.music.time, 'FocusCamera', {char: 0}));
+		PlayState.instance.dispatchEvent(eventEvent);
+					}
+					if(event.step == 767)
+					{
+		var eventEvent:SongEventScriptEvent = new SongEventScriptEvent(new SongEventDataRaw(FlxG.sound.music.time, 'FocusCamera', {char: 1}));
+		PlayState.instance.dispatchEvent(eventEvent);
+					}
+	}
+
+	function onNoteHit(event) {
+	if (PlayState.instance.currentStage.getDad().characterId == 'sansbattle') return;
+		if (!event.note.noteData.getMustHitNote()) {
+		if(forceAlt)
+		{
+		PlayState.instance.currentStage.getDad().playSingAnimation(event.note.noteData.getDirection(), false, 'alt');
+		PlayState.instance.currentStage.getDad().holdTimer = 0;
+		event.note.kind = 'noanim';
+		}
+		}
+	}
+
+  function startVideo() {
+    VideoCutscene.play(Paths.videos(videoName));
+  }
+
+  function startVideo2() {
+			if(bgSprite == null)
+			{
+			// trace('Adding black background behind cutscene over UI');
+			bgSprite = new FunkinSprite(0, 0);
+			bgSprite.makeSolidColor(2000, 2500, 0xFF000000);
+			bgSprite.cameras = [PlayState.instance.camCutscene]; // Show over the HUD but below the video.
+			// this
+			bgSprite.zIndex = -9990;
+			PlayState.instance.add(bgSprite);
+			PlayState.instance.refresh();
+			}
+			bgSprite.visible = true;
+
+    VideoCutscene.play(Paths.videos(videoName2), CutsceneType.ENDING);
+  }
+
+  function startVideo3() {
+			if(bgSprite == null)
+			{
+			// trace('Adding black background behind cutscene over UI');
+			bgSprite = new FunkinSprite(0, 0);
+			bgSprite.makeSolidColor(2000, 2500, 0xFF000000);
+			bgSprite.cameras = [PlayState.instance.camHUD]; // Show over the HUD but below the video.
+			// this
+			bgSprite.zIndex = 9990;
+			PlayState.instance.add(bgSprite);
+			PlayState.instance.refresh();
+			}
+			bgSprite.visible = true;
+
+    VideoCutscene.play(Paths.videos(videoName3), CutsceneType.ENDING);
+  }
+
+  function startDialogue() {
+    PlayState.instance.startConversation('burning-in-hell');
+  }
+
+	function onGameOver(event:ScriptEvent):Void
+	{
+	PlayState.instance.camGame.visible = true;
+	var play = ModuleHandler.getModule('IndieCrossPlay');
+	var blaster = play.scriptGet('blaster');
+	blaster.forEachAlive(function(bull:FlxSprite)
+	{
+	bull.kill();
+	});
+	var hall = StageRegistry.instance.fetchEntry("hall");
+	if(hall.scriptGet('ball') != null)
+	{
+	FlxTween.cancelTweensOf(hall.scriptGet('ball'));
+	hall.scriptGet('ball').alpha = 0.0001;
+	hall.scriptGet('ball').setPosition(hall.scriptGet('battle').x + 940, hall.scriptGet('battle').y + 1560);
+	}
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+PlayState.instance.debugUnbindCameraZoom = true;
+
+    // Apply camera zoom + multipliers.
+    if (PlayState.instance.subState == null && PlayState.instance.cameraZoomRate > 0.0) // && !PlayState.instance.isInCutscene)
+    {
+      zoom = FlxMath.lerp(0, zoom, 0.95); // Lerp bop multiplier back to 1.0x
+      PlayState.instance.cameraBopMultiplier = FlxMath.lerp(1.0, PlayState.instance.cameraBopMultiplier, 0.95); // Lerp bop multiplier back to 1.0x
+      var zoomPlusBop = (PlayState.instance.currentCameraZoom * PlayState.instance.cameraBopMultiplier) + zoom; // Apply camera bop multiplier.
+      FlxG.camera.zoom = zoomPlusBop; // Actually apply the zoom to the camera.
+    }
+	}
+}

@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+
+  "backdrop": {
+    "type": "solid",
+    "color": "0x00000000"
+  },
+
+  "music": {
+    "asset": ""
+  },
+
+  "outro": {
+    "type": "none"
+  },
+
+  "dialogue": [
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "normal",
+
+      "text": ["hmm"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "normal",
+
+      "text": ["that expression..."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "gay",
+
+      "text": ["that's the expression of someone who's died six times in a row."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "wink",
+
+      "text": ["that's the number of fingers on a mutant hand"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "but soon...:eyesclosed",
+
+      "text": ["but soon..."]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": "2.2.2",
+  "songName": "Sansational",
+  "artist": "Tenzubushi",
+  "looped": false,
+  "offsets": {},
+  "playData": {
+    "songVariations": [
+      "pico"
+    ],
+    "difficulties": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "characters": {
+      "player": "bfSans",
+      "opponent": "sans",
+      "altInstrumentals": [
+        "pico"
+      ]
+    },
+    "stage": "hall",
+    "noteStyle": "sans",
+    "ratings": {
+      "easy": 8,
+      "normal": 8,
+      "hard": 8
+    },
+    "album": "indiecross",
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+  "generatedBy": "FelixBand's Legacy Chart Converter",
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "bpm": 130
+    }
+  ]
+}

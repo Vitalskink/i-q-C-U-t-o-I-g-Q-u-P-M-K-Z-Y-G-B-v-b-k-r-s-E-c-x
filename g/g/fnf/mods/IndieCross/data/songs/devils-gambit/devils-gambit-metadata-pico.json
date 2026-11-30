@@ -1,0 +1,34 @@
+{
+  "version": "2.2.2",
+  "songName": "Devils-Gambit (Pico Mix)",
+  "artist": "Saru & TheInnuend0",
+  "looped": false,
+  "offsets": {},
+  "playData": {
+    "songVariations": [],
+    "difficulties": [
+      "nightmare"
+    ],
+    "characters": {
+      "player": "picoIndieCross",
+      "opponent": "cupheadNightmare",
+      "instrumental": "pico"
+    },
+    "stage": "devilHall",
+    "noteStyle": "cup",
+    "ratings": {
+      "nightmare": 10
+    },
+    "album": "indiecrosspico",
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+  "generatedBy": "FelixBand's Legacy Chart Converter",
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "bpm": 175
+    }
+  ]
+}

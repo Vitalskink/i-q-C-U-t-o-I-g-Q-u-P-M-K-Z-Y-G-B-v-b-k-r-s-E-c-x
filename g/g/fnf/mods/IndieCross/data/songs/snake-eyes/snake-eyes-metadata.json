@@ -1,0 +1,52 @@
+{
+  "version": "2.2.4",
+  "songName": "Snake-Eyes",
+  "artist": "Mike Geno",
+  "offsets": {},
+  "playData": {
+    "songVariations": [
+      "pico"
+    ],
+    "difficulties": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "characters": {
+      "player": "bfswag",
+      "opponent": "cuphead",
+      "opponentVocals": [
+        "cuphead"
+      ],
+      "playerVocals": [
+        "bfswag"
+      ],
+      "altInstrumentals": [
+        "pico"
+      ]
+    },
+    "stage": "field",
+    "noteStyle": "cup",
+    "ratings": {
+      "easy": 6,
+      "normal": 7,
+      "hard": 7
+    },
+    "album": "indiecross",
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.4",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 221,
+      "bt": [
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}

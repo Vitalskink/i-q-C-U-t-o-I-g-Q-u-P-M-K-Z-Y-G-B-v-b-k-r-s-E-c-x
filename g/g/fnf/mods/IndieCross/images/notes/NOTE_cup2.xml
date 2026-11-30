@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="NOTE_cup.png">
+	<!-- Created with Adobe Animate version 21.0.0.35450 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="blue alone0000" x="796" y="10" width="158" height="154"/>
+	<SubTexture name="green alone0000" x="1879" y="10" width="157" height="154"/>
+	<SubTexture name="purple alone0000" x="904" y="257" width="154" height="157"/>
+	<SubTexture name="red alone0000" x="1190" y="257" width="154" height="157"/>
+</TextureAtlas>

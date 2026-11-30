@@ -1,0 +1,208 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.math.FlxBasePoint;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.util.FlxTimer;
+import funkin.Conductor;
+import funkin.graphics.adobeanimate.FlxAtlasSprite;
+import funkin.graphics.FunkinSprite;
+import funkin.modding.base.ScriptedFlxAtlasSprite;
+import funkin.Paths;
+import funkin.data.song.SongRegistry;
+import funkin.play.GameOverSubState;
+import funkin.play.PlayState;
+import funkin.play.song.Song;
+import funkin.play.stage.StageProp;
+import funkin.save.Save;
+import funkin.audio.FunkinSound;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+import funkin.play.PlayStatePlaylist;
+import funkin.modding.module.ModuleHandler;
+import flixel.math.FlxPoint;
+import funkin.data.stage.StageRegistry;
+
+class DespairSong extends Song {
+	public function new() {
+		super('despair');
+	}
+
+	function onStepHit(event:SongTimeScriptEvent)
+	{
+		super.onStepHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+					if(event.step == 48)
+					{
+						PlayState.instance.currentStage.getDad().alpha = 1;
+						PlayState.instance.currentStage.getDad().playAnimation('fall', true, true);
+						FlxG.sound.play(Paths.sound('bendy/nmbendy_land'));
+						new FlxTimer().start(0.10, function(tmr:FlxTimer) // death check
+						{
+							FlxG.camera.shake(0.20, 0.05);
+						});
+						new FlxTimer().start(0.66, function(tmr:FlxTimer)
+						{
+							PlayState.instance.currentStage.getDad().danceEvery = 1;
+						});
+						FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom - 0.2}, 4);
+
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptSet('jumpscareTimerAmt', FlxG.random.int(factory.scriptGet('jumpscareTimerMin'), factory.scriptGet('jumpscareTimerMax')));
+					}
+
+					if(event.step == 1296)
+					{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+						play.scriptGet('bfPos')[0] = boyfriend.getMidpoint().x - 700 + play.scriptGet('offsetX') + play.scriptGet('pXOff');
+						play.scriptGet('bfPos')[1] = boyfriend.getMidpoint().y - 320 + play.scriptGet('offsetY') + play.scriptGet('pYOff');
+						//FlxTween.tween(despairBG, {alpha: 1}, 1, {ease: FlxEase.expoOut});
+						FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom - 0.25}, 4);
+
+						var strumlineNames:Array<String> = [];
+						strumlineNames = ['playerStrumline', 'opponentStrumline'];
+
+						PlayState.instance.tweenScrollSpeed(PlayState.instance.currentChart.scrollSpeed + 0.2, 0.2, null, strumlineNames);
+					}
+
+					if(event.step == 1350)
+					{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('butchersActive', true);
+					}
+
+					if(event.step == 1680)
+					{
+						// storm
+						var strumlineNames:Array<String> = [];
+						strumlineNames = ['playerStrumline', 'opponentStrumline'];
+
+						PlayState.instance.tweenScrollSpeed(PlayState.instance.currentChart.scrollSpeed + 0.2, 0.2, null, strumlineNames);
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptCall('inkStorm');
+						factory.scriptSet('jumpscareTimerAmt', 2000000);
+					}
+
+					if(event.step == 1856)
+					{
+						// storm goes away, bf starts singing
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptCall('inkStormFade');
+
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+						play.scriptGet('bfPos')[0] = boyfriend.getMidpoint().x - 350 + play.scriptGet('offsetX') + play.scriptGet('pXOff');
+						play.scriptGet('bfPos')[1] = boyfriend.getMidpoint().y - 50 + play.scriptGet('offsetY') + play.scriptGet('pYOff');
+
+						FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom}, 2);
+					}
+
+					if(event.step == 2064)
+					{
+						// zooms out again
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+						play.scriptGet('bfPos')[0] = boyfriend.getMidpoint().x - 700 + play.scriptGet('offsetX') + play.scriptGet('pXOff');
+						play.scriptGet('bfPos')[1] = boyfriend.getMidpoint().y - 320 + play.scriptGet('offsetY') + play.scriptGet('pYOff');
+						FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom - 0.25}, 4);
+					}
+
+					if(event.step == 2128)
+					{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('butchersActive', true);
+
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptSet('jumpscareTimerAmt', FlxG.random.int(factory.scriptGet('jumpscareTimerMin'), factory.scriptGet('jumpscareTimerMax')));
+
+
+						var strumlineNames:Array<String> = [];
+						strumlineNames = ['playerStrumline', 'opponentStrumline'];
+
+						PlayState.instance.tweenScrollSpeed(PlayState.instance.currentChart.scrollSpeed + 0.2, 0.2, null, strumlineNames);
+					}
+
+					if(event.step == 3024)
+					{
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptCall('inkStorm');
+
+						var strumlineNames:Array<String> = [];
+						strumlineNames = ['playerStrumline', 'opponentStrumline'];
+
+						PlayState.instance.tweenScrollSpeed(PlayState.instance.currentChart.scrollSpeed + 0.2, 0.2, null, strumlineNames);
+					}
+
+					if(event.step == 3216)
+					{
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptCall('inkStormFade');
+						// fire comes out
+						factory.scriptGet('fire').animation.play('fire', true);
+
+						var strumlineNames:Array<String> = [];
+						strumlineNames = ['playerStrumline', 'opponentStrumline'];
+
+						PlayState.instance.tweenScrollSpeed(PlayState.instance.currentChart.scrollSpeed + 0.2, 0.2, null, strumlineNames);
+					}
+
+					if(event.step == 3248)
+					{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('butchersActive', true);
+					}
+
+					if(event.step == 3912)
+					{
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptCall('inkStorm');
+						factory.scriptSet('jumpscareTimerAmt', 200000);
+					}
+
+					if(event.step == 3965)
+					{
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptCall('inkStormFade');
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						var dad = PlayState.instance.currentStage.getDad();
+						play.scriptGet('dadPos')[1] = dad.getMidpoint().y + 40 + play.scriptGet('offsetY') + play.scriptGet('enYOff');
+					}
+
+					if(event.step == 3968)
+					{
+						PlayState.instance.currentStage.getDad().danceEvery = 0;
+						PlayState.instance.currentStage.getDad().playAnimation('ink', true, true);
+					}
+
+					if(event.step == 3984)
+					{
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptGet('bendy').alpha = 1;
+						factory.scriptGet('bendy').animation.play('play');
+						factory.scriptGet('jumpscareStatic').animation.play('static');
+						FlxG.sound.play(Paths.sound('Lights_Turn_On'));
+						FlxG.sound.play(Paths.sound('scare_bendy'));
+
+						new FlxTimer().start(0.66, function(tmr:FlxTimer)
+						{
+							factory.scriptGet('jumpscareStatic').alpha = 1;
+							factory.scriptGet('bendy').alpha = 0.0;
+						});
+					}
+	}
+
+	function onBeatHit(event:SongTimeScriptEvent)
+	{
+		super.onBeatHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+if(PlayState.instance.isSongEnd) return;
+
+		var play = ModuleHandler.getModule('IndieCrossPlay');
+		if (event.beat % 24 == 0 && event.beat != 0 && play.scriptGet('butchersActive'))
+			play.scriptCall('summonFisher',[]);
+	}
+}

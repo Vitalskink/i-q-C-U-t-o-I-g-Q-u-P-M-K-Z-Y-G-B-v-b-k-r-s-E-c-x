@@ -1,0 +1,1 @@
+Ok just so you know if you are reading this in a school chromebook please close it right now or it might get blocked and if this is a personal computer then, well i'd appriciate you like not leaking the web address because i really dont want it to get blocked

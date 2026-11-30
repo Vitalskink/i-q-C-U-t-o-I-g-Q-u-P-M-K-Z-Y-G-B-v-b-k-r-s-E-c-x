@@ -1,0 +1,38 @@
+{
+  "version": "2.2.2",
+  "songName": "Satanic-Funkin (Pico Mix)",
+  "artist": "TheInnuendo",
+  "looped": false,
+  "offsets": {},
+  "playData": {
+    "songVariations": [],
+    "difficulties": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "characters": {
+      "player": "picoIndieCross",
+      "opponent": "devilFull",
+      "instrumental": "pico"
+    },
+    "stage": "devilHall",
+    "noteStyle": "cup",
+    "ratings": {
+      "easy": 6,
+      "normal": 6,
+      "hard": 7
+    },
+    "album": "indiecrosspico",
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+  "generatedBy": "FelixBand's Legacy Chart Converter",
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "bpm": 180
+    }
+  ]
+}

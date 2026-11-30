@@ -1,0 +1,102 @@
+{
+  "version": "1.0.0",
+  "name": "Boyfriend (FUCKIN WHAT THE FUCK BITCH)",
+  "renderType": "multisparrow",
+  "assetPath": "characters/BoyFriend_3rdPhase",
+  "healthIcon": {
+    "id": "bf"
+  },
+  "death": {
+  },
+  "flipX": true,
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "BF idle dance copy 2 instance",
+      "offsets": [-5, 0],
+      "looped": true
+    },
+    {
+      "name": "singUP",
+      "prefix": "BF NOTE UP copy 2 instance",
+      "offsets": [-30, 54]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "BF NOTE RIGHT copy 2 instance",
+      "offsets": [-19, 0]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "BF NOTE LEFT copy 2 instance",
+      "offsets": [44, -4]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "BF NOTE DOWN copy 2 instance",
+      "offsets": [-20, -34]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "BF NOTE UP copy 2 instance",
+      "offsets": [-30, 54]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "BF NOTE RIGHT copy 2 instance",
+      "offsets": [-19, 0]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "BF NOTE LEFT copy 2 instance",
+      "offsets": [44, -4]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "BF NOTE DOWN copy 2 instance",
+      "offsets": [-20, -34]
+    },
+    {
+      "name": "attackLeft",
+      "prefix": "Attack instance 1",
+      "frameRate": 28,
+      "offsets": [457, 155]
+    },
+    {
+      "name": "attackRight",
+      "prefix": "Attack instance 2",
+      "frameRate": 28,
+      "offsets": [-40, 154]
+    },
+    {
+      "name": "dodge",
+      "prefix": "Dodge instance",
+      "offsets": [11, 15]
+    },
+    {
+      "name": "ouchy",
+      "prefix": "Ouch instance",
+      "offsets": [18, 145]
+    },
+    {
+      "name": "firstDeath",
+      "prefix": "BF dies",
+      "assetPath": "characters/BOYFRIEND",
+      "offsets": [11, 4]
+    },
+    {
+      "name": "deathLoop",
+      "prefix": "BF Dead Loop",
+      "assetPath": "characters/BOYFRIEND",
+      "looped": true,
+      "offsets": [11, -2]
+    },
+    {
+      "name": "deathConfirm",
+      "prefix": "BF Dead confirm",
+      "assetPath": "characters/BOYFRIEND",
+      "offsets": [11, 61]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "name": "Boyfriend (Indie Cross Version)",
+  "renderType": "multisparrow",
+  "assetPath": "characters/indiecross/BOYFRIEND",
+  "healthIcon": {
+    "id": "bf"
+  },
+  "flipX": true,
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "0Idle",
+      "offsets": [-5, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "0UPPP",
+      "offsets": [-46, 36]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "0EERR",
+      "offsets": [0, -10]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "0EEEE",
+      "offsets": [-37, -7]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "0Ouu",
+      "offsets": [-13, -57]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "BF NOTE UP MISS",
+      "offsets": [-53, 24]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "BF NOTE LEFT MISS",
+      "offsets": [-10, 13]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "BF NOTE RIGHT MISS",
+      "offsets": [-53, 15]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "BF NOTE DOWN MISS",
+      "offsets": [-25, -25]
+    },
+    {
+      "name": "attack",
+      "prefix": "0BF attack",
+      "offsets": [944, -15]
+    },
+    {
+      "name": "firstDeath",
+      "prefix": "BF dies",
+      "offsets": [11, 4]
+    },
+    {
+      "name": "deathLoop",
+      "prefix": "BF Dead Loop",
+      "looped": true,
+      "offsets": [11, -2]
+    },
+    {
+      "name": "deathConfirm",
+      "prefix": "BF Dead confirm",
+      "offsets": [11, 61]
+    },
+    {
+      "name": "dodge",
+      "prefix": "0Dodge",
+      "offsets": [54, -15]
+    },
+    {
+      "name": "dodge2",
+      "prefix": "0Dodge02",
+      "offsets": [-9, -18]
+    }
+  ]
+}

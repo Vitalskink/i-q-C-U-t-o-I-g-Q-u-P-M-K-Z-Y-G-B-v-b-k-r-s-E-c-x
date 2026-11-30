@@ -1,0 +1,14 @@
+import flixel.addons.display.FlxRuntimeShader;
+import funkin.Paths;
+import openfl.utils.Assets;
+
+class WhiteOverlayShader extends FlxRuntimeShader
+{
+	function new()
+	{
+		var fragText:String = Assets.getText(Paths.frag('WhiteOverlayShader'));
+		super(fragText);
+
+		this.setFloat('progress', 0.0);
+	}
+}

@@ -1,0 +1,701 @@
+import flixel.FlxG;
+import funkin.Paths;
+import flixel.math.FlxBasePoint;
+import funkin.audio.FunkinSound;
+import funkin.play.PlayState;
+import funkin.play.stage.Stage;
+import funkin.play.character.CharacterType;
+import flixel.FlxSprite;
+import funkin.graphics.FunkinSprite;
+import openfl.Lib;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import flixel.math.FlxPoint;
+import funkin.Preferences;
+import flixel.math.FlxRect;
+import funkin.modding.module.ScriptedModule;
+import funkin.modding.module.Module;
+import funkin.modding.module.ModuleHandler;
+import funkin.data.stage.StageRegistry;
+import flixel.addons.transition.FlxTransitionableState;
+import flixel.ui.FlxBar;
+import flixel.effects.FlxFlicker;
+import funkin.mobile.input.ControlsHandler;
+import funkin.ui.FullScreenScaleMode;
+import funkin.save.Save;
+
+class HallStage extends Stage
+{
+	function new()
+	{
+		super('hall');
+	}
+
+	var battle:FlxSprite;
+	var bg:FlxSprite;
+
+	var battleBoundaries:FlxRect;
+
+	var nightmareSansBgs:Array<FlxSprite>;
+
+	var alarm:FlxSprite;
+	var bfDodge:FlxSprite;
+	var alarmbone:FlxSprite;
+
+	var finalStretchBarTop:FlxSprite;
+	var finalStretchBarBottom:FlxSprite;
+	var finalStretchwhiteBG:FlxSprite;
+	var finalStretchWaterFallBG:FlxSprite;
+
+	var kr = 0.0;
+	var krBar:FlxBar;
+	var healthBarBGOverlay:FlxSprite;
+	var healthMax:FlxSprite;
+
+	var krTweenObj:FlxTween;
+
+	var ball; // testicles
+
+	override function onCreate(event:ScriptEvent):Void
+	{
+		super.onCreate(event);
+
+	battle = null;
+	bg = null;
+
+	battleBoundaries = null;
+
+	nightmareSansBgs = null;
+
+	alarm = null;
+	bfDodge = null;
+	alarmbone = null;
+
+	finalStretchBarTop = null;
+	finalStretchBarBottom = null;
+	finalStretchwhiteBG = null;
+	finalStretchWaterFallBG = null;
+
+	kr = 0.0;
+	krBar = null;
+	healthBarBGOverlay = null;
+	healthMax = null;
+
+	krTweenObj = null;
+
+	ball = null;
+
+				PlayState.instance.healthBarBG.loadGraphic(Paths.image('healthbar/sanshealthbar3'));
+				PlayState.instance.healthBar.barWidth = Std.int(PlayState.instance.healthBarBG.width);
+				PlayState.instance.healthBar.barHeight = Std.int(PlayState.instance.healthBarBG.height);
+
+				PlayState.instance.healthBar.updateFilledBar();
+
+				PlayState.instance.healthBarBG.screenCenter(0x01);
+				PlayState.instance.healthBarBG.x -= 16;
+				healthBarBGOverlay = new FlxSprite(0, FlxG.height * 0.77);
+				healthBarBGOverlay.loadGraphic(Paths.image('healthbar/sanshealthbar1'));
+				healthBarBGOverlay.y += 94;
+					PlayState.instance.add(healthBarBGOverlay);
+				healthBarBGOverlay.zIndex = 801;
+				healthBarBGOverlay.updateHitbox();
+
+				var downscroll = Preferences.downscroll;
+				if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+				downscroll = true;
+
+				if (downscroll)
+					healthBarBGOverlay.y = 72.5;
+
+				healthBarBGOverlay.scrollFactor.set(0, 0);
+				healthBarBGOverlay.x = PlayState.instance.healthBarBG.x - 123;
+				healthMax = new FlxSprite(healthBarBGOverlay.x, healthBarBGOverlay.y);
+				healthMax.loadGraphic(Paths.image('healthbar/sanshealthbar2'));
+					PlayState.instance.add(healthMax);
+				healthMax.zIndex = 802;
+				healthBarBGOverlay.updateHitbox();
+
+				if (downscroll)
+					healthMax.y = 72.5;
+
+				healthMax.screenCenter(0x01);
+				healthMax.scrollFactor.set(0, 0);
+				healthMax.cameras = [PlayState.instance.camHUD];
+
+				healthBarBGOverlay.cameras = [PlayState.instance.camHUD];
+
+				PlayState.instance.healthBar.x = PlayState.instance.healthBarBG.x;
+				PlayState.instance.healthBar.y = PlayState.instance.healthBarBG.y;
+
+krBar = new FlxBar(PlayState.instance.healthBar.x, PlayState.instance.healthBar.y, 'LEFT_TO_RIGHT', Std.int(PlayState.instance.healthBarBG.width), Std.int(PlayState.instance.healthBarBG.height), this, 'krlerp', 0,2); 
+				krBar.scrollFactor.set(0, 0);
+				krBar.createFilledBar(0xFFFF0000, 0xFFff00ff);
+				krBar.cameras = [PlayState.instance.camHUD];
+
+					PlayState.instance.add(krBar);
+					krBar.zIndex = 800;
+
+					bg = new FlxSprite();
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+					{
+						bg.loadGraphic(Paths.image('sans/halldark'));
+					}
+					else
+						bg.loadGraphic(Paths.image('sans/hall'));
+
+					bg.setGraphicSize(Std.int(bg.width * 1.7));
+					bg.updateHitbox();
+					bg.x = (1280 - bg.width) / 2;
+					bg.y = (720 - bg.height) / 2;
+					if(FullScreenScaleMode.wideScale.x > 1)
+					bg.scale.x *= FullScreenScaleMode.wideScale.x;
+					if(FullScreenScaleMode.wideScale.y > 1)
+					bg.scale.y *= FullScreenScaleMode.wideScale.y;
+					bg.x -= 300;
+
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+					{
+						bg.loadGraphic(Paths.image('sans/halldark'));
+					}
+
+					bg.antialiasing = true;
+					bg.scrollFactor.set(1.0, 1.0);
+					bg.active = false;
+
+					var play = ModuleHandler.getModule('IndieCrossPlay');
+
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('final-stretch') == 0)
+					{
+						finalStretchWaterFallBG = new FlxSprite(0, 0).loadGraphic(Paths.image('sans/Waterfall'));
+						finalStretchWaterFallBG.setGraphicSize(Std.int(bg.width * 1.5));
+						finalStretchWaterFallBG.updateHitbox();
+						finalStretchWaterFallBG.x = (1280 - finalStretchWaterFallBG.width) / 2;
+						finalStretchWaterFallBG.y = (720 - finalStretchWaterFallBG.height) / 2;
+						finalStretchWaterFallBG.x -= 300;
+						finalStretchWaterFallBG.alpha = 0.0001;
+						finalStretchWaterFallBG.zIndex = 99;
+
+						finalStretchwhiteBG = new FlxSprite(-640, -640).makeGraphic(FlxG.width * 2, FlxG.height * 2, 0xFFFFFFFF);
+						finalStretchwhiteBG.scrollFactor.set(0, 0);
+						finalStretchwhiteBG.visible = false;
+						finalStretchwhiteBG.zIndex = 99;
+
+						finalStretchBarTop = new FlxSprite(-640, -560).makeGraphic(FlxG.width * 2, 560, 0xFF000000);
+						finalStretchBarTop.scrollFactor.set(0, 0);
+						finalStretchBarTop.cameras = [PlayState.instance.camHUD];
+						PlayState.instance.add(finalStretchBarTop);
+
+						finalStretchBarBottom = new FlxSprite(-640, 720).makeGraphic(FlxG.width * 2, 560, 0xFF000000);
+						finalStretchBarBottom.scrollFactor.set(0, 0);
+						finalStretchBarBottom.cameras = [PlayState.instance.camHUD];
+						PlayState.instance.add(finalStretchBarBottom);
+					}
+
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('sansational') == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+					{
+						battle = new FlxSprite(-600, -200).loadGraphic(Paths.image('sans/battleUI/battle'));
+						battle.antialiasing = true;
+						battle.scrollFactor.set(1, 1);
+						battle.alpha = 0.0001;
+
+						PlayState.instance.currentStage.add(battle);
+						battleBoundaries = new FlxRect(battle.x + 220,battle.y + 1239,1516,750);
+
+						FlxG.bitmap.add(Paths.image('sans/battleUI/battle'));
+						if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('(pico mix)') != -1)
+						{
+							FlxG.bitmap.add(Paths.image('sans/battleUI/battle-pico')); // preload so the swap doesn't hitch
+						}
+
+						ball = new FlxSprite(battle.x + 940, battle.y + 1560);
+						ball.loadGraphic(Paths.image('sans/heart'));
+						ball.alpha = 0.0001;
+						PlayState.instance.currentStage.add(ball);
+						ball.zIndex = 301;
+					}
+
+						alarm = new FlxSprite();
+						alarm.frames = Paths.getSparrowAtlas('sans/DodgeMechs');
+
+						if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+						{
+							alarm.frames = Paths.getSparrowAtlas('sans/Cardodge');
+						}
+
+						alarm.animation.addByPrefix('play', 'Alarm instance 1', 24, false);
+						alarm.animation.addByPrefix('DIE', 'Bones boi instance 1', 24, false);
+						alarm.updateHitbox();
+						alarm.antialiasing = true;
+						alarm.alpha = 0.0001;
+						PlayState.instance.currentStage.add(alarm);
+						alarm.zIndex = 301;
+
+						alarmbone = new FlxSprite();
+						alarmbone.frames = Paths.getSparrowAtlas('sans/Sans_Shit_NM');
+						alarmbone.animation.addByPrefix('playblue', 'AlarmBlue instance 1', 24, false);
+						alarmbone.animation.addByPrefix('blue', 'Bones boi instance 1', 24, false);
+						alarmbone.animation.addByPrefix('playorange', 'AlarmOrange instance 1', 24, false);
+						alarmbone.animation.addByPrefix('orange', 'Bones Orange instance 1', 24, false);
+						alarmbone.updateHitbox();
+						alarmbone.antialiasing = true;
+						alarmbone.alpha = 0.0001;
+						alarmbone.blend = 0;
+						PlayState.instance.currentStage.add(alarmbone);
+						alarmbone.zIndex = 301;
+
+						bfDodge = new FlxSprite();
+						bfDodge.frames = Paths.getSparrowAtlas('sans/DodgeMechs');
+
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('bad-time') != 0)
+					{
+						if(!Save.instance.modOptions["nobackground"])
+						PlayState.instance.currentStage.add(bg);
+						bg.zIndex = 99;
+					}
+
+						if(!Save.instance.modOptions["nobackground"])
+						PlayState.instance.currentStage.add(finalStretchWaterFallBG);
+
+						PlayState.instance.currentStage.add(finalStretchwhiteBG);
+
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('bad-time') == 0)
+					{
+						nightmareSansBgs = [];
+
+						var beatDropbg:FlxSprite = new FlxSprite(-100, 300);
+						var bg:FlxSprite = new FlxSprite(-600, -160);
+
+						bg.frames = Paths.getSparrowAtlas('sans/Nightmare Sans Stage');
+						bg.animation.addByIndices('normal', 'Normal instance 1', [0], '', 24, false);
+						bg.animation.addByPrefix('beatdrop', 'Normal instance 1', 24, true);
+						bg.animation.addByPrefix('beatDropFinish', 'sdfs instance 1', 24, false);
+						bg.animation.play('normal');
+						bg.scrollFactor.set(1, 1);
+						bg.antialiasing = true;
+						if(FullScreenScaleMode.wideScale.x > 1)
+						bg.scale.x *= FullScreenScaleMode.wideScale.x;
+						if(FullScreenScaleMode.wideScale.y > 1)
+						bg.scale.y *= FullScreenScaleMode.wideScale.y;
+
+						if(!Save.instance.modOptions["nobackground"])
+						PlayState.instance.currentStage.add(bg);
+						bg.zIndex = 99;
+
+						beatDropbg.frames = Paths.getSparrowAtlas('sans/Nightmare Sans Stage');
+						beatDropbg.animation.addByPrefix('beatHit', 'dd instance 1', 32, false);
+						beatDropbg.scrollFactor.set(0, 0);
+						beatDropbg.blend = 0;
+						beatDropbg.antialiasing = true;
+						beatDropbg.alpha = 0.0001;
+						if(FullScreenScaleMode.wideScale.x > 1)
+						beatDropbg.scale.x *= FullScreenScaleMode.wideScale.x;
+						if(FullScreenScaleMode.wideScale.y > 1)
+						beatDropbg.scale.y *= FullScreenScaleMode.wideScale.y;
+
+						nightmareSansBgs.push(bg);
+						nightmareSansBgs.push(beatDropbg);
+
+						nightmareSansBGManager('normal');
+					}
+
+						if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('bad-time') == 0)
+						{
+							bfDodge.frames = Paths.getSparrowAtlas('characters/BF-BS-shader', 'shared');
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(nightmareSansBgs[1]);
+							nightmareSansBgs[1].zIndex = 303;
+							PlayState.instance.currentStage.refresh();
+						}
+						else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+						{
+							bfDodge.frames = Paths.getSparrowAtlas('sans/Cardodge');
+						}
+						if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('bad-time') == 0)
+						{
+							bfDodge.animation.addByPrefix('Dodge', 'boyfriend dodge instance 1', 24, false);
+						}
+						else
+						{
+							bfDodge.animation.addByPrefix('Dodge', 'Dodge instance 1', 24, false);
+						}
+						bfDodge.updateHitbox();
+						bfDodge.antialiasing = true;
+						bfDodge.alpha = 0.0001;
+						PlayState.instance.currentStage.add(bfDodge);
+						bfDodge.zIndex = 302;
+
+						PlayState.instance.currentStage.refresh();
+	}
+
+	function isInside(rect:FlxRect):Bool
+	{
+	return ball.x >= rect.x
+        && ball.y >= rect.y
+        && ball.x + ball.width <= rect.x + rect.width
+        && ball.y + ball.height <= rect.y + rect.height;
+	}
+
+	function doutshit()
+	{
+		FlxTween.cancelTweensOf(ball);
+		FlxTween.tween(ball, {alpha: 1}, 0.5);
+	}
+
+	function dontutshit()
+	{
+		FlxTween.tween(ball, {alpha: 0}, 0.5);
+	}
+
+	function flicker()
+	{
+		FlxFlicker.flicker(ball, 1.5, 0.1, true);
+	}
+
+	function onSongLoaded(event:SongLoadScriptEvent):Void
+	{
+		super.onSongLoaded(event);
+
+			PlayState.instance.iconP1.visible = false;
+			PlayState.instance.iconP2.visible = false;
+
+		getDad().x = -310.6 + getDad().globalOffsets[0];
+		getDad().y = 245 + getDad().globalOffsets[1];
+		if(GfExists())
+		{
+		getGirlfriend().x = 100 + getGirlfriend().globalOffsets[0];
+		getGirlfriend().y = 100 + getGirlfriend().globalOffsets[1];
+		}
+		getBoyfriend().x = 616.3 + getBoyfriend().globalOffsets[0];
+		getBoyfriend().y = 375.1 + getBoyfriend().globalOffsets[0];
+
+		switch (getDad().characterId)
+		{
+			case 'saness':
+				getDad().y += 215;
+				getDad().x -= 120;
+			case 'cuphead':
+				getDad().y += 300;
+			case 'cupheadNightmare':
+				getDad().y += 300;
+			case 'angrycuphead':
+				getDad().y += 390;
+				getDad().x += 40;
+			case 'bendy':
+				getDad().y -= -25;
+				getDad().x -= 325;
+			case 'bendyChase':
+				getDad().x -= 500;
+				getDad().y += 200;
+			case 'sans':
+				getDad().setPosition(-310.6, 245);
+				if (getDad().characterId == 'sansNightmare')
+				{
+					getDad().setPosition(-350, -130);
+				}
+				else if (getDad().characterId == 'papyrus')
+				{
+					getDad().y -= 60;
+					getBoyfriend().y -= 35;
+				}
+			case 'sansScared':
+				getDad().setPosition(-310.6, 245);
+				if (getDad().characterId == 'sansNightmare')
+				{
+					getDad().setPosition(-350, -130);
+				}
+				else if (getDad().characterId == 'papyrus')
+				{
+					getDad().y -= 60;
+					getBoyfriend().y -= 35;
+				}
+			case 'sansNightmare':
+				getDad().setPosition(-310.6, 245);
+				if (getDad().characterId == 'sansNightmare')
+				{
+					getDad().setPosition(-350, -130);
+				}
+				else if (getDad().characterId == 'papyrus')
+				{
+					getDad().y -= 60;
+					getBoyfriend().y -= 35;
+				}
+			case 'papyrus':
+				getDad().setPosition(-310.6, 245);
+				if (getDad().characterId == 'sansNightmare')
+				{
+					getDad().setPosition(-350, -130);
+				}
+				else if (getDad().characterId == 'papyrus')
+				{
+					getDad().y -= 60;
+					getBoyfriend().y -= 35;
+				}
+			case 'sanswinter':
+				getDad().setPosition(-310.6, 245);
+				if (getDad().characterId == 'sansNightmare')
+				{
+					getDad().setPosition(-350, -130);
+				}
+				else if (getDad().characterId == 'papyrus')
+				{
+					getDad().y -= 60;
+					getBoyfriend().y -= 35;
+				}
+			case 'bendyDA':
+				getDad().y += 225;
+				getBoyfriend().y += 40;
+			case 'devilFull':
+				getBoyfriend().y += 325;
+				getBoyfriend().x += 400;
+				getDad().x -= 400;
+				getDad().y -= 100;
+				getBoyfriend().setGraphicSize(Std.int(1280 * 0.3));
+		}
+
+		if(GfExists())
+		{
+		switch (getGirlfriend().characterId)
+		{
+			case 'sanswinter':
+				getGirlfriend().setPosition(-50.6, 305);
+				getGirlfriend().x -= 300;
+				getDad().x += 250;
+		}
+		}
+
+						alarm.x = getBoyfriend().x - 175;
+						alarm.y = getBoyfriend().y - 100;
+						alarm.alpha = 0.0001;
+
+						alarmbone.x = getBoyfriend().x - 175;
+						alarmbone.y = getBoyfriend().y - 100;
+						alarmbone.alpha = 0.0001;
+
+						if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('bad-time') == 0)
+						{
+						nightmareSansBgs[1].alpha = 0.0001;
+						}
+
+						var yOffset:Int = 0;
+
+						if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+						{
+							yOffset = 40;
+						}
+
+						bfDodge.x = getBoyfriend().x;
+						bfDodge.y = getBoyfriend().y + yOffset;
+						bfDodge.alpha = 0.0001;
+	}
+
+	function onCountdownStart(event:CountdownScriptEvent):Void
+	{
+		super.onCountdownStart(event);
+
+						if(finalStretchBarTop != null)
+						finalStretchBarTop.cameras = [PlayState.instance.camHUD];
+						if(finalStretchBarBottom != null)
+						finalStretchBarBottom.cameras = [PlayState.instance.camHUD];
+						if(finalStretchBarTop != null)
+						finalStretchBarTop.visible = false;
+						if(finalStretchBarBottom != null)
+						finalStretchBarBottom.visible = false;
+						if(finalStretchwhiteBG != null)
+						finalStretchwhiteBG.visible = false;
+						if(hasBlackBars)
+						blackBars();
+
+				if(nightmareSansBgs != null)
+				{
+				if(nightmareSansBgs[0] != null)
+				{
+				nightmareSansBgs[0].animation.play('normal', true);
+				nightmareSansBgs[0].alpha = 1;
+				}
+				if(nightmareSansBgs[1] != null)
+				nightmareSansBgs[1].alpha = 0;
+				}
+	}
+
+	var daBG:Int = 0;
+
+	function nightmareSansBGManager(mode:String)
+	{
+		//trace('changing bg shit');
+		switch (mode)
+		{
+			case 'normal':
+				nightmareSansBgs[0].animation.play('normal', true);
+				nightmareSansBgs[0].alpha = 1;
+				nightmareSansBgs[1].alpha = 0;
+			case 'beatdrop':
+				nightmareSansBgs[0].animation.play('beatdrop', true);
+				nightmareSansBgs[0].alpha = 1;
+				nightmareSansBgs[1].alpha = 0;
+			case 'beatdropFinished':
+				nightmareSansBgs[0].animation.play('beatDropFinish', true);
+				nightmareSansBgs[0].alpha = 1;
+				nightmareSansBgs[1].alpha = 1;
+		}
+	}
+
+	function onStepHit(event:SongTimeScriptEvent)
+	{
+		super.onStepHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('final-stretch') == 0)
+		{
+						if(event.step == 1792)
+						{
+						FlxTween.tween(finalStretchwhiteBG, {alpha: 1.0}, 1.5, {ease: FlxEase.quadInOut});
+						}
+		}
+	}
+
+	function onBeatHit(event:SongTimeScriptEvent)
+	{
+		super.onBeatHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('bad-time') == 0 && event.beat % 2 == 0 && nightmareSansBgs[1].animation != null)
+		{
+			nightmareSansBgs[1].animation.play('beatHit', true);
+		}
+	}
+
+	var hasBlackBars:Bool = false;
+
+	var opponentStrumliney = 0;
+	var playerStrumliney = 0;
+
+	function blackBars()
+	{
+		if (!hasBlackBars)
+		{
+			hasBlackBars = true;
+
+			finalStretchBarTop.visible = true;
+
+			finalStretchBarBottom.visible = true;
+
+			FlxTween.tween(finalStretchBarTop, {y: finalStretchBarTop.y + 112}, 1.5, {ease: FlxEase.quadInOut});
+
+			FlxTween.tween(finalStretchBarBottom, {y: finalStretchBarBottom.y - 112}, 1.5, {ease: FlxEase.quadInOut});
+
+			trace(PlayState.instance.opponentStrumline.y);
+			trace(PlayState.instance.playerStrumline.y);
+
+			opponentStrumliney = PlayState.instance.opponentStrumline.y;
+			playerStrumliney = PlayState.instance.playerStrumline.y;
+
+				var downscroll = Preferences.downscroll;
+				var mobile = false;
+				if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+				var mobile = true;
+				if(!mobile)
+				{
+				if (Preferences.downscroll)
+				{
+					FlxTween.tween(PlayState.instance.opponentStrumline, {y: PlayState.instance.opponentStrumline.y - 70}, 1.5, {ease: FlxEase.quadInOut});
+					FlxTween.tween(PlayState.instance.playerStrumline, {y: PlayState.instance.playerStrumline.y - 70}, 1.5, {ease: FlxEase.quadInOut});
+				}
+				else
+				{
+					FlxTween.tween(PlayState.instance.opponentStrumline, {y: PlayState.instance.opponentStrumline.y + 70}, 1.5, {ease: FlxEase.quadInOut});
+					FlxTween.tween(PlayState.instance.playerStrumline, {y: PlayState.instance.playerStrumline.y + 70}, 1.5, {ease: FlxEase.quadInOut});
+				}
+				}
+		}
+		else
+		{
+			hasBlackBars = false;
+
+			if (finalStretchBarTop != null)
+			{
+				FlxTween.tween(finalStretchBarTop, {y: finalStretchBarTop.y - 112}, 1.5, {ease: FlxEase.quadInOut});
+			}
+
+			if (finalStretchBarBottom != null)
+			{
+				FlxTween.tween(finalStretchBarBottom, {y: finalStretchBarBottom.y + 112}, 1.5, {ease: FlxEase.quadInOut});
+			}
+
+			FlxTween.tween(PlayState.instance.opponentStrumline, {y: opponentStrumliney}, 1.5, {ease: FlxEase.quadInOut});
+			FlxTween.tween(PlayState.instance.playerStrumline, {y: playerStrumliney}, 1.5, {ease: FlxEase.quadInOut});
+		}
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+		if (krBar !=null)
+		{
+			if (kr<PlayState.instance.health) {
+				kr=health;
+				krBar.alpha = 0;
+				healthMax.color = 0xFFFFFFFF;
+			}
+			if (kr>2)
+				kr = 2;
+			if (kr != PlayState.instance.health && kr > PlayState.instance.health) {
+				krBar.alpha = PlayState.instance.healthBar.alpha;
+				healthMax.color = 0xFFFF00FF;
+				kr -= event.elapsed / 5.5;
+			}
+
+		krBar.value = kr;
+		}
+	}
+
+	function onNoteHit(event) {
+		if (event.note.noteData.getMustHitNote()) {
+		krTween(event.healthChange);
+		}
+	}
+
+	function onNoteMiss(event) {
+	updatesansbars();
+	}
+
+	function krTween(amt:Float) {
+		if (health <= 0)
+			amt = Math.abs(amt);
+		if(krTweenObj != null)
+		krTweenObj.cancel();
+		krTweenObj = FlxTween.num(kr, kr - amt, 0.1, {ease: FlxEase.cubeInOut}, function(v:Float)
+		{
+			kr = v;
+			updatesansbars();
+		});
+	}
+
+	function updatesansbars() {
+		if (kr > PlayState.instance.health)
+			healthMax.color = 0xFFff00ff;
+		if (kr <= PlayState.instance.health) {
+			healthMax.color = 0xFFFFFFFF;
+			kr = PlayState.instance.health;
+		}
+		if (kr>2)
+			kr = 2;
+	}
+
+	function BfExists() {
+		PlayState.instance.currentStage.getBoyfriend() != null;
+	}
+
+	function DadExists() {
+		PlayState.instance.currentStage.getDad() != null;
+	}
+
+	function GfExists() {
+		PlayState.instance.currentStage.getGirlfriend() != null;
+	}
+}

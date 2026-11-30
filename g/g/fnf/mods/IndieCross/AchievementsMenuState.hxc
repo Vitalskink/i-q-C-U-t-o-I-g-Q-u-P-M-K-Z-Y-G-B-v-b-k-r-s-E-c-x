@@ -1,0 +1,312 @@
+import flixel.util.FlxTimer;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.group.FlxTypedSpriteGroup;
+import flixel.input.gamepad.FlxGamepad;
+import flixel.text.FlxText;
+import flixel.util.FlxColor;
+import StringTools;
+import funkin.modding.module.ModuleHandler;
+import funkin.ui.MusicBeatState;
+import funkin.ui.mainmenu.MainMenuState;
+import funkin.PlayerSettings;
+import funkin.modding.base.ScriptedMusicBeatSubState;
+import flixel.text.FlxTextBorderStyle;
+import funkin.modding.module.ModuleHandler;
+import funkin.modding.base.ScriptedFlxSprite;
+import funkin.modding.base.ScriptedFlxSpriteGroup;
+import lime.app.Application;
+import flixel.sound.FlxSound;
+import funkin.util.TouchUtil;
+import funkin.util.SwipeUtil;
+import funkin.ui.FullScreenScaleMode;
+import funkin.save.Save;
+
+/**
+ * @author BrightFyre
+ */
+class AchievementsMenuState extends MusicBeatState
+{
+	var visibleAchievements:Array<String> = [];
+	private var grpAchievements:FlxTypedGroup<AlphabetIndieCross>;
+
+	public var curSelected:Int = 0;
+
+	private var achievementArray:Array<AchieveIcon> = [];
+	private var achievementIndex:Array<Int> = [];
+	private var descText:FlxText;
+
+	var daScaling:Float = 0.675;
+
+	var allowTransit:Bool = false;
+
+	override function create()
+	{
+		super.create();
+
+		persistentUpdate = true;
+
+		if(!FlxG.onMobile)
+		FlxG.mouse.visible = true;
+
+		var menuBG:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menu/BG'));
+		menuBG.setGraphicSize(FlxG.width, FlxG.height);
+		menuBG.updateHitbox();
+		menuBG.screenCenter();
+		menuBG.antialiasing = true;
+		add(menuBG);
+
+		grpAchievements = new FlxTypedSpriteGroup();
+		add(grpAchievements);
+
+		var play = ModuleHandler.getModule('IndieCrossPlay');
+		var achievements = play.scriptGet('achievements');
+
+		for (i in 0...achievements.length)
+		{
+			visibleAchievements.push(achievements[i][0]);
+			achievementIndex.push(i);
+		}
+
+		for (i in 0...visibleAchievements.length)
+		{
+var text = ScriptedFlxSpriteGroup.init('AlphabetIndieCross', [0, (100 * i) + 210, Save.instance.modOptions["achievementsIndie"][i] ? achievements[achievementIndex[i]][0] : '?', true, false, 0.05, 1]);
+			text.scriptSet('isMenuItem', true);
+			text.x += 280;
+			text.scriptSet('xAdd', 200);
+			text.scriptSet('targetY', i);
+			grpAchievements.add(text);
+
+			var icon = ScriptedFlxSprite.init('AchieveIcon', text.x - 170, text.y - 40, i);
+			icon.scriptSet('sprTracker', text);
+			achievementArray.push(icon);
+			add(icon);
+		}
+
+		var bottompannel:FlxSprite = new FlxSprite().loadGraphic(Paths.image('story mode/Score_bottom panel', 'preload'));
+		bottompannel.scrollFactor.set();
+		bottompannel.setGraphicSize(Std.int(bottompannel.width * daScaling));
+		bottompannel.scale.x *= FullScreenScaleMode.wideScale.x;
+		bottompannel.scale.y *= FullScreenScaleMode.wideScale.y;
+		bottompannel.flipY = true;
+		bottompannel.updateHitbox();
+		bottompannel.screenCenter();
+		bottompannel.antialiasing = true;
+		add(bottompannel);
+
+		var play = ModuleHandler.getModule('IndieCrossPlay');
+		descText = new FlxText(150, 5, 980, "", 32);
+		descText.setFormat(play.scriptCall('returnMenuFont',[descText]), 32, 0xFFFFFFFF, 'center', FlxTextBorderStyle.OUTLINE, 0xFF000000);
+		descText.scrollFactor.set();
+		descText.borderSize = 2.4;
+		add(descText);
+		descText.x = FlxG.width / 2 - 490;
+
+		changeSelection();
+
+		new FlxTimer().start(0.5, function(tmr:FlxTimer)
+		{
+			allowTransit = true;
+		});
+
+		if(FlxG.onMobile)
+		addBackButton(FlxG.width - 230, FlxG.height - 200, 0xFFFFFFFF, backOut);
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+
+		if (FlxG.sound.music != null)
+		{
+			if (!FlxG.sound.music.playing)
+				FlxG.sound.playMusic(Paths.music('freakyMenu/freakyMenu'));
+		}
+
+		if (FlxG.keys.justPressed.DELETE)
+		{
+			persistentUpdate = false;
+			var substate = ScriptedMusicBeatSubState.init('IndieCrossPrompt',["Are you sure you want to clear your achievements?"]);
+			openSubState(substate);
+			substate.scriptSet('acceptThing',function()
+			{
+				trace('cleared achievements');
+				var leSound:FlxSound = new FlxSound().loadEmbedded(Paths.sound('delete'));
+				leSound.persist = true;
+				leSound.volume = 1;
+				leSound.play();
+				defaultAchievements();
+				FlxG.switchState(() -> new MainMenuState());
+			});
+			substate.scriptSet('backThing',function()
+			{
+				persistentUpdate = true;
+			});
+		}
+
+		var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
+
+		if (gamepad != null)
+		{
+			if (gamepad.justPressed.DPAD_UP)
+			{
+				changeSelection(-1);
+			}
+			if (gamepad.justPressed.DPAD_DOWN)
+			{
+				changeSelection(1);
+			}
+		}
+
+if(FlxG.state.subState == null)
+{
+		if (FlxG.keys.justPressed.UP || FlxG.keys.justPressed.W || SwipeUtil.swipeUp)
+		{
+			changeSelection(-1);
+		}
+		if (FlxG.keys.justPressed.DOWN || FlxG.keys.justPressed.S || SwipeUtil.swipeDown)
+		{
+			changeSelection(1);
+		}
+
+		if (FlxG.mouse.wheel != 0)
+		{
+			if (FlxG.mouse.wheel > 0)
+			{
+				changeSelection(-1);
+			}
+			else
+			{
+				changeSelection(1);
+			}
+		}
+
+		var controls = PlayerSettings.player1.controls;
+
+		if ((controls.BACK_P || FlxG.mouse.justPressedRight) && allowTransit)
+		{
+			backOut();
+		}
+
+		if (controls.ACCEPT_P || TouchUtil.justPressed && (FlxG.onMobile ? TouchUtil.overlapsComplex(achievementArray[curSelected]) : true))
+		{
+			accepted();
+		}
+}
+	}
+
+	public function defaultAchievements()
+	{
+		Save.instance.modOptions.set("achievementsIndie", [
+			//bronze achievements
+			false,
+			//silver achievements
+			false,
+			false,
+			false,
+			false,
+			false,
+			//gold achievements
+			false,
+			false,
+			false,
+			false,
+			//platinum achievements
+			false,
+			false,
+			false,
+			false,
+			false,
+			false,
+			false
+		]);
+		Save.instance.flush();
+	}
+
+	function accepted()
+	{
+		var play = ModuleHandler.getModule('IndieCrossPlay');
+		var achievements = play.scriptGet('achievements');
+		if (Save.instance.modOptions["achievementsIndie"][curSelected])
+		{
+			FlxG.sound.play(Paths.sound('confirmMenu'));
+			var substate = ScriptedMusicBeatSubState.init('InspectReward');
+			openSubState(substate);
+		}
+		else
+		{
+			FlxG.camera.shake(0.01);
+			FlxG.sound.play(Paths.sound('weekDeny', 'shared'));
+		}
+	}
+
+	function backOut()
+	{
+		if(FlxG.onMobile && FlxG.state.subState != null)
+		{
+		//FlxG.sound.play(Paths.sound('cancelMenu'));
+		FlxG.state.subState.close();
+		return;
+		}
+		allowTransit = false;
+		FlxG.sound.play(Paths.sound('cancelMenu'));
+		FlxG.switchState(() -> new MainMenuState());
+	}
+
+	function changeSelection(change:Int = 0)
+	{
+		if(change == null)
+		change = 0;
+
+		curSelected += change;
+
+		if (curSelected < 0)
+			curSelected = visibleAchievements.length - 1;
+		if (curSelected >= visibleAchievements.length)
+			curSelected = 0;
+
+		var bullShit:Int = 0;
+
+		for (item in grpAchievements.members)
+		{
+			item.targetY = bullShit - curSelected;
+			bullShit++;
+
+			item.alpha = 0.6;
+			if (item.targetY == 0)
+			{
+				item.alpha = 1;
+			}
+		}
+
+		for (i in 0...achievementArray.length)
+		{
+			achievementArray[i].alpha = 0.6;
+			if (i == curSelected)
+			{
+				achievementArray[i].alpha = 1;
+			}
+		}
+
+		if (change != 0)
+		{
+			FlxG.sound.play(Paths.sound('scrollMenu'));
+		}
+
+		var play = ModuleHandler.getModule('IndieCrossPlay');
+		var achievements = play.scriptGet('achievements');
+		//chooses what title text to use
+		if (achievements[achievementIndex[curSelected]][2] && !Save.instance.modOptions["achievementsIndie"][curSelected])
+		{
+			descText.text = "?";
+		}
+		else if (!Save.instance.modOptions["achievementsIndie"][curSelected])
+		{
+			descText.text = achievements[achievementIndex[curSelected]][0];
+		}
+		else
+		{
+			descText.text = achievements[achievementIndex[curSelected]][1];
+		}
+	}
+}

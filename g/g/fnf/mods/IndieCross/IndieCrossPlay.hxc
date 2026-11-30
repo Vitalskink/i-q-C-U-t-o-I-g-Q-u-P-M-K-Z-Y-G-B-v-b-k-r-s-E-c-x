@@ -1,0 +1,5819 @@
+import funkin.play.PlayState;
+import funkin.modding.module.Module;
+import funkin.util.Constants;
+import funkin.play.event.SongEvent;
+import funkin.modding.events.ScriptEvent;
+import funkin.play.cutscene.VideoCutscene;
+import flixel.FlxG;
+import funkin.Paths;
+import funkin.ui.title.TitleState;
+import funkin.modding.base.ScriptedMusicBeatState;
+import funkin.ui.MusicBeatState;
+import flixel.util.FlxSave;
+import openfl.filters.ShaderFilter;
+import funkin.modding.base.ScriptedFlxRuntimeShader;
+import openfl.filters.BitmapFilter;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.FlxSprite;
+import flixel.FlxObject;
+import funkin.Conductor;
+import funkin.graphics.FunkinSprite;
+import funkin.modding.module.ScriptedModule;
+import openfl.filters.BitmapFilter;
+import funkin.util.ReflectUtil;
+import flixel.text.FlxText;
+import flixel.util.FlxTimer;
+import Main;
+import funkin.play.components.HealthIcon;
+import Type;
+import Std;
+import flixel.addons.transition.FlxTransitionableState;
+import funkin.play.PauseSubState;
+import funkin.play.GameOverSubState;
+import funkin.play.Countdown;
+import funkin.Highscore;
+import funkin.play.character.BaseCharacter;
+import funkin.Preferences;
+import funkin.audio.FunkinSound;
+import funkin.modding.base.ScriptedMusicBeatSubState;
+import funkin.play.notes.notestyle.NoteStyle;
+import funkin.data.notestyle.NoteStyleRegistry;
+import funkin.modding.base.ScriptedFlxSprite;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.stage.ScriptedStage;
+import funkin.data.stage.StageRegistry;
+import funkin.data.event.SongEventRegistry;
+import flixel.ui.FlxBar;
+import flixel.ui.FlxBarFillDirection;
+import flixel.text.FlxTextBorderStyle;
+import funkin.play.CountdownStep;
+import funkin.play.character.CharacterDataParser;
+import funkin.play.character.CharacterType;
+import StringTools;
+import flixel.math.FlxMath;
+import funkin.play.notes.NoteSprite;
+import lime.app.Application;
+import funkin.PlayerSettings;
+import flixel.group.FlxTypedSpriteGroup;
+import openfl.events.KeyboardEvent;
+import funkin.input.PreciseInputManager;
+import flixel.addons.display.FlxBackdrop;
+import lime.math.Vector2;
+import flixel.math.FlxRect;
+import flixel.math.FlxPoint;
+import flixel.math.FlxAngle;
+import funkin.modding.PolymodHandler;
+import funkin.play.PlayStatePlaylist;
+import funkin.modding.events.ScriptEventDispatcher;
+import funkin.play.notes.Strumline;
+import funkin.util.TouchUtil;
+import funkin.mobile.input.ControlsHandler;
+import flixel.input.gamepad.FlxGamepad;
+import funkin.graphics.shaders.TextureSwap;
+import flixel.sound.FlxSound;
+import openfl.display.Bitmap;
+import openfl.display.BitmapData;
+import openfl.display.Sprite;
+import openfl.text.TextField;
+import openfl.text.TextFormat;
+import funkin.save.Save;
+
+class IndieCrossPlay extends Module {
+	public function new(){
+		super('IndieCrossPlay');
+	}
+
+	var fuckinAngry:Bool = false;
+	var camLerp:Float = 0.4;
+
+	var defaultChromVal:Float = 0;
+	var chromVal:Float = 0;
+
+	var brightFyreVal:Float = 0;
+	var brightMagnitude:Float = 0;
+	var brightSpeed:Float = 0;
+	public var defaultBrightVal:Float = 0;
+
+	var daFunneOffsetMultiplier:Float = 20;
+
+	var camFocus:String = "";
+	var camMovement:FlxTween;
+
+	var dadPos:Array<Float> = [0, 0];
+	var bfPos:Array<Float> = [0, 0];
+	var player3Pos:Array<Float> = [0, 0];
+
+	var enXOff = 0;
+	var enYOff = 0;
+	var pXOff = 0;
+	var pYOff = 0;
+
+	var offsetX = 0;
+	var offsetY = 0;
+
+	var focusedOnChar:Bool = false;
+
+	var songSprite:FlxSprite;
+	var songText:FlxText;
+
+	var canPressSpace:Bool = false;
+	var isDodgeEvent:Bool = false;
+	var dodgeType:String = 'sans';
+	var pressedSpace:Bool = false;
+
+	public var mechanicType:Int = 1;
+
+	var canCameraMove:Bool = true;
+
+	var cupBullets:Array<FlxSprite> = [];
+
+	var mugcanhit:Bool = false;
+
+	var field;
+
+	var attackHud:FlxSprite;
+	var dodgeHud:FlxSprite;
+
+	var sansCanAttack:Bool = false;
+
+	var battleMode:Bool = false;
+
+	// Pico Mix: remembers which Pico character the chart uses, so we can switch back after the battle
+	var picoOriginalId:String = null;
+
+	var sansTalking:Bool = false;
+
+	var attackCooldown:Int = 0;
+	var dodgeCooldown:Int = 0;
+
+	var lastUpdatedPos:Float = 0;
+
+	var forceAlt:Bool = false;
+
+	var attacktimes:Int = 0;
+
+	var geno:Bool = false;
+
+	var inputSpacePressed:Bool = false;
+
+	var dietimer:FlxTimer;
+
+	var mechanicsEnabled:Bool = true;
+
+	var dodgeAmt:Int = 0;
+
+	var hall;
+
+	var filters:Array<BitmapFilter> = [];
+
+	var chromaticAberration = ScriptedFlxRuntimeShader.init('ChromaticAberration');
+	var brightShader = ScriptedFlxRuntimeShader.init('Bright');
+
+	var p2;
+
+	var cardbar:FlxBar;
+	var cardanims:FlxSprite;
+	var cardfloat:Float = 0;
+	var cardtween:FlxTween;
+	var poped:Bool = true;
+	var didntdoanimyet:Bool = true;
+	var cardbary = 0.0;
+
+	var stepsbeforeshoot:Array<Int> = [142, 398, 501, 647, 772, 1598,603, 912,1167];
+
+	var sign:FlxSprite;
+
+	var canheal:Bool = true;
+
+	var cupheadPewMode:Bool = false;
+
+	var pewdmg:Float = 0;
+	var pewdmgScale:Float = 1.0;
+	var pewhits:Int = 0;
+
+	var canCupheadShoot:Bool = true;
+
+	var camFocus2:String = "";
+
+	var dadFloat:Bool = false;
+	var baseDadFloat:Float;
+
+	var flashing:Bool = false;
+
+	var devilHall;
+
+	public var devilGroup:FlxTypedSpriteGroup;
+	public var bendyBoyGroup:FlxTypedSpriteGroup;
+
+	public var currentPiper:BendyBoy;
+	public var currentStriker:BendyBoy;
+
+	var butchersActive:Bool = false;
+
+	var strikeraddtime=0.0;
+	var piperaddtime=0.0;
+
+	var piperTween:FlxTween;
+	var strikerTween:FlxTween;
+
+	var lastPiperSpawn:Float = 0;
+	var lastStrikerSpawn:Float = 0;
+	var lastPiperAttack:Float = 0;
+	var lastStrikerAttack:Float = 0;
+
+	var fisherAng:Float = 180;
+	var fisherX:Float = -700;
+	var fisherKill = false;
+	var fisheraaa:Float = 0;
+
+	var shakeyCam:Bool = false;
+
+	var cupheadChaserMode:Bool = false;
+
+	var bgGlow:FlxSprite;
+
+	var cuptimer:FlxTimer;
+
+	var utmode:Bool = false;
+
+	var speed2:Float = 650;
+
+	var blaster:FlxTypedSpriteGroup;
+
+	var cangethurt:Bool = true;
+
+	var flashback:FlxSprite;
+
+	var startTimer:FlxTimer;
+
+	var SAVE_KEY_KEYBIND:String = "IndieCrossDodgeKeybind"; // Where the keybind for the dodge mechanic is located in the save file.
+	var SAVE_KEY_KEYBIND2:String = "IndieCrossLeftAttackKeybind"; // Where the keybind for the left attack mechanic is located in the save file.
+	var SAVE_KEY_KEYBIND3:String = "IndieCrossRightAttackKeybind"; // Where the keybind for the right attack mechanic is located in the save file.
+
+	var scoreText:FlxText = null;
+
+	function onStepHit(event:SongTimeScriptEvent)
+	{
+		super.onStepHit(event);
+
+		if (PlayState.instance == null) return;
+
+		if(PlayState.instance.isMinimalMode)
+		{
+		event.stopPropagation();
+		return;
+		}
+
+		if(PlayState.instance.isPlayerDying) return;
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('technicolor-tussle') == 0)
+		{
+					if (mechanicsEnabled)
+					{
+						if(event.step == 452 || event.step == 833 || event.step == 1215)
+						{
+							startCupheadShoot();
+							canheal = false;
+						}
+					}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('knockout') == 0)
+		{
+					// attack stuff
+					if (mechanicsEnabled)
+					{
+						for (i in 0...stepsbeforeshoot.length)
+						{
+							if(event.step == stepsbeforeshoot[i]-4)
+							{
+								showdodgesign();
+							}
+						}
+						if(event.step == 142 || event.step == 398 || event.step == 501 || event.step == 647 || event.step == 772 || event.step == 1598)
+						{
+							dodgeAttackEvent('cuphead');
+						}
+						if(event.step == 603 || event.step == 912)
+						{
+							dodgeAttackEvent('cuphead', 'roundabout');
+						}
+						if(event.step == 308 || event.step == 722 || event.step == 820)
+						{
+							canheal = false;
+							cupheadChaserMode = false;
+							startCupheadShoot();
+						}
+						if(event.step == 465 || event.step == 1283)
+						{
+							canheal = false;
+							startCupheadShoot();
+						}
+						if(event.step == 272 || event.step == 656 || event.step == 784 || event.step == 848 || event.step == 1044)
+						{
+							cupheadChaserMode = true;
+						}
+						if(event.step == 977 || event.step == 1412)
+						{
+							cupheadChaserMode = false;
+							startCupheadShoot();
+							canheal = false;
+						}
+
+						if(event.step == 1102)
+						{
+							cupheadChaserMode = false;
+						}
+
+						if(event.step == 1167)
+						{
+							dodgeAttackEvent('cuphead', 'alt');
+							PlayState.instance.currentCameraZoom = PlayState.instance.currentStage.camZoom * 4/3;
+						}
+					}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('whoopee') == 0)
+		{
+		if(event.step == 16)
+		{
+		FlxTween.num(defaultBrightVal, -0.15, 5, {}, function(v:Float)
+		{
+				defaultBrightVal = v;
+		});
+		}
+
+		if(event.step == 160)
+		{
+		FlxTween.num(defaultBrightVal, 0, 0.6, {}, function(v:Float)
+		{
+				defaultBrightVal = v;
+		});
+		}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('sansational') == 0)
+		{
+		if(event.step == 775)
+		{
+						if (geno)
+						{
+
+						}
+						else
+						{
+							// despawn all blue notes, make all orange notes normal
+
+							FlxTween.tween(attackHud, {alpha: 0.6}, 0, {ease: FlxEase.quartInOut});
+							FlxTween.tween(dodgeHud, {alpha: 0.6}, 0, {ease: FlxEase.quartInOut});
+						}
+		}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+		{
+					if (mechanicsEnabled)
+					{
+						if(event.step == 400 || event.step == 662)
+						{
+							doutshit();
+						}
+						if(event.step == 508 || event.step == 762)
+						{
+							dontutshit();
+						}
+if(event.step == 160 || event.step == 232 || event.step == 912 || event.step == 936 || event.step == 1029 || event.step == 1100 || event.step == 1431 || event.step == 1543 || event.step == 1577)
+						{
+							dodgeAttackEvent('sans');
+						}
+if(event.step == 405 || event.step == 415 || event.step == 430 || event.step == 455 || event.step == 481 || event.step == 674 || event.step == 684 || event.step == 700 || event.step == 710 || event.step == 725 || event.step == 735)
+						{
+							hall = StageRegistry.instance.fetchEntry("hall");
+							blastem(hall.scriptGet('ball').y);
+						}
+					}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0)
+		{
+					if (PlayState.instance.currentDifficulty != 'easy') // iirc it plays the old version of last reel on normal and above so
+					{
+						if (mechanicsEnabled)
+						{
+							if(event.step == 2000)
+							{
+								var factory = StageRegistry.instance.fetchEntry("factory");
+								factory.scriptGet('fisher').alpha = 1;
+								factory.scriptGet('fisher').animation.play('bruh', true);
+	
+								new FlxTimer().start(6, function(tmr:FlxTimer)
+								{
+									fisherKill = true;
+								});
+							}
+						}
+					}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+		{
+				if (mechanicsEnabled)
+				{
+					if(event.step == 40 || event.step == 208 || event.step == 448 || event.step == 800 || event.step == 1232)
+					{
+						startCupheadShoot();
+						canheal = false;
+					}
+				}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+		{
+						if(event.step == 1350)
+						{
+						FlxTween.tween(attackHud, {alpha: 0.6}, 1, {ease: FlxEase.quartInOut});
+						FlxTween.tween(dodgeHud, {alpha: 0.6}, 1, {ease: FlxEase.quartInOut});
+						}
+
+						if(event.step == 1856)
+						{
+						FlxTween.tween(attackHud, {alpha: 0}, 1, {ease: FlxEase.quartInOut});
+						FlxTween.tween(dodgeHud, {alpha: 0}, 1, {ease: FlxEase.quartInOut});
+						}
+
+						if(event.step == 2128)
+						{
+						FlxTween.tween(attackHud, {alpha: 0.6}, 1, {ease: FlxEase.quartInOut});
+						FlxTween.tween(dodgeHud, {alpha: 0.6}, 1, {ease: FlxEase.quartInOut});
+						}
+		}
+	}
+
+	function onBeatHit(event:SongTimeScriptEvent)
+	{
+		super.onBeatHit(event);
+
+		if (PlayState.instance == null) return;
+
+		if(PlayState.instance.isMinimalMode)
+		{
+		event.stopPropagation();
+		return;
+		}
+
+		if(PlayState.instance.isPlayerDying) return;
+
+		if (event.beat % 4 == 0)
+		{
+			checkFocus(true,'',0,0);
+		}
+
+if((PlayState.instance.currentChart.songName.toLowerCase().indexOf('ritual') == 0 && event.step > 80) || PlayState.instance.currentChart.songName.toLowerCase().indexOf('ritual') != 0 && !battleMode)
+		{
+		if(PlayState.instance.cameraBopIntensity == 0)
+		PlayState.instance.cameraBopIntensity = Constants.DEFAULT_BOP_INTENSITY;
+		if(PlayState.instance.hudCameraZoomIntensity == 0)
+		PlayState.instance.hudCameraZoomIntensity = (PlayState.instance.cameraBopIntensity - 1.0) * 2.0;
+		if(PlayState.instance.cameraZoomRate == 0)
+		PlayState.instance.cameraZoomRate = Constants.DEFAULT_ZOOM_RATE;
+		}
+		else
+		{
+		PlayState.instance.cameraBopIntensity = 0;
+		PlayState.instance.hudCameraZoomIntensity = 0;
+		PlayState.instance.cameraZoomRate = 0;
+		}
+	}
+
+	function checkFocus(?resync:Bool = true,forcefocus:String = '',addzoom:Float=0,speed:Float=0)
+	{
+		var lastspeed:Float;
+		if (speed == 0)
+			lastspeed=camLerp;
+		else
+			lastspeed=speed;
+
+		if (PlayState.instance.generatedMusic && camFocus2 != '')
+		{
+			camOffsetGet();
+			hall = StageRegistry.instance.fetchEntry("hall");
+			if (hall.scriptGet('ball') != null && utmode) {
+				camMovement.cancel();
+				hall = StageRegistry.instance.fetchEntry("hall");
+				PlayState.instance.cameraFollowPoint.x = hall.scriptGet('battle').x + (hall.scriptGet('battle').width / 2);
+				PlayState.instance.cameraFollowPoint.y = bfPos[1];
+			}
+			else {
+				if (camFocus != 'player3' && camFocus2 == 'player3')
+				{
+					camMovement.cancel();
+					camFocus = 'player3';
+
+					if (canCameraMove)
+					camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: player3Pos[0], y: player3Pos[1]}, lastspeed, {ease: FlxEase.quintOut});
+				}
+				if (camFocus != "dad"
+					&& camFocus2 == "dad" || forcefocus == 'dad')
+				{
+
+					camMovement.cancel();
+					camFocus = 'dad';
+
+					if (canCameraMove)
+						camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: dadPos[0], y: dadPos[1]}, lastspeed, {ease: FlxEase.quintOut});
+
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('imminent-demise') == 0)
+					{
+						if (PlayState.instance.vocals != null)
+						{
+							PlayState.instance.vocals.opponentVolume = 1;
+						}
+					}
+				}
+				if (camFocus != "bf" && camFocus2 == "bf" || forcefocus == 'bf')
+				{
+					if(camMovement != null)
+					camMovement.cancel();
+					camFocus = 'bf';
+
+					if (canCameraMove)
+						camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: bfPos[0], y: bfPos[1]}, lastspeed, {ease: FlxEase.quintOut});
+				}
+			}
+		}
+
+		if (forcefocus != '')
+		{
+			canCameraMove=false;
+			FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom + addzoom}, speed, {ease: FlxEase.quadOut});
+		}
+	}
+
+	public override function onSongEvent(scriptEvent:SongEventScriptEvent)
+	{
+		super.onSongEvent(scriptEvent);
+
+		if (scriptEvent.eventData.eventKind == "FocusCamera")
+		{
+			if(camMovement != null)
+			camMovement.cancel();
+			if (scriptEvent.eventData.value.char == -1) {
+			camFocus = '';
+			camFocus2 = '';
+			}
+			if (scriptEvent.eventData.value.char == 0) {
+			camFocus = 'bf';
+			camFocus2 = 'bf';
+			}
+			if (scriptEvent.eventData.value.char == 1) {
+			camFocus = 'dad';
+			camFocus2 = 'dad';
+			}
+			if (scriptEvent.eventData.value.char == 2) {
+			camFocus = 'player3';
+			camFocus2 = 'player3';
+			}
+			if (scriptEvent.eventData.value == -1) {
+			camFocus = '';
+			camFocus2 = '';
+			}
+			if (scriptEvent.eventData.value == 0) {
+			camFocus = 'bf';
+			camFocus2 = 'bf';
+			}
+			if (scriptEvent.eventData.value == 1) {
+			camFocus = 'dad';
+			camFocus2 = 'dad';
+			}
+			if (scriptEvent.eventData.value == 2) {
+			camFocus = 'player3';
+			camFocus2 = 'player3';
+			}
+			if (scriptEvent.eventData.value.char == "-1") {
+			camFocus = '';
+			camFocus2 = '';
+			}
+			if (scriptEvent.eventData.value.char == "0") {
+			camFocus = 'bf';
+			camFocus2 = 'bf';
+			}
+			if (scriptEvent.eventData.value.char == "1") {
+			camFocus = 'dad';
+			camFocus2 = 'dad';
+			}
+			if (scriptEvent.eventData.value.char == "2") {
+			camFocus = 'player3';
+			camFocus2 = 'player3';
+			}
+			if (scriptEvent.eventData.value == "-1") {
+			camFocus = '';
+			camFocus2 = '';
+			}
+			if (scriptEvent.eventData.value == "0") {
+			camFocus = 'bf';
+			camFocus2 = 'bf';
+			}
+			if (scriptEvent.eventData.value == "1") {
+			camFocus = 'dad';
+			camFocus2 = 'dad';
+			}
+			if (scriptEvent.eventData.value == "2") {
+			camFocus = 'player3';
+			camFocus2 = 'player3';
+			}
+		}
+	}
+	
+	function onNoteHit(event) {
+		if (PlayState.instance == null) return;
+
+		if (!event.note.noteData.getMustHitNote()) {
+		if(PlayState.instance.vocals.opponentVoices.members.length == 0)
+		PlayState.instance.vocals.playerVolume = 1;
+		}
+
+		if(PlayState.instance.isMinimalMode)
+		{
+		event.stopPropagation();
+		}
+
+					if (!event.note.noteData.getMustHitNote()) {
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('imminent-demise') == 0 && Conductor.instance.currentStep <= 1088) {
+						trace('shouldn\'t hit note!!');
+						event.cancelEvent();
+						event.stopPropagation();
+						return;
+					}
+					}
+
+		if (!event.note.noteData.getMustHitNote()) {
+		if (event.note.noteData.kind == "bluebone" || event.note.noteData.kind == "ink" || event.note.noteData.kind == "blackdeath" || event.note.noteData.kind == "bluebounce" || event.note.noteData.kind == "blackdeath" || event.note.noteData.kind == "tunnelink" || event.note.noteData.kind == "tunneldeath" || event.note.noteData.kind == "fire" || event.note.noteData.kind == "flash") {
+						event.note.hasBeenHit = true;
+						event.cancelEvent();
+						event.stopPropagation();
+						return;
+		}
+		}
+
+		if(PlayState.instance.isBotPlayMode)
+		{
+		if (event.note.noteData.getMustHitNote()) {
+		if (event.note.noteData.kind == "bluebone" || event.note.noteData.kind == "ink" || event.note.noteData.kind == "blackdeath" || event.note.noteData.kind == "bluebounce" || event.note.noteData.kind == "blackdeath" || event.note.noteData.kind == "tunnelink" || event.note.noteData.kind == "tunneldeath" || event.note.noteData.kind == "fire" || event.note.noteData.kind == "flash") {
+						event.note.handledMiss = true;
+						event.note.hasBeenHit = true;
+						event.cancelEvent();
+						event.stopPropagation();
+						return;
+		}
+		}
+		}
+
+									if (!event.note.noteData.getMustHitNote()) {
+									if (fuckinAngry && Preferences.flashingLights)
+									{
+										FlxG.camera.shake(0.015, 0.1);
+										PlayState.instance.camHUD.shake(0.005, 0.1);
+
+										chromVal = FlxG.random.float(0.005, 0.01);
+										FlxTween.num(chromVal, defaultChromVal, FlxG.random.float(0.05, 0.12), {}, function(v:Float)
+										{
+										chromVal = v;
+										});
+									}
+									}
+
+								if (!event.note.noteData.getMustHitNote()) {
+if (!PlayState.instance.isMinimalMode && StringTools.contains(PlayState.instance.currentStage.getDad().characterId.toLowerCase(),'bend') && !flashing && PlayState.instance.currentStage.getDad().characterId != 'bendyDA' && PlayState.instance.currentStage.getDad().alpha == 1.0 && !fuckinAngry)
+								{
+									var factory = StageRegistry.instance.fetchEntry("factory");
+									if (!factory.scriptGet('nmStairs') || !factory.scriptGet('iskinky'))
+										FlxG.camera.shake(0.01, 0.01);
+									// PlayState.instance.camHUD.shake(0.05, 0.01);
+									if (PlayState.instance.healthBar.percent > 19.95 && mechanicsEnabled)
+									{
+											switch (PlayState.instance.currentDifficulty)
+											{
+												case 'easy':
+													healthTween(-0.015);
+												case 'normal':
+													healthTween(-0.03);
+												case 'hard':
+													healthTween(-0.05);
+											}
+									}
+								}
+
+						if (!PlayState.instance.isMinimalMode && StringTools.contains(PlayState.instance.currentStage.getDad().characterId.toLowerCase(),'devil'))
+									{
+										if (PlayState.instance.healthBar.percent > 19.95 && mechanicsEnabled)
+										{
+												switch (PlayState.instance.currentDifficulty)
+												{
+													case 'easy':
+														healthTween(-0.015);
+													case 'normal':
+														healthTween(-0.03);
+													case 'hard':
+														healthTween(-0.05);
+												}
+										}
+									}
+								}
+
+		if(!canheal)
+		event.healthChange = 0;
+
+		if (event.note.noteData.getMustHitNote()) {
+		if (event.note.noteData.kind == "bluebone" || event.note.noteData.kind == "bluebounce") {
+			bigHit(event.note);
+		}
+		}
+
+		if (event.note.noteData.getMustHitNote()) {
+		if (event.note.noteData.kind == "bluebone") {
+		Save.instance.modOptions["boneshit"] += 1;
+		if (Save.instance.modOptions["boneshit"] >= 50)
+		{
+		pushToAchievementIDS("Unworthy", true, true);
+		}
+		}
+		}
+
+		if (event.note.noteData.getMustHitNote()) {
+		if (event.note.noteData.kind == "fire") {
+			healthChange(-0.4);
+			FlxG.sound.play(Paths.sound('burnSound'), 0.6);
+		}
+		}
+
+		if (event.note.noteData.getMustHitNote()) {
+		if (event.note.noteData.kind == "ink" || event.note.noteData.kind == "tunnelink") {
+			updateInkProg(1);
+					if (PlayState.instance.vocals != null)
+						PlayState.instance.vocals.playerVolume = 0;
+					Save.instance.modOptions["inkshit"] += 1;
+					if (Save.instance.modOptions["inkshit"] >= 50)
+					{
+						pushToAchievementIDS("Unworthy II", true, true);
+					}
+		}
+		}
+
+		if (event.note.noteData.getMustHitNote()) {
+		if (event.note.noteData.kind == "blackdeath" || event.note.noteData.kind == "tunneldeath") {
+			bigHit(event.note);
+		}
+		}
+
+		if (event.note.noteData.getMustHitNote()) {
+		if (event.note.noteData.kind == "parry") {
+					if (cardfloat >= 200)
+					{
+						FlxG.sound.play(Paths.sound('cup/parry'));
+					}
+					else
+					{
+						meterUpdate();
+						FlxG.sound.play(Paths.sound('cup/parry'));
+					}
+		}
+		}
+
+		if (event.note.noteData.getMustHitNote()) {
+		if (event.note.noteData.kind == "flash") {
+							FlxG.sound.play(Paths.sound('bendy/flash' + FlxG.random.int(0, 2)));
+							if(PlayState.instance.vocals.opponentVoices.members.length == 0)
+							PlayState.instance.vocals.playerVolume = 0;
+							flashback.alpha = 1;
+							flashing = true;
+							flashback.animation.play('play', true);
+							var amt:Int = FlxG.random.int(1, 3);
+							new FlxTimer().start(0.375, function(tmr:FlxTimer)
+							{
+								flashback.animation.play('play', true);
+							}, (amt - 1));
+							FlxG.camera.shake(0.075, 0.375 * amt);
+							PlayState.instance.camHUD.shake(0.05, 0.375 * amt);
+							new FlxTimer().start(0.375 * (amt - 1), function(tmr:FlxTimer)
+							{
+								flashback.alpha = 0.0001;
+								flashing = false;
+							});
+		}
+		}
+
+		if (!event.note.noteData.getMustHitNote()) {
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+		cupheadPewMode = false;
+		}
+
+									if (cupheadChaserMode && !event.note.noteData.getMustHitNote())
+									{
+										var chaseOffset:Array<Int> = [0, 0];
+										switch (Math.abs(event.note.direction % 4))
+										{
+											case 0:
+												chaseOffset = [707, -19];
+											case 1:
+												chaseOffset = [817, -9];
+											case 2:
+												chaseOffset = [717, -19];
+											case 3:
+												chaseOffset = [847, 27];
+										}
+										chaseOffset[0] -= 140;
+										var dad = PlayState.instance.currentStage.getDad();
+										var chaser = ScriptedFlxSprite.init('CupBullet', 'chaser', dad.getMidpoint().x, dad.getMidpoint().y);
+										chaser.x += chaseOffset[0];
+										chaser.y += chaseOffset[1];
+										PlayState.instance.currentStage.add(chaser);
+										chaser.zIndex = 400;
+										PlayState.instance.currentStage.refresh();
+										chaser.blend = 0;
+										chaser.scriptSet('state','oneshoot');
+										chaser.animation.finishCallback = function(name:String)
+										{
+											PlayState.instance.currentStage.remove(chaser);
+										};
+										chaser.scriptSet('pew',function()
+										{
+											if (!PlayState.instance.isBotPlayMode)
+											{
+												healthChange(-0.02);
+											}
+										});
+										FlxG.sound.play(Paths.sound('cup/attacks/chaser' + FlxG.random.int(0, 4)), 0.7);
+									}
+
+					if (event.judgement == "sick") {
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('technicolor-tussle') == 0
+						|| PlayState.instance.currentChart.songName.toLowerCase().indexOf('knockout') == 0
+						|| PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+					{
+						if (cardfloat != 200)
+						{
+							cardtweening(1.75);
+						}
+						else
+						{
+							if (poped)
+							{
+								trace('played pop anim');
+								poped = false;
+								cardanims.animation.play('pop', true);
+								cardanims.alpha = 1;
+								cardbar.alpha = 0;
+							}
+						}
+					}
+					}
+
+		if (!PlayState.instance.isMinimalMode && !event.note.noteData.getMustHitNote() && canCameraMove) {
+			if (camFocus == 'dad')
+			{
+			triggerCamMovement(Math.abs(event.note.direction % 4));
+			}
+		}
+
+		if (event.note.noteData.getMustHitNote()) {
+		if (event.note.noteData.kind == "bluebone" || event.note.noteData.kind == "ink" || event.note.noteData.kind == "blackdeath" || event.note.noteData.kind == "bluebounce" || event.note.noteData.kind == "blackdeath" || event.note.noteData.kind == "tunnelink" || event.note.noteData.kind == "tunneldeath" || event.note.noteData.kind == "fire" || event.note.noteData.kind == "flash") {
+						return;
+		}
+		}
+
+		if (!PlayState.instance.isMinimalMode && event.note.noteData.getMustHitNote() && canCameraMove) {
+			if (camFocus == 'bf')
+			{
+			triggerCamMovement(Math.abs(event.note.direction % 4));
+			}
+		}
+	}
+	
+	function onNoteIncoming(event) {
+			var downscroll = Preferences.downscroll;
+			if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+			downscroll = true;
+
+if (event.note.noteData.kind == "bluebone" || event.note.noteData.kind == "ink" || event.note.noteData.kind == "blackdeath" || event.note.noteData.kind == "tunneldeath" || event.note.noteData.kind == "tunnelink" || event.note.noteData.kind == "bluebounce" || event.note.noteData.kind == "fire" || event.note.noteData.kind == "flash") 
+		{
+if(!Save.instance.modOptions["specialNotes"])
+{
+event.cancelEvent();
+event.stopPropagation();
+event.note.visible = false;
+event.note.kill();
+if (event.note.holdNoteSprite != null)
+{
+event.note.holdNoteSprite.missedNote = true;
+event.note.holdNoteSprite.visible = false;
+event.note.holdNoteSprite.alpha = 0;
+}
+return;
+}
+		}
+
+if (event.note.noteData.kind == "orangebone" || event.note.noteData.kind == "orangebounce") 
+		{
+if(!Save.instance.modOptions["specialNotes"])
+event.note.noteData.kind = '';
+		}
+
+			event.note.flipY = false;
+	}
+	
+	function onNoteMiss(event) {
+if (event.note.noteData.kind == "bluebone" || event.note.noteData.kind == "ink" || event.note.noteData.kind == "blackdeath" || event.note.noteData.kind == "tunneldeath" || event.note.noteData.kind == "tunnelink" || event.note.noteData.kind == "bluebounce" || event.note.noteData.kind == "fire" || event.note.noteData.kind == "flash") 
+		{
+			event.note.handledMiss = true;
+			event.cancelEvent();
+			event.stopPropagation();
+			return;
+		}
+
+		if (event.note.noteData.kind == "orangebounce" == 12 && mechanicType == 1)
+		{
+			healthTween(-0.5); // 25% health :)
+		}
+
+		if (event.note.noteData.kind == "orangebone" || event.note.noteData.kind == "orangebounce")
+		{ 
+		bigHit(event.note);
+		return;
+		}
+
+		if(fuckinAngry)
+		event.healthChange = event.healthChange * 1.1;
+
+		if (PlayState.instance.isMinimalMode) return;
+
+		if (event.note.noteData.getMustHitNote() && canCameraMove) {
+			if (camFocus == 'bf')
+			{
+			triggerCamMovement(Math.abs(event.note.direction % 4));
+			}
+		}
+	}
+
+	function onPause(event:PauseScriptEvent):Void
+	{
+				if(cupBullets[0] != null)
+				{
+					cupBullets[0].scriptSet('cantmove',true);
+					cupBullets[1].scriptSet('cantmove',true);
+				}
+
+				if(piperTween != null)
+				piperTween.active = false;
+				if(strikerTween != null)
+				strikerTween.active = false;
+
+				if (inkTimer != null)
+					inkTimer.active = false;
+
+				if (cuptimer != null)
+					cuptimer.active = false;
+
+				if (dietimer != null)
+					dietimer.active = false;
+	}
+
+	function onResume(event:PauseScriptEvent):Void
+	{
+				if(cupBullets[0] != null)
+				{
+					cupBullets[0].scriptSet('cantmove',false);
+					cupBullets[1].scriptSet('cantmove',false);
+				}
+
+				if(piperTween != null)
+				piperTween.active = true;
+				if(strikerTween != null)
+				strikerTween.active = true;
+
+				if (inkTimer != null)
+					inkTimer.active = true;
+
+				if (cuptimer != null)
+					cuptimer.active = true;
+
+				if (dietimer != null)
+					dietimer.active = true;
+	}
+
+	override function onSongLoaded(event:SongLoadScriptEvent):Void
+	{
+		super.onSongLoaded(event);
+
+		fuckinAngry = false;
+		picoOriginalId = null;
+
+		sansCanAttack = false;
+
+		if (PlayState.instance.isMinimalMode) return;
+
+		if(!PlayState.instance.iconP1.isPixel)
+		PlayState.instance.iconP1.bopEvery = 0;
+		if(!PlayState.instance.iconP2.isPixel)
+		PlayState.instance.iconP2.bopEvery = 0;
+
+		if(attackHud != null)
+		PlayState.instance.remove(attackHud);
+		attackHud = null;
+
+		if(dodgeHud != null)
+		PlayState.instance.remove(dodgeHud);
+		dodgeHud = null;
+
+		if(attackHud == null)
+		{
+		var suffix:String = (PlayState.instance.currentChart.stage != 'hall' ? '' : '');
+		attackHud = ScriptedFlxSprite.init('HudIcon', 6, 235, 'attack' + suffix);
+		dodgeHud = ScriptedFlxSprite.init('HudIcon', 6, 145 + attackHud.height, 'dodge' + suffix);
+		attackHud.setPosition(Save.instance.modOptions["attackHudX"], Save.instance.modOptions["attackHudY"]);
+		dodgeHud.setPosition(Save.instance.modOptions["dodgeHudX"], Save.instance.modOptions["dodgeHudY"]);
+		attackHud.scriptCall('setZoom',[0.5 * Save.instance.modOptions["HudMultiplier"]]);
+		dodgeHud.scriptCall('setZoom',[0.5 * Save.instance.modOptions["HudMultiplier"]]);
+		var originX = attackHud.origin.x;
+		var originY = attackHud.origin.y;
+		attackHud.updateHitbox();
+		attackHud.x += attackHud.offset.x + ((originX - attackHud.origin.x) / 2);
+		attackHud.y += attackHud.offset.y + ((originY - attackHud.origin.y) / 2);
+		attackHud.origin.x -= attackHud.offset.x * 2;
+		attackHud.origin.y -= attackHud.offset.y * 2;
+		attackHud.offset.x = 0;
+		attackHud.offset.y = 0;
+		var originX2 = dodgeHud.origin.x;
+		var originY2 = dodgeHud.origin.y;
+		dodgeHud.updateHitbox();
+		dodgeHud.x += dodgeHud.offset.x + ((originX2 - dodgeHud.origin.x) / 2);
+		dodgeHud.y += dodgeHud.offset.y + ((originY2 - dodgeHud.origin.y) / 2);
+		dodgeHud.origin.x -= dodgeHud.offset.x * 2;
+		dodgeHud.origin.y -= dodgeHud.offset.y * 2;
+		dodgeHud.offset.x = 0;
+		dodgeHud.offset.y = 0;
+
+		dodgeHud.cameras = [PlayState.instance.camHUD];
+		attackHud.cameras = [PlayState.instance.camHUD];
+
+		dodgeHud.zIndex = 985;
+		attackHud.zIndex = 990;
+
+		switch (PlayState.instance.currentChart.songName.toLowerCase().split(' (pico mix)')[0])
+		{
+			case 'last-reel':
+				PlayState.instance.add(attackHud);
+				PlayState.instance.add(dodgeHud);
+			case 'despair':
+				PlayState.instance.add(attackHud);
+				PlayState.instance.add(dodgeHud);
+				attackHud.alpha = 0.0001;
+				dodgeHud.alpha = 0.0001;
+			case 'sansational':
+				PlayState.instance.add(attackHud);
+				PlayState.instance.add(dodgeHud);
+				attackHud.alpha = 0.0001;
+				dodgeHud.alpha = 0.0001;
+				sansCanAttack = true;
+			case 'burning-in-hell':
+				PlayState.instance.add(attackHud);
+				PlayState.instance.add(dodgeHud);
+				attackHud.alpha = 0.0001;
+				dodgeHud.alpha = 0.0001;
+				sansCanAttack = true;
+			case 'whoopee':
+				PlayState.instance.add(dodgeHud);
+			case 'technicolor-tussle':
+				PlayState.instance.add(attackHud);
+			case 'knockout':
+				PlayState.instance.add(attackHud);
+				PlayState.instance.add(dodgeHud);
+			case 'devils-gambit':
+				PlayState.instance.add(attackHud);
+				PlayState.instance.add(dodgeHud);
+			case 'satanic-funkin':
+				PlayState.instance.add(dodgeHud);
+			case 'ritual':
+				PlayState.instance.add(dodgeHud);
+				dodgeHud.alpha = 0.0001;
+			case 'bad-time':
+				if(FlxG.onMobile)
+				PlayState.instance.add(dodgeHud);
+		}
+		}
+
+		var p1:FlxColor;
+
+		if (PlayState.instance.currentStage.getDad().characterId == 'bendyNightmare')
+		{
+			p1 = 0xFF161616;
+		}
+		else
+		{
+			p1 = 0xFF08BFD4;
+		}
+
+		// Pico Mix: the player's side of the bar uses Pico's icon colour (lime green) instead of the default cyan
+		var picoColourBf = PlayState.instance.currentStage.getBoyfriend();
+		if (picoColourBf != null && StringTools.contains(picoColourBf.characterId.toLowerCase(), "pico"))
+		{
+			p1 = 0xFFB7D855;
+		}
+
+		switch (PlayState.instance.currentStage.getDad().characterId)
+		{
+			case 'bendy':
+				p2 = 0xFF161616;
+			case 'bendyChase':
+				p2 = 0xFF161616;
+			case 'bendyChaseDark':
+				p2 = 0xFF161616;
+			case 'bendyNightmare':
+				p2 = 0xFFFFCC00;
+			case 'sansNightmare':
+				p2 = 0xFF66FFFF;
+			case 'cuphead':
+				p2 = 0xFFAB164A;
+			case 'angrycuphead':
+				p2 = 0xFFAB164A;
+			case 'sans':
+				p2 = 0xFF254B78;
+			case 'sansScared':
+				p2 = 0xFF254B78;
+			case 'sanswinter':
+				p2 = 0xFF254B78;
+			case 'gose':
+				p2 = 0xFFFFFFFF;
+			case 'papyrus':
+				p2 = 0xFFAB164A;
+			case 'cupheadNightmare':
+				p2 = 0xFFAB164A;
+			default:
+				p2 = 0xFF494949;
+		}
+
+		if(PlayState.instance.healthBarBG.zIndex != 799)
+		{
+		PlayState.instance.healthBar.createFilledBar(p2, p1);
+		PlayState.instance.healthBarBG.zIndex = 799;
+
+		if (PlayState.instance.currentChart.stage == 'hall')
+		{
+		PlayState.instance.healthBar.createFilledBar(0x00FFFFFF, 0xFFFFFF00);
+		}
+		}
+
+		if (PlayState.instance.currentChart.stage == 'hall' || PlayState.instance.currentChart.stage == 'papyrus')
+		{
+		GameOverSubState.musicSuffix = '-sans';
+		}
+
+		if (PlayState.instance.currentChart.stage == 'factory' && PlayState.instance.currentChart.songName.toLowerCase().indexOf('freaky-machine') != 0)
+		{
+		GameOverSubState.musicSuffix = '-bendy';
+		GameOverSubState.blueBallSuffix = '-bendy';
+		}
+
+		switch (PlayState.instance.currentChart.stage)
+		{
+			case 'field':
+			PauseSubState.musicSuffix = '-cup';
+			case 'devilHall':
+			PauseSubState.musicSuffix = '-cup';
+			case 'hall':
+			PauseSubState.musicSuffix = '-sans';
+			case 'papyrus':
+			PauseSubState.musicSuffix = '-sans';
+			case 'factory':
+			PauseSubState.musicSuffix = '-bendy';
+		}
+
+		filters = [];
+
+		pewdmg = 0;
+
+		defaultChromVal = 0;
+		chromVal = 0;
+
+		switch (PlayState.instance.currentChart.songName.toLowerCase().split(' (pico mix)')[0])
+		{
+			case 'snake-eyes' :
+				pewdmg = 0.0225;
+				chromVal = 0.001;
+				defaultChromVal = 0.001;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+			case 'technicolor-tussle':
+				pewdmg = 0.0225;
+				chromVal = 0.001;
+				defaultChromVal = 0.001;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+			case 'knockout':
+				pewdmg = 0.0225;
+				chromVal = 0.001;
+				defaultChromVal = 0.001;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+			case 'satanic-funkin':
+				chromVal = 0.001;
+				defaultChromVal = 0.001;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+			case 'devils-gambit':
+				chromVal = 0.001;
+				defaultChromVal = 0.001;
+				fuckinAngry = true;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+			case 'whoopee':
+				defaultChromVal = 0;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+			case 'sansational':
+				defaultChromVal = 0;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+			case 'burning-in-hell':
+				defaultChromVal = 0;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+				defaultChromVal = 0;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+			case 'final-stretch':
+				defaultChromVal = 0;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+			case 'bad-time':
+				defaultChromVal = 0;
+				fuckinAngry = true;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+			case 'despair':
+				fuckinAngry = true;
+				defaultChromVal = 0;
+				if (Preferences.flashingLights)
+				filters.push(new ShaderFilter(chromaticAberration));
+		}
+
+		filters.push(new ShaderFilter(brightShader));
+
+		if (PlayState.instance.currentChart.stage == 'field' || PlayState.instance.currentChart.stage == 'devilHall')
+		{
+		checkCupheadChrom();
+		}
+
+		FlxG.game.setFilters(filters);
+
+		if (!fuckinAngry && PlayState.instance.currentChart.songName.toLowerCase().indexOf('whoopee') != 0)
+		{
+			PlayState.instance.camHUD.filtersEnabled = true;
+			PlayState.instance.camHUD.filters = filters;
+		}
+		else
+		{
+			PlayState.instance.camHUD.filtersEnabled = false;
+		}
+
+		PlayState.instance.camGame.filters = filters;
+		PlayState.instance.camGame.filtersEnabled = true;
+
+		setChrome(defaultChromVal);
+
+		defaultBrightVal = 0;
+		brightSpeed = 0;
+		brightMagnitude = 0;
+		setBrightness(0);
+
+		if (PlayState.instance.currentChart.stage == 'hall')
+		{
+			if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('sansational') == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+			{
+				transToCombatUI();
+				transToSansStage();
+			}
+		}
+
+			layerChars();
+
+			if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+			{
+				if(bendyBoyGroup != null)
+				{
+				PlayState.instance.currentStage.remove(bendyBoyGroup);
+				bendyBoyGroup = null;
+				}
+				if(bendyBoyGroup == null)
+				{
+				bendyBoyGroup = new FlxTypedSpriteGroup();
+				if (mechanicsEnabled)
+				PlayState.instance.currentStage.add(bendyBoyGroup);
+				bendyBoyGroup.zIndex = 400;
+				bendyBoyGroup.scrollFactor.set(0.91, 0.91);
+				}
+
+				currentPiper = ScriptedFlxSprite.init('BendyBoy', 0, 260, "piper", true);
+				PlayState.instance.currentStage.add(currentPiper);
+				PlayState.instance.currentStage.remove(currentPiper);
+				currentPiper = null;
+
+				currentStriker = ScriptedFlxSprite.init('BendyBoy', 0, 260, "striker", true);
+				PlayState.instance.currentStage.add(currentStriker);
+				PlayState.instance.currentStage.remove(currentStriker);
+				currentStriker = null;
+
+				if(devilGroup != null)
+				{
+				PlayState.instance.currentStage.remove(devilGroup);
+				devilGroup = null;
+				}
+				devilGroup = new FlxTypedSpriteGroup();
+				devilGroup.scrollFactor.set(0.91, 0.91);
+				devilGroup.zIndex = 400;
+				var newDevil = ScriptedFlxSprite.init('DevilBitches', true);
+				newDevil.visible = false;
+				newDevil.setGraphicSize(Std.int(newDevil.width * 0.8));
+				devilGroup.add(newDevil);
+
+				if (mechanicsEnabled)
+				{
+					PlayState.instance.currentStage.add(devilGroup);
+				}
+				devilGroup.zIndex = 400;
+
+				resetDevilGroupIndex();
+
+				PlayState.instance.currentStage.refresh();
+			}
+
+			if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0 && PlayState.instance.currentDifficulty != 'easy')
+			{
+				if(bendyBoyGroup != null)
+				{
+				PlayState.instance.currentStage.remove(bendyBoyGroup);
+				bendyBoyGroup = null;
+				}
+				if(bendyBoyGroup == null)
+				{
+				bendyBoyGroup = new FlxTypedSpriteGroup();
+				if (mechanicsEnabled)
+				PlayState.instance.currentStage.add(bendyBoyGroup);
+				bendyBoyGroup.zIndex = 400;
+				}
+
+				currentPiper = ScriptedFlxSprite.init('BendyBoy', 0, 0, "piper", false);
+				PlayState.instance.currentStage.add(currentPiper);
+				PlayState.instance.currentStage.remove(currentPiper);
+				currentPiper = null;
+
+				currentStriker = ScriptedFlxSprite.init('BendyBoy', 0, 0, "striker", false);
+				PlayState.instance.currentStage.add(currentStriker);
+				PlayState.instance.currentStage.remove(currentStriker);
+				currentStriker = null;
+
+				PlayState.instance.currentStage.refresh();
+			}
+
+			if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('satanic-funkin') == 0)
+			{
+				if(devilGroup != null)
+				{
+				PlayState.instance.currentStage.remove(devilGroup);
+				devilGroup = null;
+				}
+				devilGroup = new FlxTypedSpriteGroup();
+				devilGroup.zIndex = 400;
+				devilGroup.scrollFactor.set(0.7, 0.7);
+				var newDevil = ScriptedFlxSprite.init('DevilBitches');
+				newDevil.visible = false;
+				devilGroup.add(newDevil);
+
+				if (mechanicsEnabled)
+				{
+					PlayState.instance.currentStage.add(devilGroup);
+				}
+				devilGroup.zIndex = 301;
+
+				resetDevilGroupIndex();
+
+				PlayState.instance.currentStage.refresh();
+			}
+	}
+
+var changeScore = true;
+
+  public override function onSongEnd(event:ScriptEvent):Void {
+		super.onSongEnd(event);
+
+		if (dodgeAmt == 0 && PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0 && PlayState.instance.currentDifficulty == 'hard')
+		{
+			pushToAchievementIDS("Courage", true, true);
+		}
+
+		checkAchievements();
+
+		var hasMech:String = "false";
+
+		switch (PlayState.instance.currentChart.songName.toLowerCase().split(' (pico mix)')[0])
+		{
+			//cuphead
+			case 'snake-eyes':
+
+			case 'technicolor-tussle':
+				hasMech = "true";
+			case 'knockout':
+				hasMech = "true";
+			//sans
+			case 'whoopee':
+				hasMech = "true";
+			case 'sansational':
+				hasMech = "true";
+			case 'burning-in-hell':
+				hasMech = "true";
+			case 'final-stretch':
+
+			//bendy
+			case 'imminent-demise':
+
+			case 'terrible-sin':
+				hasMech = "true";
+			case 'last-reel':
+				hasMech = "true";
+			case 'nightmare-run':
+				hasMech = "true";
+			//bonus
+			case 'satanic-funkin':
+				hasMech = "true";
+			case 'bad-to-the-bone':
+				hasMech = "true";
+			case 'bonedoggle':
+
+			case 'ritual':
+				hasMech = "true";
+			case 'freaky-machine':
+
+			//nightmare
+			case 'devils-gambit':
+				hasMech = "true";
+			case 'bad-time':
+				hasMech = "true";
+			case 'despair':
+				hasMech = "true";
+			//secret
+			case 'gose':
+
+			case 'gose-classic':
+
+			case 'saness':
+				hasMech = "true";
+		}
+
+		if (changeScore)
+		{
+		var scoreMultiplier:Float = 1.25 - (0.25 * mechanicType); // should be 0.75 if the mechanics are off !
+		if (hasMech == 'false')
+			scoreMultiplier = 1;
+		PlayState.instance.songScore = Std.int(PlayState.instance.songScore * scoreMultiplier);
+		changeScore = false;
+		}
+	}
+
+	function checkAchievements()
+	{
+		if (PlayState.instance.currentDifficulty == 'hard')
+		{
+			var misses = Highscore.talliesLevel.missed + Highscore.tallies.missed;
+			if (misses == 0) //has fcd the whole week
+			{
+				trace('gj! you fcd week ' + PlayStatePlaylist.campaignTitle);
+				switch (PlayStatePlaylist.campaignTitle)
+				{
+					case '0cuphead':
+						pushToAchievementIDS("The Legendary Chalice", true, true);
+					case '1sans':
+						pushToAchievementIDS("Determination", true, true);
+					case '4bendy':
+						pushToAchievementIDS("Bring Home the Bacon", true, true);
+				}
+			}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('final-stretch') == 0 && PlayStatePlaylist.isStoryMode)
+		{
+			if (!geno)
+			{
+				pacifistShit();
+			}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0 && PlayStatePlaylist.isStoryMode)
+		{
+			new FlxTimer().start(22.6, function(tmr:FlxTimer) // timed to the cutscene
+			{
+				pushToAchievementIDS("Genocide", true, false);
+			});
+		}
+
+		switch (PlayState.instance.currentChart.songName.toLowerCase().split(' (pico mix)')[0])
+		{
+			case 'devils-gambit':
+				pushToAchievementIDS("Ultimate Knockout", true, true);
+			case 'bad-time':
+				pushToAchievementIDS("bad time", true, true);
+			case 'despair':
+				pushToAchievementIDS("Inking Mistake", true, true);
+		}
+	}
+
+	override function onCountdownStart(event:CountdownScriptEvent):Void
+	{
+		super.onCountdownStart(event);
+
+		if(PlayState.instance.isMinimalMode)
+		{
+		event.stopPropagation();
+		}
+
+		if(PlayState.instance.currentChart.songName.toLowerCase().indexOf('gose') == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf('gose-classic') == 0)
+		pushToAchievementIDS("Gose?", false, true);
+
+		if(PlayState.instance.currentChart.songName.toLowerCase().indexOf('saness') == 0)
+		pushToAchievementIDS("Saness", false, true);
+
+		changeScore = true;
+
+		canPressSpace = false;
+		isDodgeEvent = false;
+		dodgeType = 'sans';
+		pressedSpace = false;
+
+		inkTimer = null;
+
+		inkProg = 0;
+
+		camLerp = 0.4;
+
+		brightFyreVal = 0;
+		brightMagnitude = 0;
+		brightSpeed = 0;
+		defaultBrightVal = 0;
+
+		daFunneOffsetMultiplier = 20;
+
+		camFocus = "";
+
+		offsetX = 0;
+		offsetY = 0;
+
+		focusedOnChar = false;
+
+		canCameraMove = true;
+
+		mugcanhit = false;
+
+		battleMode = false;
+
+		sansTalking = false;
+
+		attackCooldown = 0;
+		dodgeCooldown = 0;
+
+		lastUpdatedPos = 0;
+
+		forceAlt = false;
+
+		attacktimes = 0;
+
+		geno = false;
+
+		inputSpacePressed = false;
+
+		dodgeAmt = 0;
+
+		cardfloat = 0;
+		poped = true;
+		didntdoanimyet = true;
+		cardbary = 0.0;
+
+		stepsbeforeshoot = [142, 398, 501, 647, 772, 1598,603, 912,1167];
+
+		lastUpdatedPos = 0;
+
+		canheal = true;
+
+		cupheadPewMode = false;
+
+		pewdmgScale = 1.0;
+		pewhits = 0;
+
+		forceAlt = false;
+
+		canCupheadShoot = true;
+
+		camFocus2 = "";
+
+		dadFloat = false;
+		baseDadFloat = 0;
+
+		flashing = false;
+
+		butchersActive = false;
+
+		strikeraddtime=0.0;
+		piperaddtime=0.0;
+
+		lastPiperSpawn = 0;
+		lastStrikerSpawn = 0;
+		lastPiperAttack = 0;
+		lastStrikerAttack = 0;
+
+		fisherAng = 180;
+		fisherX = -700;
+		fisherKill = false;
+		fisheraaa = 0;
+
+		shakeyCam = false;
+
+		cupheadChaserMode = false;
+
+		utmode = false;
+
+		speed2 = 650;
+
+		cangethurt = true;
+
+		if (!PlayState.instance.isMinimalMode)
+		{
+		enXOff = 0;
+		enYOff = 0;
+		pXOff = 0;
+		pYOff = 0;
+
+		getCamOffsets();
+		}
+
+			PlayState.instance.healthBarBG.updateHitbox();
+
+			if(inkObj != null)
+			PlayState.instance.remove(inkObj);
+			inkObj = null;
+			if(inkObj == null)
+			{
+			inkObj = new FlxSprite().loadGraphic(Paths.image('bendy/Damage01'));
+			inkObj.setGraphicSize(Std.int(FlxG.width / PlayState.instance.camHUD.zoom), Std.int(FlxG.height / PlayState.instance.camHUD.zoom));
+			inkObj.updateHitbox();
+			inkObj.screenCenter();
+			inkObj.antialiasing = true;
+			inkObj.alpha = 0.0001;
+			inkObj.scrollFactor.set();
+			inkObj.zIndex = 1200;
+			PlayState.instance.add(inkObj);
+
+			inkObj.cameras = [PlayState.instance.camHUD];
+			}
+
+			if(flashback != null)
+			PlayState.instance.remove(flashback);
+			flashback = null;
+			if(flashback == null)
+			{
+			flashback = new FlxSprite();
+			flashback.frames = Paths.getSparrowAtlas('bendy/HorrorVision');
+			flashback.animation.addByPrefix('play', 'Add instance 1', 24, true);
+			flashback.setGraphicSize(Std.int(FlxG.width * 1.15));
+			flashback.updateHitbox();
+			flashback.screenCenter();
+			flashback.antialiasing = true;
+			flashback.scrollFactor.set();
+			flashback.cameras = [PlayState.instance.camHUD];
+			flashback.blend = 0;
+			flashback.alpha = 0.0001;
+			PlayState.instance.add(flashback);
+			flashback.zIndex = 1225;
+			}
+
+			mechanicsEnabled = mechanicType < 2;
+
+			if (mechanicType != 0)
+			{
+			piperaddtime = 6000;
+			strikeraddtime = -8000;
+			}
+
+			brightSetup();
+
+		if (PlayState.instance.currentChart.stage == 'field')
+		{
+		if(PlayState.instance.currentStage != null)
+		{
+							cupBullets[0] = ScriptedFlxSprite.init('CupBullet', 'hadoken', 0, 0);
+							PlayState.instance.currentStage.add(cupBullets[0]);
+							if(PlayState.instance != null)
+							cupBullets[0].zIndex = PlayState.instance.currentStage.getBoyfriend().zIndex + 1;
+							PlayState.instance.currentStage.refresh();
+							cupBullets[1] = ScriptedFlxSprite.init('CupBullet', 'roundabout', 0, 0);
+							PlayState.instance.currentStage.add(cupBullets[1]);
+							if(PlayState.instance != null)
+							cupBullets[1].zIndex = PlayState.instance.currentStage.getBoyfriend().zIndex + 1;
+							PlayState.instance.currentStage.refresh();
+		}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+		{
+		if(PlayState.instance.currentStage != null)
+		{
+			var dad = PlayState.instance.currentStage.getDad();
+			if(bgGlow != null)
+			{
+			PlayState.instance.currentStage.remove(bgGlow);
+			bgGlow = null;
+			}
+			if(bgGlow == null)
+			{
+			bgGlow = new FlxSprite(dad.x - 460, dad.y - 370);
+			bgGlow.frames = Paths.getSparrowAtlas('cup/NMClight');
+			bgGlow.animation.addByPrefix('play', 'rgrrr instance 1', 30, true);
+			bgGlow.animation.play('play', true);
+			bgGlow.updateHitbox();
+			bgGlow.antialiasing = true;
+			bgGlow.scrollFactor.set(0.7, 0.7);
+			if(!Save.instance.modOptions["nobackground"])
+			PlayState.instance.currentStage.add(bgGlow);
+			bgGlow.zIndex = 195;
+			PlayState.instance.currentStage.refresh();
+			}
+
+			cupBullets[0] = ScriptedFlxSprite.init('CupBullet', 'laser', 0, 0);
+			cupBullets[0].scrollFactor.set(0.7, 0.7);
+			cupBullets[0].scriptSet('pew',function()
+			{
+				healthChange(-0.0475);
+			});
+			//add(cupBullets[0]);
+		}
+
+			if(sign != null)
+			PlayState.instance.remove(sign);
+			sign = null;
+
+			if(sign == null)
+			{
+			sign = new FlxSprite(540, 343);
+			var downscroll = Preferences.downscroll;
+			if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+			downscroll = true;
+			if (downscroll)
+				sign.frames = Paths.getSparrowAtlas('gay', 'shared');
+			else
+				sign.frames = Paths.getSparrowAtlas('mozo', 'shared');
+			sign.animation.addByPrefix('play', 'YTJT instance 1', 24, false);
+			sign.animation.play('play');
+			sign.antialiasing = true;
+			sign.cameras=[PlayState.instance.camHUD];
+			sign.alpha = 0;
+			PlayState.instance.add(sign);
+			sign.zIndex = 799;
+
+			if (downscroll)
+			{
+				sign.x = 540;
+				sign.y = 62;
+			}
+			}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('technicolor-tussle') == 0
+			|| PlayState.instance.currentChart.songName.toLowerCase().indexOf('knockout') == 0
+			|| PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+		{
+			if(cardbar != null)
+			PlayState.instance.remove(cardbar);
+			cardbar = null;
+			if(cardanims != null)
+			PlayState.instance.remove(cardanims);
+			cardanims = null;
+			if(cardbar == null)
+			{
+			cardbar = new FlxBar(0, 0, FlxBarFillDirection.TOP_TO_BOTTOM, 97, 144, this, 'cardfloatlerp', 0, 200);
+			cardbar.scrollFactor.set(0, 0);
+			cardbar.x = PlayState.instance.healthBarBG.x + 670;
+			cardbar.y = PlayState.instance.healthBarBG.y + 15;
+			cardbar.cameras = [PlayState.instance.camHUD];
+			cardbar.createImageEmptyBar(Paths.image('cup/cardempty'), 0xFFFFFFFF);
+			cardbar.createImageFilledBar(Paths.image('cup/cardfull'), 0xFFFFFFFF);
+			PlayState.instance.add(cardbar);
+			cardbar.zIndex = 950;
+
+			cardanims = new FlxSprite();
+			cardanims.frames = Paths.getSparrowAtlas('cup/Cardcrap');
+			cardanims.x = PlayState.instance.healthBarBG.x + 665;
+			cardanims.y = PlayState.instance.healthBarBG.y - 67 - (100 / 1.5) + 5;
+			cardanims.animation.addByPrefix('parry', 'PARRY Card Pop out  instance 1', 24, false);
+			cardanims.animation.addByPrefix('pop', "Card Normal Pop out instance 1", 24, false);
+			cardanims.animation.addByPrefix('use', "Card Used instance 1", 24, false);
+			cardanims.animation.play('pop', true);
+			cardanims.alpha = 0.0001;
+			cardanims.antialiasing = true;
+			cardanims.scrollFactor.set(0, 0);
+			cardanims.cameras = [PlayState.instance.camHUD];
+			PlayState.instance.add(cardanims);
+			cardanims.zIndex = 955;
+
+			var downscroll = Preferences.downscroll;
+			if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+			downscroll = true;
+			if (downscroll)
+			{
+				cardbary += 65;
+				cardanims.y += 65;
+			}
+			}
+				didntdoanimyet = true;
+				cardbar.alpha = 1;
+				cardanims.alpha = 0.0001;
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('knockout') == 0)
+		{
+							if(sign != null)
+							PlayState.instance.remove(sign);
+							sign = null;
+
+							if(sign == null)
+							{
+							sign = new FlxSprite(540, 343);
+							sign.frames = Paths.getSparrowAtlas('mozo', 'shared');
+							sign.animation.addByPrefix('play', 'YTJT instance 1', 24, false);
+							sign.animation.play('play');
+							sign.antialiasing = true;
+							sign.cameras=[PlayState.instance.camHUD];
+							sign.alpha = 0;
+							PlayState.instance.add(sign);
+							sign.zIndex = 799;
+
+							var downscroll = Preferences.downscroll;
+							if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+							downscroll = true;
+							if (downscroll)
+							{
+								sign.flipY = true;
+								sign.x = 540;
+								sign.y = 62;
+							}
+							}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('technicolor-tussle') == 0
+			|| PlayState.instance.currentChart.songName.toLowerCase().indexOf('knockout') == 0
+			|| PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+		{
+			// attackMeter.cameras = [camHUD];
+			cardanims.cameras = [PlayState.instance.camHUD];
+		}
+
+		if(scoreText != null)
+		{
+		PlayState.instance.remove(scoreText);
+		scoreText = null;
+		}
+
+		if(scoreText == null)
+		{
+		scoreText = new FlxText(0, 0, 0, '', 20);
+		scoreText.setFormat(Paths.font('vcr.ttf'), 16, 0xFFFFFFFF, "right", FlxTextBorderStyle.OUTLINE, 0xFF000000);
+		scoreText.x = FlxG.width / 2 - 235;
+		scoreText.y = PlayState.instance.healthBarBG.y + 44;
+		scoreText.alignment = "center";
+		scoreText.font = returnHudFont(scoreText);
+		scoreText.screenCenter(0x01);
+		scoreText.updateHitbox();
+		PlayState.instance.add(scoreText);
+		scoreText.zIndex = PlayState.instance.scoreText.zIndex;
+		scoreText.cameras = [PlayState.instance.camHUD];
+		PlayState.instance.remove(PlayState.instance.scoreText);
+		}
+
+		ScriptEventDispatcher.callEvent(PlayState.instance.currentSong, event);
+		if(event.eventCanceled) return event.stopPropagation();
+
+      var camPos:FlxPoint;
+
+      camPos = new FlxPoint(dadPos[0], dadPos[1]);
+      PlayState.instance.cameraFollowPoint.setPosition(camPos.x, camPos.y);
+      if(PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') != 0)
+      PlayState.instance.resetCamera(false, false);
+
+			if(songSprite != null)
+			PlayState.instance.remove(songSprite);
+			songSprite = null;
+
+			if(songSprite == null)
+			{
+			songSprite = new FlxSprite().loadGraphic(Paths.image('musicBar'));
+			songSprite.updateHitbox();
+			songSprite.cameras = [PlayState.instance.camHUD];
+			songSprite.alpha = 0.7;
+			songSprite.setPosition(FlxG.width, 497);
+			PlayState.instance.add(songSprite);
+			}
+			FlxTween.cancelTweensOf(songSprite);
+
+			if(songText != null)
+			PlayState.instance.remove(songText);
+			songText = null;
+
+			if(songText == null)
+			{
+	songText = new FlxText(0, 0, songSprite.width,PlayState.instance.currentChart.songArtist + ' - ' + PlayState.instance.currentChart.songName, 15);
+			songText.setPosition(songSprite.x, songSprite.getGraphicMidpoint().y - songText.height);
+			songText.setFormat(returnHudFont(songText), 35);
+			songText.cameras = [PlayState.instance.camHUD];
+			songText.alpha = 0.7;
+			songText.antialiasing = true;
+			PlayState.instance.add(songText);
+			}
+			FlxTween.cancelTweensOf(songText);
+
+			var swagCounter2:Int = 0;
+
+			if (startTimer != null)
+			startTimer.cancel();
+
+			startTimer = new FlxTimer().start(Conductor.instance.beatLengthMs / 1000, function(tmr:FlxTimer)
+			{
+				switch (swagCounter2)
+				{
+					case 3:
+						if(songSprite != null)
+						FlxTween.tween(songSprite, {x: FlxG.width - songSprite.width - 50}, 0.5, {ease: FlxEase.sineOut});
+						if(songText != null)
+						FlxTween.tween(songText, {x: FlxG.width - songSprite.width}, 0.5, {ease: FlxEase.sineOut});
+					case 13: // entre mas me la mamas mas me crece
+						if(songText != null)
+						FlxTween.tween(songText, {x: FlxG.width}, 0.5, {ease: FlxEase.sineInOut});
+
+						if(songSprite != null)
+						{
+						FlxTween.tween(songSprite, {x: FlxG.width}, 0.5, {
+							ease: FlxEase.sineInOut,
+							onComplete: function(tween:FlxTween)
+							{
+								if(songSprite != null)
+								if(PlayState.instance != null)
+								PlayState.instance.remove(songSprite);
+								if(songText != null)
+								if(PlayState.instance != null)
+								PlayState.instance.remove(songText);
+							}
+						});
+						}
+				}
+
+				swagCounter2 += 1;
+			}, 15);
+
+			if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('nightmare-run') == 0)
+			{
+				PlayState.instance.currentCameraZoom = 1.4;
+			if (PlayState.instance.currentChart.stage == 'factory')
+			{
+				var factory = StageRegistry.instance.fetchEntry("factory");
+				factory.scriptSet('overrideNMZoom', true);
+			}
+				FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom}, 5, {
+							onComplete: function(twn:FlxTween)
+							{
+			if (PlayState.instance.currentChart.stage == 'factory')
+			{
+				var factory = StageRegistry.instance.fetchEntry("factory");
+				factory.scriptSet('overrideNMZoom', false);
+			}
+							}
+						});
+
+				focusedOnChar = true;
+				if(camMovement != null)
+				camMovement.cancel();
+				camFocus = 'bf';
+
+				camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: bfPos[0] + 200, y: bfPos[1]}, 0, {ease: FlxEase.quintOut});
+			}
+
+		switch (PlayState.instance.currentChart.songName.toLowerCase().split(' (pico mix)')[0])
+		{
+			case 'burning-in-hell':
+				blaster = new FlxTypedSpriteGroup();
+				PlayState.instance.currentStage.add(blaster);
+				var b:FlxSprite;
+				b = new FlxSprite().loadGraphic(Paths.image('sans/Gaster_blasterss'));
+				b.alpha = 0.0001;
+				PlayState.instance.currentStage.add(b);
+			case 'bad-time':
+				blaster = new FlxTypedSpriteGroup();
+				PlayState.instance.currentStage.add(blaster);
+				var b:FlxSprite;
+				b = new FlxSprite().loadGraphic(Paths.image('sans/Gaster_blasterss'));
+				b.alpha = 0.0001;
+				PlayState.instance.currentStage.add(b);
+		}
+
+			var accessibilitySubtitles:FlxText;
+			accessibilitySubtitles = new FlxText(0, FlxG.height - 84, 0, "Test", 32);
+			accessibilitySubtitles.alpha = 0;
+			accessibilitySubtitles.setFormat(Paths.font("Bronx.otf"), 32, 0xFFFFFFFF, "center", FlxTextBorderStyle.OUTLINE, 0xFF000000);
+			accessibilitySubtitles.scrollFactor.set();
+			accessibilitySubtitles.screenCenter(0x01);
+			accessibilitySubtitles.borderSize = 1.5;
+			accessibilitySubtitles.cameras = [PlayState.instance.camCutscene];
+			PlayState.instance.add(accessibilitySubtitles);
+			accessibilitySubtitles.zIndex = 10002;
+			PlayState.instance.refresh();
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+		if (PlayState.instance == null) return;
+
+		var substateClassName = ReflectUtil.getClassNameOf(FlxG.state.subState);
+		if(substateClassName == 'funkin.play.GameOverSubState') return;
+		if(substateClassName == 'funkin.play.ResultState') return;
+
+		if(scoreText != null)
+		{
+		scoreText.text = PlayState.instance.scoreText.text;
+		scoreText.screenCenter(0x01);
+		scoreText.updateHitbox();
+		scoreText.visible = PlayState.instance.scoreText.visible;
+		scoreText.alpha = PlayState.instance.scoreText.alpha;
+		}
+
+		if (brightSpeed != 0)
+		{
+			brightFyreVal = defaultBrightVal + Math.sin((Conductor.instance.songPosition / 1000) * (Conductor.instance.bpm / 60) * brightSpeed) * brightMagnitude;
+			setBrightness(brightFyreVal);
+		}
+		else
+		{
+			setBrightness(defaultBrightVal);
+		}
+
+		setContrast(1.0);
+
+		if ((fuckinAngry
+			|| PlayState.instance.currentChart.stage == 'hall'
+			|| PlayState.instance.currentChart.songName.toLowerCase().indexOf("technicolor-tussle") == 0
+			|| PlayState.instance.currentChart.songName.toLowerCase().indexOf("knockout") == 0
+			|| PlayState.instance.currentChart.songName.toLowerCase().indexOf("devils-gambit") == 0)
+			&& Preferences.flashingLights)
+		{
+			setChrome(chromVal);
+		}
+
+		if (PlayState.instance.currentChart.stage == 'field' || PlayState.instance.currentChart.stage == 'devilHall')
+			if (chromVal < 0.001)
+				chromVal = 0.001;
+
+				for (daNote in PlayState.instance.playerStrumline.notes.members)
+				{
+				if(daNote == null) continue;
+				if(!daNote.alive) continue;
+				if (daNote.noteData.kind == 'bluebounce' || daNote.noteData.kind == 'orangebounce')
+				{
+					var downscroll = Preferences.downscroll;
+					if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+					downscroll = true;
+					if(daNote.length == 0)
+					{
+					daNote.x -= 640;
+					daNote.length = -1;
+					}
+					if (daNote.y <= 600 && !downscroll && daNote.length == -1)
+					{
+					daNote.length = -2;
+					FlxG.sound.play(Paths.sound('sans/ping'));
+					FlxTween.tween(daNote, {x: daNote.x + 640}, 0.4, {ease: FlxEase.quadInOut});
+					}
+					else if (daNote.y >= 100 && downscroll && daNote.length == -1)
+					{
+					daNote.length = -2;
+					FlxG.sound.play(Paths.sound('sans/ping'));
+					FlxTween.tween(daNote, {x: daNote.x + 640}, 0.4, {ease: FlxEase.quadInOut});
+					}
+				}
+				}
+
+		if (shakeyCam)
+		{
+			if(!PlayState.instance.isGamePaused)
+			FlxG.camera.shake(0.1, 0.01);
+		}
+
+		if (cardbar != null && cardanims != null)
+		{
+			if (!poped || cardfloat == 200)
+			{
+				cardbar.alpha = 0.0001;
+				cardanims.alpha = 1;
+			}
+			cardbar.y = cardbary + PlayState.instance.healthBarBG.y + 40 - (cardfloat / 1.5);
+			if(cardanims.animation != null)
+			{
+			if (cardanims.animation.curAnim.name == 'parry')
+			{
+				cardfloat = 200;
+			}
+			}
+		}
+		if (cardfloat >= 200)
+			cardfloat = 200;
+
+if(PlayState.instance.currentChart.songName.toLowerCase().indexOf("technicolor-tussle") == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf("knockout") == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf("devils-gambit") == 0)
+		if(cardbar != null)
+		cardbar.value = cardfloat;
+
+		if(PlayState.instance.isMinimalMode)
+		{
+		event.stopPropagation();
+		}
+
+		if (PlayState.instance.isMinimalMode) return;
+		if (PlayState.instance.currentStage == null) return;
+		if (PlayState.instance.currentStage.getDad().animation == null) return;
+
+			if (PlayState.instance.generatedMusic)
+			{
+			var dad = PlayState.instance.currentStage.getDad();
+			if(Std.string(dad._data.renderType).toLowerCase() != "animateatlas")
+			{
+			if (cupheadPewMode)
+			{
+			if (!PlayState.instance.isGamePaused)
+			{
+				if (canCupheadShoot && dad.animation.curAnim.name == 'idle-attack1')
+				{
+					if (dad.characterId == 'cupheadNightmare')
+					{
+						shootOnce(true);
+					}
+					else
+					{
+						shootOnce();
+					}
+					canCupheadShoot = false;
+					new FlxTimer().start(0.15, function(tmr:FlxTimer)
+					{
+						canCupheadShoot = true;
+					});
+				}
+			}
+			}
+			else if (dad.animation.curAnim.name == 'idle-attack1')
+			{
+				dad.idleSuffix = '';
+				dad.dance();
+			}
+			}
+			}
+
+			field = StageRegistry.instance.fetchEntry("field");
+			hall = StageRegistry.instance.fetchEntry("hall");
+			devilHall = StageRegistry.instance.fetchEntry("devilHall");
+
+if ((PlayState.instance.isBotPlayMode && cupheadPewMode) && (PlayState.instance.currentChart.stage == 'field' || PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0))
+		{
+			useAttackSlot();
+		}
+else if ((PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0) && PlayState.instance.isBotPlayMode)
+		{
+			var dad = PlayState.instance.currentStage.getDad();
+			var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+			if ((currentStriker != null || currentPiper != null) && attackCooldown == 0)
+			{
+				if (currentStriker != null)
+				{
+					if (currentStriker.scriptGet('attacking'))
+					{
+						if (mechanicType != 0)
+							attackCooldown = 3;
+						else
+							attackCooldown = 5;
+						lastUpdatedPos = Math.floor(FlxG.sound.music.time);
+						boyfriend.playAnimation("attackLeft", true, true);
+						lastStrikerSpawn = Math.floor(FlxG.sound.music.time);
+						currentStriker.scriptSet('swinging', false);
+						currentStriker.scriptSet('hp', currentStriker.scriptGet('hp') - 1);
+						if (currentStriker.scriptGet('hp') == 0)
+						{
+							currentStriker.scriptCall('die',[]);
+						}
+						else
+						{
+							currentStriker.scriptCall('hit',[]);
+						}
+					}
+				}
+				if (currentPiper != null)
+				{
+					if (currentPiper.scriptGet('attacking'))
+					{
+						if (mechanicType != 0)
+							attackCooldown = 3;
+						else
+							attackCooldown = 5;
+						lastUpdatedPos = Math.floor(FlxG.sound.music.time);
+						boyfriend.playAnimation("attackRight", true, true);
+						lastPiperSpawn = Math.floor(FlxG.sound.music.time);
+						currentPiper.scriptSet('swinging', false);
+						currentPiper.scriptSet('hp', currentPiper.scriptGet('hp') - 1);
+						if (currentPiper.scriptGet('hp') == 0)
+						{
+							currentPiper.scriptCall('die',[]);
+						}
+						else
+						{
+							currentPiper.scriptCall('hit',[]);
+						}
+					}
+				}
+			}
+		}
+
+		var righty = 165;
+		var lefty = 130;
+		var leftx = 120;
+		var rightx = 35;
+
+if ((PlayState.instance.currentChart.songName.toLowerCase().indexOf("last-reel") == 0 && PlayState.instance.currentDifficulty != 'easy') || PlayState.instance.currentChart.songName.toLowerCase().indexOf("despair") == 0)
+		{
+			var dad = PlayState.instance.currentStage.getDad();
+			var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+			// strikers and pipers
+
+			if (FlxG.sound.music != null && Math.floor(FlxG.sound.music.time) > lastPiperSpawn + 6000 + piperaddtime
+				&& currentPiper == null
+				&& !PlayState.instance.startingSong
+				&& butchersActive) // every 6 seconds
+			{
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf("despair") == 0)
+				{
+					currentPiper = ScriptedFlxSprite.init('BendyBoy', boyfriend.x + 1110, boyfriend.y + righty, "piper", true);
+					// currentPiper.setGraphicSize(Std.int(currentPiper.width * 0.7));
+					bendyBoyGroup.add(currentPiper);
+					piperTween = FlxTween.tween(currentPiper, {x: boyfriend.x + 250 + rightx + 70}, 4, {
+						onComplete: function(tween:FlxTween)
+						{
+							lastPiperSpawn = Math.floor(FlxG.sound.music.time);
+							if (currentPiper != null)
+							{
+								currentPiper.scriptSet('attacking', true);
+								currentPiper.scriptCall('playAnim', ["idle"]);
+
+								if (boyfriend.animation.curAnim.name == 'attackRight')
+								{
+									hitPiper();
+								}
+							}
+						}
+					});
+				}
+				else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf("last-reel") == 0 && PlayState.instance.currentDifficulty != 'easy')
+				{
+					currentPiper = ScriptedFlxSprite.init('BendyBoy', boyfriend.x + 1100, boyfriend.y - 45 + righty, "piper", false);
+					bendyBoyGroup.add(currentPiper);
+					if(piperTween != null) piperTween.cancel();
+					piperTween = FlxTween.tween(currentPiper, {x: boyfriend.x + 450 + rightx}, 4, {
+						onComplete: function(tween:FlxTween)
+						{
+							lastPiperSpawn = Math.floor(FlxG.sound.music.time);
+							if (currentPiper != null)
+							{
+								currentPiper.scriptSet('attacking', true);
+								currentPiper.scriptCall('playAnim', ["idle"]);
+
+								if (boyfriend.animation.curAnim.name == 'attackRight')
+								{
+									hitPiper();
+								}
+							}
+						}
+					});
+				}
+
+				if (currentPiper != null)
+				{
+					currentPiper.animation.finishCallback = function(name)
+					{
+						if (name != 'walk' && PlayState.instance.currentChart.songName.toLowerCase().indexOf("last-reel") == 0)
+						{
+							canCameraMove=true;
+							FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom}, 0.3, {ease: FlxEase.quadOut});
+						}
+						switch (name)
+						{
+							case "ded":
+								bendyBoyGroup.members.remove(currentPiper);
+								currentPiper = null;
+							case "attack":
+								currentPiper.scriptCall('playAnim', ["idle"]);
+								currentPiper.scriptSet('swinging', false);
+							case "preAttack":
+								currentPiper.scriptCall('attack',[]);
+								if ((currentPiper.scriptGet('swinging') && boyfriend.animation.curAnim.name != 'dodge')
+									&& !PlayState.instance.isBotPlayMode)
+								{
+									// has attacked during the last 500ms, opening input window
+									new FlxTimer().start(0.1, function(tmr:FlxTimer)
+									{
+										if (boyfriend.animation.curAnim.name != 'dodge')
+										{
+											// player did not dodge in input window
+											updateInkProg(2);
+											boyfriend.playAnimation("ouchy", true, true);
+										}
+									});
+								}
+								else if (PlayState.instance.isBotPlayMode)
+								{
+									// bot is playing, so just dodge
+									boyfriend.playAnimation('dodge', true, true);
+
+									dodgeHud.scriptCall('useHUD',[]);
+									inputSpacePressed = true;
+								}
+							case "walk":
+							// nothin
+							case "hit":
+								lastPiperAttack = Math.floor(FlxG.sound.music.time);
+								currentPiper.scriptSet('swinging', false);
+								currentPiper.scriptCall('playAnim', ["idle"]);
+							default:
+								currentPiper.scriptCall('playAnim', ["idle"]);
+						}
+					}
+				}
+			}
+
+			if (FlxG.sound.music != null && Math.floor(FlxG.sound.music.time) > lastStrikerSpawn + 6000 + strikeraddtime
+				&& currentStriker == null
+				&& !PlayState.instance.startingSong
+				&& butchersActive) // every 11.35 seconds
+			{
+				if (mechanicType != 0)
+				{
+					strikeraddtime = 3000;
+				}
+
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf("despair") == 0)
+				{
+					currentStriker = ScriptedFlxSprite.init('BendyBoy', dad.x - 1400, boyfriend.y - 45 + lefty + 85, "striker", true);
+					// currentStriker.setGraphicSize(Std.int(currentPiper.width * 0.8));
+					bendyBoyGroup.add(currentStriker);
+					strikerTween = FlxTween.tween(currentStriker, {x: boyfriend.x - 750 + leftx + 80}, 8, {
+						onComplete: function(tween:FlxTween)
+						{
+							lastStrikerSpawn = Math.floor(FlxG.sound.music.time);
+							if (currentStriker != null)
+							{
+								currentStriker.scriptSet('attacking', true);
+								currentStriker.scriptCall('playAnim', ["idle"]);
+
+								if (boyfriend.animation.curAnim.name == 'attackLeft')
+								{
+									hitStriker();
+								}
+							}
+						}
+					});
+				}
+				else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf("last-reel") == 0 && PlayState.instance.currentDifficulty != 'easy')
+				{
+					currentStriker = ScriptedFlxSprite.init('BendyBoy', dad.x - 1400, boyfriend.y + lefty, "striker", false);
+					bendyBoyGroup.add(currentStriker);
+					if(strikerTween != null) strikerTween.cancel();
+					strikerTween = FlxTween.tween(currentStriker, {x: boyfriend.x - 400 + leftx}, 8, {
+						onComplete: function(tween:FlxTween)
+						{
+							lastStrikerSpawn = Math.floor(FlxG.sound.music.time);
+							if (currentStriker != null)
+							{
+								currentStriker.scriptSet('attacking', true);
+								currentStriker.scriptCall('playAnim', ["idle"]);
+
+								if (boyfriend.animation.curAnim.name == 'attackLeft')
+								{
+									hitStriker();
+								}
+							}
+						}
+					});
+				}
+
+				if (currentStriker != null)
+				{
+					currentStriker.animation.finishCallback = function(name)
+					{
+						if (name != 'walk' && PlayState.instance.currentChart.songName.toLowerCase().indexOf("last-reel") == 0)
+							{
+								canCameraMove=true;
+							FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom}, 0.3, {ease: FlxEase.quadOut});
+							}
+						switch (name)
+						{
+							case "ded":
+								bendyBoyGroup.members.remove(currentStriker);
+								currentStriker = null;
+							case "attack":
+								currentStriker.scriptCall('playAnim',["idle"]);
+								currentStriker.scriptSet('swinging', false);
+							case "preAttack":
+								currentStriker.scriptCall('attack',[]);
+								if ((currentStriker.scriptGet('swinging') && boyfriend.animation.curAnim.name != 'dodge')
+									&& !PlayState.instance.isBotPlayMode)
+								{
+									// has attacked during the last 500ms, opening input window
+									new FlxTimer().start(0.1, function(tmr:FlxTimer)
+									{
+										if (boyfriend.animation.curAnim.name != 'dodge')
+										{
+											// player did not dodge in input window
+											updateInkProg(2);
+											boyfriend.playAnimation("ouchy", true, true);
+										}
+									});
+								}
+								else if (PlayState.instance.isBotPlayMode)
+								{
+									// bot is playing, so just dodge
+									boyfriend.playAnimation('dodge', true, true);
+
+									dodgeHud.scriptCall('useHUD',[]);
+									inputSpacePressed = true;
+								}
+							case "walk":
+							// nothin
+							case "hit":
+								lastStrikerAttack = Math.floor(FlxG.sound.music.time);
+								currentStriker.scriptSet('swinging', false);
+								currentStriker.scriptCall('playAnim',["idle"]);
+							default:
+								currentStriker.scriptCall('playAnim',["idle"]);
+						}
+					};
+				}
+			}
+
+			if (bendyBoyGroup != null)
+			{
+				for (boi in bendyBoyGroup.members)
+				{
+					if (boi.scriptGet('attacking') && !boi.scriptGet('swinging') && mechanicsEnabled)
+					{
+						switch (boi.scriptGet('type'))
+						{
+							case "piper":
+								if (Math.floor(FlxG.sound.music.time) > lastPiperAttack + 7000)
+								{
+									lastPiperAttack = Math.floor(FlxG.sound.music.time);
+									if(boi.animation.curAnim.name != 'ded')
+									{
+									boi.scriptCall('preAttack',[]);
+									if (PlayState.instance.currentChart.songName.toLowerCase().indexOf("last-reel") == 0)
+										checkFocus(true,'bf',0.075,0.5);
+									}
+								}
+							case "striker":
+								if (Math.floor(FlxG.sound.music.time) > lastStrikerAttack + 7000)
+								{
+									lastStrikerAttack = Math.floor(FlxG.sound.music.time);
+									if(boi.animation.curAnim.name != 'ded')
+									{
+									boi.scriptCall('preAttack',[]);
+									if (PlayState.instance.currentChart.songName.toLowerCase().indexOf("last-reel") == 0)
+										checkFocus(true,'bf',0.075,0.5);
+									}
+								}
+						}
+					}
+				}
+			}
+
+			if (PlayState.instance.currentChart.stage == 'factory')
+			{
+				var factory = StageRegistry.instance.fetchEntry("factory");
+				if (factory.scriptGet('fisher') != null)
+				{
+					if(!PlayState.instance.isGamePaused)
+					{
+					if (factory.scriptGet('fisher').alpha >= 0.05)
+					{
+						var fisherToX = (1280 / 2) + Math.cos(fisherAng * Math.PI / 180) * (1280 / 2);
+						fisherX += ((fisherToX - fisherX) / 10) * event.elapsed * 60;
+						var anothax = fisheraaa;
+
+						if (factory.scriptGet('fisher').animation.curAnim.curFrame > 75)
+						{
+							factory.scriptGet('fisher').animation.curAnim.curFrame = 0;
+						}
+						factory.scriptGet('fisher').offset.x = factory.scriptGet('fisher').animation.curAnim.curFrame * 17 + 250;
+						factory.scriptGet('fisher').x = fisherX + anothax;
+						fisherAng += event.elapsed * 60 / 1.5;
+					}
+
+					if (fisherKill)
+					{
+						fisheraaa += event.elapsed * 45;
+						if (fisheraaa >= 325.800000000001)
+						{
+							factory.scriptGet('fisher').alpha = 0.0001;
+						}
+						/*fisher.alpha -= event.elapsed * 3;
+						if (fisher)
+						{
+							fisher.kill();
+						}*/
+					}
+					}
+				}
+			}
+		}
+
+		if (attackCooldown != 0 && !PlayState.instance.startingSong)
+		{
+			if (attackCooldown != 0)
+				attackHud.scriptCall('playAnim',[Std.string(attackCooldown)]);
+
+			if (Math.floor(FlxG.sound.music.time) > lastUpdatedPos + 1000)
+			{
+				lastUpdatedPos = Math.floor(FlxG.sound.music.time);
+
+				attackCooldown--;
+
+				if (attackCooldown == 0)
+				{
+					attackHud.scriptCall('useHUD',[]);
+				}
+			}
+		}
+
+		if (battleMode)
+		{
+			var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+			boyfriend.y = 1248.7 + Math.sin((Conductor.instance.songPosition / 1000) * (Conductor.instance.bpm / 60) * 2.5) * 20;
+		}
+
+		var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
+
+		if (gamepad != null)
+		{
+		if ((FlxG.gamepads.getByID().firstJustPressedID() == 4 && attackHud.alpha > 0.001) && !PlayState.instance.isBotPlayMode && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+		{
+			useAttackSlot();
+		}
+		}
+
+		if (FlxG.onMobile)
+		{
+		if ((TouchUtil.overlapsComplex(attackHud) && TouchUtil.justPressed && attackHud.alpha > 0.001) && !PlayState.instance.isBotPlayMode && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+		{
+			useAttackSlot();
+		}
+		}
+
+		if (((FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND2]) || FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND3])) && attackHud.alpha > 0.001) && !PlayState.instance.isBotPlayMode && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+		{
+			useAttackSlot();
+		}
+
+		if (battleMode)
+			bfPos[0] = dadPos[0];
+
+		hall = StageRegistry.instance.fetchEntry("hall");
+		if (utmode && hall.scriptGet('ball') != null)
+		{
+			var ball = hall.scriptGet('ball');
+			blaster.forEachAlive(function(bull:FlxSprite)
+				{
+					if (ball.overlaps(bull) && bull.alpha == 1)
+					{
+						bull.animation.callback = function(boom, frameNumber:Int, frameIndex:Int)
+						{
+							if (frameNumber >= 28)
+							{
+								var hitboxRect = new FlxRect(bull.x,bull.y + 100,bull.width,bull.height + 25);
+								var rotatedRect = getTheRotatedBounds(hitboxRect, bull.angle);
+								rotatedRect.width = hitboxRect.width;
+								rotatedRect.height = hitboxRect.height;
+								if(ball != null)
+								{
+								if (hall.scriptCall('isInside',[rotatedRect]))
+								{
+									if (!PlayState.instance.isBotPlayMode)
+									{
+										gethurt();
+									}
+								}
+								}
+							}
+						}
+					}
+				});
+
+			var up:Bool = false;
+			var down:Bool = false;
+			var left:Bool = false;
+			var right:Bool = false;
+
+			var controls = PlayerSettings.player1.controls;
+			up = controls.NOTE_UP;
+			down = controls.NOTE_DOWN;
+			left = controls.NOTE_LEFT;
+			right = controls.NOTE_RIGHT;
+
+			if (up && down)
+				up = down = false;
+			if (left && right)
+				left = right = false;
+
+			hall = StageRegistry.instance.fetchEntry("hall");
+			var battleBoundaries = hall.scriptGet('battleBoundaries');
+
+			if (up || down || left || right)
+			{
+			hall = StageRegistry.instance.fetchEntry("hall");
+			var battleBoundaries = hall.scriptGet('battleBoundaries');
+			var ball = hall.scriptGet('ball');
+				if (up)
+				{
+					ball.y -= speed2 * event.elapsed;
+					if (!hall.scriptCall('isInside',[battleBoundaries]))
+					{
+						// trace('cantgo');
+						ball.y += speed2 * event.elapsed;
+					}
+				}
+				if (down)
+				{
+					ball.y += speed2 * event.elapsed;
+					if (!hall.scriptCall('isInside',[battleBoundaries]))
+					{
+						// trace('cantgo');
+						ball.y -= speed2 * event.elapsed;
+					}
+				}
+				if (left)
+				{
+					ball.x -= speed2 * event.elapsed;
+					if (!hall.scriptCall('isInside',[battleBoundaries]))
+					{
+						// trace('cantgo');
+						ball.x += speed2 * event.elapsed;
+					}
+				}
+				if (right)
+				{
+					ball.x += speed2 * event.elapsed;
+					if (!hall.scriptCall('isInside',[battleBoundaries]))
+					{
+						// trace('cantgo');
+						ball.x -= speed2 * event.elapsed;
+					}
+				}
+			}
+		}
+		if (utmode)
+			dadPos[1] = bfPos[1];
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf("satanic-funkin") == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf("despair") == 0 || (PlayState.instance.currentChart.songName.toLowerCase().indexOf("last-reel") == 0 && PlayState.instance.currentDifficulty != 'easy') || PlayState.instance.currentChart.songName.toLowerCase().indexOf("despair") == 0)
+		{
+			var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
+
+			if (gamepad != null)
+			{
+			if ((FlxG.gamepads.getByID().firstJustPressedID() == 5 && dodgeHud.alpha > 0.001) && !inputSpacePressed && !PlayState.instance.isBotPlayMode && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+			{
+				dodgeAmt++;
+				bfMechDodge();
+			}
+			}
+			if (FlxG.onMobile)
+			{
+if ((TouchUtil.overlapsComplex(dodgeHud) && TouchUtil.justPressed && dodgeHud.alpha > 0.001) && !inputSpacePressed && !PlayState.instance.isBotPlayMode && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+			{
+				dodgeAmt++;
+				bfMechDodge();
+			}
+			}
+			if ((FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND]) && dodgeHud.alpha > 0.001) && !inputSpacePressed && !PlayState.instance.isBotPlayMode && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+			{
+				dodgeAmt++;
+				bfMechDodge();
+			}
+		}
+
+if ((PlayState.instance.currentChart.songName.toLowerCase().indexOf("last-reel") == 0 && PlayState.instance.currentDifficulty != 'easy') || PlayState.instance.currentChart.songName.toLowerCase().indexOf("despair") == 0)
+		{
+			var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
+
+			if (gamepad != null)
+			{
+			if (FlxG.gamepads.getByID().firstJustPressedID() == 4 && attackHud.alpha > 0.001 && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+			{
+			var pain:Bool;
+			if (FlxG.random.bool(50))
+				pain = false;
+			else
+				pain = true;
+			if(currentPiper != null && currentStriker == null)
+			pain = false;
+			if(currentPiper == null && currentStriker != null)
+			pain = true;
+			if(currentPiper != null && currentPiper.scriptGet('attacking') && currentStriker != null && !currentStriker.scriptGet('attacking'))
+			pain = false;
+			if(currentPiper != null && !currentPiper.scriptGet('attacking') && currentStriker != null && currentStriker.scriptGet('attacking'))
+			pain = true;
+			bfAttack(pain);
+			}
+			}
+			if (FlxG.onMobile)
+			{
+			if (TouchUtil.overlapsComplex(attackHud) && TouchUtil.justPressed && attackHud.alpha > 0.001 && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+			{
+			var pain:Bool;
+			if (FlxG.random.bool(50))
+				pain = false;
+			else
+				pain = true;
+			if(currentPiper != null && currentStriker == null)
+			pain = false;
+			if(currentPiper == null && currentStriker != null)
+			pain = true;
+			if(currentPiper != null && currentPiper.scriptGet('attacking') && currentStriker != null && !currentStriker.scriptGet('attacking'))
+			pain = false;
+			if(currentPiper != null && !currentPiper.scriptGet('attacking') && currentStriker != null && currentStriker.scriptGet('attacking'))
+			pain = true;
+			bfAttack(pain);
+			}
+			}
+			if ((FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND2]) || FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND3])) && attackHud.alpha > 0.001 && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+			{
+			var pain:Bool;
+			if(FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND2]))
+			pain = true;
+			if(FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND3]))
+			pain = false;
+			if(FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND2]) && FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND3]))
+			{
+			if (FlxG.random.bool(50))
+				pain = false;
+			else
+				pain = true;
+			if(currentPiper != null && currentStriker == null)
+			pain = false;
+			if(currentPiper == null && currentStriker != null)
+			pain = true;
+			if(currentPiper != null && currentPiper.scriptGet('attacking') && currentStriker != null && !currentStriker.scriptGet('attacking'))
+			pain = false;
+			if(currentPiper != null && !currentPiper.scriptGet('attacking') && currentStriker != null && currentStriker.scriptGet('attacking'))
+			pain = true;
+			}
+			bfAttack(pain);
+			}
+		}
+
+		var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
+
+		if (gamepad != null)
+		{
+		if (canPressSpace && (FlxG.gamepads.getByID().firstJustPressedID() == 5 && dodgeHud.alpha > 0.001) && !PlayState.instance.isBotPlayMode && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+		{
+			dodgeAmt++;
+			pressedSpace = true;
+
+			if (dodgeType == 'sans' || dodgeType == 'orange')
+			{
+				FlxG.sound.play(Paths.sound('sans/dodge'), 0.6);
+			}
+			else if (dodgeType == 'blue')
+			{
+				if (!PlayState.instance.isBotPlayMode)
+				{
+					if (mechanicType == 0)
+					{
+						playerDie();
+					}
+					else 
+					{
+						healthChange(-1.0,'sans'); //50% of health
+						//krChange(-1.0);
+						var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+						boyfriend.playAnimation('singUPmiss', true, false);
+					}
+					FlxG.sound.play(Paths.sound('sans/sansattack'));
+				}
+			}
+			else
+			{
+				FlxG.sound.play(Paths.sound('scrollMenu'));
+			}
+
+			FlxG.camera.shake(0.02, 0.01);
+
+			canPressSpace = false;
+
+			dodgeHud.scriptCall('useHUD',[]);
+		}
+		}
+
+		if (FlxG.onMobile)
+		{
+if (canPressSpace && (TouchUtil.overlapsComplex(dodgeHud) && TouchUtil.justPressed && dodgeHud.alpha > 0.001) && !PlayState.instance.isBotPlayMode && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+		{
+			dodgeAmt++;
+			pressedSpace = true;
+
+			if (dodgeType == 'sans' || dodgeType == 'orange')
+			{
+				FlxG.sound.play(Paths.sound('sans/dodge'), 0.6);
+			}
+			else if (dodgeType == 'blue')
+			{
+				if (!PlayState.instance.isBotPlayMode)
+				{
+					if (mechanicType == 0)
+					{
+						playerDie();
+					}
+					else 
+					{
+						healthChange(-1.0,'sans'); //50% of health
+						//krChange(-1.0);
+						var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+						boyfriend.playAnimation('singUPmiss', true, false);
+					}
+					FlxG.sound.play(Paths.sound('sans/sansattack'));
+				}
+			}
+			else
+			{
+				FlxG.sound.play(Paths.sound('scrollMenu'));
+			}
+
+			FlxG.camera.shake(0.02, 0.01);
+
+			canPressSpace = false;
+
+			dodgeHud.scriptCall('useHUD',[]);
+		}
+		}
+
+		if (canPressSpace && (FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND]) && dodgeHud.alpha > 0.001) && !PlayState.instance.isBotPlayMode && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+		{
+			dodgeAmt++;
+			pressedSpace = true;
+
+			if (dodgeType == 'sans' || dodgeType == 'orange')
+			{
+				FlxG.sound.play(Paths.sound('sans/dodge'), 0.6);
+			}
+			else if (dodgeType == 'blue')
+			{
+				if (!PlayState.instance.isBotPlayMode)
+				{
+					if (mechanicType == 0)
+					{
+						playerDie();
+					}
+					else 
+					{
+						healthChange(-1.0,'sans'); //50% of health
+						//krChange(-1.0);
+						var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+						boyfriend.playAnimation('singUPmiss', true, false);
+					}
+					FlxG.sound.play(Paths.sound('sans/sansattack'));
+				}
+			}
+			else
+			{
+				FlxG.sound.play(Paths.sound('scrollMenu'));
+			}
+
+			FlxG.camera.shake(0.02, 0.01);
+
+			canPressSpace = false;
+
+			dodgeHud.scriptCall('useHUD',[]);
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('satanic-funkin') == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+		{
+			var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+			if(boyfriend != null)
+			{
+			if (boyfriend.overlaps(devilGroup))
+			{
+				devilGroup.forEachAlive(function(bitch:FlxSprite)
+				{
+					if (!bitch.scriptGet('hasHit') && ((bitch.x < boyfriend.x + boyfriend.width / 4) && (bitch.x > boyfriend.x - boyfriend.width / 2)))
+					{
+						bitch.scriptSet('bitchCooldown', bitch.scriptGet('bitchCooldown') + event.elapsed);
+						if (bitch.scriptGet('bitchCooldown') > 0.15 && spaceCooldown <= 0)
+						{
+							if (boyfriend.animation.curAnim.name == 'dodge')
+								bitch.bitchCooldown = -0.2;
+							else
+							{
+								if (PlayState.instance.isBotPlayMode)
+								{
+									bitch.scriptSet('bitchCooldown', -0.2);
+
+									boyfriend.playAnimation('dodge', true, true);
+
+									dodgeHud.scriptCall('useHUD',[]);
+									spaceCooldown = 1.6;
+									inputSpacePressed = true;
+								}
+								else
+								{
+									boyfriend.playAnimation('hurt', true, true);
+									if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('satanic-funkin') == 0)
+									{
+										FlxG.sound.play(Paths.sound('cup/hurt'));
+									}
+									FlxG.camera.shake(0.05, 0.5);
+									trace('oh shit');
+									if (PlayState.instance.health == 1)
+									{
+									cupheadDeath();
+									}
+									healthChange(-1);
+									if (PlayState.instance.health < Constants.HEALTH_MIN)
+									{
+									cupheadDeath();
+									}
+									bitch.scriptSet('hasHit', true);
+								}
+							}
+						}
+					}
+				});
+			}
+			if (spaceCooldown > 0 && boyfriend.animation.curAnim.name != 'dodge')
+				spaceCooldown -= event.elapsed;
+			}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('knockout') == 0 && field.scriptGet("mugdead") != null)
+		{
+			var dad = PlayState.instance.currentStage.getDad();
+			var cupbulletX = Std.string(cupBullets[0].offset.x - (cupBullets[0].frameWidth / 2) + dad.getMidpoint().x);
+			var cupbulletX2 = StringTools.replace(cupbulletX, '-', '');
+			var cupbulletX3 = Std.parseFloat(cupbulletX2);
+			if (field.scriptGet("mugdead").overlaps(cupBullets[0]) && (mugcanhit))
+			{
+if (((cupbulletX3 < field.scriptGet("mugdead").x + field.scriptGet("mugdead").width / 4) && (cupbulletX3 > field.scriptGet("mugdead").x - field.scriptGet("mugdead").width / 2)))
+				{
+					if ((field.scriptGet("mugdead").animation.curAnim.name == 'Stroll'))
+					{
+					var cupheadPewThing = ScriptedFlxSprite.init('CupBullet', 'hadokenFX', cupbulletX3 + cupBullets[0].width / 4, cupBullets[0].y);
+						cupheadPewThing.scriptSet('state','oneshoot');
+						PlayState.instance.currentStage.add(cupheadPewThing);
+						if(PlayState.instance != null)
+						cupheadPewThing.zIndex = PlayState.instance.currentStage.getBoyfriend().zIndex + 1;
+						PlayState.instance.currentStage.refresh();
+						cupBullets[0].scriptSet('state','unactive');
+						cupheadPewThing.animation.finishCallback = function(name:String)
+						{
+							PlayState.instance.currentStage.remove(cupheadPewThing);
+						};
+						field.scriptCall('knockout');
+						field.scriptGet("mugdead").animation.play('Dead', true);
+						FlxG.sound.play(Paths.sound('cup/hurt'));
+						mugcanhit = false;
+						dad.playAnimation('regret', true, false);
+					}
+				}
+			}
+		}
+
+		if (sansCanAttack)
+		{
+			var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
+			if (gamepad != null)
+			{
+			if ((FlxG.gamepads.getByID().firstJustPressedID() == 4 && attackHud.alpha > 0.001 && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+				&& attackCooldown == 0
+				&& !battleMode
+				&& !PlayState.instance.isBotPlayMode
+				&& !sansTalking)
+			{
+				trace('literally bruhing rn');
+				attackCooldown = 5;
+				if(FlxG.sound.music != null)
+				lastUpdatedPos = Math.floor(FlxG.sound.music.time);
+				PlayState.instance.currentStage.getBoyfriend().playAnimation('attack', true, true);
+
+				FlxG.sound.play(Paths.sound('sans/Throw' + FlxG.random.int(1, 3)));
+
+				if (hall.scriptGet("bfDodge") != null)
+				{
+					hall.scriptGet("bfDodge").alpha = 0.0001;
+					PlayState.instance.currentStage.getBoyfriend().alpha = 1;
+				}
+
+				new FlxTimer().start((StringTools.contains(PlayState.instance.currentStage.getBoyfriend().characterId.toLowerCase(), "pico") ? 0.05 : 0.375), function(tmr:FlxTimer)
+				{
+					// overrideDadAnim = true;
+					if (!battleMode)
+					{
+						if (forceAlt)
+							PlayState.instance.currentStage.getDad().playAnimation('miss-alt', true, true);
+						else
+							PlayState.instance.currentStage.getDad().playAnimation('miss', true, true);
+
+						FlxG.sound.play(Paths.sound('sans/dodge'), 0.6);
+
+						genocideShit();
+
+						healthChange(0.2);
+
+						FlxG.camera.shake(0.005);
+
+						chromVal = 0.0025;
+						FlxTween.num(chromVal, 0, 0.3, {}, function(v:Float)
+						{
+						chromVal = v;
+						});
+					}
+				});
+			}
+			}
+			if (FlxG.onMobile)
+			{
+			if ((TouchUtil.overlapsComplex(attackHud) && TouchUtil.justPressed && attackHud.alpha > 0.001 && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+				&& attackCooldown == 0
+				&& !battleMode
+				&& !PlayState.instance.isBotPlayMode
+				&& !sansTalking)
+			{
+				trace('literally bruhing rn');
+				attackCooldown = 5;
+				if(FlxG.sound.music != null)
+				lastUpdatedPos = Math.floor(FlxG.sound.music.time);
+				PlayState.instance.currentStage.getBoyfriend().playAnimation('attack', true, true);
+
+				FlxG.sound.play(Paths.sound('sans/Throw' + FlxG.random.int(1, 3)));
+
+				if (hall.scriptGet("bfDodge") != null)
+				{
+					hall.scriptGet("bfDodge").alpha = 0.0001;
+					PlayState.instance.currentStage.getBoyfriend().alpha = 1;
+				}
+
+				new FlxTimer().start((StringTools.contains(PlayState.instance.currentStage.getBoyfriend().characterId.toLowerCase(), "pico") ? 0.05 : 0.375), function(tmr:FlxTimer)
+				{
+					// overrideDadAnim = true;
+					if (!battleMode)
+					{
+						if (forceAlt)
+							PlayState.instance.currentStage.getDad().playAnimation('miss-alt', true, true);
+						else
+							PlayState.instance.currentStage.getDad().playAnimation('miss', true, true);
+
+						FlxG.sound.play(Paths.sound('sans/dodge'), 0.6);
+
+						genocideShit();
+
+						healthChange(0.2);
+
+						FlxG.camera.shake(0.005);
+
+						chromVal = 0.0025;
+						FlxTween.num(chromVal, 0, 0.3, {}, function(v:Float)
+						{
+						chromVal = v;
+						});
+					}
+				});
+			}
+			}
+			if (((FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND2]) || FlxG.keys.anyJustPressed(Save.instance.modOptions[SAVE_KEY_KEYBIND3])) && attackHud.alpha > 0.001 && !PlayState.instance.isGamePaused && !PlayState.instance.isInCutscene)
+				&& attackCooldown == 0
+				&& !battleMode
+				&& !PlayState.instance.isBotPlayMode
+				&& !sansTalking)
+			{
+				trace('literally bruhing rn');
+				attackCooldown = 5;
+				if(FlxG.sound.music != null)
+				lastUpdatedPos = Math.floor(FlxG.sound.music.time);
+				PlayState.instance.currentStage.getBoyfriend().playAnimation('attack', true, true);
+
+				FlxG.sound.play(Paths.sound('sans/Throw' + FlxG.random.int(1, 3)));
+
+				if (hall.scriptGet("bfDodge") != null)
+				{
+					hall.scriptGet("bfDodge").alpha = 0.0001;
+					PlayState.instance.currentStage.getBoyfriend().alpha = 1;
+				}
+
+				new FlxTimer().start((StringTools.contains(PlayState.instance.currentStage.getBoyfriend().characterId.toLowerCase(), "pico") ? 0.05 : 0.375), function(tmr:FlxTimer)
+				{
+					// overrideDadAnim = true;
+					if (!battleMode)
+					{
+						if (forceAlt)
+							PlayState.instance.currentStage.getDad().playAnimation('miss-alt', true, true);
+						else
+							PlayState.instance.currentStage.getDad().playAnimation('miss', true, true);
+
+						FlxG.sound.play(Paths.sound('sans/dodge'), 0.6);
+
+						genocideShit();
+
+						healthChange(0.2);
+
+						FlxG.camera.shake(0.005);
+
+						chromVal = 0.0025;
+						FlxTween.num(chromVal, 0, 0.3, {}, function(v:Float)
+						{
+						chromVal = v;
+						});
+					}
+				});
+			}
+		}
+
+		if (dadFloat)
+		{
+			var dad = PlayState.instance.currentStage.getDad();
+			dad.y = baseDadFloat + Math.sin((Conductor.instance.songPosition / 1000) * (Conductor.instance.bpm / 60) * 2.0) * 10;
+		}
+
+if (PlayState.instance.currentChart.stage == 'field' || PlayState.instance.currentChart.stage == 'devilHall' && PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') != 0)
+{
+						var controls = PlayerSettings.player1.controls;
+						if (PlayState.instance.health < Constants.HEALTH_MIN || controls.RESET)
+						{
+						cupheadDeath();
+						}
+}
+
+if ((PlayState.instance.currentChart.stage == 'hall' || PlayState.instance.currentChart.stage == 'papyrus') && battleMode && PlayState.instance.currentChart.songName.toLowerCase().indexOf('bad-time') != 0)
+{
+						var controls = PlayerSettings.player1.controls;
+						if (PlayState.instance.health < Constants.HEALTH_MIN && !PlayState.instance.isPracticeMode && !PlayState.instance.isPlayerDying || controls.RESET && !PlayState.instance.isPracticeMode && !PlayState.instance.isPlayerDying)
+						{
+						PlayState.instance.deathCounter += 1;
+						PlayState.instance.isPlayerDying = true;
+						FlxG.state.persistentUpdate = false;
+						FlxG.state.persistentDraw = true;
+
+						PlayState.instance.currentCameraZoom = 1;
+						FlxG.camera.zoom = 1;
+
+    var substate = ScriptedMusicBeatSubState.init('SansGameover');
+
+    var shouldPause = true;
+
+    if (shouldPause)
+    {
+      // Pause the music.
+      if (FlxG.sound.music != null)
+      {
+        if (FlxG.sound.music.playing)
+        {
+         FlxG.sound.music.pause();
+         PlayState.instance.musicPausedBySubState = true;
+        }
+
+        // Pause vocals.
+        // Not tracking that we've done this via a bool because vocal re-syncing involves pausing the vocals anyway.
+        if (PlayState.instance.vocals != null) PlayState.instance.vocals.pause();
+      }
+
+      // Pause camera tweening, and keep track of which tweens we pause.
+      if (PlayState.instance.cameraFollowTween != null && PlayState.instance.cameraFollowTween.active)
+      {
+        PlayState.instance.cameraFollowTween.active = false;
+        PlayState.instance.cameraTweensPausedBySubState.add(PlayState.instance.cameraFollowTween);
+      }
+
+      if (PlayState.instance.cameraZoomTween != null && PlayState.instance.cameraZoomTween.active)
+      {
+        PlayState.instance.cameraZoomTween.active = false;
+        PlayState.instance.cameraTweensPausedBySubState.add(PlayState.instance.cameraZoomTween);
+      }
+
+      // Pause camera follow
+      //FlxG.camera.followLerp = 0;
+
+      for (tween in PlayState.instance.scrollSpeedTweens)
+      {
+        if (tween != null && tween.active)
+        {
+          tween.active = false;
+          PlayState.instance.cameraTweensPausedBySubState.add(tween);
+        }
+      }
+
+      // Pause the countdown.
+      Countdown.pauseCountdown();
+    }
+
+					FlxTransitionableState.skipNextTransIn = true;
+					FlxTransitionableState.skipNextTransOut = true;
+
+					FlxG.state.openSubState(substate);
+
+					FlxG.sound.music.stop();
+						}
+}
+
+	if(DadExists())
+	{
+	if(dadPos != null)
+	{
+	PlayState.instance.currentStage.getDad().cameraFocusPoint.x = dadPos[0];
+	PlayState.instance.currentStage.getDad().cameraFocusPoint.y = dadPos[1];
+	}
+	}
+	if(BfExists())
+	{
+	if(bfPos != null)
+	{
+	PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.x = bfPos[0];
+	PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.y = bfPos[1];
+	}
+	}
+	if(GfExists())
+	{
+	if(player3Pos != null)
+	{
+	PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.x = player3Pos[0];
+	PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.y = player3Pos[1];
+	}
+	}
+	}
+
+function cupheadDeath()
+{
+if(!PlayState.instance.isPracticeMode && !PlayState.instance.isPlayerDying)
+{
+}
+else
+{
+return;
+}
+						PlayState.instance.deathCounter += 1;
+						PlayState.instance.isPlayerDying = true;
+						FlxG.state.persistentUpdate = false;
+						FlxG.state.persistentDraw = true;
+
+						if(PlayState.instance.currentChart.stage == 'field')
+						field.scriptCall('GameOverCuphead',[]);
+
+						if(PlayState.instance.currentChart.stage == 'devilHall')
+						devilHall.scriptCall('GameOverCuphead',[]);
+
+					FlxTween.tween(PlayState.instance.camHUD, {alpha: 0}, 1);
+					FlxG.camera.shake(0.005);
+
+					camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: bfPos[0], y: bfPos[1]}, camLerp, {ease: FlxEase.linear});
+
+    var substate = ScriptedMusicBeatSubState.init('GameOverCuphead');
+    substate.camera = PlayState.instance.camCutscene;
+    PlayState.instance.camCutscene.zoom = FlxG.camera.zoom;
+
+    var shouldPause = true;
+
+    if (shouldPause)
+    {
+      // Pause the music.
+      if (FlxG.sound.music != null)
+      {
+        if (FlxG.sound.music.playing)
+        {
+         FlxG.sound.music.pause();
+         PlayState.instance.musicPausedBySubState = true;
+        }
+
+        // Pause vocals.
+        // Not tracking that we've done this via a bool because vocal re-syncing involves pausing the vocals anyway.
+        if (PlayState.instance.vocals != null) PlayState.instance.vocals.pause();
+      }
+
+      // Pause camera tweening, and keep track of which tweens we pause.
+      if (PlayState.instance.cameraFollowTween != null && PlayState.instance.cameraFollowTween.active)
+      {
+        PlayState.instance.cameraFollowTween.active = false;
+        PlayState.instance.cameraTweensPausedBySubState.add(PlayState.instance.cameraFollowTween);
+      }
+
+      if (PlayState.instance.cameraZoomTween != null && PlayState.instance.cameraZoomTween.active)
+      {
+        PlayState.instance.cameraZoomTween.active = false;
+        PlayState.instance.cameraTweensPausedBySubState.add(PlayState.instance.cameraZoomTween);
+      }
+
+      // Pause camera follow
+      //FlxG.camera.followLerp = 0;
+
+      for (tween in PlayState.instance.scrollSpeedTweens)
+      {
+        if (tween != null && tween.active)
+        {
+          tween.active = false;
+          PlayState.instance.cameraTweensPausedBySubState.add(tween);
+        }
+      }
+
+      // Pause the countdown.
+      Countdown.pauseCountdown();
+    }
+
+					FlxTransitionableState.skipNextTransIn = true;
+					FlxTransitionableState.skipNextTransOut = true;
+
+					FlxG.state.openSubState(substate);
+
+					FlxG.sound.music.stop();
+}
+
+	function onGameOver(event:ScriptEvent):Void
+	{
+			if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+			{
+				Save.instance.modOptions["despairdeaths"] += 1;
+			}
+
+			if (Save.instance.modOptions["despairdeaths"] >= 50)
+			{
+				pushToAchievementIDS("Unworthy III", true);
+			}
+
+			if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('bonedoggle') == 0)
+			{
+				pushToAchievementIDS("Captured", true, true);
+			}
+
+		if (fuckinAngry)
+		{
+				if(FlxG.sound.music != null)
+				FlxG.sound.music.stop();
+				FlxG.state.persistentUpdate = false;
+				FlxG.state.persistentDraw = false;
+
+				FlxTransitionableState.skipNextTransIn = true;
+				FlxTransitionableState.skipNextTransOut = true;
+
+				filters = [];
+
+				var state = ScriptedMusicBeatState.init('JumpscareState');
+				state.scriptSet('allowRetry',true);
+				FlxG.switchState(state);
+		}
+
+				if(piperTween != null)
+				piperTween.cancel();
+				if(strikerTween != null)
+				strikerTween.cancel();
+
+				if (inkTimer != null)
+					inkTimer.cancel();
+
+				if (cuptimer != null)
+					cuptimer.cancel();
+
+				if (dietimer != null)
+					dietimer.cancel();
+	}
+
+	function onSongRetry(event:ScriptEvent)
+	{
+	super.onSongRetry(event);
+
+				if(piperTween != null)
+				piperTween.cancel();
+				if(strikerTween != null)
+				strikerTween.cancel();
+
+				if (inkTimer != null)
+					inkTimer.cancel();
+
+				if (cuptimer != null)
+					cuptimer.cancel();
+
+				if (dietimer != null)
+					dietimer.cancel();
+	}
+
+	function brightSetup()
+	{
+		if (PlayState.instance.currentChart.stage == 'factory' && PlayState.instance.currentChart.songName.toLowerCase().indexOf('freaky-machine') != 0 && Preferences.flashingLights)
+		{
+			if (fuckinAngry)
+			{
+				defaultBrightVal = -0.05;
+				brightSpeed = 0.2;
+				brightMagnitude = 0.05;
+			}
+			else
+			{
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('ritual') == 0)
+				{
+					defaultBrightVal = -0.05;
+					brightSpeed = 0.5;
+					brightMagnitude = 0.05;
+				}
+				else
+				{
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('nightmare-run') == 0)
+					{
+						defaultBrightVal = -0.05;
+						brightSpeed = 0.5;
+						brightMagnitude = 0.05;
+					}
+					else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('imminent-demise') == 0)
+					{
+						defaultBrightVal = 0;
+					}
+					else
+					{
+						defaultBrightVal = -0.05;
+						brightSpeed = 0.5;
+						brightMagnitude = 0.05;
+					}
+				}
+			}
+		}
+		else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+		{
+			defaultBrightVal = -0.05;
+			brightSpeed = 0.2;
+			brightMagnitude = 0.05;
+		}
+		else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+		{
+			defaultBrightVal = -0.04;
+			brightSpeed = 0.1;
+			brightMagnitude = 0.04;
+		}
+		else
+		{
+			defaultBrightVal = 0;
+		}
+	}
+
+	function checkCupheadChrom()
+	{
+		if (Preferences.flashingLights)
+		{
+			setChrome(0.001);
+		}
+	}
+
+	function setBrightness(brightness:Float)
+	{
+		brightShader.scriptCall("setBrightness",[brightness]);
+	}
+
+	function setContrast(contrast:Float)
+	{
+		brightShader.scriptCall("setContrast",[contrast]);
+	}
+
+	function setChrome(daChrome:Float)
+	{
+		chromaticAberration.scriptCall("setChrome",[daChrome]);
+	}
+
+	function dodgeAttackEvent(?type:String = 'sans', ?special = '')
+	{
+	var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+	var dad = PlayState.instance.currentStage.getDad();
+
+		if ((!isDodgeEvent || special == 'rb_back') && mechanicsEnabled)
+		{
+			PlayState.instance.mayPauseGame = false;
+			isDodgeEvent = true;
+			dodgeType = type;
+			pressedSpace = false;
+			canPressSpace = true;
+
+			var waitTime:Float = 1;
+
+			switch (type)
+			{
+				case 'sans':
+					FlxG.sound.play(Paths.sound('sans/notice'), 0.6);
+
+					hall.scriptGet("alarm").alpha = 1;
+					hall.scriptGet("alarm").animation.play('play', true);
+
+					waitTime = Conductor.instance.beatLengthMs / 500;
+				case 'blue':
+					FlxG.sound.play(Paths.sound('sans/notice'), 0.6);
+
+					hall.scriptGet("alarmbone").alpha = 1;
+					hall.scriptGet("alarmbone").animation.play('playblue', true);
+
+					waitTime = Conductor.instance.beatLengthMs / 500;
+				case 'orange':
+					FlxG.sound.play(Paths.sound('sans/notice'), 0.6);
+
+					hall.scriptGet("alarmbone").alpha = 1;
+					hall.scriptGet("alarmbone").animation.play('playorange', true);
+
+					waitTime = Conductor.instance.beatLengthMs / 500;
+				case 'sammy':
+					dad.playAnimation('End1', true, true);
+					// FlxG.sound.play(Paths.sound('sans/notice'));
+					FlxG.sound.play(Paths.sound('sammyAxeThrow', 'shared'));
+					waitTime = 0.7;
+
+					new FlxTimer().start(0.6, function(tmr:FlxTimer)
+					{
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptGet('sammyAxe').alpha = 1;
+						factory.scriptGet('sammyAxe').animation.play('throw');
+						factory.scriptGet('sammyAxe').animation.curAnim.curFrame = 0;
+					});
+				case 'cuphead':
+					waitTime = 0.7;
+					var shootWait = 0.5;
+					//dad.danceEvery = 0;
+					switch (special)
+					{
+						case 'roundabout':
+							PlayState.instance.currentStage.remove(boyfriend);
+							PlayState.instance.currentStage.remove(cupBullets[1]);
+							PlayState.instance.currentStage.add(cupBullets[1]);
+							if(PlayState.instance != null)
+							cupBullets[1].zIndex = PlayState.instance.currentStage.getBoyfriend().zIndex - 1;
+							PlayState.instance.currentStage.add(boyfriend);
+							PlayState.instance.currentStage.refresh();
+							shootWait = 0.5;
+							dad.playAnimation('attack2', true, true);
+							special = 'roundabout';
+							dad.animation.finishCallback = function(attack2)
+							{
+								if(dad.animation.curAnim.name == 'attack2')
+								{
+								if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+								{
+									new FlxTimer().start(0.81, function(tmr:FlxTimer)
+									{
+										dad.idleSuffix = '';
+									});
+								}
+								else
+								{
+									new FlxTimer().start(shootWait, function(tmr:FlxTimer)
+									{
+										dodgeAttackEvent('cuphead', 'rb_back');
+									});
+								}
+								}
+
+								if (!dad.canPlayOtherAnims)
+								{
+								dad.canPlayOtherAnims = true;
+								}
+
+								dad.dance();
+							}
+							waitTime = 0.4 + shootWait;
+						case 'chaser':
+							waitTime = 2.2;
+							
+						case 'rb_back':
+							waitTime = 0.9;
+							PlayState.instance.currentStage.remove(boyfriend);
+							PlayState.instance.currentStage.remove(cupBullets[1]);
+							PlayState.instance.currentStage.add(boyfriend);
+							PlayState.instance.currentStage.add(cupBullets[1]);
+							if(PlayState.instance != null)
+							cupBullets[1].zIndex = PlayState.instance.currentStage.getBoyfriend().zIndex + 1;
+						case 'alt':
+							dad.playAnimation('attack2', true, true);
+							special = 'hadoken';
+						default:
+							if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+							{
+								FlxG.sound.play(Paths.sound('cup/pre_shoot'),1);
+							}
+							dad.playAnimation('attack2', true, true);
+							special = 'hadoken';
+							dad.animation.finishCallback = function(attack2)
+							{
+								if(dad.animation.curAnim.name == 'attack2')
+								{
+								if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+								{
+									new FlxTimer().start(0.8, function(tmr:FlxTimer)
+									{
+										dad.idleSuffix = '';
+									});
+								}
+								}
+
+									if (!dad.canPlayOtherAnims)
+									{
+									dad.canPlayOtherAnims = true;
+									}
+
+									dad.dance();
+							}
+					}
+					var special2 = special;
+					cuptimer = new FlxTimer().start(shootWait, function(tmr:FlxTimer)
+					{
+						for (i in 0...cupBullets.length)
+						{
+							if (cupBullets[i].scriptGet('bType') == special2)
+							{
+								cupBullets[i].x = dad.getMidpoint().x;
+								cupBullets[i].y = dad.getMidpoint().y;
+								cupBullets[i].offset.x = cupBullets[i].frameWidth / 2;
+								cupBullets[i].offset.y = cupBullets[i].frameHeight / 2;
+								if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+								{
+									cupBullets[i].x = dad.getMidpoint().x - 200;
+									cupBullets[i].y = dad.getMidpoint().y + 400;
+								}
+								cupBullets[i].scriptSet('state','shoot');
+								cupBullets[i].scriptSet('time',0);
+								cupBullets[i].scriptSet('hsp',0);
+								cupBullets[i].scriptSet('vsp',0); // roundabout breakes if you use it twice so i had to reset the time and stuff
+							}
+						}
+						switch (special2)
+						{
+							case 'hadoken':
+								chromVal = 0.01;
+								FlxTween.num(chromVal, 0.001, 0.3, {}, function(v:Float)
+								{
+								chromVal = v;
+								});
+							case 'roundabout':
+								FlxG.sound.play(Paths.sound('cup/shoot'));
+								chromVal = 0.01;
+								FlxTween.num(chromVal, 0.001, 0.3, {}, function(v:Float)
+								{
+								chromVal = v;
+								});
+							case 'rb_back':
+							// no sound
+							default:
+								chromVal = 0.01;
+								FlxTween.num(chromVal, 0.001, 0.3, {}, function(v:Float)
+								{
+								chromVal = v;
+								});
+								FlxG.sound.play(Paths.sound('cup/shoot'));
+						}
+					});
+			}
+
+			focusedOnChar = true;
+			if(camMovement != null)
+			camMovement.cancel();
+			camFocus = 'bf';
+
+			camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: bfPos[0], y: bfPos[1]}, camLerp, {ease: FlxEase.quintOut});
+
+			var special2 = special;
+			var type2 = type;
+
+			dietimer = new FlxTimer().start(waitTime, function(tmr:FlxTimer)
+			{
+				switch (type2)
+				{
+					case 'sans':
+						hall.scriptGet("alarm").alpha = 1.0;
+						hall.scriptGet("alarm").animation.play('DIE', true);
+						FlxG.sound.play(Paths.sound('sans/sansattack'));
+						hall.scriptGet("alarm").animation.finishCallback = function(name:String)
+						{
+							hall.scriptGet("alarm").alpha = 0.0001;
+							isDodgeEvent = false;
+						}
+					case 'blue':
+						if (PlayState.instance.health > 0)
+						{
+							hall.scriptGet("alarmbone").alpha = 1.0;
+							hall.scriptGet("alarmbone").animation.play('blue', true);
+							FlxG.sound.play(Paths.sound('sans/sansattack'));
+							hall.scriptGet("alarmbone").animation.finishCallback = function(name:String)
+							{
+								if(hall.scriptGet("alarmbone").animation.name != "blue")
+								hall.scriptGet("alarmbone").alpha = 0.0001;
+								isDodgeEvent = false;
+							}
+						}
+					case 'orange':
+						hall.scriptGet("alarmbone").alpha = 1.0;
+						hall.scriptGet("alarmbone").animation.play('orange', true);
+						FlxG.sound.play(Paths.sound('sans/sansattack'));
+						hall.scriptGet("alarmbone").animation.finishCallback = function(name:String)
+						{
+							if(hall.scriptGet("alarmbone").animation.name != "orange")
+							hall.scriptGet("alarmbone").alpha = 0.0001;
+							isDodgeEvent = false;
+						}
+				}
+
+				if (pressedSpace && special2 != 'chaser' || PlayState.instance.isBotPlayMode)
+				{
+					switch (type2)
+					{
+						case 'cuphead':
+							FlxG.sound.play(Paths.sound('cup/dodge'));
+						case 'sans':
+							FlxG.sound.play(Paths.sound('sans/dodge'));
+						case 'orange':
+							FlxG.sound.play(Paths.sound('sans/dodge'));
+						case 'sammy':
+							new FlxTimer().start(0.08, function(tmr:FlxTimer)
+							{
+								FlxG.sound.play(Paths.sound('sammyAxeGround', 'shared'));
+								FlxG.sound.play(Paths.sound('sans/sansattack'));
+							});
+					}
+
+					switch (PlayState.instance.currentChart.songName.toLowerCase().split(' (pico mix)')[0])
+					{
+						case 'devils-gambit' | 'ritual':
+							boyfriend.playAnimation('dodge', true, true);
+							boyfriend.alpha = 1;
+						default:
+							switch (type2)
+							{
+								case 'blue':
+									trace('nothing');
+								default:
+									{
+						if (hall.scriptGet("bfDodge") != null && hall.scriptGet("bfDodge").animation != null && PlayState.instance.currentChart.stage == 'hall' && !StringTools.contains(boyfriend.characterId.toLowerCase(), "pico"))
+										{
+											trace('bf dodge is not null, using dodge spritesheet to dodge');
+											chromVal = 0.002;
+											FlxTween.num(chromVal, 0, 0.3, {}, function(v:Float)
+											{
+											chromVal = v;
+											});
+											hall.scriptGet("bfDodge").alpha = 1;
+											hall.scriptGet("bfDodge").animation.play('Dodge', true);
+											boyfriend.alpha = 0.0001;
+
+											hall.scriptGet("bfDodge").animation.finishCallback = function(name:String)
+											{
+												hall.scriptGet("bfDodge").alpha = 0.0001;
+												boyfriend.alpha = 1;
+											}
+										}
+										else
+										{
+											trace('bf dodge is null, using bf spritesheet to dodge');
+											chromVal = 0.002;
+											FlxTween.num(chromVal, 0, 0.3, {}, function(v:Float)
+											{
+											chromVal = v;
+											});
+											boyfriend.playAnimation('dodge', true, true);
+										}
+									}
+							}
+					}
+				}
+				else if (type2 == 'blue')
+				{
+					FlxG.camera.shake(0.005);
+				}
+				else
+				{
+					if (type2 == 'sammy')
+					{
+						boyfriend.playAnimation('damage', true, true);
+					}
+
+					switch (special2)
+					{
+						case 'chaser':
+							healthTween(-0.1);
+						case 'hadoken':
+							if (mechanicType == 0 || mugcanhit)
+							{
+								if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('knockout') == 0 && mugcanhit)
+								{
+									pushToAchievementIDS("Take One For The Team", true, false);
+								}
+								playerDie();
+							}
+							else
+							{
+								healthChange(-1.4); //70% of health
+								if(boyfriend != null)
+								boyfriend.playAnimation('hurt', true, true);
+								FlxG.sound.play(Paths.sound('cup/hurt'), 1);
+							}
+						case 'roundabout':
+							if (mechanicType == 0)
+							{
+								playerDie();
+							}
+							else
+							{
+								healthChange(-0.6); //30% of health
+								if(boyfriend != null)
+								boyfriend.playAnimation('hurt', true, true);
+								FlxG.sound.play(Paths.sound('cup/hurt'), 1);
+							}
+						case 'rb_back':
+							if (mechanicType == 0)
+							{
+								playerDie();
+							}
+							else
+							{
+								healthChange(-0.6); //30% of health
+								if(boyfriend != null)
+								boyfriend.playAnimation('hurt', true, true);
+								FlxG.sound.play(Paths.sound('cup/hurt'), 1);
+							}
+						default:
+							if (mechanicType == 0)
+								{
+									playerDie();
+								}
+							else 
+								{
+									healthChange(-1.0,'sans'); //50% of health
+									//krChange(-1.0);
+									if(boyfriend != null)
+									boyfriend.playAnimation('singUPmiss', true, false);
+								}
+					}
+
+					FlxG.camera.shake(0.005);
+				}
+
+				focusedOnChar = false;
+
+				canPressSpace = false;
+
+				if (special2 != 'roundabout')
+					PlayState.instance.mayPauseGame = true;
+
+				new FlxTimer().start(1, function(tmr:FlxTimer)
+				{
+					if (hall.scriptGet("alarm") != null)
+					{
+						hall.scriptGet("alarm").alpha = 0.0001;
+					}
+					if (hall.scriptGet("alarmbone") != null)
+					{
+						hall.scriptGet("alarmbone").alpha = 0.0001;
+					}
+					isDodgeEvent = false;
+				});
+			});
+		}
+	}
+
+	function healthTween(amt:Float)
+	{
+if (PlayState.instance.isBotPlayMode) return;
+			PlayState.instance.health += amt;
+			if (PlayState.instance.currentChart.stage == 'hall')
+			{
+				hall = StageRegistry.instance.fetchEntry("hall");
+				hall.scriptCall('updatesansbars',[]);
+			}
+	}
+
+	function healthChange(amt:Float,typeatk:String = 'urmom')
+	{
+if (PlayState.instance.isBotPlayMode) return;
+		switch(typeatk)//may be useful later
+		{
+			default:
+				PlayState.instance.health += amt;
+		}
+		
+		if (PlayState.instance.currentChart.stage == 'hall')
+		{
+			hall = StageRegistry.instance.fetchEntry("hall");
+			hall.scriptCall('updatesansbars',[]);
+		}
+	}
+
+	function camOffsetGet()
+	{
+		switch (PlayState.instance.currentChart.stage)
+		{
+			case('factory'):
+				if(PlayState.instance.currentChart.songName.toLowerCase().indexOf('freaky-machine') != 0)
+				{
+				pYOff = -200;
+				pXOff = 70;
+				enYOff = -200;
+				}
+		}
+	}
+
+	function getCamOffsets()
+	{
+	if(BfExists())
+	var bf = PlayState.instance.currentStage.getBoyfriend();
+	if(DadExists())
+	var dad = PlayState.instance.currentStage.getDad();
+	if(GfExists())
+	var player3 = PlayState.instance.currentStage.getGirlfriend();
+
+		if(DadExists())
+		{
+		dadPos[0] = dad.getMidpoint().x + 150 + offsetX + enXOff;
+		dadPos[1] = dad.getMidpoint().y - 100 + offsetY + enYOff;
+		}
+
+		if(DadExists())
+		{
+		switch (PlayState.instance.currentStage.getDad().characterId)
+		{
+			case 'bendy':
+				trace('bendy');
+				dadPos[0] = dad.getMidpoint().x + 425 + offsetX + enXOff;
+				dadPos[1] = dad.getMidpoint().y - 125 + offsetY + enYOff;
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0)
+				{
+					dadPos[0] = dad.getMidpoint().x + 425 + offsetX + enXOff;
+				}
+				else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('imminent-demise') == 0)
+				{
+					dadPos[1] = dad.getMidpoint().y + offsetY + enYOff;
+				}
+			case 'bendyChase':
+				dadPos[0] = dad.getMidpoint().x + 430 + offsetX + enXOff;
+			case 'sansNightmare':
+				dadPos[0] = dad.getMidpoint().x + 180 + offsetX + enXOff;
+				dadPos[1] = dad.getMidpoint().y + 50 + offsetY + enYOff;
+			case 'sans':
+				dadPos[0] = dad.getMidpoint().x + 180 + offsetX + enXOff;
+			case 'sansScared':
+				dadPos[0] = dad.getMidpoint().x + 180 + offsetX + enXOff;
+			case 'devilFull':
+				dadPos[1] = dad.getMidpoint().y - 100 + offsetY + enYOff;
+			case 'cupheadNightmare':
+				dadPos[1] = dad.getMidpoint().y + 150 + offsetY + pYOff;
+			case 'bendyNightmare':
+				dadPos[0] = dad.getMidpoint().x + 320 + offsetX + enXOff;
+				dadPos[1] = dad.getMidpoint().y - 40 + offsetY + enYOff;
+		}
+		}
+
+		if(GfExists())
+		{
+		if (PlayState.instance.currentStage.getGirlfriend().characterId == 'sanswinter')
+		{
+			dadPos[0] -= 150;
+		}
+		}
+
+		if(BfExists())
+		{
+		// bf shit
+		bfPos[0] = bf.getMidpoint().x - 700 + offsetX + pXOff;
+		bfPos[1] = bf.getMidpoint().y - 100 + offsetY + pYOff;
+		}
+
+		if(BfExists())
+		{
+		switch (PlayState.instance.currentChart.stage)
+		{
+			case 'factory':
+				if(PlayState.instance.currentChart.songName.toLowerCase().indexOf('freaky-machine') != 0)
+				{
+				bfPos[1] = bf.getMidpoint().y - 320 + offsetY + pYOff;
+
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('imminent-demise') == 0)
+				{
+					bfPos[0] = bf.getMidpoint().x - 250 + offsetX + pXOff;
+				}
+				else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('terrible-sin') == 0)
+				{
+					bfPos[0] = bf.getMidpoint().x - 400 + offsetX + pXOff;
+				}
+
+				if (fuckinAngry)
+				{
+					bfPos[0] = bf.getMidpoint().x - 550 + offsetX + pXOff;
+					bfPos[1] = bf.getMidpoint().y - 320 + offsetY + pYOff;
+				}
+				}
+			case 'field':
+				{
+					bfPos[1] = bf.getMidpoint().y - 170 + offsetY;
+				}
+			case 'hall':
+				{
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('bad-to-the-bone') == 0)
+						bfPos[0] = bf.getMidpoint().x - 350 + offsetX + pXOff;
+					else
+						bfPos[0] = bf.getMidpoint().x - 900 + offsetX + pXOff;
+					if (fuckinAngry || PlayState.instance.currentChart.songName.toLowerCase().indexOf('bonedoggle') == 0)
+					{
+						bfPos[0] = bf.getMidpoint().x - 500 + offsetX + pXOff;
+					}
+					bfPos[1] = bf.getMidpoint().y - 150 + offsetY + pYOff;
+
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('bad-time') == 0)
+					{
+						bfPos[0] -= 400;
+					}
+				}
+			case 'papyrus':
+				{
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('bad-to-the-bone') == 0)
+						bfPos[0] = bf.getMidpoint().x - 350 + offsetX + pXOff;
+					else
+						bfPos[0] = bf.getMidpoint().x - 900 + offsetX + pXOff;
+					if (fuckinAngry || PlayState.instance.currentChart.songName.toLowerCase().indexOf('bonedoggle') == 0)
+					{
+						bfPos[0] = bf.getMidpoint().x - 500 + offsetX + pXOff;
+					}
+					bfPos[1] = bf.getMidpoint().y - 150 + offsetY + pYOff;
+
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('bad-time') == 0)
+					{
+						bfPos[0] -= 400;
+					}
+				}
+			case 'devilHall':
+				{
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+					{
+						bfPos[1] = bf.getMidpoint().y - 50 + offsetY + pYOff;
+					}
+					else
+					{
+						bfPos[1] = bf.getMidpoint().y - 250 + offsetY + pYOff;
+					}
+				}
+		}
+		}
+
+		if(DadExists())
+		{
+		if (PlayState.instance.currentStage.getDad().characterId == 'sansbattle')
+			dadPos[0] -= 200;
+		}
+
+		if(GfExists())
+		{
+		player3Pos[0] = player3.getMidpoint().x + 150 + offsetX + enXOff;
+		player3Pos[1] = player3.getMidpoint().y - 100 + offsetY + enYOff;
+		}
+
+		switch (PlayState.instance.currentChart.stage)
+		{
+			case 'field':
+			case 'devilHall':
+			case 'hall':
+			case 'papyrus':
+			case 'factory':
+			case 'gose':
+			case 'theVoid':
+			default:
+			if(DadExists())
+			{
+			switch (PlayState.instance.currentStage.getDad().characterId)
+			{
+			case 'bendy':
+			case 'bendyChase':
+			case 'sansNightmare':
+			case 'sans':
+			case 'sansScared':
+			case 'devilFull':
+			case 'cupheadNightmare':
+			case 'bendyNightmare':
+			default:
+			if(GfExists())
+			{
+			if (PlayState.instance.currentStage.getGirlfriend().characterId != 'sanswinter')
+			{
+			dadPos[0] = dad.cameraFocusPoint.x;
+			dadPos[1] = dad.cameraFocusPoint.y;
+			}
+			}
+			else
+			{
+			dadPos[0] = dad.cameraFocusPoint.x;
+			dadPos[1] = dad.cameraFocusPoint.y;
+			}
+			}
+			}
+			if(BfExists())
+			{
+			bfPos[0] = bf.cameraFocusPoint.x;
+			bfPos[1] = bf.cameraFocusPoint.y;
+			}
+			if(GfExists())
+			{
+			player3Pos[0] = player3.cameraFocusPoint.x;
+			player3Pos[1] = player3.cameraFocusPoint.y;
+			}
+		}
+
+		if(DadExists())
+		{
+		dad.cameraFocusPoint.x = dadPos[0];
+		dad.cameraFocusPoint.y = dadPos[1];
+		}
+		if(BfExists())
+		{
+		bf.cameraFocusPoint.x = bfPos[0];
+		bf.cameraFocusPoint.y = bfPos[1];
+		}
+		if(GfExists())
+		{
+		player3.cameraFocusPoint.x = player3Pos[0];
+		player3.cameraFocusPoint.y = player3Pos[1];
+		}
+	}
+
+	function triggerCamMovement(num:Float = 0)
+	{
+		if (!focusedOnChar && Preferences.flashingLights)
+		{
+			if(camMovement != null)
+			camMovement.cancel();
+
+			if (camFocus == 'bf')
+			{
+				switch (num)
+				{
+					case 2:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: bfPos[0], y: bfPos[1] - daFunneOffsetMultiplier}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+					case 3:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: bfPos[0] + daFunneOffsetMultiplier, y: bfPos[1]}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+					case 1:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: bfPos[0], y: bfPos[1] + daFunneOffsetMultiplier}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+					case 0:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: bfPos[0] - daFunneOffsetMultiplier, y: bfPos[1]}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+				}
+			}
+			else if (camFocus == 'player3')
+			{
+				if(GfExists())
+				{
+				switch (num)
+				{
+					case 2:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: player3Pos[0], y: player3Pos[1] - daFunneOffsetMultiplier}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+					case 3:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: player3Pos[0] + daFunneOffsetMultiplier, y: player3Pos[1]}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+					case 1:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: player3Pos[0], y: player3Pos[1] + daFunneOffsetMultiplier}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+					case 0:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: player3Pos[0] - daFunneOffsetMultiplier, y: player3Pos[1]}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+				}
+				}
+			}
+			else if (PlayState.instance.currentStage.getDad().alpha == 1)
+			{
+				switch (num)
+				{
+					case 2:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: dadPos[0], y: dadPos[1] - daFunneOffsetMultiplier}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+					case 3:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: dadPos[0] + daFunneOffsetMultiplier, y: dadPos[1]}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+					case 1:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: dadPos[0], y: dadPos[1] + daFunneOffsetMultiplier}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+					case 0:
+camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: dadPos[0] - daFunneOffsetMultiplier, y: dadPos[1]}, Conductor.instance.beatLengthMs / 10000, {ease: FlxEase.circIn});
+				}
+			}
+		}
+	}
+
+	function returnHudFont(?obj:FlxText = null):String
+	{
+		var font:String = '';
+
+		switch (PlayState.instance.currentChart.stage)
+		{
+			case 'factory':
+				font = Paths.font("DK Black Bamboo.ttf");
+			case 'freaky-machine':
+				font = Paths.font("DK Black Bamboo.ttf");
+			case 'field':
+				if (obj != null)
+				{
+					obj.y -= 1;
+				}
+				font = Paths.font("memphis.otf"); // i hate arial so i fixed this
+			case 'devilHall':
+				if (obj != null)
+				{
+					obj.y -= 1;
+				}
+				font = Paths.font("memphis.otf"); // i hate arial so i fixed this
+			case 'hall':
+				if (obj != null)
+				{
+				if(obj.antialiasing)
+				{
+					obj.y -= 5;
+					// obj.screenCenter(X);
+					obj.updateHitbox();
+					obj.borderStyle = FlxTextBorderStyle.NONE;
+					obj.size -= 2;
+					obj.antialiasing = false;
+				}
+				}
+				font = Paths.font("undertale-hud-font.ttf");
+				obj.text = obj.text.toUpperCase();
+			case 'papyrus':
+				font = Paths.font("Papyrus Font [UNDETALE].ttf");
+			case 'the-void':
+				if (obj != null)
+				{
+					obj.y -= 5;
+				}
+				font = Paths.font("Comic Sans MS.ttf");
+				obj.text = obj.text.toLowerCase();
+			default:
+				if (obj != null)
+				{
+					obj.y += 5;
+				}
+				font = Paths.font('Bronx.otf');
+		}
+
+		return font;
+	}
+
+	function genocideShit()
+	{
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('sansational') == 0)
+		{
+			attacktimes++;
+			if (attacktimes == 3)
+			{
+				new FlxTimer().start(Conductor.instance.beatLengthMs / 1000, function(tmr:FlxTimer)
+				{
+					FlxG.sound.play(Paths.sound('sans/genocide'));
+				});
+
+				geno = true;
+			}
+		}
+	}
+
+	public function playerDie()
+	{
+			if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('sansational') == 0)
+			{
+				geno = false;
+			}
+
+if (PlayState.instance.currentChart.stage == 'field' || PlayState.instance.currentChart.stage == 'devilHall' && PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') != 0)
+{
+			cupheadDeath();
+}
+else
+{
+			PlayState.instance.health = 0;
+}
+	}
+
+	function pacifistShit()
+	{
+		geno = false;
+		pushToAchievementIDS("Pacifist", true, true);
+	}
+
+	function cardtweening(amt:Float)
+	{
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('snake-eyes') != 0 && mechanicsEnabled)
+		{
+			if (cardtween != null)
+				cardtween.cancel();
+			cardtween = FlxTween.num(cardfloat, cardfloat + amt, 0.001, {ease: FlxEase.cubeInOut}, function(v:Float)
+			{
+				cardfloat = v;
+			});
+		}
+	}
+
+	function meterUpdate()
+	{
+		didntdoanimyet = false;
+		if(cardbar != null)
+		cardbar.alpha = 0.0001;
+		if(cardanims != null)
+		{
+		cardanims.alpha = 1;
+		cardanims.animation.play('parry', true);
+		}
+		cardfloat += 200;
+	}
+
+	var first:Bool = true;
+
+	function transToCombatUI()
+	{
+		hall = StageRegistry.instance.fetchEntry("hall");
+		if (hall.scriptGet("bfDodge") != null)
+			hall.scriptGet("bfDodge").alpha = 0.0001;
+
+		PlayState.instance.currentStage.getBoyfriend().alpha = 1;
+
+		// Pico Mix: show the Pico battle UI ("PICO" name plate) when the player is Pico, the normal one otherwise
+		var battleUiIsPico = StringTools.contains(PlayState.instance.currentStage.getBoyfriend().characterId.toLowerCase(), "pico");
+		hall.scriptGet("battle").loadGraphic(Paths.image(battleUiIsPico ? 'sans/battleUI/battle-pico' : 'sans/battleUI/battle'));
+		hall.scriptGet("battle").alpha = 1;
+		battleMode = true;
+
+		if (fuckinAngry)
+		{
+			for (i in 0...hall.scriptGet("nightmareSansBgs").length)
+			{
+				hall.scriptGet("nightmareSansBgs[" + i + "]").alpha = 0.0001;
+			}
+		}
+
+		if (hall.scriptGet("bg") != null)
+		{
+			hall.scriptGet("bg").alpha = 0.0001;
+		}
+
+		attackHud.alpha = 0.0001; // prevents the player attacking while sans is talking
+		dodgeHud.alpha = 0.0001;
+
+		PlayState.instance.currentStage.getDad().playAnimation('miss', true, true);
+
+		PlayState.instance.currentStage.remove(PlayState.instance.currentStage.getDad());
+		var isPicoPlayer = StringTools.contains(PlayState.instance.currentStage.getBoyfriend().characterId.toLowerCase(), "pico");
+		trace('[PicoChara] battle start | song = ' + PlayState.instance.currentChart.songName + ' | player id = ' + PlayState.instance.currentStage.getBoyfriend().characterId + ' | treated as Pico = ' + isPicoPlayer);
+		if (!isPicoPlayer) {
+		PlayState.instance.currentStage.remove(PlayState.instance.currentStage.getBoyfriend());
+		}
+
+							var newdad = CharacterDataParser.fetchCharacter('sansbattle');
+							if (newdad != null) {
+							newdad.set_characterType(CharacterType.DAD);
+							newdad.initHealthIcon(true);
+							PlayState.instance.currentStage.addCharacter(newdad, CharacterType.DAD);
+							}
+
+							PlayState.instance.currentStage.getDad().x = 155.1;
+							PlayState.instance.currentStage.getDad().y = 436.5;
+
+		if (!isPicoPlayer) {
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+		{
+							var newboyfriend = CharacterDataParser.fetchCharacter('charabattle');
+							if (newboyfriend != null) {
+							newboyfriend.set_characterType(CharacterType.BF);
+							newboyfriend.initHealthIcon(false);
+							PlayState.instance.currentStage.addCharacter(newboyfriend, CharacterType.BF);
+							}
+							PlayState.instance.currentStage.getBoyfriend().x = 158.3;
+							PlayState.instance.currentStage.getBoyfriend().y = 1248.7;
+		}
+		else
+		{
+							var newboyfriend = CharacterDataParser.fetchCharacter('bfbattle');
+							if (newboyfriend != null) {
+							newboyfriend.set_characterType(CharacterType.BF);
+							newboyfriend.initHealthIcon(false);
+							PlayState.instance.currentStage.addCharacter(newboyfriend, CharacterType.BF);
+							}
+							PlayState.instance.currentStage.getBoyfriend().x = 158.3;
+							PlayState.instance.currentStage.getBoyfriend().y = 1248.7;
+		}
+		}
+		else
+		{
+			// Pico player, any song: swap Pico for his Chara look whenever the undertale battle starts
+			var picoBf = PlayState.instance.currentStage.getBoyfriend();
+			if (picoBf.characterId != 'picochara')
+			{
+				var picoChara = CharacterDataParser.fetchCharacter('picochara');
+				if (picoChara == null)
+					trace('[PicoChara] FAILED: fetchCharacter(picochara) returned null. Check that data/characters/picochara.json exists and its id matches. Keeping normal Pico.');
+				if (picoChara != null) // only replace Pico if the new character actually loaded
+				{
+					trace('[PicoChara] swapping ' + picoBf.characterId + ' -> picochara');
+					picoOriginalId = picoBf.characterId;
+					PlayState.instance.currentStage.remove(picoBf);
+					picoChara.set_characterType(CharacterType.BF);
+					picoChara.initHealthIcon(false);
+					PlayState.instance.currentStage.addCharacter(picoChara, CharacterType.BF);
+				}
+			}
+			PlayState.instance.currentStage.getBoyfriend().x = 158.3;
+			PlayState.instance.currentStage.getBoyfriend().y = 1248.7;
+		}
+
+		layerChars();
+
+		if (first)
+		{
+			first = false;
+		}
+
+		if(camMovement != null)
+		camMovement.cancel();
+		getCamOffsets();
+
+		PlayState.instance.currentCameraZoom = 0.35;
+		FlxG.camera.zoom = PlayState.instance.currentCameraZoom;
+	}
+
+	function showdodgesign() {
+		sign.alpha = 1;
+		sign.animation.play('play');
+		FlxG.sound.play(Paths.sound('cup/fuckyoumoro'),0.75);
+		sign.animation.finishCallback = function(name:String)
+		{
+			FlxTween.tween(sign, {alpha: 0}, 0.25, {
+				ease: FlxEase.sineInOut});
+		}
+	}
+
+	function startCupheadShoot()
+	{
+		var dad = PlayState.instance.currentStage.getDad();
+		if (!StringTools.contains(dad.animation.curAnim.name,'hit'))
+		{
+			dad.idleSuffix= '-attack1';
+			cupheadPewMode = true;
+			dad.playAnimation('idle-attack1', false, false);
+			dad.animation.finishCallback = function(attack1)
+			{
+				if (dad.danceEvery == 1)
+				{
+					if (!cupheadPewMode)
+					{
+						dad.idleSuffix = '';
+					}
+				}
+
+				if (!dad.canPlayOtherAnims)
+				{
+					dad.canPlayOtherAnims = true;
+				}
+
+				dad.dance();
+			};
+		}
+	}
+
+	function shootOnce(isNightmare:Bool = false)
+	{
+		if(PlayState.instance.songScore == 0) return;
+
+		var bf = PlayState.instance.currentStage.getBoyfriend();
+		var dad = PlayState.instance.currentStage.getDad();
+
+		var cupheadPewThing = ScriptedFlxSprite.init('CupBullet', 'pewFX', dad.getMidpoint().x + 324, dad.getMidpoint().y - 27);
+		if (PlayState.instance.currentStage.getDad().characterId != 'cupheadNightmare')
+		{
+			cupheadPewThing.scriptSet('state', 'oneshoot');
+			PlayState.instance.currentStage.add(cupheadPewThing);
+			if(PlayState.instance != null)
+			cupheadPewThing.zIndex = PlayState.instance.currentStage.getBoyfriend().zIndex + 1;
+			PlayState.instance.currentStage.refresh();
+
+			cupheadPewThing.animation.finishCallback = function(name:String)
+			{
+				PlayState.instance.currentStage.remove(cupheadPewThing);
+			};
+
+			// cupheadPewThing.x -= 80;
+			// cupheadPewThing.y += 360;
+		}
+
+		var chaseOffset = [760, -40];
+		var pew:String = 'pew';
+		if (isNightmare)
+		{
+			pew = 'laser';
+			chaseOffset = [700, 270];
+		}
+		var cupheadShot = ScriptedFlxSprite.init('CupBullet', pew, dad.getMidpoint().x + chaseOffset[0], dad.getMidpoint().y + chaseOffset[1]);
+		if (PlayState.instance.currentStage.getDad().characterId == 'cupheadNightmare')
+		{
+			cupheadShot.x += 300;
+			cupheadShot.y += 100;
+
+			FlxG.sound.play(Paths.sound('cup/attacks/pea' + FlxG.random.int(0, 5)), 0.4);
+		}
+		else
+		{
+			FlxG.sound.play(Paths.sound('cup/attacks/pea' + FlxG.random.int(0, 5)), 0.6);
+		}
+
+		PlayState.instance.currentStage.add(cupheadShot);
+		if(PlayState.instance != null)
+		cupheadShot.zIndex = PlayState.instance.currentStage.getBoyfriend().zIndex + 1;
+		PlayState.instance.currentStage.refresh();
+		cupheadShot.scriptSet('state', 'oneshoot');
+
+		switch (PlayState.instance.currentChart.songName.toLowerCase().split(' (pico mix)')[0])
+		{
+			case 'knockout':
+				pewdmg = 0.0475;
+
+			case 'devils-gambit':
+				pewdmg = 0.075;
+
+			case 'technicolor-tussle':
+				cupheadPewThing.x -= 100;
+				cupheadShot.x-=100;
+		}
+
+		if (pewhits >= 10
+			&& PlayState.instance.currentChart.songName.toLowerCase().indexOf('technicolor-tussle') != 0
+			&& cupheadPewMode) // to keep people from passing the bullet sections without dying
+		{
+			pewdmgScale += 0.15;
+			if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+				pewdmgScale += 0.05;
+			pewdmg *= pewdmgScale;
+		}
+		else if (pewhits > 15 && PlayState.instance.currentChart.songName.toLowerCase().indexOf('technicolor-tussle') == 0 && cupheadPewMode)
+		{
+			pewdmgScale += 0.01;
+			pewdmg *= pewdmgScale;
+		}
+
+		cupheadShot.scriptSet('pew',function()
+		{
+			if (!PlayState.instance.isBotPlayMode)
+			{
+				if(PlayState.instance.songScore != 0)
+				healthTween(-pewdmg);
+				trace(pewdmg);
+				pewhits += 1;
+			}
+		});
+
+		cupheadShot.animation.finishCallback = function(name:String)
+		{
+			PlayState.instance.currentStage.remove(cupheadShot);
+		};
+	}
+
+	function useAttackSlot()
+	{
+		var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+		var dad = PlayState.instance.currentStage.getDad();
+
+		trace(cardfloat);
+		if (cardfloat >= 200)
+		{
+			// attackMeter.y = healthBarBG.y - 10;
+			// attackMeter.animation.play('blank', true);
+			canheal = true;	
+			cardfloat = 0;
+			poped = true;
+			cardanims.animation.play('use', true);
+			cupheadPewMode = false;
+			pewdmgScale = 1.0;
+			cardanims.animation.finishCallback = function(use)
+			{
+				didntdoanimyet = true;
+				cardbar.alpha = 1;
+				if (cardfloat < 200)
+					cardanims.alpha = 0.0001;
+			}
+
+			new FlxTimer().start(0.3, function(tmr:FlxTimer)
+			{
+				chromVal = 0.004;
+		FlxTween.num(chromVal, 0.001, 0.3, {}, function(v:Float)
+		{
+				chromVal = v;
+		});
+				if (forceAlt)
+					dad.playAnimation('hit-alt', true, true);
+				else
+					dad.playAnimation('hit', true , true);
+				FlxG.sound.play(Paths.sound('cup/hurt'), 0.5);
+				dad.animation.callback = function(hit, aaa, frameIndex:Int)
+				{
+					if (aaa == 23)
+					{
+						if (dad.animation.curAnim.name == 'idle-attack1')
+							dad.idleSuffix = '';
+						dad.dance();
+					}
+				}
+				healthChange(0.5);
+				pewhits = 0;
+				switch (PlayState.instance.currentChart.songName.toLowerCase().split(' (pico mix)')[0])
+				{
+					case 'technicolor-tussle':
+						pewdmg = 0.0225;
+
+					case 'knockout':
+						pewdmg = 0.0475;
+
+					case 'devils-gambit':
+						pewdmg = 0.075;
+				}
+			});
+
+			boyfriend.playAnimation('attack', true, true);
+			FlxG.sound.play(Paths.sound('sans/Throw' + FlxG.random.int(1, 3)));
+		}
+	}
+
+	function transToSansStage()
+	{
+		hall = StageRegistry.instance.fetchEntry("hall");
+		// bg.alpha = 1;
+		hall.scriptGet('battle').alpha = 0.0001;
+
+		if (hall.scriptGet('bg') != null)
+		{
+			hall.scriptGet('bg').alpha = 1;
+		}
+
+		battleMode = false;
+
+		attackHud.alpha = 1;
+		dodgeHud.alpha = 1;
+
+		if (fuckinAngry)
+		{
+			hall.scriptCall('nightmareSansBGManager',['normal']);
+		}
+
+		var isPicoPlayer = StringTools.contains(PlayState.instance.currentStage.getBoyfriend().characterId.toLowerCase(), "pico");
+		if (!isPicoPlayer) {
+		PlayState.instance.currentStage.remove(PlayState.instance.currentStage.getBoyfriend());
+		if (fuckinAngry)
+		{
+							var newboyfriend = CharacterDataParser.fetchCharacter('bfSansNightmare');
+							if (newboyfriend != null) {
+							newboyfriend.set_characterType(CharacterType.BF);
+							newboyfriend.initHealthIcon(false);
+							PlayState.instance.currentStage.addCharacter(newboyfriend, CharacterType.BF);
+							}
+							PlayState.instance.currentStage.getBoyfriend().x = 616.3;
+							PlayState.instance.currentStage.getBoyfriend().y = 375.1;
+		}
+		else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+		{
+							var newboyfriend = CharacterDataParser.fetchCharacter('bfchara');
+							if (newboyfriend != null) {
+							newboyfriend.set_characterType(CharacterType.BF);
+							newboyfriend.initHealthIcon(false);
+							PlayState.instance.currentStage.addCharacter(newboyfriend, CharacterType.BF);
+							}
+							PlayState.instance.currentStage.getBoyfriend().x = 616.3;
+							PlayState.instance.currentStage.getBoyfriend().y = 375.1;
+		}
+		else
+		{
+							var newboyfriend = CharacterDataParser.fetchCharacter('bfSans');
+							if (newboyfriend != null) {
+							newboyfriend.set_characterType(CharacterType.BF);
+							newboyfriend.initHealthIcon(false);
+							PlayState.instance.currentStage.addCharacter(newboyfriend, CharacterType.BF);
+							}
+							PlayState.instance.currentStage.getBoyfriend().x = 616.3;
+							PlayState.instance.currentStage.getBoyfriend().y = 375.1;
+		}
+		}
+
+		else
+		{
+			// Pico Mix: battle is over, swap the Chara look back to normal Pico
+			var picoBf = PlayState.instance.currentStage.getBoyfriend();
+			if (picoBf.characterId == 'picochara')
+			{
+				var restoreId = (picoOriginalId != null) ? picoOriginalId : PlayState.instance.currentChart.characters.player;
+				var picoNormal = CharacterDataParser.fetchCharacter(restoreId);
+				if (picoNormal != null)
+				{
+					PlayState.instance.currentStage.remove(picoBf);
+					picoNormal.set_characterType(CharacterType.BF);
+					picoNormal.initHealthIcon(false);
+					PlayState.instance.currentStage.addCharacter(picoNormal, CharacterType.BF);
+				}
+			}
+			PlayState.instance.currentStage.getBoyfriend().x = 616.3;
+			PlayState.instance.currentStage.getBoyfriend().y = 375.1;
+		}
+
+		PlayState.instance.currentStage.remove(PlayState.instance.currentStage.getDad());
+		if (fuckinAngry)
+		{
+							var newdad = CharacterDataParser.fetchCharacter('sansNightmare');
+							if (newdad != null) {
+							newdad.set_characterType(CharacterType.DAD);
+							newdad.initHealthIcon(true);
+							PlayState.instance.currentStage.addCharacter(newdad, CharacterType.DAD);
+							}
+		}
+		else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('burning-in-hell') == 0)
+		{
+							var newdad = CharacterDataParser.fetchCharacter('sansScared');
+							if (newdad != null) {
+							newdad.set_characterType(CharacterType.DAD);
+							newdad.initHealthIcon(true);
+							PlayState.instance.currentStage.addCharacter(newdad, CharacterType.DAD);
+							}
+							PlayState.instance.currentStage.getDad().x = -310.6;
+							PlayState.instance.currentStage.getDad().y = 230;
+		}
+		else
+		{
+							var newdad = CharacterDataParser.fetchCharacter('sans');
+							if (newdad != null) {
+							newdad.set_characterType(CharacterType.DAD);
+							newdad.initHealthIcon(true);
+							PlayState.instance.currentStage.addCharacter(newdad, CharacterType.DAD);
+							}
+							PlayState.instance.currentStage.getDad().x = -310.6;
+							PlayState.instance.currentStage.getDad().y = 230;
+		}
+
+		layerChars();
+
+		if(camMovement != null)
+		camMovement.cancel();
+		getCamOffsets();
+
+		PlayState.instance.cameraFollowPoint.x = dadPos[0];
+		PlayState.instance.cameraFollowPoint.y = dadPos[1];
+		camMovement = FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: dadPos[0], y: dadPos[1]}, 0, {ease: FlxEase.quintOut});
+
+		PlayState.instance.currentCameraZoom = PlayState.instance.currentStage.camZoom;
+		trace('old def zoom: ' + PlayState.instance.currentStage.camZoom);
+		FlxG.camera.zoom = PlayState.instance.currentCameraZoom;
+	}
+
+	var inkTime:Float = 0;
+
+	var inkTimer:FlxTimer;
+
+	var inkTween:FlxTween;
+
+	var inkObj:FlxSprite;
+
+	var inkProg:Int = 0;
+	function updateInkProg(num:Int = 1)
+	{
+		FlxG.sound.play(Paths.sound('bendy/inked'));
+		FlxG.camera.shake(0.03, 0.05);
+		//inkTime = 1000;
+
+		if (inkTimer != null)
+			inkTimer.cancel();
+
+		FlxTween.cancelTweensOf(inkObj);
+		inkObj.alpha = 1;
+		// remove(inkObj);
+		if (inkProg + 1 < 5)
+		{
+			inkObj.loadGraphic(Paths.image('bendy/Damage0' + (inkProg + 1)));
+			if (mechanicType != 0)
+			{
+				switch (inkProg)
+				{
+					case 0:
+						inkObj.alpha = 0.3;
+					case 1:
+						inkObj.alpha = 0.5;
+					case 2:
+						inkObj.alpha = 0.7;
+					case 3:
+						inkObj.alpha = 0.8;
+					case 4:
+						inkObj.alpha = 0.9;
+					case 5:
+						inkObj.alpha = 1;
+				}
+			}
+		}
+		// add(inkObj);
+
+		if (inkProg <= 4)
+		{
+			inkProg += num;
+		}
+		else
+		{
+			playerDie();
+		}
+
+		//Timer that handles the length of the ink
+		inkTimer = new FlxTimer().start(2,function(tmr)
+			{
+				FlxTween.tween(inkObj,{alpha:0},1.2,{onComplete:function(twn)
+					{
+						inkProg = 0;
+					}
+				});
+	
+				//inkProg = 0;
+	
+			}
+			);
+	}
+
+	function bigHit(note:NoteSprite = null)
+	{
+		if (!PlayState.instance.isBotPlayMode)
+		{
+			if (mechanicType == 0)
+			{
+				playerDie();
+			}
+			else
+			{
+				switch (note.noteData.kind)
+				{
+					case 'bluebone':
+						healthChange(-0.8,'sans'); //40% of health
+						//krChange(-0.8);
+					case 'orangebone':
+						healthChange(-0.8,'sans'); //40% of health
+						//krChange(-0.8);
+					case 'blackdeath': //sin, nightmare sin
+						healthChange(-0.8); //40% of health
+					case 'tunneldeath': //sin, nightmare sin
+						healthChange(-0.8); //40% of health
+					case 'bluebounce':
+						healthChange(-0.8);
+					case 'orangebounce':
+						healthChange(-0.8);
+				}
+			}
+
+				if (PlayState.instance.vocals != null)
+				PlayState.instance.vocals.playerVolume = 0;
+
+				if(PlayState.instance.isMinimalMode) return;
+				PlayState.instance.currentStage.getBoyfriend().playSingAnimation(note.noteData.getDirection(), true);
+
+				if (camFocus == 'bf')
+				{
+					triggerCamMovement(note.noteData.getDirection() % 4);
+				}
+		}
+	}
+
+	function pushSubtitle(text:String, occurTime:Float, endTime:Float, isInGame:Bool)
+		{
+			var text2 = text;
+			var isInGame2 = isInGame;
+			var endTime2 = endTime;
+			var occurTime2 = occurTime;
+
+			var show = true;
+
+			var subtitleTimer:FlxTimer = null;
+			var subtitleTimer2:FlxTimer = null;
+
+			if(!isInGame && VideoCutscene.isPlaying())
+			{
+			VideoCutscene.onVideoRestarted.addOnce(function() {
+			show = false;
+			if(subtitleTimer != null)
+			subtitleTimer.active = true;
+			if(subtitleTimer2 != null)
+			subtitleTimer2.active = true;
+			});
+			}
+
+			VideoCutscene.onVideoPaused.add(function() {
+			if(subtitleTimer != null)
+			subtitleTimer.active = false;
+			if(subtitleTimer2 != null)
+			subtitleTimer2.active = false;
+			});
+
+			VideoCutscene.onVideoResumed.add(function() {
+			if(subtitleTimer != null)
+			subtitleTimer.active = true;
+			if(subtitleTimer2 != null)
+			subtitleTimer2.active = true;
+			});
+
+			VideoCutscene.onVideoEnded.add(function() {
+			if(subtitleTimer != null)
+			subtitleTimer.active = true;
+			if(subtitleTimer2 != null)
+			subtitleTimer2.active = true;
+			});
+
+			subtitleTimer = new FlxTimer().start(occurTime, function(tmr:FlxTimer)
+				{
+					if(!isInGame2 && !VideoCutscene.isPlaying()) return;
+					if(!show) return;
+					var accessibilitySubtitles:FlxText;
+					accessibilitySubtitles = new FlxText(0, FlxG.height - 64, 0, text2, 32);
+					accessibilitySubtitles.alpha = 1.0;
+					accessibilitySubtitles.setFormat(Paths.font("Bronx.otf"), 32, 0xFFFFFFFF, "center", FlxTextBorderStyle.OUTLINE, 0xFF000000);
+					accessibilitySubtitles.scrollFactor.set();
+					accessibilitySubtitles.screenCenter(0x01);
+					accessibilitySubtitles.borderSize = 1.5;
+					if (isInGame2)
+					accessibilitySubtitles.cameras = [PlayState.instance.camHUD];
+					else
+					accessibilitySubtitles.cameras = [PlayState.instance.camCutscene];
+					PlayState.instance.add(accessibilitySubtitles);
+					accessibilitySubtitles.zIndex = 10002;
+					PlayState.instance.refresh();
+					if (isInGame2)
+					{
+						accessibilitySubtitles.alpha = 0.0;
+						accessibilitySubtitles.y -= 140;
+						FlxTween.tween(accessibilitySubtitles, {alpha: 1}, 0.25, {ease: FlxEase.quadInOut});
+					}
+					subtitleTimer = null;
+					
+					subtitleTimer2 = new FlxTimer().start(endTime2 - occurTime2, function(tmr:FlxTimer)
+						{
+							if (isInGame2)
+								{
+if (accessibilitySubtitles != null) FlxTween.tween(accessibilitySubtitles, {alpha: 0.0}, 0.25, {ease: FlxEase.quadInOut, onComplete: function(twn:FlxTween){PlayState.instance.remove(accessibilitySubtitles);}});
+								}
+							else
+								{
+									if (accessibilitySubtitles != null) PlayState.instance.remove(accessibilitySubtitles);
+								}
+								subtitleTimer2 = null;
+						});
+				});
+		}
+
+	var spaceCooldown:Float = 0;
+
+	function bfMechDodge()
+	{
+		dodgeHud.scriptCall('useHUD',[]);
+		spaceCooldown = 1.6;
+		inputSpacePressed = true;
+
+		PlayState.instance.currentStage.getBoyfriend().playAnimation('dodge', true, true);
+
+		new FlxTimer().start(0.6, function(tmr:FlxTimer)
+		{
+			inputSpacePressed = false;
+		});
+	}
+
+	public function resetDevilGroupIndex()
+	{
+		devilGroup.clear();
+	}
+
+	function summonDevil()
+	{
+		if (camFocus2 != "")
+		{
+			var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+			trace('DEVIL LENGTH IS: ' + devilGroup.length);
+			if (devilGroup.length <= 0)
+			{
+				var newDevil = ScriptedFlxSprite.init('DevilBitches', false);
+				newDevil.y = boyfriend.y - 64;
+			var pain:Bool;
+			if (camFocus2 == 'bf')
+				pain = true;
+			else
+				pain = false;
+				newDevil.scriptCall('setDirection',[pain]);
+				devilGroup.add(newDevil);
+			}
+		}
+	}
+	function summonFisher()
+	{
+		trace('FISHER LENGTH IS: ' + devilGroup.length);
+		if (devilGroup.length <= 0)
+		{
+			var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+			trace('spawned');
+			var newDevil = ScriptedFlxSprite.init('DevilBitches', true);
+			newDevil.y = boyfriend.y - 230; // + newDevil.height / 2;
+			var pain:Bool;
+			if (FlxG.random.bool(50))
+				pain = false;
+			else
+				pain = true;
+
+			/*must hit or not doesnt matter too much since the camera is mostly in the center
+				so lets give em some more pain by making it random */
+
+			newDevil.scriptCall('setDirection',[pain]);
+			devilGroup.add(newDevil);
+		}
+	}
+
+	function hitStriker()
+	{
+		lastStrikerSpawn = Math.floor(FlxG.sound.music.time);
+		currentStriker.scriptSet('swinging', false);
+		currentStriker.scriptSet('hp', currentStriker.scriptGet('hp') - 1);
+		if (currentStriker.scriptGet('hp') == 0)
+		{
+			currentStriker.scriptCall('die',[]);
+		}
+		else
+		{
+			currentStriker.scriptCall('hit',[]);
+		}
+	}
+
+	function hitPiper()
+	{
+		lastPiperSpawn = Math.floor(FlxG.sound.music.time);
+		currentPiper.scriptSet('swinging', false);
+		currentPiper.scriptSet('hp', currentPiper.scriptGet('hp') - 1);
+		if (currentPiper.scriptGet('hp') == 0)
+		{
+			currentPiper.scriptCall('die',[]);
+		}
+		else
+		{
+			currentPiper.scriptCall('hit',[]);
+		}
+	}
+
+	function bfAttack(left:Bool)
+	{
+		if (attackCooldown == 0 && !PlayState.instance.isBotPlayMode)
+		{
+			if (mechanicType != 0)
+				attackCooldown = 3;
+			else
+				attackCooldown = 5;
+			if (FlxG.sound.music != null)
+			lastUpdatedPos = Math.floor(FlxG.sound.music.time);
+			if (left)
+			{
+				var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+				boyfriend.playAnimation("attackLeft", true, true);
+				if (currentStriker != null)
+				{
+					if (currentStriker.scriptGet('attacking'))
+					{
+						hitStriker();
+					}
+				}
+			}
+			else
+			{
+				var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+				boyfriend.playAnimation("attackRight", true, true);
+				if (currentPiper != null)
+				{
+					if (currentPiper.scriptGet('attacking'))
+					{
+						hitPiper();
+					}
+				}
+			}
+		}
+	}
+
+	function layerChars()
+	{
+if (PlayState.instance.currentChart.stage == 'field' || PlayState.instance.currentChart.stage == 'hall' || PlayState.instance.currentChart.stage == 'factory' || PlayState.instance.currentChart.stage == 'devilHall' || PlayState.instance.currentChart.stage == 'papyrus' || PlayState.instance.currentChart.stage == 'gose' || PlayState.instance.currentChart.stage == 'theVoid')
+{
+}
+else
+{
+return;
+}
+
+		var dad = PlayState.instance.currentStage.getDad();
+		var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+		if ((StringTools.contains(dad.characterId,'san') && dad.characterId.toLowerCase() != 'saness') || StringTools.contains(dad.characterId,'cup'))
+		{
+			dad.zIndex = 200;
+			boyfriend.zIndex = 300;
+
+			if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('devils-gambit') == 0)
+			{
+				cupBullets[1] = ScriptedFlxSprite.init('CupBullet', 'hadoken', 0, 0);
+				PlayState.instance.currentStage.add(cupBullets[1]);
+				if(PlayState.instance != null)
+				cupBullets[1].zIndex = PlayState.instance.currentStage.getBoyfriend().zIndex + 1;
+				PlayState.instance.currentStage.refresh();
+			}
+		}
+		else
+		{
+			boyfriend.zIndex = 200;
+			dad.zIndex = 300;
+		}
+
+		if (PlayState.instance.currentChart.stage == 'hall')
+		{
+			boyfriend.zIndex = 200;
+			dad.zIndex = 300;
+		}
+
+		var factory = StageRegistry.instance.fetchEntry("factory");
+		// NIGHTMARE RUN STAIRS
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('nightmare-run') == 0 && factory.scriptGet('nmStairs'))
+		{
+		factory.scriptCall('layerCharsnmStairs',[]);
+		}
+		else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('nightmare-run') == 0 && !factory.scriptGet('nmStairs'))
+		{
+			if (factory.scriptGet('stairsGrp') != null)
+			{
+				for (member in factory.scriptGet('stairsGrp'))
+				{
+					member.kill();
+				}
+			}
+			// the transitions aren't layered correctly if somebody could fix it that would be awesom
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+		{
+			dad.alpha = 0.00001;
+		}
+
+		PlayState.instance.currentStage.refresh();
+	}
+
+	function doutshit()
+	{
+		hall = StageRegistry.instance.fetchEntry("hall");
+		hall.scriptCall('doutshit');
+		FlxTween.tween(PlayState.instance.currentStage.getBoyfriend(), {alpha: 0.5}, 0.5);
+		utmode = true;
+	}
+
+	function dontutshit()
+	{
+		hall = StageRegistry.instance.fetchEntry("hall");
+		hall.scriptCall('dontutshit');
+		FlxTween.tween(PlayState.instance.currentStage.getBoyfriend(), {alpha: 1}, 0.5);
+		utmode = false;
+	}
+
+	function findSlope(x0:Float, y0:Float, x1:Float, y1:Float)
+	{
+		return (y1 - y0) / (x1 - x0);
+	}
+
+	function blastem(killme:Float)
+	{
+		/*FlxTween.num(songSpeed, 0.95, 0.25, {}, function(v:Float)
+			{
+				songSpeed = v;
+		});*/
+
+		hall = StageRegistry.instance.fetchEntry("hall");
+		var pointAt:Vector2 = new Vector2(hall.scriptGet('ball').x, hall.scriptGet('ball').y);
+
+		FlxG.sound.play(Paths.sound('sans/readygas'));
+
+		hall = StageRegistry.instance.fetchEntry("hall");
+		var gay:FlxSprite = new FlxSprite(hall.scriptGet('battle').x - 2450, hall.scriptGet('ball').y - 150);
+		gay.frames = Paths.getSparrowAtlas("sans/Gaster_blasterss");
+		gay.animation.addByPrefix('boom', 'fefe instance 1', 27, false);
+		gay.animation.play('boom');
+		gay.antialiasing = true;
+		gay.flipX = FlxG.random.bool();
+		blaster.add(gay);
+		gay.alpha = 0.999999;
+
+		gay.height = gay.height * 0.8;
+
+		var homo = 180 / Math.PI * (Math.atan(findSlope(gay.x, gay.y, pointAt.x, pointAt.y)));
+		gay.angle = homo;
+		gay.y += homo * 2;
+
+		gay.animation.callback = function(boom, frameNumber:Int, frameIndex:Int)
+		{
+			if (frameNumber == 28)
+			{
+				gay.alpha = 1;
+				/*FlxTween.num(songSpeed, 1, 0.5, {}, function(v:Float)
+					{
+						songSpeed = v;
+				});*/ // nvmmmmmmmmmmmmmmmmmmmmmmmm
+				FlxG.sound.play(Paths.sound('sans/shootgas'));
+				FlxG.camera.shake(0.015, 0.1);
+				PlayState.instance.camHUD.shake(0.005, 0.1);
+
+				chromVal = 0.01;
+				FlxTween.num(chromVal, defaultChromVal, FlxG.random.float(0.05, 0.12), {}, function(v:Float)
+				{
+				chromVal = v;
+				});
+
+				for (i in PlayState.instance.playerStrumline.strumlineNotes)
+				{
+					if (i.angle == 0)
+					{
+						var baseX:Float = i.x;
+						var baseY:Float = i.y;
+						var baseA:Float = i.angle;
+						var randox = if (FlxG.random.bool()) FlxG.random.float(-30, -15); else FlxG.random.float(30, 15);
+						var randoy = if (FlxG.random.bool()) FlxG.random.float(-30, -15); else FlxG.random.float(30, 15);
+						var randoa = if (FlxG.random.bool()) FlxG.random.float(-45, -15); else FlxG.random.float(45, 15);
+						i.x += randox;
+						i.y += randoy;
+						i.angle += randoa;
+						FlxTween.tween(i, {x: baseX, y: baseY, angle: baseA}, 0.4, {
+							ease: FlxEase.cubeOut,
+							onComplete: function(twn:FlxTween)
+							{
+								i.x = baseX;
+								i.y = baseY;
+								i.angle = baseA;
+							}
+						});
+					}
+				}
+			}
+		}
+		gay.animation.finishCallback = function(boom)
+		{
+			gay.kill();
+		}
+	}
+
+
+	function gethurt()
+	{
+		hall = StageRegistry.instance.fetchEntry("hall");
+		if(hall.scriptGet('ball') != null && hall.scriptGet('ball').alpha == 0.0001) return;
+		if (mechanicType != 0)
+		{
+			FlxG.sound.play(Paths.sound('sans/hurt'));
+			healthChange(-((2 / 99) * 3), 'sans');
+			//krChange(health - 1 / 99, true);
+		}
+		if (cangethurt)
+		{
+			if (mechanicType == 0)
+			{
+				healthChange(-1,'sans');
+				//krChange(-1);
+			}
+			cangethurt = false;
+			FlxG.sound.play(Paths.sound('sans/hurt'));
+			if (mechanicType == 0)
+			{
+				hall = StageRegistry.instance.fetchEntry("hall");
+				hall.scriptCall('flicker');
+			}
+			new FlxTimer().start(1.5, function(tmr:FlxTimer)
+			{
+				cangethurt = true;
+			}, 1);
+		}
+	}
+
+    public function getTheRotatedBounds(rect:FlxRect, degrees:Float, ?origin:FlxPoint, ?newRect:FlxRect):FlxRect
+        {
+            if (origin == null)
+                origin = FlxPoint.weak(0, 0);
+            
+            if (newRect == null)
+                newRect = FlxRect.get();
+            
+            degrees = degrees % 360;
+            if (degrees == 0)
+            {
+                origin.putWeak();
+                return newRect.set(rect.x, rect.y, rect.width, rect.height);
+            }
+            
+            if (degrees < 0)
+                degrees += 360;
+            
+            var radians = FlxAngle.TO_RAD * degrees;
+            var cos = Math.cos(radians);
+            var sin = Math.sin(radians);
+            
+            var left = -origin.x;
+            var top = -origin.y;
+            var right = -origin.x + rect.width;
+            var bottom = -origin.y + rect.height;
+            if (degrees < 90)
+            {
+                newRect.x = rect.x + origin.x + cos * left - sin * bottom;
+                newRect.y = rect.y + origin.y + sin * left + cos * top;
+            }
+            else if (degrees < 180)
+            {
+                newRect.x = rect.x + origin.x + cos * right - sin * bottom;
+                newRect.y = rect.y + origin.y + sin * left  + cos * bottom;
+            }
+            else if (degrees < 270)
+            {
+                newRect.x = rect.x + origin.x + cos * right - sin * top;
+                newRect.y = rect.y + origin.y + sin * right + cos * bottom;
+            }
+            else
+            {
+                newRect.x = rect.x + origin.x + cos * left - sin * top;
+                newRect.y = rect.y + origin.y + sin * right + cos * top;
+            }
+            // temp var, in case input rect is the output rect
+            var newHeight = Math.abs(cos * rect.height) + Math.abs(sin * rect.width );
+            newRect.width = Math.abs(cos * rect.width ) + Math.abs(sin * rect.height);
+            newRect.height = newHeight;
+            
+            origin.putWeak();
+            return newRect;
+        }
+
+	function onNoteGhostMiss(event) {
+			if (utmode)
+			{
+			event.cancelEvent();
+			event.stopPropagation();
+			}
+	}
+
+	public static var ENTER_TIME:Float = 0.5;
+	public static var DISPLAY_TIME:Float = 2.0;
+	public static var LEAVE_TIME:Float = 0.5;
+	public static var TOTAL_TIME:Float = ENTER_TIME + DISPLAY_TIME + LEAVE_TIME;
+
+	public var achievements:Array =
+		[
+			//bronze achievements
+			["Captured", "Lose to Sans and Papyrus", true, 148410, "b1",0xFFDB944D],
+			//silver achievements
+			["Unworthy", "Hit 50 blue bone notes", false, 148408, "s1", 0xFFC0C0C0],
+			["Unworthy II", "Hit 50 ink notes", false, 148409, "s2", 0xFFC0C0C0],
+			["Unworthy III", "Die on Despair 50 times", false, 148405, "s3", 0xFFC0C0C0],
+			["Pacifist", "Choose peace", false, 148406, "s4", 0xFFC0C0C0],
+			["Genocide", "Kill Sans", false, 148422, "s5", 0xFFC0C0C0],
+			//gold achievements
+			["Gose?", "Play the secret Gose song", true, 148412, "g1", 0xFFFFCC33],
+			["Take One For The Team", "Die protecting mugman", true, 157761, "g2", 0xFFFFCC33],
+			["Saness", "Play the secret Saness song", true, 157762, "g3", 0xFFFFCC33],
+			["Courage", "Beat Last Reel on hard without dodging once", true, 158227, "g4", 0xFFFFCC33],
+			//platinum achievements
+			["The Legendary Chalice", "FC the entire Cuphead week on Hard", false, 148401, "p1", 0xFFFEE068],
+			["Determination", "FC the entire Sans week on Hard", false, 148402, "p2", 0xFFFEE068],
+			["Bring Home the Bacon", "FC the entire Ink Demon week on Hard", false, 148400, "p3", 0xFFFEE068],
+			["Ultimate Knockout", "Defeat Nightmare Cuphead", false, 148398, "p4", 0xFFFF0066],
+			["bad time", "Defeat Nightmare Sans", false, 148399, "p5", 0xFF00FBFB],
+			["Inking Mistake", "Defeat Nightmare Bendy", false, 148397, "p6", 0xFFFFCE00],
+			["The End", "Beat every week", false, 148396, "p7", 0xFFD6D6D6]
+		];
+
+	public function pushToAchievementIDS(name:String, ?fromPlaystate:Bool = false, ?hasSound:Bool = true)
+	{
+		if (fromPlaystate)
+		{
+			if (!PlayState.instance.isBotPlayMode && mechanicsEnabled)
+			{
+				unlockAchievement(name, hasSound);
+			}
+		}
+		else
+		{
+			unlockAchievement(name, hasSound);
+		}
+	}
+
+	public function unlockAchievement(name:String = "", ?hasSound:Bool = true):Void
+	{
+		var ID:Int = 0;
+
+		for (i in 0...achievements.length)
+		{
+			if (achievements[i][0] == name)
+			{
+				ID = i;
+			}
+		}
+
+		if (!Save.instance.modOptions["achievementsIndie"][ID])
+		{
+			Save.instance.modOptions["achievementsIndie"][ID] = true;
+
+			createToast("achievements/" + achievements[ID][4], achievements[ID][0], achievements[ID][1], hasSound, achievements[ID][5]);
+	
+			Save.instance.flush();
+		}
+	}
+
+	public function createToast(iconPath:String, titleText:String, description:String, ?sound:Bool = false, ?color:FlxColor = 0xFFFF00):Void
+	{
+		var back:Bitmap = new Bitmap(new BitmapData(500, 125, true, 0xFF000000));
+		if(Save.instance.modOptions["achievementAnimation"] == 1)
+		back = new Bitmap(new BitmapData(FlxG.width, FlxG.height, true, 0xFF000000));
+		back.alpha = 0.9;
+		back.x = 0;
+		back.y = 0;
+
+			var icon2:FlxSprite = new FlxSprite().loadGraphic(Paths.image(iconPath));
+
+			var icon:Bitmap = new Bitmap(icon2.graphic.bitmap);
+			icon.x = 10;
+			icon.y = 10;
+			var oldwidth = icon.width;
+			var oldheight = icon.height;
+			if (titleText == 'Saness')
+			{
+				icon.width = 118;
+			}
+			else
+			{
+				icon.width = 100;
+			}
+			icon.height = 100;
+
+			if(Save.instance.modOptions["achievementAnimation"] == 1)
+			{
+			icon.width = oldwidth;
+			icon.height = oldheight;
+			}
+
+		var title:TextField = new TextField();
+		title.text = titleText;
+		title.setTextFormat(new TextFormat(returnMenuFont(), 24, 0xFFFF00, true));
+		title.textColor = color;
+		title.wordWrap = true;
+		title.width = 360;
+		title.x = 120;
+		title.y = 10;
+
+		var desc:TextField = new TextField();
+		desc.text = description;
+		if(Save.instance.modOptions["achievementAnimation"] == 1)
+		desc.text = titleText + ' - ' + description;
+		desc.setTextFormat(new TextFormat(returnMenuFont(), 18, 0xFFFFFF));
+		if(Save.instance.modOptions["achievementAnimation"] == 1)
+		desc.setTextFormat(new TextFormat(returnMenuFont(), 32, 0xFFFFFF));
+		if(Save.instance.modOptions["achievementAnimation"] == 1)
+		desc.autoSize = 1;
+		desc.wordWrap = true;
+		if(Save.instance.modOptions["achievementAnimation"] == 1)
+		desc.wordWrap = false;
+		if(Save.instance.modOptions["achievementAnimation"] == 1)
+		{
+		}
+		else
+		{
+		desc.width = 360;
+		desc.height = 95;
+		}
+		desc.x = 120;
+		desc.y = 35;
+
+		if(Save.instance.modOptions["achievementAnimation"] == 1)
+		{
+		}
+		else
+		{
+		if (titleText.length >= 25 || StringTools.contains(titleText, "\n"))
+		{
+			desc.y += 25;
+			desc.height -= 25;
+		}
+		}
+
+		FlxG.stage.addChild(back);
+		FlxG.stage.addChild(icon);
+		FlxG.stage.addChild(title);
+		FlxG.stage.addChild(desc);
+
+		if(Save.instance.modOptions["achievementAnimation"] == 1)
+		FlxG.stage.removeChild(title);
+
+		back.x = FlxG.scaleMode.gameSize.x - back.width;
+		back.y = -back.height;
+		if(Save.instance.modOptions["achievementAnimation"] == 1)
+		{
+		back.x = 0;
+		back.y = 0;
+		back.alpha = 0;
+		}
+		icon.x += back.x;
+		icon.y += -back.height;
+		if(Save.instance.modOptions["achievementAnimation"] == 1)
+		{
+		icon.x = (FlxG.width / 2) - (icon.width / 2);
+		icon.y = (FlxG.height / 2) - (icon.height / 2);
+		icon.alpha = 0;
+		}
+		title.x += back.x;
+		title.y += -back.height;
+		desc.x += back.x;
+		desc.y += -back.height;
+		if(Save.instance.modOptions["achievementAnimation"] == 1)
+		{
+		desc.x = (FlxG.width / 2) - (desc.width / 2) - 5;
+		desc.y = icon.y + 300 + 5;
+		desc.alpha = 0;
+		}
+
+		if (sound)
+		{
+			var leSound:FlxSound = new FlxSound().loadEmbedded(Paths.sound('achievement'));
+			leSound.persist = true;
+			leSound.volume = 1;
+			leSound.play();
+			new FlxTimer().start(0.4, function(tmr:FlxTimer)
+			{
+			if(Save.instance.modOptions["achievementAnimation"] == 1)
+			{
+			FlxTween.tween(back, {alpha: 0.85}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(back);
+					FlxTween.tween(back, {alpha: 0}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(back);
+						}
+					});
+				}
+			});
+			}
+			else
+			{
+			FlxTween.tween(back, {y: 0}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(back);
+					FlxTween.tween(back, {y: -back.height}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(back);
+						}
+					});
+				}
+			});
+			}
+
+			if(Save.instance.modOptions["achievementAnimation"] == 1)
+			{
+			FlxTween.tween(icon, {alpha: 1}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(icon);
+					FlxTween.tween(icon, {alpha: 0}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(icon);
+						}
+					});
+				}
+			});
+			}
+			else
+			{
+			FlxTween.tween(icon, {y: 10}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(icon);
+					FlxTween.tween(icon, {y: 10 - back.height}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(icon);
+						}
+					});
+				}
+			});
+			}
+
+			FlxTween.tween(title, {y: 10}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(title);
+					FlxTween.tween(title, {y: 10 - back.height}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(title);
+						}
+					});
+				}
+			});
+
+			if(Save.instance.modOptions["achievementAnimation"] == 1)
+			{
+			FlxTween.tween(desc, {alpha: 1}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(desc);
+					FlxTween.tween(desc, {alpha: 0}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(desc);
+						}
+					});
+				}
+			});
+			}
+			else
+			{
+			FlxTween.tween(desc, {y: 35}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(desc);
+					FlxTween.tween(desc, {y: 35 - back.height}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(desc);
+						}
+					});
+				}
+			});
+			}
+			});
+		}
+		else
+		{
+			if(Save.instance.modOptions["achievementAnimation"] == 1)
+			{
+			FlxTween.tween(back, {alpha: 0.85}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(back);
+					FlxTween.tween(back, {alpha: 0}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(back);
+						}
+					});
+				}
+			});
+			}
+			else
+			{
+			FlxTween.tween(back, {y: 0}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(back);
+					FlxTween.tween(back, {y: -back.height}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(back);
+						}
+					});
+				}
+			});
+			}
+
+			if(Save.instance.modOptions["achievementAnimation"] == 1)
+			{
+			FlxTween.tween(icon, {alpha: 1}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(icon);
+					FlxTween.tween(icon, {alpha: 0}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(icon);
+						}
+					});
+				}
+			});
+			}
+			else
+			{
+			FlxTween.tween(icon, {y: 10}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(icon);
+					FlxTween.tween(icon, {y: 10 - back.height}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(icon);
+						}
+					});
+				}
+			});
+			}
+
+			FlxTween.tween(title, {y: 10}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(title);
+					FlxTween.tween(title, {y: 10 - back.height}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(title);
+						}
+					});
+				}
+			});
+
+			if(Save.instance.modOptions["achievementAnimation"] == 1)
+			{
+			FlxTween.tween(desc, {alpha: 1}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(desc);
+					FlxTween.tween(desc, {alpha: 0}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(desc);
+						}
+					});
+				}
+			});
+			}
+			else
+			{
+			FlxTween.tween(desc, {y: 35}, ENTER_TIME, {
+				ease: FlxEase.quadOut,
+				onComplete: function(tween:FlxTween)
+				{
+					FlxTween.cancelTweensOf(desc);
+					FlxTween.tween(desc, {y: 35 - back.height}, (LEAVE_TIME / 2), {
+						ease: FlxEase.quadIn,
+						startDelay: DISPLAY_TIME,
+						onComplete: function(tween:FlxTween)
+						{
+							FlxG.stage.removeChild(desc);
+						}
+					});
+				}
+			});
+			}
+		}
+	}
+
+	function returnMenuFont(?obj:FlxText = null):String
+	{
+		if (obj != null)
+		{
+			obj.y += 5;
+		}
+		return 'Bronx';
+	}
+
+	function BfExists() {
+		PlayState.instance.currentStage.getBoyfriend() != null;
+	}
+
+	function DadExists() {
+		PlayState.instance.currentStage.getDad() != null;
+	}
+
+	function GfExists() {
+		PlayState.instance.currentStage.getGirlfriend() != null;
+	}
+}

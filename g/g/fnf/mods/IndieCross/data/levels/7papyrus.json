@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "name": "Papyrus",
+  "titleAsset": "storymenu/titles/week2",
+  "visible": false,
+  "props": [
+  ],
+  "background": "#F9CF51",
+  "songs": ["bad-to-the-bone"]
+}

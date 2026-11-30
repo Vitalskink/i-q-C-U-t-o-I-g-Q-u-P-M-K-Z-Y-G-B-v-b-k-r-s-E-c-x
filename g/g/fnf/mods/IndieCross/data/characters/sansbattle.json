@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "name": "Sans (Battle)",
+  "assetPath": "characters/Sans_but_Rip_colors",
+  "startingAnimation": "idleLeft",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idleLeft",
+      "prefix": "EReree ee instance 1",
+      "frameIndices": [24, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "offsets": [0, 0]
+    },
+    {
+      "name": "idleRight",
+      "prefix": "EReree ee instance 1",
+      "frameIndices": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "UpUT instance 1",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6],
+      "offsets": [13, 28]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "RightUT instance 1",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "offsets": [13, -1]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "DownUT instance 1",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "offsets": [15, 0]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "LeftUT instance 1",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6],
+      "offsets": [59, 1]
+    },
+    {
+      "name": "miss",
+      "prefix": "Sike instance 1",
+      "offsets": [0, 0]
+    }
+  ]
+}

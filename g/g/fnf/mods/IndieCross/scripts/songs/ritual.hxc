@@ -1,0 +1,118 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.math.FlxBasePoint;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.util.FlxTimer;
+import funkin.Conductor;
+import funkin.graphics.adobeanimate.FlxAtlasSprite;
+import funkin.graphics.FunkinSprite;
+import funkin.modding.base.ScriptedFlxAtlasSprite;
+import funkin.Paths;
+import funkin.data.song.SongRegistry;
+import funkin.play.GameOverSubState;
+import funkin.play.PlayState;
+import funkin.play.song.Song;
+import funkin.play.stage.StageProp;
+import funkin.save.Save;
+import funkin.audio.FunkinSound;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+import funkin.play.PlayStatePlaylist;
+import funkin.modding.module.ScriptedModule;
+import funkin.modding.module.Module;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.character.CharacterDataParser;
+import funkin.play.character.CharacterType;
+import funkin.data.stage.StageRegistry;
+
+class RitualSong extends Song {
+	public function new() {
+		super('ritual');
+	}
+
+	function onCountdownStart(event:CountdownScriptEvent)
+	{
+		super.onCountdownStart(event);
+
+		PlayState.instance.currentStage.getDad().danceEvery = 1;
+		PlayState.instance.camHUD.alpha = 1;
+		FlxG.camera.alpha = 1;
+	}
+
+	function onStepHit(event:SongTimeScriptEvent)
+	{
+		super.onStepHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+					if(event.step == 1)
+					{
+						PlayState.instance.currentStage.getDad().danceEvery = 0;
+						PlayState.instance.currentStage.getDad().playAnimation('Intro',true,false);
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptCall('pushSubtitle',["It's time...", 0, 1.20, true]);
+					}
+
+					if(event.step == 17)
+					{
+							var play = ModuleHandler.getModule('IndieCrossPlay');
+							play.scriptCall('pushSubtitle',["We've all been waiting...", 0, 1.4, true]);
+					}
+
+					if(event.step == 40)
+					{
+							var play = ModuleHandler.getModule('IndieCrossPlay');
+							play.scriptCall('pushSubtitle',["But now...", 0, 0.6, true]);
+					}
+
+					if(event.step == 50)
+					{
+							var play = ModuleHandler.getModule('IndieCrossPlay');
+							play.scriptCall('pushSubtitle',["the wait is over.", 0, 2.5, true]);
+					}
+
+					if(event.step == 48)
+					{
+						FlxTween.tween(PlayState.instance.camHUD, {alpha: 0}, 2);
+						FlxTween.tween(FlxG.camera, {alpha: 0}, 2);
+					}
+
+					if(event.step == 80)
+					{
+						PlayState.instance.mayPauseGame = true;
+						PlayState.instance.currentStage.getDad().danceEvery = 1;
+						FlxTween.tween(PlayState.instance.camHUD, {alpha: 1}, 2);
+						FlxTween.tween(FlxG.camera, {alpha: 1}, 2);
+					}
+
+					if(event.step == 384)
+					{
+						var factory = StageRegistry.instance.fetchEntry("factory");
+						factory.scriptSet('jumpscareTimerAmt', FlxG.random.int(factory.scriptGet('jumpscareTimerMin'), factory.scriptGet('jumpscareTimerMax')));
+					}
+
+					if(event.step == 1258)
+					{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						if (play.scriptGet('mechanicsEnabled'))
+						{
+							play.scriptGet('dodgeHud').alpha = 0.6;
+						}
+					}
+
+					if(event.step == 1266)
+					{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						if (play.scriptGet('mechanicsEnabled'))
+						{
+							play.scriptCall('dodgeAttackEvent',['sammy']);
+						}
+						new FlxTimer().start(2, function(tmr:FlxTimer)
+						{
+							FlxTween.tween(PlayState.instance.camHUD, {alpha: 0}, 3);
+							FlxTween.tween(FlxG.camera, {alpha: 0}, 3);
+						});
+					}
+	}
+}

@@ -1,0 +1,295 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.math.FlxBasePoint;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.util.FlxTimer;
+import funkin.Conductor;
+import funkin.graphics.adobeanimate.FlxAtlasSprite;
+import funkin.graphics.FunkinSprite;
+import funkin.modding.base.ScriptedFlxAtlasSprite;
+import funkin.Paths;
+import funkin.data.song.SongRegistry;
+import funkin.play.GameOverSubState;
+import funkin.play.PlayState;
+import funkin.play.song.Song;
+import funkin.play.stage.StageProp;
+import funkin.save.Save;
+import funkin.audio.FunkinSound;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+import funkin.play.PlayStatePlaylist;
+import funkin.modding.module.ScriptedModule;
+import funkin.modding.module.Module;
+import funkin.modding.module.ModuleHandler;
+import flixel.sound.FlxSound;
+import flixel.text.FlxTextBorderStyle;
+import flixel.effects.FlxFlicker;
+import funkin.PlayerSettings;
+import flixel.text.FlxText;
+import flixel.math.FlxPoint;
+import funkin.util.TouchUtil;
+
+class WhoopeeSong extends Song {
+  var hasPlayedCutscene:Bool;
+  var videoName = 'sans/1';
+	public static var playCutscene:Bool = false;
+	public function new() {
+		super('whoopee');
+
+    hasPlayedCutscene = false;
+    playCutscene = false;
+    hasInstruction = false;
+    mechInstructions = null;
+    mechPressEnter = null;
+    hasInstruction = null;
+    mechInstructMusic = null;
+    accepted = false;
+	}
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    hasPlayedCutscene = false;
+    playCutscene = false;
+    hasInstruction = false;
+    mechInstructions = null;
+    mechPressEnter = null;
+    hasInstruction = null;
+    mechInstructMusic = null;
+    accepted = false;
+
+    var play = ModuleHandler.getModule('IndieCrossPlay');
+    if (PlayStatePlaylist.isStoryMode && play.scriptGet('mechanicsEnabled') && !hasInstruction){
+					mechInstructions = new FlxSprite().loadGraphic(Paths.image('instructions/Sans'));
+					mechInstructions.setGraphicSize(FlxG.width, FlxG.height);
+					mechInstructions.screenCenter();
+					mechInstructions.cameras = [PlayState.instance.camHUD];
+					PlayState.instance.add(mechInstructions);
+
+					mechInstructMusic = new FlxSound().loadEmbedded(Paths.music('breakfast-sans/breakfast-sans', 'shared'), true, true);
+					mechInstructMusic.volume = 0.5;
+					FlxG.sound.list.add(mechInstructMusic);
+
+			mechPressEnter = new FlxText(793, 672, 0, 'Press Enter to Continue', 32);
+			mechPressEnter.setFormat(Paths.font("vcr.ttf"), 32, 0xFFFFFFFF, "right", FlxTextBorderStyle.OUTLINE, 0xFF000000);
+			mechPressEnter.cameras = [PlayState.instance.camHUD];
+			mechPressEnter.borderSize = 1.5;
+			var play = ModuleHandler.getModule('IndieCrossPlay');
+			mechPressEnter.font = play.scriptCall('returnHudFont',[mechPressEnter]);
+			PlayState.instance.add(mechPressEnter);
+			FlxTween.tween(mechPressEnter, {alpha: 0.0}, 5, {ease: FlxEase.quadInOut, type: 4});
+			if(FlxG.onMobile)
+			mechPressEnter.text = 'Touch To Continue';
+
+			mechInstructions.visible = false;
+			mechPressEnter.visible = false;
+
+    mechInstructions.zIndex = 9998;
+    mechPressEnter.zIndex = 9999;
+    PlayState.instance.refresh();
+    }
+  }
+
+	var mechInstructions:FlxSprite;
+	var mechPressEnter:FlxText;
+	var hasInstruction:Bool = false;
+	var mechInstructMusic:FlxSound;
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void {
+		super.onCountdownStart(event);
+
+    altAnim = false;
+
+    if (!PlayStatePlaylist.isStoryMode){
+      hasPlayedCutscene = true;
+      playCutscene = true;
+      hasInstruction = true;
+    }
+
+    if (!hasPlayedCutscene) {
+      trace('Pausing countdown to play a video cutscene (`' + videoName +  '`)');
+
+      hasPlayedCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      startVideo();
+
+      FlxG.sound.pause();
+
+      if(mechInstructions != null)
+      mechInstructions.visible = true;
+      if(mechPressEnter != null)
+      mechPressEnter.visible = true;
+
+      var camPos:FlxPoint;
+
+      var play = ModuleHandler.getModule('IndieCrossPlay');
+      camPos = new FlxPoint((play.scriptGet('dadPos')[0] + play.scriptGet('bfPos')[0]) / 2, (play.scriptGet('dadPos')[1] + play.scriptGet('bfPos')[1]) / 2);
+      PlayState.instance.cameraFollowPoint.setPosition(camPos.x, camPos.y);
+      PlayState.instance.resetCamera(false, false);
+
+      return;
+    }
+
+      var play = ModuleHandler.getModule('IndieCrossPlay');
+      if(!hasInstruction && play.scriptGet('mechanicsEnabled'))
+      {
+      hasInstruction = true;
+
+      mechInstructions.visible = true;
+      mechPressEnter.visible = true;
+      PlayState.instance.mayPauseGame = false;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      FlxG.sound.pause();
+      return;
+      }
+
+    if (!playCutscene) {
+      trace('sans cutscene shit');
+
+      playCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      FlxG.sound.pause();
+
+      startDialogue();
+
+      var play = ModuleHandler.getModule('IndieCrossPlay');
+      play.scriptSet('sansTalking', true);
+    }
+	}
+
+	var altAnim = false;
+
+	function onStepHit(event:SongTimeScriptEvent)
+	{
+		super.onStepHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+		if(event.step == 16)
+		{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptSet('brightSpeed',0.0000001);
+						FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom + 0.4}, 5);
+		}
+
+		if(event.step == 32)
+		{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptCall('dodgeAttackEvent',[]);
+		}
+
+		if(event.step == 160)
+		{
+						var play = ModuleHandler.getModule('IndieCrossPlay');
+						play.scriptGet('dodgeHud').alpha = 0;
+						PlayState.instance.currentCameraZoom = PlayState.instance.currentStage.camZoom;
+		}
+
+		if(event.step == 155)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('snap', true, true);
+		}
+
+		if(event.step == 16)
+		{
+						altAnim = true;
+		}
+
+		if(event.step == 160)
+		{
+						altAnim = false;
+		}
+
+		if(event.step == 752)
+		{
+						altAnim = true;
+		}
+
+		if(event.step == 816)
+		{
+						altAnim = false;
+		}
+	}
+
+	function onNoteHit(event) {
+		if (!event.note.noteData.getMustHitNote()) {
+		if(altAnim)
+		{
+		PlayState.instance.currentStage.getDad().playSingAnimation(event.note.noteData.getDirection(), false, 'alt');
+		PlayState.instance.currentStage.getDad().holdTimer = 0;
+		event.note.kind = 'noanim';
+		}
+		}
+	}
+
+  function startVideo() {
+    VideoCutscene.play(Paths.videos(videoName));
+  }
+
+  function startDialogue() {
+    PlayState.instance.startConversation('whoopee');
+  }
+
+var accepted = false;
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+		var controls = PlayerSettings.player1.controls;
+		var mobile = false;
+		if(FlxG.onMobile && mechInstructions != null && mechInstructions.visible && hasInstruction && TouchUtil.justPressed && !accepted)
+		mobile = true;
+		if (mechInstructions != null && mechInstructions.visible && hasInstruction && controls.ACCEPT && !accepted || mobile)
+		{
+			accepted = true;
+
+			switch (PlayState.instance.currentChart.stage)
+			{
+				case 'factory':
+					FlxG.sound.play(Paths.sound('bendy/click'));
+				case 'field':
+					FlxG.sound.play(Paths.sound('cup/select'));
+				case 'devilHall':
+					FlxG.sound.play(Paths.sound('cup/select'));
+				case 'papyrus':
+					FlxG.sound.play(Paths.sound('sans/ping'));
+				case 'hall':
+					FlxG.sound.play(Paths.sound('sans/ping'));
+				default:
+					FlxG.sound.play(Paths.sound('confirmMenu'));
+			}
+			mechInstructMusic.stop();
+
+			if (mechPressEnter != null)
+			{
+				FlxTween.cancelTweensOf(mechPressEnter);
+				mechPressEnter.alpha = 1;
+				FlxFlicker.flicker(mechPressEnter, 1, 0.06, false, false);
+			}
+
+			if (mechInstructions != null)
+			{
+				FlxTween.tween(mechInstructions, {alpha: 0.0}, 0.5, {
+					ease: FlxEase.quadInOut,
+					startDelay: 1.0,
+					onComplete: function(twn:FlxTween)
+					{
+						PlayState.instance.mayPauseGame = true;
+						mechInstructions.visible = false;
+						mechPressEnter.visible = false;
+						PlayState.instance.startCountdown();
+					}
+				});
+			}
+		}
+	}
+}

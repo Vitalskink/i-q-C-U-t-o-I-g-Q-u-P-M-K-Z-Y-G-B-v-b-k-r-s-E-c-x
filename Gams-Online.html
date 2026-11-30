@@ -76,13 +76,19 @@ button{font-family:inherit}
 }
 #savePage:hover{border-color:var(--accent)}
 #savePage:disabled{opacity:.6;cursor:default}
-#net{font-size:11px;color:#5b6675;font-variant-numeric:tabular-nums;white-space:nowrap}
+#net{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#7b8797;white-space:nowrap}
+#net .dot{width:7px;height:7px;border-radius:50%;background:#5b6675;box-shadow:0 0 0 2px rgba(91,102,117,.18)}
+#net.ok .dot{background:#39d98a;box-shadow:0 0 0 2px rgba(57,217,138,.2)}
+#net.bad .dot{background:#ff5a5a;box-shadow:0 0 0 2px rgba(255,90,90,.2)}
+#net.ok .txt{color:#8fe0b8}
+#net.bad .txt{color:#ff9a9a}
 
 #stage{position:fixed;inset:52px 0 0 0;display:none}
 #stage.show{display:block}
-#page{
+#page,#music{
   width:100%;height:100%;border:0;background:#0b0e12;display:block;
 }
+#music{display:none}
 
 /* page-level loading screen: only for pages that are not saved yet */
 #pload{
@@ -217,15 +223,17 @@ button{font-family:inherit}
     <button type="button" data-nav="music">Music</button>
     <button type="button" data-nav="about">About</button>
     <button type="button" data-nav="zaka">Zaka</button>
+    <button type="button" data-nav="settings">Settings</button>
   </nav>
   <div class="right">
+    <span id="net" title="Connection to GitHub"><span class="dot"></span><span class="txt">Checking&hellip;</span></span>
     <button type="button" id="savePage">Save page</button>
-    <span id="net"></span>
   </div>
 </div>
 
 <div id="stage">
   <iframe id="page" title="Gams" allow="autoplay; gamepad; clipboard-read; clipboard-write; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="no-referrer"></iframe>
+  <iframe id="music" title="Music" allow="autoplay; gamepad; clipboard-read; clipboard-write; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="no-referrer"></iframe>
   <div id="pload"><div class="box">
     <div class="t" id="ploadTxt">Loading&hellip;</div>
     <div class="track"><div class="fill" id="ploadFill"></div></div>
@@ -302,10 +310,11 @@ button{font-family:inherit}
 
   /* Bump when the shell changes how it prepares pages. Saved pages carrying an
      older stamp are re-downloaded instead of being served stale. */
-  var SHELL_VERSION = 5;
+  var SHELL_VERSION = 6;
 
   var el = function (id) { return document.getElementById(id); };
   var bar = el('bar'), stage = el('stage'), page = el('page'), saved = el('saved');
+  var music = el('music'), musicLoaded = false, musicHtml = '';
   var overlay = el('overlay'), game = el('game'), gameName = el('gameName');
   var gload = el('gload'), gloadTxt = el('gloadTxt'), gloadFill = el('gloadFill');
   var splash = el('splash'), pFill = el('pFill'), pPct = el('pPct');
@@ -962,7 +971,7 @@ button{font-family:inherit}
     /* Reusing a frame breaks on the second write: `const`/`let` globals from
        the previous document survive in the same window and throw
        "already been declared". A brand new frame gives a brand new window. */
-    var old = frameId === 'game' ? game : page;
+    var old = frameId === 'game' ? game : (frameId === 'music' ? music : page);
     var f = document.createElement('iframe');
     f.id = old.id;
     f.title = old.title || '';
@@ -973,7 +982,9 @@ button{font-family:inherit}
     }
     f.setAttribute('allow', allow);
     old.parentNode.replaceChild(f, old);
-    if (frameId === 'game') game = f; else page = f;
+    if (frameId === 'game') game = f;
+    else if (frameId === 'music') music = f;
+    else page = f;
 
     var doc = f.contentDocument || f.contentWindow.document;
     doc.open();
@@ -1011,7 +1022,17 @@ button{font-family:inherit}
   function showStage() {
     stage.classList.add('show');
     saved.classList.remove('show');
-    page.style.display = '';
+  }
+
+  /* The Music page gets its own frame so it keeps playing (and keeps its
+     scroll/playlist state) while the main frame shows other pages. */
+  function showPageFrame() {
+    music.style.display = 'none';
+    page.style.display = 'block';
+  }
+  function showMusicFrame() {
+    page.style.display = 'none';
+    music.style.display = 'block';
   }
 
   function loadPage(key, opts) {
@@ -1029,9 +1050,28 @@ button{font-family:inherit}
     showStage();
     overlay.classList.remove('show');
     gload.classList.remove('show');
+
+    var isMusic = (path === PAGES.music);
     current.key = key || current.key;
     updateSavePageButton();
 
+    if (isMusic) showMusicFrame(); else showPageFrame();
+
+    /* Music has its own long-lived frame, so coming back to it resumes the
+       page exactly where it was (and the song keeps playing). */
+    if (isMusic && musicLoaded && !opts.fresh && music.contentDocument &&
+        music.contentDocument.readyState === 'complete') {
+      current.path = path;
+      current.html = musicHtml;
+      current.title = 'Music';
+      pageLoading(false);
+      updateSavePageButton();
+      finishBoot();
+      setHash(key || 'music');
+      return Promise.resolve();
+    }
+
+    var target = isMusic ? 'music' : 'page';
     var cached = opts.cached || null;
     var ready = cached ? Promise.resolve(cached) : (opts.fresh ? Promise.resolve(null) : docGet(path));
 
@@ -1051,14 +1091,36 @@ button{font-family:inherit}
         throw err;
       });
     }).then(function (hit) {
-      writeTo('page', hit.html, hit.path);
+      writeTo(target, hit.html, hit.path);
+      var frame = isMusic ? music : page;
+      if (isMusic) {
+        musicLoaded = true;
+        musicHtml = hit.html;
+        showMusicFrame();
+      }
       current.path = path;
       current.html = hit.html;
       try {
-        current.title = page.contentDocument.title || opts.label || PAGE_TITLES[key] || shortName(path);
+        current.title = frame.contentDocument.title || opts.label || PAGE_TITLES[key] || shortName(path);
       } catch (e) {
         current.title = opts.label || PAGE_TITLES[key] || shortName(path);
       }
+
+      /* Artist pages are cached as they are opened, so they still work from
+         the Saved screen after the Music page has been saved. */
+      if (hit.fresh && path.indexOf('m/') === 0) {
+        docPut({
+          path: path,
+          title: current.title || shortName(path),
+          icon: RAW + 'img/music.png',
+          html: hit.html,
+          bytes: hit.html.length,
+          savedAt: Date.now(),
+          kind: 'page',
+          v: SHELL_VERSION
+        }).catch(function () { /* no room: not fatal */ });
+      }
+
       pageLoading(false);
       updateSavePageButton();
       finishBoot();
@@ -1162,10 +1224,44 @@ button{font-family:inherit}
   /* ------------------------------------------------------------------ */
   /* saving                                                              */
   /* ------------------------------------------------------------------ */
+  /* Every artist page linked from Music.html, so saving the Music page also
+     makes the catalog usable offline. */
+  function artistPaths(html) {
+    var seen = {}, out = [], m;
+    var re = /href\s*:\s*["'](m\/[^"']+\.html)["']/g;
+    while ((m = re.exec(html))) {
+      if (!seen[m[1]]) { seen[m[1]] = true; out.push(m[1]); }
+    }
+    return out;
+  }
+
+  function saveArtistPages(html) {
+    var list = artistPaths(html), i = 0;
+    function next() {
+      if (i >= list.length) return Promise.resolve();
+      var p = list[i++];
+      return docGet(p).then(function (hit) {
+        if (pageUsable(hit)) return;
+        return fetchText(p).then(function (raw) {
+          return prepare(raw, p);
+        }).then(function (out) {
+          return docPut({
+            path: p, title: shortName(p), icon: RAW + 'img/music.png',
+            html: out, bytes: out.length, savedAt: Date.now(),
+            kind: 'page', v: SHELL_VERSION
+          });
+        });
+      }).catch(function () { /* keep going */ }).then(next);
+    }
+    return next();
+  }
+
   function saveCurrentPage() {
     if (!current.path || !current.html) return Promise.resolve(false);
     var key = current.key;
+    var isArtist = current.path.indexOf('m/') === 0;
     var isNav = PAGES[key] === current.path;
+    var isPage = isNav || isArtist;
     var item = {
       path: current.path,
       title: isNav ? PAGE_TITLES[key] : (current.title || shortName(current.path)),
@@ -1173,10 +1269,13 @@ button{font-family:inherit}
       html: current.html,
       bytes: current.html.length,
       savedAt: Date.now(),
-      kind: isNav ? 'page' : 'game',
+      kind: isPage ? 'page' : 'game',
       v: SHELL_VERSION
     };
-    return docPut(item).then(function () { return true; });
+    return docPut(item).then(function () {
+      if (current.path === PAGES.music) return saveArtistPages(current.html);
+      return true;
+    }).then(function () { return true; });
   }
 
   function updateSavePageButton() {
@@ -1209,8 +1308,10 @@ button{font-family:inherit}
   function renderSaved() {
     stage.classList.add('show');
     page.style.display = 'none';
+    music.style.display = 'none';
     saved.classList.add('show');
     navHighlight('saved');
+    setHash('saved');
     savePageBtn.disabled = true;
     savePageBtn.textContent = 'Save page';
 
@@ -1254,6 +1355,8 @@ button{font-family:inherit}
               path: path, title: PAGE_TITLES[key],
               icon: RAW + 'img/' + (key === 'music' ? 'music.png' : key === 'zaka' ? 'zaka.png' : 'gams-g.png'),
               html: out, bytes: out.length, savedAt: Date.now(), kind: 'page', v: SHELL_VERSION
+            }).then(function () {
+              if (key === 'music') return saveArtistPages(out);
             });
           })
           .catch(function () { /* keep going */ })
@@ -1485,8 +1588,38 @@ button{font-family:inherit}
     }
   });
 
-  window.addEventListener('online', function () { net.textContent = ''; });
-  window.addEventListener('offline', function () { net.textContent = 'offline'; });
+  /* Connection light: a tiny file from the repo is fetched on boot, when the
+     browser reports a change, and every half minute. */
+  var netTxt = net.querySelector('.txt');
+  var netBusy = false;
+
+  function setNet(state) {
+    net.className = state === 'ok' ? 'ok' : state === 'bad' ? 'bad' : '';
+    netTxt.textContent = state === 'ok' ? 'Connected' : state === 'bad' ? 'Offline' : 'Checking\u2026';
+  }
+
+  function checkNet() {
+    if (netBusy) return;
+    netBusy = true;
+    var ctl = null;
+    try { if (window.AbortController) ctl = new AbortController(); } catch (e) { ctl = null; }
+    var timer = setTimeout(function () { if (ctl) { try { ctl.abort(); } catch (e) {} } }, 8000);
+    fetch(RAW + 'img/gams-g.png?ping=' + Date.now(), {
+      cache: 'no-store',
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      setNet(r && (r.ok || r.status === 206) ? 'ok' : 'bad');
+    }).catch(function () {
+      setNet('bad');
+    }).then(function () {
+      clearTimeout(timer);
+      netBusy = false;
+    });
+  }
+
+  window.addEventListener('online', checkNet);
+  window.addEventListener('offline', function () { setNet('bad'); });
+  setNet('');
 
   /* ------------------------------------------------------------------ */
   /* boot                                                                */
@@ -1513,6 +1646,7 @@ button{font-family:inherit}
   function boot() {
     bar.classList.add('show');
     stage.classList.add('show');
+    checkNet();
 
     var hash = String(location.hash || '').replace('#', '');
     if (hash === 'saved') {
@@ -1545,6 +1679,7 @@ button{font-family:inherit}
     else nav(PAGES[hash] ? hash : 'menu');
   });
 
+  setInterval(checkNet, 30000);
   boot();
 })();
 </script>

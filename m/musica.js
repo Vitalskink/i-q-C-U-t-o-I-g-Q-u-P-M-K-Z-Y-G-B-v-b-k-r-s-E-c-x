@@ -37,8 +37,34 @@
   var chan = null;
   try { chan = new BroadcastChannel('musica'); } catch (e) {}
 
-  var audio = new Audio();
+  /* One audio element per TAB, owned by the top window, so the song keeps
+     playing when the shell swaps the page frame underneath it. Pages the shell
+     loads are same-origin about:blank documents, so window.top is reachable.
+     Cross-origin parents (a game's own iframe) fall back to a private element. */
+  function sharedAudio() {
+    try {
+      if (window.top === window.self) {
+        if (!window.__gamsSharedAudio) { window.__gamsSharedAudio = new Audio(); window.__gamsSharedAudio.preload = 'auto'; }
+        return window.__gamsSharedAudio;
+      }
+      if (window.top.__gamsSharedAudio) return window.top.__gamsSharedAudio;
+      var a = new window.top.Audio();
+      a.preload = 'auto';
+      window.top.__gamsSharedAudio = a;
+      return a;
+    } catch (e) { return new Audio(); }
+  }
+  var audio = sharedAudio();
   audio.preload = 'auto';
+
+  var isTop = (window.top === window.self);
+  // The shell (or a page opened on its own) runs the player; frames inside it
+  // only send commands, so the sound never belongs to a page that can go away.
+  var SHARED = false;
+  try { SHARED = !isTop && window.top.__gamsSharedAudio === audio; } catch (e) {}
+  function hostPresent() {
+    try { return !isTop && !!window.top.__gamsMusicaHost; } catch (e) { return false; }
+  }
 
   var role = 'remote';           // 'owner' (makes sound) or 'remote' (just a controller)
   var track = null;              // { src, title, artist, img }
@@ -66,6 +92,12 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function post(m) { if (chan) { try { chan.postMessage(m); } catch (e) {} } }
+  /* Ask the player in this tab's top window to start something. postMessage
+     stays inside the tab, so another tab playing its own song is untouched. */
+  function toHost(m) {
+    m.musica = 'host';
+    try { window.top.postMessage(m, '*'); } catch (e) {}
+  }
   function fmt(s) {
     s = Math.max(0, Math.floor(s || 0));
     return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
@@ -296,9 +328,11 @@
 
   function demote() {
     queue = null; qi = 0; qname = ''; shuffled = false;
-    audio.pause();
-    audio.removeAttribute('src');
-    audio.load();
+    if (!SHARED) {                    // a shared element belongs to the tab: the new owner reuses it
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    }
     role = 'remote';
     wantPlay = false;
   }
@@ -364,19 +398,21 @@
     try { audio.currentTime = trackStart || 0; } catch (e) {}
     save(); render(); announce();
   }
-  audio.addEventListener('play', function () { endHandled = false; render(); announce(); });
-  audio.addEventListener('pause', function () { render(); announce(); });
+  audio.addEventListener('play', function () { if (role !== 'owner') return; endHandled = false; render(); announce(); });
+  audio.addEventListener('pause', function () { if (role !== 'owner') return; render(); announce(); });
   audio.addEventListener('timeupdate', function () {
-    if (trackEnd > 0 && !endHandled && role === 'owner' && audio.currentTime >= trackEnd) { onTrackEnd(); return; }
+    if (role !== 'owner') return;
+    if (trackEnd > 0 && !endHandled && audio.currentTime >= trackEnd) { onTrackEnd(); return; }
     render();
   });
-  audio.addEventListener('ended', onTrackEnd);
-  audio.addEventListener('error', function () { render(); });
+  audio.addEventListener('ended', function () { if (role === 'owner') onTrackEnd(); });
+  audio.addEventListener('error', function () { if (role === 'owner') render(); });
 
   /* ---------- public actions (work from owner OR remote tabs) ---------- */
   function play(t) {
     if (!t || !t.src) return;
     var clean = { src: t.src, title: t.title || 'Unknown', artist: t.artist || '', img: t.img || '' };
+    if (hostPresent()) { toHost({ c: 'play', track: clean }); return; }  // the top window owns the sound
     post({ t: 'claim', id: myId, user: true });   // any other tab making sound steps aside
     if (role === 'owner' && audio.src) audio.pause();
     queue = null; qi = 0; qname = ''; shuffled = false; single = true;
@@ -400,8 +436,12 @@
     var tracks = (list || []).filter(function (t) { return t && t.src; }).map(function (t) {
       return { src: t.src, title: t.title || 'Unknown', artist: t.artist || '', img: t.img || '' };
     });
-    tracks.forEach(function (t, i) { t.pos = i + 1; });                    // its place in the list, for the "5/6" counter
     if (!tracks.length) return;
+    if (hostPresent()) {
+      toHost({ c: 'playq', list: tracks, opts: { startIndex: opts.startIndex || 0, shuffle: !!opts.shuffle, name: opts.name || '' } });
+      return;                                    // the top window owns the sound
+    }
+    tracks.forEach(function (t, i) { t.pos = i + 1; });                    // its place in the list, for the "5/6" counter
     var start = Math.min(Math.max(opts.startIndex || 0, 0), tracks.length - 1);
     if (opts.shuffle) { tracks = shuffleList(tracks); start = 0; }
     post({ t: 'claim', id: myId, user: true });
@@ -504,6 +544,7 @@
   };
 
   function takeoverSoon() {
+    if (hostPresent()) return;                 // the top window is the player
     if (role !== 'remote' || !track) return;
     var askedAt = Date.now();
     var mine = ++claimToken;
@@ -522,6 +563,7 @@
 
   // If the owner vanished without saying goodbye (crash / killed tab), take over.
   setInterval(function () {
+    if (hostPresent()) return;
     if (role !== 'remote' || !track || Date.now() - lastState < 2500) return;
     if (Date.now() - lastTakeoverAt < 8000) return;
     lastTakeoverAt = Date.now();
@@ -543,6 +585,7 @@
 
   function init() {
     role = 'remote'; track = null; lastState = 0;
+    if (hostPresent()) { post({ t: 'who' }); render(); return; }   // the top window is the player
     var wasOwner = wasOwnerHere();
     post({ t: 'who' });
     var tries = 0, mine = ++claimToken;
@@ -582,8 +625,15 @@
     setTimeout(function () { if (!decided) { frameOK = true; render(); } }, 300);
   }
   window.addEventListener('message', function (e) {
-    if (e.data && e.data.musica === 'hello' && e.source) {
+    var d = e.data;
+    if (!d) return;
+    if (d.musica === 'hello' && e.source) {
       try { e.source.postMessage({ musica: 'has-widget' }, '*'); } catch (err) {}
+      return;
+    }
+    if (d.musica === 'host' && isTop) {         // a page in this tab asked for a song
+      if (d.c === 'play') play(d.track);
+      else if (d.c === 'playq') playQueue(d.list, d.opts);
     }
   });
 
