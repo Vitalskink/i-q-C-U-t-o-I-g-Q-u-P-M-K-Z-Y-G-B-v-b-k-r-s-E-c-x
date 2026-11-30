@@ -302,7 +302,7 @@ button{font-family:inherit}
 
   /* Bump when the shell changes how it prepares pages. Saved pages carrying an
      older stamp are re-downloaded instead of being served stale. */
-  var SHELL_VERSION = 4;
+  var SHELL_VERSION = 5;
 
   var el = function (id) { return document.getElementById(id); };
   var bar = el('bar'), stage = el('stage'), page = el('page'), saved = el('saved');
@@ -552,6 +552,30 @@ button{font-family:inherit}
        hands the query over instead, and code that reads or rewrites it is
        pointed at this variable. */
     w.__GAMS_SEARCH = SEARCH || '';
+    /* Gamepads are blocked by permissions policy in some contexts (file://,
+       embedded shells, strict headers). Emscripten lets that SecurityError
+       escape and the whole game dies, so make the call safe. */
+    try {
+      var pads = w.navigator.getGamepads;
+      var safePads = function () {
+        try { return pads ? pads.call(w.navigator) : []; } catch (e) { return []; }
+      };
+      try {
+        Object.defineProperty(w.navigator, 'getGamepads', {
+          configurable: true, writable: true, value: safePads
+        });
+      } catch (e) {
+        try { w.navigator.getGamepads = safePads; } catch (e2) {}
+      }
+      try {
+        var proto = Object.getPrototypeOf(w.navigator);
+        if (proto && proto.getGamepads) {
+          Object.defineProperty(proto, 'getGamepads', {
+            configurable: true, writable: true, value: safePads
+          });
+        }
+      } catch (e) {}
+    } catch (e) {}
     function fixSearch(t) {
       return String(t).replace(/(?:window\.|document\.)?location\.search/g, 'window.__GAMS_SEARCH');
     }
@@ -690,6 +714,14 @@ button{font-family:inherit}
       'try{var __rs=history.replaceState;history.replaceState=function(a,b,u){' +
         'if(typeof u==="string"&&u.charAt(0)==="?"){window.__GAMS_SEARCH=u;return;}' +
         'try{return __rs.call(history,a,b,u);}catch(e){}};}catch(e){}' +
+      /* Same gamepad guard as in childHook: a denied getGamepads() must not
+         abort Unity's or RetroArch's start-up. */
+      'try{var __gp=navigator.getGamepads;var __gps=function(){try{return __gp?__gp.call(navigator):[];}catch(e){return [];}};' +
+        'try{Object.defineProperty(navigator,"getGamepads",{configurable:true,writable:true,value:__gps});}' +
+        'catch(e){try{navigator.getGamepads=__gps;}catch(e2){}}' +
+        'try{var __np=Object.getPrototypeOf(navigator);if(__np&&__np.getGamepads){' +
+          'Object.defineProperty(__np,"getGamepads",{configurable:true,writable:true,value:__gps});}}catch(e){}' +
+      '}catch(e){}' +
       'window.__gamsFetchText=function(p){return parent.__gamsFetchText(p);};' +
       'window.__gamsChild=' + childHook.toString() + ';' +
       /* Path inside the repo, for either raw URL shape, or null. Relative
@@ -935,7 +967,11 @@ button{font-family:inherit}
     f.id = old.id;
     f.title = old.title || '';
     f.referrerPolicy = 'no-referrer';
-    f.setAttribute('allow', old.getAttribute('allow') || '');
+    var allow = old.getAttribute('allow') || '';
+    if (!/(^|;)\s*gamepad\b/i.test(allow)) {
+      allow = (allow ? allow.replace(/;\s*$/, '') + '; ' : '') + 'gamepad';
+    }
+    f.setAttribute('allow', allow);
     old.parentNode.replaceChild(f, old);
     if (frameId === 'game') game = f; else page = f;
 
