@@ -312,6 +312,9 @@ button{font-family:inherit}
      older stamp are re-downloaded instead of being served stale. */
   var SHELL_VERSION = 6;
 
+  /* Lets musica.js know the player belongs to this window, not to a page frame. */
+  try { window.__gamsShell = true; } catch (e) {}
+
   var el = function (id) { return document.getElementById(id); };
   var bar = el('bar'), stage = el('stage'), page = el('page'), saved = el('saved');
   var music = el('music'), musicLoaded = false, musicHtml = '';
@@ -1643,11 +1646,41 @@ button{font-family:inherit}
     setTimeout(function () { splash.classList.add('gone'); }, 200);
   }
 
+  /* The music player lives in this window, not in a page frame, so a song
+     keeps playing when the frame underneath is swapped. musica.js is fetched
+     as text and evaluated here because raw refuses to run it from a
+     <script src>. If it cannot be loaded the pages still work on their own. */
+  function loadMusicHost() {
+    if (window.__gamsMusicaHost) return Promise.resolve();
+    return new Promise(function (resolve) {
+      var done = false;
+      function fin() { if (!done) { done = true; resolve(); } }
+      setTimeout(fin, 2500);
+      fetchText('m/musica.js').then(function (js) {
+        if (!window.__gamsMusicaHost) {
+          var fake = document.createElement('script');
+          Object.defineProperty(fake, 'src', { value: RAW + 'm/musica.js', configurable: true });
+          try {
+            Object.defineProperty(document, 'currentScript', { configurable: true, get: function () { return fake; } });
+          } catch (e) { /* ignore */ }
+          var s = document.createElement('script');
+          s.textContent = js.replace(/<\/script/gi, '<\\/script');
+          document.head.appendChild(s);
+          try { delete document.currentScript; } catch (e) {}
+        }
+        fin();
+      }).catch(fin);
+    });
+  }
+
   function boot() {
     bar.classList.add('show');
     stage.classList.add('show');
     checkNet();
+    loadMusicHost().then(startBoot);
+  }
 
+  function startBoot() {
     var hash = String(location.hash || '').replace('#', '');
     if (hash === 'saved') {
       finishBoot();

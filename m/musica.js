@@ -60,8 +60,6 @@
   var isTop = (window.top === window.self);
   // The shell (or a page opened on its own) runs the player; frames inside it
   // only send commands, so the sound never belongs to a page that can go away.
-  var SHARED = false;
-  try { SHARED = !isTop && window.top.__gamsSharedAudio === audio; } catch (e) {}
   function hostPresent() {
     try { return !isTop && !!window.top.__gamsMusicaHost; } catch (e) { return false; }
   }
@@ -328,11 +326,9 @@
 
   function demote() {
     queue = null; qi = 0; qname = ''; shuffled = false;
-    if (!SHARED) {                    // a shared element belongs to the tab: the new owner reuses it
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-    }
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
     role = 'remote';
     wantPlay = false;
   }
@@ -341,6 +337,7 @@
   // auto=true  -> nobody asked for this; only continue a song that was actually playing
   // forcePlay  -> the user pressed Play on a song that was saved paused
   function claimFromSaved(auto, forcePlay) {
+    if (hostPresent()) return false;                           // the top window is the player
     var s = loadSaved();
     if (!s || !s.track) return false;
     if (auto && s.status !== 'playing') return false;        // never take over a paused song
@@ -754,6 +751,7 @@
    * their own disguise code (Music.html, the artist pages) get it from here.      */
   (function () {
     if (window !== window.top) return;                       // only the real tab matters
+    if (window.__gamsShell) return;                          // the shell manages its own title
     function start() {
       if (typeof window.applyDisguise === 'function') return; // page handles its own disguise
       var ogTitle = document.title;
@@ -784,6 +782,16 @@
   })();
 
   function boot() { buildUI(); init(); }
+  if (isTop) {
+    /* Announce that this window owns the player, so pages loaded later send
+       their songs here instead of starting their own. */
+    try { window.__gamsMusicaHost = true; } catch (e) {}
+    setTimeout(function () {
+      for (var i = 0; i < window.frames.length; i++) {
+        try { window.frames[i].postMessage({ musica: 'has-widget' }, '*'); } catch (e) {}
+      }
+    }, 500);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
