@@ -610,7 +610,9 @@
 
   /* ---------- the widget (Shadow DOM so site CSS can't break it) ---------- */
   var ui = null;
-  var frameOK = (window.top === window.self); // pages inside an iframe only show it if no parent does
+  // Pages inside an iframe only show it if no parent does. The Gams shell has
+  // its own top-bar player, so the floating widget stays out of its way.
+  var frameOK = (window.top === window.self) && !window.__gamsShell;
   var dragging = false;
 
   if (window.top !== window.self) {
@@ -637,24 +639,25 @@
   var CSS =
     ':host{all:initial}' +
     '*{box-sizing:border-box}' +
+    'img{-webkit-user-drag:none}' +
     '.wrap{position:fixed;right:16px;bottom:16px;z-index:2147483647;font:13px/1.3 system-ui,Arial,sans-serif;color:#fff}' +
-    '.card{display:flex;gap:12px;align-items:center;width:360px;padding:10px;background:#181818;border:2px solid #1db954;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,.6)}' +
+    '.card{display:flex;gap:12px;align-items:center;width:360px;padding:10px;background:#181818;border:2px solid #3b9dff;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,.6)}' +
     '.cover{width:56px;height:56px;border-radius:6px;object-fit:cover;background:#222;flex:none}' +
     '.body{flex:1;min-width:0}' +
     '.title{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '.artist{color:#b3b3b3;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}' +
     '.row{display:flex;align-items:center;gap:6px}' +
     '.time{font-size:11px;color:#b3b3b3;min-width:30px;text-align:center}' +
-    'input[type=range]{flex:1;min-width:0;height:4px;accent-color:#1db954;margin:0;cursor:pointer}' +
+    'input[type=range]{flex:1;min-width:0;height:4px;accent-color:#3b9dff;margin:0;cursor:pointer}' +
     '.btns{display:flex;align-items:center;gap:6px;margin-top:6px}' +
     'button{font:700 12px system-ui,Arial,sans-serif;border:0;border-radius:5px;padding:5px 10px;cursor:pointer}' +
-    '.pp{background:#1db954;color:#000;min-width:52px}' +
+    '.pp{background:#3b9dff;color:#000;min-width:52px}' +
     '.sk{background:#333;color:#fff;padding:3px 9px;font-size:16px;line-height:1;display:none}.hasq .sk{display:inline-block}' +
     '.st{background:#e81123;color:#fff}' +
     '.mn{background:#333;color:#b3b3b3;margin-left:auto}' +
     '.vols{display:flex;gap:12px;margin-top:6px;font-size:11px;color:#b3b3b3}' +
     '.vols label{display:flex;align-items:center;gap:6px;flex:1;min-width:0}' +
-    '.mini{display:none;width:46px;height:46px;border-radius:50%;background:#181818;border:2px solid #1db954;color:#1db954;font-size:20px;padding:0;box-shadow:0 4px 15px rgba(0,0,0,.6)}' +
+    '.mini{display:none;width:46px;height:46px;border-radius:50%;background:#181818;border:2px solid #3b9dff;color:#3b9dff;font-size:20px;padding:0;box-shadow:0 4px 15px rgba(0,0,0,.6)}' +
     '.wrap.min .card{display:none}.wrap.min .mini{display:block}';
 
   var HTML =
@@ -684,6 +687,14 @@
     document.documentElement.appendChild(host);
 
     var q = function (s) { return root.querySelector(s); };
+    /* The cover image is a raw repo URL too; do not let it be dragged out. */
+    root.addEventListener('dragstart', function (e) {
+      var p = (e.composedPath && e.composedPath()) || [], i, n;
+      for (i = 0; i < p.length; i++) {
+        n = p[i];
+        if (n && n.tagName && (n.tagName === 'IMG' || n.tagName === 'A')) { e.preventDefault(); return; }
+      }
+    }, true);
     ui = {
       host: host, wrap: q('.wrap'), cover: q('.cover'), title: q('.title'), artist: q('.artist'),
       cur: q('.cur'), dur: q('.dur'), seek: q('.seek'), pp: q('.pp'), vol: q('.vol'),
@@ -719,14 +730,22 @@
   }
 
   function render() {
+    var v = view();
+    var q2 = qInfo();
+    /* The shell's own panel listens for this. It also fires inside page
+       frames, where nobody listens, so the cost is negligible. */
+    try {
+      window.dispatchEvent(new CustomEvent('musica:update', {
+        detail: { track: track, status: v.status, time: v.time, dur: v.dur, q: q2 }
+      }));
+    } catch (e) { /* old browsers */ }
+
     if (!ui) return;
     if (!track || !frameOK) { ui.host.style.display = 'none'; return; }
     ui.host.style.display = 'block';
-    var v = view();
     ui.title.textContent = track.title;
-    var qi2 = qInfo();
-    ui.artist.textContent = (track.artist || '') + (qi2.n > 1 ? '  \u2022  ' + (qi2.name ? qi2.name + ' ' : '') + (qi2.i + 1) + '/' + qi2.n + (qi2.shuf ? ' (shuffled)' : '') : '');
-    ui.wrap.classList.toggle('hasq', qi2.n > 1);
+    ui.artist.textContent = (track.artist || '') + (q2.n > 1 ? '  \u2022  ' + (q2.name ? q2.name + ' ' : '') + (q2.i + 1) + '/' + q2.n + (q2.shuf ? ' (shuffled)' : '') : '');
+    ui.wrap.classList.toggle('hasq', q2.n > 1);
     var imgAbs = track.img ? abs(track.img) : '';
     if (ui.lastImg !== imgAbs) { ui.lastImg = imgAbs; ui.cover.style.visibility = 'visible'; ui.cover.src = imgAbs; }
     ui.pp.textContent = v.status === 'playing' ? 'Pause' : 'Play';
@@ -738,9 +757,59 @@
     ui.dur.textContent = fmt(v.dur);
   }
 
+  /* ---------- lyrics (.srt named exactly like the song) ---------- */
+  var lyricCache = {};
+
+  function lyricsUrl(t) {
+    if (!t || !t.src) return '';
+    var u = abs(t.src).replace(/[?#].*$/, '');
+    if (!/\.[a-z0-9]+$/i.test(u)) return u + '.srt';
+    return u.replace(/\.[a-z0-9]+$/i, '.srt');
+  }
+
+  function parseSrt(txt) {
+    var out = [];
+    var blocks = String(txt || '').replace(/\r/g, '').split(/\n{2,}/);
+    for (var i = 0; i < blocks.length; i++) {
+      var lines = blocks[i].split('\n');
+      var j = 0;
+      if (/^\s*\d+\s*$/.test(lines[0] || '')) j = 1;
+      var m = /(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})/.exec(lines[j] || '');
+      if (!m) continue;
+      var start = (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) + (+m[4]) / 1000;
+      var end = (+m[5]) * 3600 + (+m[6]) * 60 + (+m[7]) + (+m[8]) / 1000;
+      var text = lines.slice(j + 1).join('\n').replace(/<[^>]+>/g, '').trim();
+      if (text) out.push({ start: start, end: end, text: text });
+    }
+    return out;
+  }
+
+  function lyrics(t) {
+    var u = lyricsUrl(t);
+    if (!u) return Promise.resolve(null);
+    if (Object.prototype.hasOwnProperty.call(lyricCache, u)) return Promise.resolve(lyricCache[u]);
+    return fetch(u, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('no lyrics');
+      return r.text();
+    }).then(function (txt) {
+      var cues = parseSrt(txt);
+      lyricCache[u] = cues.length ? { url: u, cues: cues } : null;
+      return lyricCache[u];
+    }).catch(function () {
+      lyricCache[u] = null;
+      return null;
+    });
+  }
+
+  function snapshot() {
+    var v = view();
+    return { track: track, status: v.status, time: v.time, dur: v.dur, q: qInfo() };
+  }
+
   window.Musica = {
     play: play, playQueue: playQueue, next: next, prev: prev, pause: pause, resume: resume, toggle: toggle, stop: stop,
     seek: seek, setVolume: setVolume,
+    lyrics: lyrics, lyricsUrl: lyricsUrl, abs: abs, state: snapshot,
     get current() { return track; },
     get status() { return view().status; },
   };
