@@ -41,11 +41,11 @@
   .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
   .logo {
     width: 46px; height: 46px; border-radius: 12px; flex: 0 0 auto;
-    display: grid; place-items: center;
-    background: linear-gradient(145deg, var(--blue2), var(--blue));
-    color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .5px;
-    box-shadow: 0 8px 24px rgba(37,99,235,.35);
+    display: grid; place-items: center; overflow: hidden;
+    background: #0a0f18; border: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(37,99,235,.25);
   }
+  .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
   h1 { margin: 0; font-size: 20px; line-height: 1.2; }
   .sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 
@@ -103,6 +103,7 @@
   }
   .chip.big { color: #fca5a5; border-color: #7f1d1d; background: rgba(127,29,29,.22); }
   .chip.mid { color: #fcd34d; border-color: #78350f; background: rgba(120,53,15,.2); }
+  .chip.saved { color: #86efac; border-color: #166534; background: rgba(22,101,52,.25); }
 
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
   button {
@@ -169,7 +170,7 @@
 <div id="app">
   <header>
     <div class="brand">
-      <div class="logo">FNF</div>
+      <div class="logo"><img src="../../../img/fnf.png" alt="Friday Night Funkin'"></div>
       <div>
         <h1>Friday Night Funkin' &mdash; Mods</h1>
         <p class="sub">Add a mod to the build, then press Start.</p>
@@ -196,7 +197,7 @@
     <div id="selInfo">No mods selected</div>
     <div class="foot-actions">
       <button id="refreshBtn" class="ghost" title="Re-read the mods folder">Refresh</button>
-      <button id="saveBtn" class="ghost" title="Remember this selection">Save selection</button>
+      <button id="saveBtn" class="ghost" title="Download the selected mods into this browser so they play offline">Save offline</button>
       <button id="startBtn" class="start">Start &#9654;</button>
     </div>
   </footer>
@@ -210,13 +211,17 @@
   var MODS_KEY = 'gamsFnfMods';
   var SERVER_KEY = 'gamsFnfServer';
   var MANAGED_KEY = 'gamsFnfManaged';
+  var DB_NAME = 'gams-fnf-offline';
+  var DB_STORE = 'zips';
   var WARNING = 'More than 1 mod can potentially cause bugs and/or crashes.';
 
   var state = {
     mods: [],
     selected: new Set(),
+    saved: new Set(),
     server: '',
-    loading: false
+    loading: false,
+    saving: false
   };
 
   var grid = document.getElementById('grid');
@@ -401,7 +406,7 @@
       if (!known[folder]) state.selected.delete(folder);
     });
     state.loading = false;
-    render();
+    refreshSaved().then(render);
   }
 
   function makeButton(label, cls, onClick, title) {
@@ -471,6 +476,11 @@
       else if (Number(mod.bytes) > 200 * 1024 * 1024) sizeChip.className += ' mid';
       if (sizeChip.className.indexOf('big') >= 0) sizeChip.title = 'Very large \u2014 may run out of browser memory';
       meta.appendChild(sizeChip);
+      if (state.saved.has(mod.folder)) {
+        var savedChip = chip('Saved offline');
+        savedChip.className += ' saved';
+        meta.appendChild(savedChip);
+      }
 
       var actions = document.createElement('div');
       actions.className = 'actions';
@@ -481,13 +491,18 @@
       }, selected ? 'Take this mod out of the build' : 'Add this mod to the build');
       actions.appendChild(add);
 
-      actions.appendChild(makeButton('Save', '', function () {
-        saveSelection();
-        toast('Selection saved.');
-      }, 'Remember which mods are added'));
+      var isSaved = state.saved.has(mod.folder);
+      var saveCard = makeButton(isSaved ? 'Saved \u2713' : 'Save offline', isSaved ? 'on' : '', function () {
+        if (isSaved) removeOffline([mod.folder], mod.title || mod.folder);
+        else saveOffline([mod.folder], mod.title || mod.folder);
+      }, isSaved
+        ? 'Stored in this browser \u2014 click to remove the offline copy'
+        : 'Download this mod into the browser so it plays offline');
+      saveCard.disabled = state.saving || (!state.server && !isSaved);
+      actions.appendChild(saveCard);
 
       var del = makeButton('Delete', 'danger', function () { deleteMod(mod); },
-        state.server ? 'Delete this mod folder' : 'Deleting needs the local server');
+        state.server ? 'Move this mod to the trash folder' : 'Deleting needs the local server');
       if (!state.server) del.disabled = true;
       actions.appendChild(del);
 
@@ -514,12 +529,25 @@
 
   function updateFooter() {
     var n = state.selected.size;
+    var list = Array.from(state.selected);
+    var savedNow = n > 0 && state.saved.has(selKey(list));
     warn.hidden = n <= 1;
-    if (!n) selInfo.innerHTML = 'No mods selected \u2014 vanilla FNF';
-    else if (n === 1) selInfo.innerHTML = '<b>1</b> mod selected';
-    else selInfo.innerHTML = '<b>' + n + '</b> mods selected \u2014 expect bugs or crashes';
+    var text;
+    if (!n) text = 'No mods selected \u2014 vanilla FNF';
+    else if (n === 1) text = '<b>1</b> mod selected';
+    else text = '<b>' + n + '</b> mods selected \u2014 expect bugs or crashes';
+    if (n > 0) {
+      text += savedNow
+        ? ' \u00b7 <span style="color:#86efac">saved offline</span>'
+        : ' \u00b7 <span style="color:#8d99a8">not saved</span>';
+    }
+    selInfo.innerHTML = text;
     startBtn.disabled = state.loading;
-    saveBtn.disabled = state.loading;
+    saveBtn.disabled = state.loading || state.saving || !n || (!state.server && !savedNow);
+    saveBtn.textContent = savedNow ? 'Saved \u2713' : 'Save offline';
+    saveBtn.title = savedNow
+      ? 'This selection is stored in the browser \u2014 click to remove the offline copy'
+      : 'Download the selected mods into this browser so they play offline';
   }
 
   function toggleMod(mod) {
@@ -536,22 +564,181 @@
     render();
   }
 
-  function saveSelection() {
-    persistLocal();
-    if (!state.server) return Promise.resolve(false);
-    return fetch(state.server + '/api/fnf/save', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mods: Array.from(state.selected) })
-    }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }).then(function () { return true; }).catch(function () { return false; });
+  function selKey(list) {
+    return (list || []).slice().sort().join('\u0000');
+  }
+
+  /* ---- offline copies (IndexedDB) ----------------------------------
+     "Save offline" downloads the zip for a selection and keeps it in the
+     browser. index.html reads the same database and serves the stored blob
+     when the mod server is unreachable, so the mods still load with no
+     network. */
+  var dbPromise = null;
+  function dbOpen() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (resolve) {
+      try {
+        if (!window.indexedDB) { resolve(null); return; }
+        var req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE, { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+    return dbPromise;
+  }
+
+  function dbGet(key) {
+    return dbOpen().then(function (db) {
+      if (!db) return null;
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction(DB_STORE, 'readonly');
+          var req = tx.objectStore(DB_STORE).get(key);
+          req.onsuccess = function () { resolve(req.result || null); };
+          req.onerror = function () { resolve(null); };
+        } catch (e) { resolve(null); }
+      });
+    });
+  }
+
+  function dbPut(record) {
+    return dbOpen().then(function (db) {
+      if (!db) return false;
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put(record);
+          tx.oncomplete = function () { resolve(true); };
+          tx.onerror = function () { resolve(false); };
+          tx.onabort = function () { resolve(false); };
+        } catch (e) { resolve(false); }
+      });
+    });
+  }
+
+  function dbDelete(key) {
+    return dbOpen().then(function (db) {
+      if (!db) return false;
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).delete(key);
+          tx.oncomplete = function () { resolve(true); };
+          tx.onerror = function () { resolve(false); };
+        } catch (e) { resolve(false); }
+      });
+    });
+  }
+
+  function dbKeys() {
+    return dbOpen().then(function (db) {
+      if (!db) return [];
+      return new Promise(function (resolve) {
+        try {
+          var tx = db.transaction(DB_STORE, 'readonly');
+          var req = tx.objectStore(DB_STORE).getAllKeys();
+          req.onsuccess = function () { resolve(req.result || []); };
+          req.onerror = function () { resolve([]); };
+        } catch (e) { resolve([]); }
+      });
+    });
+  }
+
+  function refreshSaved() {
+    return dbKeys().then(function (keys) {
+      state.saved = new Set(keys.filter(function (k) { return typeof k === 'string'; }));
+      return true;
+    }).catch(function () { state.saved = new Set(); return false; });
+  }
+
+  function offlineZipUrl(list) {
+    var query = list.length
+      ? '?' + list.map(function (f) { return 'mods=' + encodeURIComponent(f); }).join('&')
+      : '?mods=';
+    return state.server + '/g/g/fnf/mods.zip' + query;
+  }
+
+  function saveOffline(list, label) {
+    list = (list || []).slice();
+    if (state.saving) return;
+    if (!state.server) { toast('Start the local server to download mods.', 'err'); return; }
+    if (!list.length) { toast('Pick at least one mod first.', 'err'); return; }
+
+    state.saving = true;
+    setStatus('Saving ' + (label || 'mod') + ' to this browser\u2026', '');
+    render();
+
+    fetch(offlineZipUrl(list), { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      })
+      .then(function (blob) {
+        if (!blob || !blob.size) throw new Error('the mod server returned an empty file');
+        return dbPut({
+          key: selKey(list),
+          mods: list,
+          blob: blob,
+          size: blob.size,
+          savedAt: Date.now()
+        }).then(function (ok) {
+          if (!ok) throw new Error('the browser refused to store it (storage full?)');
+          return blob.size;
+        });
+      })
+      .then(function (size) {
+        return refreshSaved().then(function () {
+          state.saving = false;
+          setStatus('Connected \u2014 add or delete mods here', 'ok');
+          render();
+          toast((label || 'Mod') + ' saved for offline play (' + fmtBytes(size) + ').');
+        });
+      })
+      .catch(function (err) {
+        state.saving = false;
+        setStatus('Connected \u2014 add or delete mods here', 'ok');
+        render();
+        toast('Could not save offline: ' + err.message, 'err');
+      });
+  }
+
+  /* Remove stored zip(s) that include this mod, so space can be reclaimed. */
+  function removeOffline(list, label) {
+    list = (list || []).slice();
+    if (!list.length) return;
+    var keys = Array.from(state.saved).filter(function (key) {
+      if (key === selKey(list)) return true;
+      var parts = key.split('\u0000');
+      return list.every(function (m) { return parts.indexOf(m) >= 0; });
+    });
+    if (!keys.length) { toast('No saved copy to remove.', 'err'); return; }
+    if (!window.confirm('Remove the offline copy of "' + (label || 'this mod') + '" from this browser?\n\nThe mod itself stays in the mods folder.')) return;
+
+    state.saving = true;
+    render();
+    Promise.all(keys.map(function (key) { return dbDelete(key); }))
+      .then(refreshSaved)
+      .then(function () {
+        state.saving = false;
+        render();
+        toast('Offline copy removed.');
+      })
+      .catch(function (err) {
+        state.saving = false;
+        render();
+        toast('Could not remove: ' + err.message, 'err');
+      });
   }
 
   function deleteMod(mod) {
     if (!state.server) { toast('Deleting a mod needs the local server.', 'err'); return; }
-    if (!window.confirm('Delete "' + (mod.title || mod.folder) + '" from the mods folder?\n\nThis cannot be undone.')) return;
+    if (!window.confirm('Move "' + (mod.title || mod.folder) + '" to the mods trash?\n\nIt goes to g/g/fnf/mods/.trash and can be restored from there.')) return;
 
     fetch(state.server + '/api/fnf/delete', {
       method: 'POST',
@@ -566,8 +753,14 @@
       state.mods = state.mods.filter(function (m) { return m.folder !== mod.folder; });
       state.selected.delete(mod.folder);
       persistLocal();
+      /* Drop saved copies that referenced this mod. */
+      var stale = Array.from(state.saved).filter(function (key) {
+        return key === mod.folder || key.split('\u0000').indexOf(mod.folder) >= 0;
+      });
+      return Promise.all(stale.map(function (key) { return dbDelete(key); })).then(refreshSaved);
+    }).then(function () {
       render();
-      toast('Deleted ' + (mod.title || mod.folder) + '.');
+      toast('Moved ' + (mod.title || mod.folder) + ' to the trash.');
     }).catch(function (err) {
       toast('Could not delete: ' + err.message, 'err');
     });
@@ -575,13 +768,15 @@
 
   function startGame() {
     persistLocal();
-    if (!state.server && state.selected.size) {
-      if (!window.confirm('The local mod server is not running, so the mods cannot load.\n\nStart vanilla FNF anyway?')) return;
+    var list = Array.from(state.selected);
+    var savedNow = list.length > 0 && state.saved.has(selKey(list));
+    if (!state.server && list.length && !savedNow) {
+      if (!window.confirm('These mods are not saved to this browser and the mod server is not running, so they cannot load.\n\nStart vanilla FNF anyway?')) return;
     }
 
     var query = '';
-    if (state.selected.size) {
-      query = '?' + Array.from(state.selected).map(function (folder) {
+    if (list.length) {
+      query = '?' + list.map(function (folder) {
         return 'mods=' + encodeURIComponent(folder);
       }).join('&');
     }
@@ -597,9 +792,9 @@
 
   refreshBtn.addEventListener('click', load);
   saveBtn.addEventListener('click', function () {
-    saveSelection().then(function (ok) {
-      toast(ok ? 'Selection saved.' : 'Selection saved on this device.');
-    });
+    var list = Array.from(state.selected);
+    if (list.length && state.saved.has(selKey(list))) removeOffline(list, 'this selection');
+    else saveOffline(list, 'Selection');
   });
   startBtn.addEventListener('click', startGame);
 

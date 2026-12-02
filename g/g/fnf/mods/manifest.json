@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T01:37:09.382Z",
+  "generatedAt": "2026-12-02T02:16:00.998Z",
   "mods": [
     {
       "folder": "IndieCross",
@@ -16,14 +16,14 @@
     },
     {
       "folder": "Pico mix expansion + Icons",
-      "title": "Pico mixes expansiom",
+      "title": "Pico mixes expansion",
       "author": "AnotherGamer",
       "description": "This mod adds the rest of the songs for pico and a little more ;)",
       "apiVersion": "0.8.2",
       "modVersion": "1.0.0",
       "license": "",
       "hasIcon": true,
-      "bytes": 133874477,
+      "bytes": 133987206,
       "files": 145
     }
   ]
