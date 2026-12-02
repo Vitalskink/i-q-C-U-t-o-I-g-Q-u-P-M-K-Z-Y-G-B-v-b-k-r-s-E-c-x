@@ -13,6 +13,74 @@
 	
 	
 	<script src="gams-boot.js"></script>
+	<script>
+	/* ------------------------------------------------------------------
+	   Mod selection bridge.
+	   The engine discovers mods by fetching "mods.zip". The mod menu writes
+	   the chosen folders to localStorage (and passes them in ?mods=), the
+	   local server builds a zip with only those folders, and this shim points
+	   the request at that server. Without a selection the game stays vanilla.
+	   ------------------------------------------------------------------ */
+	(function () {
+		var MODS_KEY = 'gamsFnfMods';
+		var SERVER_KEY = 'gamsFnfServer';
+		var MANAGED_KEY = 'gamsFnfManaged';
+
+		function read(key) {
+			try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
+		}
+		function saved() {
+			try {
+				var value = JSON.parse(read(MODS_KEY) || '[]');
+				return Array.isArray(value) ? value.filter(Boolean) : [];
+			} catch (e) { return []; }
+		}
+		function params() {
+			var search;
+			try { search = window.__GAMS_SEARCH; } catch (e) { search = undefined; }
+			if (typeof search !== 'string') {
+				try { search = location.search || ''; } catch (e) { search = ''; }
+			}
+			try { return new URLSearchParams(String(search).replace(/^\?/, '')); }
+			catch (e) { return null; }
+		}
+		function selection() {
+			var query = params();
+			if (query && query.has('mods')) return query.getAll('mods').filter(Boolean);
+			return read(MANAGED_KEY) === '1' ? saved() : null;
+		}
+		function serverBase() {
+			var stored = read(SERVER_KEY);
+			if (stored) return stored.replace(/\/+$/, '');
+			try {
+				if (/^https?:$/.test(location.protocol) &&
+				    !/raw\.githubusercontent\.com$/i.test(location.hostname)) {
+					return location.origin.replace(/\/+$/, '');
+				}
+			} catch (e) { /* ignore */ }
+			return '';
+		}
+
+		var open = XMLHttpRequest.prototype.open;
+		XMLHttpRequest.prototype.open = function (method, url) {
+			try {
+				if (String(method).toUpperCase() === 'GET' &&
+				    /(^|\/)mods\.zip(?:[?#].*)?$/.test(String(url))) {
+					var mods = selection();
+					if (mods !== null) {
+						var query = mods.map(function (m) {
+							return 'mods=' + encodeURIComponent(m);
+						}).join('&');
+						query = query ? '?' + query : '?mods=';
+						var base = serverBase();
+						url = base ? base + '/g/g/fnf/mods.zip' + query : 'mods.zip' + query;
+					}
+				}
+			} catch (e) { /* never break the game over this */ }
+			return open.apply(this, arguments);
+		};
+	})();
+	</script>
 	<script type="text/javascript" src="./Funkin.js"></script>
 	
 	<script>

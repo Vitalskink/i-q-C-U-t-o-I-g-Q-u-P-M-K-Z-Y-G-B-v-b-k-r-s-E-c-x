@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-02T01:37:09.382Z",
+  "mods": [
+    {
+      "folder": "IndieCross",
+      "title": "Indie Cross",
+      "author": "jarekboho",
+      "description": "Indie Cross V-Slice Port",
+      "apiVersion": "0.8.0",
+      "modVersion": "1.5.0",
+      "license": "CC BY 4.0,MIT",
+      "hasIcon": true,
+      "bytes": 1373461635,
+      "files": 1223
+    },
+    {
+      "folder": "Pico mix expansion + Icons",
+      "title": "Pico mixes expansiom",
+      "author": "AnotherGamer",
+      "description": "This mod adds the rest of the songs for pico and a little more ;)",
+      "apiVersion": "0.8.2",
+      "modVersion": "1.0.0",
+      "license": "",
+      "hasIcon": true,
+      "bytes": 133874477,
+      "files": 145
+    }
+  ]
+}

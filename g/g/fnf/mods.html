@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friday Night Funkin' &mdash; Mods</title>
+<style>
+  :root {
+    --bg: #0b0e12;
+    --panel: #121824;
+    --panel2: #172033;
+    --line: #243149;
+    --text: #eef2f7;
+    --muted: #8d99a8;
+    --blue: #2563eb;
+    --blue2: #3b82f6;
+    --green: #16a34a;
+    --green2: #22c55e;
+    --red: #b91c1c;
+    --red2: #ef4444;
+    --amber: #b45309;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(1200px 600px at 20% -10%, #16233b 0%, var(--bg) 55%) fixed;
+    color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    min-height: 100%;
+  }
+  #app { display: flex; flex-direction: column; width: 100%; min-height: 100vh; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 26px 14px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(11,14,18,.72);
+    position: sticky; top: 0; z-index: 5; backdrop-filter: blur(8px);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 12px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, var(--blue2), var(--blue));
+    color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .5px;
+    box-shadow: 0 8px 24px rgba(37,99,235,.35);
+  }
+  h1 { margin: 0; font-size: 20px; line-height: 1.2; }
+  .sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+  .status {
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    color: var(--muted); font-size: 13px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+    background: var(--panel);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #6b7280; flex: 0 0 auto; }
+  .status.ok .dot { background: var(--green2); box-shadow: 0 0 10px rgba(34,197,94,.7); }
+  .status.warn .dot { background: #f59e0b; box-shadow: 0 0 10px rgba(245,158,11,.6); }
+  .status.err .dot { background: var(--red2); }
+
+  .warn {
+    margin: 14px 26px 0; padding: 11px 14px; border-radius: 10px;
+    border: 1px solid #7c4a03; background: rgba(180,83,9,.16);
+    color: #fbbf24; font-size: 13px; display: flex; gap: 9px; align-items: flex-start;
+  }
+  .warn b { color: #fde68a; }
+
+  main { flex: 1 1 auto; padding: 18px 26px 22px; }
+  .grid {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  }
+
+  .card {
+    display: flex; gap: 14px; padding: 14px; border-radius: 14px;
+    background: linear-gradient(180deg, var(--panel2), var(--panel));
+    border: 1px solid var(--line);
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+    position: relative;
+  }
+  .card:hover { border-color: #33456a; transform: translateY(-1px); }
+  .card.on { border-color: var(--blue2); box-shadow: 0 0 0 1px rgba(59,130,246,.35), 0 10px 30px rgba(37,99,235,.18); }
+
+  .thumb {
+    width: 92px; height: 92px; flex: 0 0 auto; border-radius: 12px; overflow: hidden;
+    background: #0a0f18; border: 1px solid var(--line);
+    display: grid; place-items: center;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+  .noicon { color: #5b687c; font-size: 11px; text-align: center; padding: 6px; line-height: 1.3; }
+
+  .body { min-width: 0; display: flex; flex-direction: column; flex: 1 1 auto; }
+  .title { font-weight: 700; font-size: 16px; margin: 0 0 2px; overflow-wrap: anywhere; }
+  .byline { color: var(--muted); font-size: 12.5px; margin: 0 0 6px; }
+  .desc { color: #b9c3d1; font-size: 13px; margin: 0 0 8px; overflow-wrap: anywhere; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip {
+    font-size: 11px; color: #9fb0c8; border: 1px solid var(--line);
+    background: rgba(255,255,255,.03); border-radius: 999px; padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .chip.big { color: #fca5a5; border-color: #7f1d1d; background: rgba(127,29,29,.22); }
+  .chip.mid { color: #fcd34d; border-color: #78350f; background: rgba(120,53,15,.2); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  button {
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--text);
+    background: #1b2740; border: 1px solid #2b3d5e; border-radius: 9px;
+    padding: 7px 12px; cursor: pointer; transition: background .12s, border-color .12s, opacity .12s;
+    white-space: nowrap;
+  }
+  button:hover:not(:disabled) { background: #233253; border-color: #3a517a; }
+  button:disabled { opacity: .42; cursor: not-allowed; }
+  button.primary { background: linear-gradient(180deg, var(--blue2), var(--blue)); border-color: #1d4ed8; color: #fff; }
+  button.primary:hover:not(:disabled) { background: linear-gradient(180deg, #4f90f7, #2563eb); }
+  button.on { background: linear-gradient(180deg, #1f7a45, #166534); border-color: #15803d; color: #eafff1; }
+  button.danger { background: rgba(127,29,29,.25); border-color: #7f1d1d; color: #fca5a5; }
+  button.danger:hover:not(:disabled) { background: rgba(153,27,27,.35); border-color: #b91c1c; }
+  button.ghost { background: transparent; }
+
+  footer {
+    position: sticky; bottom: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 26px; border-top: 1px solid var(--line);
+    background: rgba(11,14,18,.86); backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+  }
+  #selInfo { color: var(--muted); font-size: 13px; }
+  #selInfo b { color: var(--text); }
+  .foot-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button.start {
+    background: linear-gradient(180deg, var(--green2), var(--green));
+    border-color: #15803d; color: #fff; font-size: 15px; padding: 11px 26px;
+    border-radius: 11px; box-shadow: 0 8px 22px rgba(22,163,74,.32);
+  }
+  button.start:hover:not(:disabled) { background: linear-gradient(180deg, #34d16f, #16a34a); }
+
+  .empty {
+    border: 1px dashed var(--line); border-radius: 14px; padding: 40px 20px;
+    text-align: center; color: var(--muted);
+  }
+  .empty code { color: #c7d2fe; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 20px);
+    background: #111827; border: 1px solid #334155; color: var(--text);
+    padding: 10px 16px; border-radius: 10px; font-size: 13px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.5); opacity: 0; pointer-events: none;
+    transition: opacity .18s, transform .18s; z-index: 40; max-width: min(90vw, 560px);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.err { border-color: #7f1d1d; color: #fecaca; }
+
+  @media (max-width: 640px) {
+    header, main, footer { padding-left: 16px; padding-right: 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .status { display: none; }
+    .card { flex-direction: column; }
+    .thumb { width: 100%; height: 150px; }
+    footer { align-items: stretch; }
+    .foot-actions { justify-content: space-between; }
+    button.start { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="logo">FNF</div>
+      <div>
+        <h1>Friday Night Funkin' &mdash; Mods</h1>
+        <p class="sub">Add a mod to the build, then press Start.</p>
+      </div>
+    </div>
+    <div id="status" class="status"><span class="dot"></span><span id="statusText">Connecting&hellip;</span></div>
+  </header>
+
+  <div id="warn" class="warn" hidden>
+    <span>&#9888;&#65039;</span>
+    <div><b>More than 1 mod</b> can potentially cause bugs and/or crashes. Only keep several added if you are testing.</div>
+  </div>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden>
+      No mods were found.<br><br>
+      Put a V-Slice mod folder (with <code>_polymod_meta.json</code>) inside
+      <code>g/g/fnf/mods</code> and press Refresh.
+    </div>
+  </main>
+
+  <footer>
+    <div id="selInfo">No mods selected</div>
+    <div class="foot-actions">
+      <button id="refreshBtn" class="ghost" title="Re-read the mods folder">Refresh</button>
+      <button id="saveBtn" class="ghost" title="Remember this selection">Save selection</button>
+      <button id="startBtn" class="start">Start &#9654;</button>
+    </div>
+  </footer>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var MODS_KEY = 'gamsFnfMods';
+  var SERVER_KEY = 'gamsFnfServer';
+  var MANAGED_KEY = 'gamsFnfManaged';
+  var WARNING = 'More than 1 mod can potentially cause bugs and/or crashes.';
+
+  var state = {
+    mods: [],
+    selected: new Set(),
+    server: '',
+    loading: false
+  };
+
+  var grid = document.getElementById('grid');
+  var empty = document.getElementById('empty');
+  var warn = document.getElementById('warn');
+  var statusEl = document.getElementById('status');
+  var statusText = document.getElementById('statusText');
+  var selInfo = document.getElementById('selInfo');
+  var toastEl = document.getElementById('toast');
+  var startBtn = document.getElementById('startBtn');
+  var saveBtn = document.getElementById('saveBtn');
+  var refreshBtn = document.getElementById('refreshBtn');
+  var toastTimer = null;
+
+  function lsGet(key) {
+    try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
+  }
+  function lsSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* file:// may refuse */ }
+  }
+  function readSaved() {
+    try {
+      var value = JSON.parse(lsGet(MODS_KEY) || '[]');
+      return Array.isArray(value) ? value.filter(Boolean) : [];
+    } catch (e) { return []; }
+  }
+  function persistLocal() {
+    lsSet(MODS_KEY, JSON.stringify(Array.from(state.selected)));
+    lsSet(MANAGED_KEY, '1');
+    lsSet(SERVER_KEY, state.server || '');
+  }
+
+  function fmtBytes(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+    return (n / 1073741824).toFixed(2) + ' GB';
+  }
+
+  function setStatus(text, kind) {
+    statusText.textContent = text;
+    statusEl.className = 'status' + (kind ? ' ' + kind : '');
+    statusEl.title = text;
+  }
+
+  function toast(message, kind) {
+    toastEl.textContent = message;
+    toastEl.className = 'toast show' + (kind === 'err' ? ' err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast' + (kind === 'err' ? ' err' : ''); }, 3200);
+  }
+
+  function iconUrl(mod) {
+    if (!mod.hasIcon) return '';
+    var rel = 'mods/' + encodeURIComponent(mod.folder) + '/_polymod_icon.png';
+    if (state.server) return state.server + '/g/g/fnf/' + rel;
+    try { return new URL(rel, document.baseURI).href; } catch (e) { return rel; }
+  }
+
+  function close(status, data) {
+    return { status: status, data: data };
+  }
+
+  function askJson(base, path, options) {
+    var ctl = null;
+    var timer = null;
+    try { ctl = new AbortController(); } catch (e) { ctl = null; }
+    options = options || {};
+    if (ctl) {
+      options.signal = ctl.signal;
+      timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, options.timeout || 2500);
+      delete options.timeout;
+    }
+    return fetch(base + path, options).then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function probeServer() {
+    var candidates = [];
+    var seen = {};
+    function add(base) {
+      if (!base) return;
+      base = String(base).replace(/\/+$/, '');
+      if (!/^https?:\/\//i.test(base) || seen[base]) return;
+      seen[base] = true;
+      candidates.push(base);
+    }
+
+    try {
+      var q = new URLSearchParams(location.search || '');
+      add(q.get('server'));
+    } catch (e) { /* ignore */ }
+    add(lsGet(SERVER_KEY));
+
+    try {
+      if (/^https?:$/.test(location.protocol) && !/raw\.githubusercontent\.com$/i.test(location.hostname)) {
+        add(location.origin);
+      }
+    } catch (e) { /* ignore */ }
+
+    add('http://localhost:8082');
+    add('http://127.0.0.1:8082');
+    add('http://localhost:8099');
+    add('http://127.0.0.1:8099');
+
+    var index = 0;
+    function next() {
+      if (index >= candidates.length) return Promise.resolve(null);
+      var base = candidates[index++];
+      return askJson(base, '/api/fnf/mods', { cache: 'no-store', timeout: 1800 })
+        .then(function (data) {
+          if (data && Array.isArray(data.mods)) {
+            state.server = base;
+            return { base: base, data: data };
+          }
+          return next();
+        })
+        .catch(function () { return next(); });
+    }
+    return next();
+  }
+
+  function readManifest() {
+    var url;
+    try { url = new URL('mods/manifest.json', document.baseURI).href; }
+    catch (e) { url = 'mods/manifest.json'; }
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (data) {
+      return (data && Array.isArray(data.mods)) ? data.mods : [];
+    });
+  }
+
+  function load() {
+    if (state.loading) return;
+    state.loading = true;
+    setStatus('Looking for mods\u2026', '');
+    render();
+
+    probeServer().then(function (hit) {
+      if (hit) {
+        setStatus('Connected \u2014 add or delete mods here', 'ok');
+        state.mods = hit.data.mods || [];
+        var savedLocally = lsGet(MANAGED_KEY) === '1';
+        var startWith = savedLocally ? readSaved() : (Array.isArray(hit.data.selected) ? hit.data.selected : []);
+        state.selected = new Set(startWith);
+        done();
+        return;
+      }
+
+      state.server = '';
+      setStatus('Server offline \u2014 list only', 'warn');
+      return readManifest().then(function (mods) {
+        state.mods = mods;
+        state.selected = new Set(readSaved());
+        done();
+      }).catch(function () {
+        state.mods = [];
+        state.selected = new Set();
+        done();
+      });
+    }).catch(function () {
+      setStatus('Could not list mods', 'err');
+      state.mods = [];
+      state.selected = new Set();
+      done();
+    });
+  }
+
+  function done() {
+    var known = {};
+    state.mods.forEach(function (m) { known[m.folder] = true; });
+    Array.from(state.selected).forEach(function (folder) {
+      if (!known[folder]) state.selected.delete(folder);
+    });
+    state.loading = false;
+    render();
+  }
+
+  function makeButton(label, cls, onClick, title) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    if (cls) button.className = cls;
+    if (title) button.title = title;
+    button.addEventListener('click', onClick);
+    return button;
+  }
+
+  function render() {
+    grid.innerHTML = '';
+    empty.hidden = state.mods.length > 0;
+
+    state.mods.forEach(function (mod) {
+      var card = document.createElement('article');
+      card.className = 'card' + (state.selected.has(mod.folder) ? ' on' : '');
+
+      var thumb = document.createElement('div');
+      thumb.className = 'thumb';
+      if (mod.hasIcon) {
+        var img = document.createElement('img');
+        img.alt = mod.title + ' icon';
+        img.loading = 'lazy';
+        var src = iconUrl(mod);
+        img.onerror = function () {
+          thumb.innerHTML = '';
+          var none = document.createElement('div');
+          none.className = 'noicon';
+          none.textContent = 'No Icon';
+          thumb.appendChild(none);
+        };
+        img.src = src;
+        thumb.appendChild(img);
+      } else {
+        var noicon = document.createElement('div');
+        noicon.className = 'noicon';
+        noicon.textContent = 'No Icon';
+        thumb.appendChild(noicon);
+      }
+
+      var body = document.createElement('div');
+      body.className = 'body';
+
+      var title = document.createElement('h2');
+      title.className = 'title';
+      title.textContent = mod.title || mod.folder;
+
+      var byline = document.createElement('p');
+      byline.className = 'byline';
+      byline.textContent = (mod.author ? 'by ' + mod.author : 'Unknown author') +
+        (mod.modVersion ? ' \u00b7 v' + mod.modVersion : '');
+
+      var desc = document.createElement('p');
+      desc.className = 'desc';
+      desc.textContent = mod.description || 'No description.';
+
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      if (mod.apiVersion) meta.appendChild(chip('API ' + mod.apiVersion));
+      if (mod.files) meta.appendChild(chip(mod.files + ' files'));
+
+      var sizeChip = chip(fmtBytes(mod.bytes));
+      if (Number(mod.bytes) > 500 * 1024 * 1024) sizeChip.className += ' big';
+      else if (Number(mod.bytes) > 200 * 1024 * 1024) sizeChip.className += ' mid';
+      if (sizeChip.className.indexOf('big') >= 0) sizeChip.title = 'Very large \u2014 may run out of browser memory';
+      meta.appendChild(sizeChip);
+
+      var actions = document.createElement('div');
+      actions.className = 'actions';
+
+      var selected = state.selected.has(mod.folder);
+      var add = makeButton(selected ? 'Remove' : 'Add Mod', selected ? 'on' : 'primary', function () {
+        toggleMod(mod);
+      }, selected ? 'Take this mod out of the build' : 'Add this mod to the build');
+      actions.appendChild(add);
+
+      actions.appendChild(makeButton('Save', '', function () {
+        saveSelection();
+        toast('Selection saved.');
+      }, 'Remember which mods are added'));
+
+      var del = makeButton('Delete', 'danger', function () { deleteMod(mod); },
+        state.server ? 'Delete this mod folder' : 'Deleting needs the local server');
+      if (!state.server) del.disabled = true;
+      actions.appendChild(del);
+
+      body.appendChild(title);
+      body.appendChild(byline);
+      body.appendChild(desc);
+      body.appendChild(meta);
+      body.appendChild(actions);
+
+      card.appendChild(thumb);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+
+    updateFooter();
+  }
+
+  function chip(text) {
+    var chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.textContent = text;
+    return chip;
+  }
+
+  function updateFooter() {
+    var n = state.selected.size;
+    warn.hidden = n <= 1;
+    if (!n) selInfo.innerHTML = 'No mods selected \u2014 vanilla FNF';
+    else if (n === 1) selInfo.innerHTML = '<b>1</b> mod selected';
+    else selInfo.innerHTML = '<b>' + n + '</b> mods selected \u2014 expect bugs or crashes';
+    startBtn.disabled = state.loading;
+    saveBtn.disabled = state.loading;
+  }
+
+  function toggleMod(mod) {
+    if (state.selected.has(mod.folder)) {
+      state.selected.delete(mod.folder);
+    } else {
+      if (state.selected.size >= 1) {
+        var ok = window.confirm(WARNING + '\n\nAdd "' + (mod.title || mod.folder) + '" anyway?');
+        if (!ok) return;
+      }
+      state.selected.add(mod.folder);
+    }
+    persistLocal();
+    render();
+  }
+
+  function saveSelection() {
+    persistLocal();
+    if (!state.server) return Promise.resolve(false);
+    return fetch(state.server + '/api/fnf/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mods: Array.from(state.selected) })
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function () { return true; }).catch(function () { return false; });
+  }
+
+  function deleteMod(mod) {
+    if (!state.server) { toast('Deleting a mod needs the local server.', 'err'); return; }
+    if (!window.confirm('Delete "' + (mod.title || mod.folder) + '" from the mods folder?\n\nThis cannot be undone.')) return;
+
+    fetch(state.server + '/api/fnf/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mod: mod.folder })
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || !data.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
+        return data;
+      });
+    }).then(function () {
+      state.mods = state.mods.filter(function (m) { return m.folder !== mod.folder; });
+      state.selected.delete(mod.folder);
+      persistLocal();
+      render();
+      toast('Deleted ' + (mod.title || mod.folder) + '.');
+    }).catch(function (err) {
+      toast('Could not delete: ' + err.message, 'err');
+    });
+  }
+
+  function startGame() {
+    persistLocal();
+    if (!state.server && state.selected.size) {
+      if (!window.confirm('The local mod server is not running, so the mods cannot load.\n\nStart vanilla FNF anyway?')) return;
+    }
+
+    var query = '';
+    if (state.selected.size) {
+      query = '?' + Array.from(state.selected).map(function (folder) {
+        return 'mods=' + encodeURIComponent(folder);
+      }).join('&');
+    }
+
+    if (window.parent && window.parent !== window && typeof window.parent.__gamsOpen === 'function') {
+      try {
+        window.parent.__gamsOpen('g/g/fnf/index.html' + query, "Friday Night Funkin'", 'img/fnf.png');
+        return;
+      } catch (e) { /* fall through */ }
+    }
+    location.href = 'index.html' + query;
+  }
+
+  refreshBtn.addEventListener('click', load);
+  saveBtn.addEventListener('click', function () {
+    saveSelection().then(function (ok) {
+      toast(ok ? 'Selection saved.' : 'Selection saved on this device.');
+    });
+  });
+  startBtn.addEventListener('click', startGame);
+
+  load();
+})();
+</script>
+</body>
+</html>
