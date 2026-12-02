@@ -66,6 +66,7 @@
     color: #fbbf24; font-size: 13px; display: flex; gap: 9px; align-items: flex-start;
   }
   .warn b { color: #fde68a; }
+  .warn[hidden] { display: none; }
 
   main { flex: 1 1 auto; padding: 18px 26px 22px; }
   .grid {
@@ -131,6 +132,23 @@
   #selInfo { color: var(--muted); font-size: 13px; }
   #selInfo b { color: var(--text); }
   .foot-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  /* Optional: point the menu at a mod server running on another device. */
+  .serverbox {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    padding: 12px 26px; border-top: 1px solid var(--line);
+    background: rgba(23,32,51,.6); font-size: 13px;
+  }
+  .serverbox[hidden] { display: none; }
+  .serverbox label { color: var(--muted); font-weight: 600; }
+  .serverbox input {
+    flex: 1 1 260px; min-width: 200px; max-width: 420px;
+    background: #0d1420; color: var(--text);
+    border: 1px solid var(--line); border-radius: 9px;
+    padding: 8px 11px; font: inherit; font-size: 13px;
+  }
+  .serverbox input:focus { outline: none; border-color: var(--blue2); }
+  .serverbox .hint { flex: 1 1 100%; color: var(--muted); font-size: 12px; }
   button.start {
     background: linear-gradient(180deg, var(--green2), var(--green));
     border-color: #15803d; color: #fff; font-size: 15px; padding: 11px 26px;
@@ -193,9 +211,18 @@
     </div>
   </main>
 
+  <div id="serverBox" class="serverbox" hidden>
+    <label for="serverInput">Mod server</label>
+    <input id="serverInput" type="text" spellcheck="false" autocomplete="off" placeholder="http://192.168.1.20:8082">
+    <button id="serverConnect" type="button" class="primary">Connect</button>
+    <button id="serverForget" type="button" class="ghost">Forget</button>
+    <span class="hint">Run the server on the computer that holds the mods, then type that computer's address here (same Wi-Fi). Leave blank to use this device.</span>
+  </div>
+
   <footer>
     <div id="selInfo">No mods selected</div>
     <div class="foot-actions">
+      <button id="serverBtn" class="ghost" title="Connect to a mod server on another device">Server</button>
       <button id="refreshBtn" class="ghost" title="Re-read the mods folder">Refresh</button>
       <button id="saveBtn" class="ghost" title="Download the selected mods into this browser so they play offline">Save offline</button>
       <button id="startBtn" class="start">Start &#9654;</button>
@@ -234,6 +261,11 @@
   var startBtn = document.getElementById('startBtn');
   var saveBtn = document.getElementById('saveBtn');
   var refreshBtn = document.getElementById('refreshBtn');
+  var serverBtn = document.getElementById('serverBtn');
+  var serverBox = document.getElementById('serverBox');
+  var serverInput = document.getElementById('serverInput');
+  var serverConnect = document.getElementById('serverConnect');
+  var serverForget = document.getElementById('serverForget');
   var toastTimer = null;
 
   function lsGet(key) {
@@ -262,10 +294,18 @@
     return (n / 1073741824).toFixed(2) + ' GB';
   }
 
-  function setStatus(text, kind) {
+  function setStatus(text, kind, title) {
     statusText.textContent = text;
     statusEl.className = 'status' + (kind ? ' ' + kind : '');
-    statusEl.title = text;
+    statusEl.title = title || text;
+  }
+
+  function shortHost(base) {
+    return String(base || '').replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+  }
+
+  function connectedLabel() {
+    return state.server ? 'Connected \u2014 ' + shortHost(state.server) : 'Connected';
   }
 
   function toast(message, kind) {
@@ -364,38 +404,45 @@
   }
 
   function load() {
-    if (state.loading) return;
+    if (state.loading) return Promise.resolve(!!state.server);
     state.loading = true;
     setStatus('Looking for mods\u2026', '');
     render();
 
-    probeServer().then(function (hit) {
+    return probeServer().then(function (hit) {
       if (hit) {
-        setStatus('Connected \u2014 mods loaded from the local server', 'ok');
+        setStatus(connectedLabel(), 'ok');
         state.mods = hit.data.mods || [];
         var savedLocally = lsGet(MANAGED_KEY) === '1';
         var startWith = savedLocally ? readSaved() : (Array.isArray(hit.data.selected) ? hit.data.selected : []);
         state.selected = new Set(startWith);
         done();
-        return;
+        return true;
       }
 
       state.server = '';
-      setStatus('Server offline \u2014 list only', 'warn');
+      setStatus('Offline', 'warn',
+        'No mod server was found. The list still loads, and any mod saved to this browser can be played. ' +
+        'Press Server to enter the address of a computer running the mod server.');
+      state.mods = [];
+      state.selected = new Set(readSaved());
       return readManifest().then(function (mods) {
         state.mods = mods;
         state.selected = new Set(readSaved());
         done();
+        return false;
       }).catch(function () {
         state.mods = [];
         state.selected = new Set();
         done();
+        return false;
       });
     }).catch(function () {
-      setStatus('Could not list mods', 'err');
+      setStatus('Offline', 'err');
       state.mods = [];
       state.selected = new Set();
       done();
+      return false;
     });
   }
 
@@ -497,7 +544,9 @@
         else saveOffline([mod.folder], mod.title || mod.folder);
       }, isSaved
         ? 'Stored in this browser \u2014 click to remove the offline copy'
-        : 'Download this mod into the browser so it plays offline');
+        : (state.server
+            ? 'Download this mod into the browser so it plays offline'
+            : 'Needs the mod server \u2014 press Server to connect to one'));
       saveCard.disabled = state.saving || (!state.server && !isSaved);
       actions.appendChild(saveCard);
 
@@ -690,14 +739,14 @@
       .then(function (size) {
         return refreshSaved().then(function () {
           state.saving = false;
-          setStatus('Connected \u2014 mods loaded from the local server', 'ok');
+          setStatus(connectedLabel(), 'ok');
           render();
           toast((label || 'Mod') + ' saved for offline play (' + fmtBytes(size) + ').');
         });
       })
       .catch(function (err) {
         state.saving = false;
-        setStatus('Connected \u2014 mods loaded from the local server', 'ok');
+        setStatus(connectedLabel(), 'ok');
         render();
         toast('Could not save offline: ' + err.message, 'err');
       });
@@ -762,6 +811,59 @@
     else saveOffline(list, 'Selection');
   });
   startBtn.addEventListener('click', startGame);
+
+  /* ---- mod server address ------------------------------------------
+     The server is a Node process normally on the same computer, but it can
+     also run on another machine on the same network (a desktop serving a
+     laptop or Chromebook). Type that machine's address here. */
+  function normalizeServer(raw) {
+    raw = String(raw || '').trim();
+    if (!raw) return '';
+    if (!/^[a-z]+:\/\//i.test(raw)) raw = 'http://' + raw;
+    try {
+      var u = new URL(raw);
+      if (!/^https?:$/i.test(u.protocol)) return '';
+      if (!u.hostname) return '';
+      return u.origin;
+    } catch (e) { return ''; }
+  }
+
+  serverBtn.addEventListener('click', function () {
+    if (serverBox.hidden) {
+      serverInput.value = state.server || lsGet(SERVER_KEY) || '';
+      serverBox.hidden = false;
+      try { serverInput.focus(); serverInput.select(); } catch (e) {}
+    } else {
+      serverBox.hidden = true;
+    }
+  });
+
+  serverConnect.addEventListener('click', function () {
+    var base = normalizeServer(serverInput.value);
+    if (!base) { toast('Use an address like http://192.168.1.20:8082', 'err'); return; }
+    lsSet(SERVER_KEY, base);
+    state.server = '';
+    serverConnect.disabled = true;
+    load().then(function (ok) {
+      serverConnect.disabled = false;
+      if (ok) {
+        serverBox.hidden = true;
+        toast('Connected to ' + shortHost(base) + '.');
+      } else {
+        toast('Could not reach ' + shortHost(base) + '. Check the address, that the server is running, and that both devices are on the same network.', 'err');
+      }
+    });
+  });
+
+  serverForget.addEventListener('click', function () {
+    try { localStorage.removeItem(SERVER_KEY); } catch (e) {}
+    serverInput.value = '';
+    state.server = '';
+    load().then(function (ok) {
+      if (ok) serverBox.hidden = true;
+      toast(ok ? 'Back to the default server.' : 'Forgot the server address.');
+    });
+  });
 
   load();
 })();
