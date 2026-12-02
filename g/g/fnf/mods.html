@@ -371,7 +371,7 @@
 
     probeServer().then(function (hit) {
       if (hit) {
-        setStatus('Connected \u2014 add or delete mods here', 'ok');
+        setStatus('Connected \u2014 mods loaded from the local server', 'ok');
         state.mods = hit.data.mods || [];
         var savedLocally = lsGet(MANAGED_KEY) === '1';
         var startWith = savedLocally ? readSaved() : (Array.isArray(hit.data.selected) ? hit.data.selected : []);
@@ -500,11 +500,6 @@
         : 'Download this mod into the browser so it plays offline');
       saveCard.disabled = state.saving || (!state.server && !isSaved);
       actions.appendChild(saveCard);
-
-      var del = makeButton('Delete', 'danger', function () { deleteMod(mod); },
-        state.server ? 'Move this mod to the trash folder' : 'Deleting needs the local server');
-      if (!state.server) del.disabled = true;
-      actions.appendChild(del);
 
       body.appendChild(title);
       body.appendChild(byline);
@@ -695,14 +690,14 @@
       .then(function (size) {
         return refreshSaved().then(function () {
           state.saving = false;
-          setStatus('Connected \u2014 add or delete mods here', 'ok');
+          setStatus('Connected \u2014 mods loaded from the local server', 'ok');
           render();
           toast((label || 'Mod') + ' saved for offline play (' + fmtBytes(size) + ').');
         });
       })
       .catch(function (err) {
         state.saving = false;
-        setStatus('Connected \u2014 add or delete mods here', 'ok');
+        setStatus('Connected \u2014 mods loaded from the local server', 'ok');
         render();
         toast('Could not save offline: ' + err.message, 'err');
       });
@@ -734,36 +729,6 @@
         render();
         toast('Could not remove: ' + err.message, 'err');
       });
-  }
-
-  function deleteMod(mod) {
-    if (!state.server) { toast('Deleting a mod needs the local server.', 'err'); return; }
-    if (!window.confirm('Move "' + (mod.title || mod.folder) + '" to the mods trash?\n\nIt goes to g/g/fnf/mods/.trash and can be restored from there.')) return;
-
-    fetch(state.server + '/api/fnf/delete', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mod: mod.folder })
-    }).then(function (res) {
-      return res.json().then(function (data) {
-        if (!res.ok || !data.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
-        return data;
-      });
-    }).then(function () {
-      state.mods = state.mods.filter(function (m) { return m.folder !== mod.folder; });
-      state.selected.delete(mod.folder);
-      persistLocal();
-      /* Drop saved copies that referenced this mod. */
-      var stale = Array.from(state.saved).filter(function (key) {
-        return key === mod.folder || key.split('\u0000').indexOf(mod.folder) >= 0;
-      });
-      return Promise.all(stale.map(function (key) { return dbDelete(key); })).then(refreshSaved);
-    }).then(function () {
-      render();
-      toast('Moved ' + (mod.title || mod.folder) + ' to the trash.');
-    }).catch(function (err) {
-      toast('Could not delete: ' + err.message, 'err');
-    });
   }
 
   function startGame() {
