@@ -975,9 +975,8 @@ var GAM_MODES = ['gam', 'embed', 'blank', 'direct', 'raw'];
  sel.value = stored;
 })();
 
-/* Same origin as whatever serves this page: the local server or GitHub Pages.
-   Both hand out /version.txt, so the badge works either way and no tunnel is
-   involved. */
+/* Same origin as whatever serves this page, local or hosted: both hand out
+   /version.txt, so the badge works either way and no tunnel is involved. */
 var UPDATE_SERVER = '';
 
 var clientVersion = '0';
@@ -1053,10 +1052,11 @@ function getServerVersion() {
  });
 }
 
-/* The GitHub Pages copy is a plain static site. There is no /version.txt to
-   poll and nothing to update there, so the badge just states the pinned
-   version. The local server build keeps the full check. */
-var STATIC_HOST = /(^|\.)github\.io$/i.test(location.hostname) || !!window.__GAMS_RAW__;
+/* A plain static copy has no /version.txt to poll and nothing to update, so
+   the badge just states the pinned version. The local server build keeps the
+   full check. */
+/* Nothing to poll unless this is the local server build (plain http). */
+var STATIC_HOST = !!window.__GAMS_RAW__ || location.protocol === 'https:';
 
 if (!STATIC_HOST) getServerVersion().then(function (serverVersion) {
  /* The download card should name the version the server is handing out. */

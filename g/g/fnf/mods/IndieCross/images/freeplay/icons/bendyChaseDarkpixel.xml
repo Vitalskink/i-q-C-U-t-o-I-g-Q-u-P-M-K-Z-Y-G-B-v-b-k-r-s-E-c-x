@@ -1,8 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<TextureAtlas imagePath="bendyChaseDarkpixel.png">
-<SubTexture name="idle0000" x="36" y="0" width="36" height="35" frameX="-7" frameY="-7" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm0000" x="0" y="42" width="36" height="18" frameX="-7" frameY="-24" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm0001" x="0" y="0" width="36" height="42" frameX="-7" frameY="0" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm0002" x="72" y="0" width="36" height="35" frameX="-7" frameY="-7" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm-hold0000" x="72" y="0" width="36" height="35" frameX="-7" frameY="-7" frameWidth="50" frameHeight="50" />
-</TextureAtlas>

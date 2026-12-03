@@ -133,22 +133,6 @@
   #selInfo b { color: var(--text); }
   .foot-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 
-  /* Optional: point the menu at a mod server running on another device. */
-  .serverbox {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-    padding: 12px 26px; border-top: 1px solid var(--line);
-    background: rgba(23,32,51,.6); font-size: 13px;
-  }
-  .serverbox[hidden] { display: none; }
-  .serverbox label { color: var(--muted); font-weight: 600; }
-  .serverbox input {
-    flex: 1 1 260px; min-width: 200px; max-width: 420px;
-    background: #0d1420; color: var(--text);
-    border: 1px solid var(--line); border-radius: 9px;
-    padding: 8px 11px; font: inherit; font-size: 13px;
-  }
-  .serverbox input:focus { outline: none; border-color: var(--blue2); }
-  .serverbox .hint { flex: 1 1 100%; color: var(--muted); font-size: 12px; }
   button.start {
     background: linear-gradient(180deg, var(--green2), var(--green));
     border-color: #15803d; color: #fff; font-size: 15px; padding: 11px 26px;
@@ -211,19 +195,10 @@
     </div>
   </main>
 
-  <div id="serverBox" class="serverbox" hidden>
-    <label for="serverInput">Mod server</label>
-    <input id="serverInput" type="text" spellcheck="false" autocomplete="off" placeholder="http://192.168.1.20:8082">
-    <button id="serverConnect" type="button" class="primary">Connect</button>
-    <button id="serverForget" type="button" class="ghost">Forget</button>
-    <span class="hint">Run the server on the computer that holds the mods, then type that computer's address here (same Wi-Fi). Leave blank to use this device.</span>
-  </div>
-
   <footer>
     <div id="selInfo">No mods selected</div>
     <div class="foot-actions">
-      <button id="serverBtn" class="ghost" title="Connect to a mod server on another device">Server</button>
-      <button id="refreshBtn" class="ghost" title="Re-read the mods folder">Refresh</button>
+      <button id="refreshBtn" class="ghost" title="Re-read the mod list">Refresh</button>
       <button id="saveBtn" class="ghost" title="Download the selected mods into this browser so they play offline">Save offline</button>
       <button id="startBtn" class="start">Start &#9654;</button>
     </div>
@@ -236,7 +211,6 @@
   'use strict';
 
   var MODS_KEY = 'gamsFnfMods';
-  var SERVER_KEY = 'gamsFnfServer';
   var MANAGED_KEY = 'gamsFnfManaged';
   var DB_NAME = 'gams-fnf-offline';
   var DB_STORE = 'zips';
@@ -246,7 +220,7 @@
     mods: [],
     selected: new Set(),
     saved: new Set(),
-    server: '',
+    hosted: {},
     loading: false,
     saving: false
   };
@@ -261,11 +235,6 @@
   var startBtn = document.getElementById('startBtn');
   var saveBtn = document.getElementById('saveBtn');
   var refreshBtn = document.getElementById('refreshBtn');
-  var serverBtn = document.getElementById('serverBtn');
-  var serverBox = document.getElementById('serverBox');
-  var serverInput = document.getElementById('serverInput');
-  var serverConnect = document.getElementById('serverConnect');
-  var serverForget = document.getElementById('serverForget');
   var toastTimer = null;
 
   function lsGet(key) {
@@ -283,7 +252,6 @@
   function persistLocal() {
     lsSet(MODS_KEY, JSON.stringify(Array.from(state.selected)));
     lsSet(MANAGED_KEY, '1');
-    lsSet(SERVER_KEY, state.server || '');
   }
 
   function fmtBytes(n) {
@@ -300,14 +268,6 @@
     statusEl.title = title || text;
   }
 
-  function shortHost(base) {
-    return String(base || '').replace(/^https?:\/\//i, '').replace(/\/+$/, '');
-  }
-
-  function connectedLabel() {
-    return state.server ? 'Connected \u2014 ' + shortHost(state.server) : 'Connected';
-  }
-
   function toast(message, kind) {
     toastEl.textContent = message;
     toastEl.className = 'toast show' + (kind === 'err' ? ' err' : '');
@@ -318,77 +278,115 @@
   function iconUrl(mod) {
     if (!mod.hasIcon) return '';
     var rel = 'mods/' + encodeURIComponent(mod.folder) + '/_polymod_icon.png';
-    if (state.server) return state.server + '/g/g/fnf/' + rel;
     try { return new URL(rel, document.baseURI).href; } catch (e) { return rel; }
   }
 
-  function close(status, data) {
-    return { status: status, data: data };
+  /* ---- rebuild a mods.zip in the browser ------------------------------
+     The engine only loads a mods.zip. Instead of keeping a second, zipped
+     copy of every mod in the repo, hosted.json lists the mod's own files
+     and this builds the zip here, on demand. */
+  var CRC_TABLE = (function () {
+    var table = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      table[n] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(bytes) {
+    var c = 0xffffffff;
+    for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
   }
 
-  function askJson(base, path, options) {
-    var ctl = null;
-    var timer = null;
-    try { ctl = new AbortController(); } catch (e) { ctl = null; }
-    options = options || {};
-    if (ctl) {
-      options.signal = ctl.signal;
-      timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, options.timeout || 2500);
-      delete options.timeout;
-    }
-    return fetch(base + path, options).then(function (res) {
-      if (timer) clearTimeout(timer);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }).catch(function (err) {
-      if (timer) clearTimeout(timer);
-      throw err;
-    });
+  function fileUrl(rel) {
+    var encoded = String(rel).split('/').map(encodeURIComponent).join('/');
+    try { return new URL(encoded, document.baseURI).href; } catch (e) { return encoded; }
   }
 
-  function probeServer() {
-    var candidates = [];
-    var seen = {};
-    function add(base) {
-      if (!base) return;
-      base = String(base).replace(/\/+$/, '');
-      if (!/^https?:\/\//i.test(base) || seen[base]) return;
-      seen[base] = true;
-      candidates.push(base);
-    }
+  function zipName(rel) {
+    return String(rel).replace(/^mods\//, '');
+  }
 
-    try {
-      var q = new URLSearchParams(location.search || '');
-      add(q.get('server'));
-    } catch (e) { /* ignore */ }
-    add(lsGet(SERVER_KEY));
-
-    try {
-      if (/^https?:$/.test(location.protocol) && !/raw\.githubusercontent\.com$/i.test(location.hostname)) {
-        add(location.origin);
-      }
-    } catch (e) { /* ignore */ }
-
-    add('http://localhost:8082');
-    add('http://127.0.0.1:8082');
-    add('http://localhost:8099');
-    add('http://127.0.0.1:8099');
-
+  /* Stored (uncompressed) zip, the same layout the mod server produced. */
+  function buildZip(files, onProgress) {
+    var parts = [];
+    var central = [];
+    var offset = 0;
+    var dosTime = 0;
+    var dosDate = (45 << 9) | (1 << 5) | 1;
+    var encoder = new TextEncoder();
     var index = 0;
-    function next() {
-      if (index >= candidates.length) return Promise.resolve(null);
-      var base = candidates[index++];
-      return askJson(base, '/api/fnf/mods', { cache: 'no-store', timeout: 1800 })
-        .then(function (data) {
-          if (data && Array.isArray(data.mods)) {
-            state.server = base;
-            return { base: base, data: data };
+    var BATCH = 4;
+
+    return new Promise(function (resolve, reject) {
+      function nextBatch() {
+        if (index >= files.length) return finish();
+        var batch = files.slice(index, index + BATCH);
+        index += BATCH;
+        Promise.all(batch.map(function (file) {
+          return fetch(fileUrl(file.path), { cache: 'force-cache' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + file.path);
+              return res.arrayBuffer();
+            })
+            .then(function (buf) { return new Uint8Array(buf); });
+        })).then(function (buffers) {
+          for (var j = 0; j < buffers.length; j++) {
+            var data = buffers[j];
+            var name = encoder.encode(zipName(batch[j].path));
+            var crc = crc32(data);
+            var header = new Uint8Array(30);
+            var view = new DataView(header.buffer);
+            view.setUint32(0, 0x04034b50, true);
+            view.setUint16(4, 20, true);
+            view.setUint16(6, 0x0800, true);
+            view.setUint16(10, dosTime, true);
+            view.setUint16(12, dosDate, true);
+            view.setUint32(14, crc, true);
+            view.setUint32(18, data.length, true);
+            view.setUint32(22, data.length, true);
+            view.setUint16(26, name.length, true);
+            parts.push(header, name, data);
+
+            var entry = new Uint8Array(46);
+            var ev = new DataView(entry.buffer);
+            ev.setUint32(0, 0x02014b50, true);
+            ev.setUint16(4, 20, true);
+            ev.setUint16(6, 20, true);
+            ev.setUint16(8, 0x0800, true);
+            ev.setUint16(12, dosTime, true);
+            ev.setUint16(14, dosDate, true);
+            ev.setUint32(16, crc, true);
+            ev.setUint32(20, data.length, true);
+            ev.setUint32(24, data.length, true);
+            ev.setUint16(28, name.length, true);
+            ev.setUint32(42, offset, true);
+            central.push(entry, name);
+            offset += 30 + name.length + data.length;
           }
-          return next();
-        })
-        .catch(function () { return next(); });
-    }
-    return next();
+          if (onProgress) onProgress(Math.min(index, files.length), files.length);
+          nextBatch();
+        }).catch(reject);
+      }
+
+      function finish() {
+        var cdSize = central.reduce(function (n, p) { return n + p.length; }, 0);
+        var end = new Uint8Array(22);
+        var ev = new DataView(end.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, cdSize, true);
+        ev.setUint32(16, offset, true);
+        resolve(new Blob(parts.concat(central, [end]), { type: 'application/zip' }));
+      }
+
+      if (!files.length) return finish();
+      nextBatch();
+    });
   }
 
   function readManifest() {
@@ -403,44 +401,94 @@
     });
   }
 
+  /* ---- per-mod file lists ---------------------------------------------
+     hosted.json lists every file of every mod (the same files that are
+     already in the repo), so the zip can be rebuilt on demand. */
+  function readHosted() {
+    var url;
+    try { url = new URL('mods/hosted.json', document.baseURI).href; }
+    catch (e) { url = 'mods/hosted.json'; }
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (data) {
+      return (data && data.mods && typeof data.mods === 'object') ? data.mods : {};
+    });
+  }
+
+  function hostedEntry(folder) {
+    return state.hosted && state.hosted[folder] ? state.hosted[folder] : null;
+  }
+
+  function selectionFiles(list) {
+    var files = [];
+    (list || []).forEach(function (folder) {
+      var entry = hostedEntry(folder);
+      if (entry && Array.isArray(entry.files)) {
+        entry.files.forEach(function (file) { files.push(file); });
+      }
+    });
+    return files;
+  }
+
+  function selectionCovered(list) {
+    return (list || []).length > 0 && (list || []).every(function (folder) {
+      var entry = hostedEntry(folder);
+      return !!(entry && Array.isArray(entry.files) && entry.files.length);
+    });
+  }
+
   function load() {
-    if (state.loading) return Promise.resolve(!!state.server);
+    if (state.loading) return Promise.resolve(state.mods.length > 0);
     state.loading = true;
-    setStatus('Looking for mods\u2026', '');
+    setStatus('Loading mods\u2026', '');
     render();
 
-    return probeServer().then(function (hit) {
-      if (hit) {
-        setStatus(connectedLabel(), 'ok');
-        state.mods = hit.data.mods || [];
-        var savedLocally = lsGet(MANAGED_KEY) === '1';
-        var startWith = savedLocally ? readSaved() : (Array.isArray(hit.data.selected) ? hit.data.selected : []);
-        state.selected = new Set(startWith);
-        done();
-        return true;
+    var filesP = readHosted()
+      .then(function (map) { state.hosted = map; return true; })
+      .catch(function () { state.hosted = {}; return false; });
+    var listP = readManifest().catch(function () { return null; });
+
+    return Promise.all([filesP, listP]).then(function (both) {
+      var filesOk = both[0];
+      var mods = both[1];
+
+      if (!mods) {
+        if (filesOk) {
+          mods = Object.keys(state.hosted).map(function (folder) {
+            var entry = state.hosted[folder] || {};
+            return {
+              folder: folder,
+              title: entry.title || folder,
+              author: '',
+              description: '',
+              hasIcon: true,
+              bytes: entry.bytes || 0,
+              files: (entry.files || []).length
+            };
+          });
+        } else {
+          mods = [];
+        }
       }
 
-      state.server = '';
-      setStatus('Offline', 'warn',
-        'No mod server was found. The list still loads, and any mod saved to this browser can be played. ' +
-        'Press Server to enter the address of a computer running the mod server.');
+      state.mods = mods;
+      state.selected = new Set(readSaved());
+      if (filesOk) {
+        setStatus('Ready', 'ok',
+          'Mods load from the website, so they work on any device with internet. ' +
+          'Press Start to play, or Save offline to keep a copy in this browser.');
+      } else {
+        setStatus('Offline', 'warn',
+          'Could not reach the mod files. Check your internet connection, then press Refresh.');
+      }
+      done();
+      return filesOk;
+    }).catch(function () {
       state.mods = [];
       state.selected = new Set(readSaved());
-      return readManifest().then(function (mods) {
-        state.mods = mods;
-        state.selected = new Set(readSaved());
-        done();
-        return false;
-      }).catch(function () {
-        state.mods = [];
-        state.selected = new Set();
-        done();
-        return false;
-      });
-    }).catch(function () {
-      setStatus('Offline', 'err');
-      state.mods = [];
-      state.selected = new Set();
+      setStatus('Offline', 'warn',
+        'Could not reach the mod list. Check your internet connection, then press Refresh.');
       done();
       return false;
     });
@@ -523,6 +571,12 @@
       else if (Number(mod.bytes) > 200 * 1024 * 1024) sizeChip.className += ' mid';
       if (sizeChip.className.indexOf('big') >= 0) sizeChip.title = 'Very large \u2014 may run out of browser memory';
       meta.appendChild(sizeChip);
+      var hostedNow = hostedEntry(mod.folder);
+      if (hostedNow) {
+        var onlineChip = chip('Online');
+        onlineChip.title = 'Loads from the website, so it works without a local copy';
+        meta.appendChild(onlineChip);
+      }
       if (state.saved.has(mod.folder)) {
         var savedChip = chip('Saved offline');
         savedChip.className += ' saved';
@@ -544,10 +598,10 @@
         else saveOffline([mod.folder], mod.title || mod.folder);
       }, isSaved
         ? 'Stored in this browser \u2014 click to remove the offline copy'
-        : (state.server
+        : (hostedNow
             ? 'Download this mod into the browser so it plays offline'
-            : 'Needs the mod server \u2014 press Server to connect to one'));
-      saveCard.disabled = state.saving || (!state.server && !isSaved);
+            : 'This mod has no online copy to download'));
+      saveCard.disabled = state.saving || (!isSaved && !hostedNow);
       actions.appendChild(saveCard);
 
       body.appendChild(title);
@@ -575,6 +629,8 @@
     var n = state.selected.size;
     var list = Array.from(state.selected);
     var savedNow = n > 0 && state.saved.has(selKey(list));
+    var hostedNow = selectionCovered(list);
+    var canSave = savedNow || hostedNow;
     warn.hidden = n <= 1;
     var text;
     if (!n) text = 'No mods selected \u2014 vanilla FNF';
@@ -583,11 +639,13 @@
     if (n > 0) {
       text += savedNow
         ? ' \u00b7 <span style="color:#86efac">saved offline</span>'
-        : ' \u00b7 <span style="color:#8d99a8">not saved</span>';
+        : (hostedNow
+            ? ' \u00b7 <span style="color:#8d99a8">plays from the website</span>'
+            : ' \u00b7 <span style="color:#8d99a8">not available</span>');
     }
     selInfo.innerHTML = text;
     startBtn.disabled = state.loading;
-    saveBtn.disabled = state.loading || state.saving || !n || (!state.server && !savedNow);
+    saveBtn.disabled = state.loading || state.saving || !n || !canSave;
     saveBtn.textContent = savedNow ? 'Saved \u2713' : 'Save offline';
     saveBtn.title = savedNow
       ? 'This selection is stored in the browser \u2014 click to remove the offline copy'
@@ -621,8 +679,20 @@
   function dbOpen() {
     if (dbPromise) return dbPromise;
     dbPromise = new Promise(function (resolve) {
+      var settled = false;
+      /* A pending delete or a stuck database must never block the menu. */
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true; dbPromise = null;
+        resolve(null);
+      }, 4000);
+      function done(db) {
+        if (settled) return;
+        settled = true; clearTimeout(timer);
+        resolve(db);
+      }
       try {
-        if (!window.indexedDB) { resolve(null); return; }
+        if (!window.indexedDB) { done(null); return; }
         var req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = function () {
           var db = req.result;
@@ -630,9 +700,9 @@
             db.createObjectStore(DB_STORE, { keyPath: 'key' });
           }
         };
-        req.onsuccess = function () { resolve(req.result); };
-        req.onerror = function () { resolve(null); };
-      } catch (e) { resolve(null); }
+        req.onsuccess = function () { done(req.result); };
+        req.onerror = function () { done(null); };
+      } catch (e) { done(null); }
     });
     return dbPromise;
   }
@@ -641,12 +711,21 @@
     return dbOpen().then(function (db) {
       if (!db) return null;
       return new Promise(function (resolve) {
+        var settled = false;
+        var timer = setTimeout(function () {
+          if (!settled) { settled = true; resolve(null); }
+        }, 4000);
+        function done(value) {
+          if (settled) return;
+          settled = true; clearTimeout(timer);
+          resolve(value);
+        }
         try {
           var tx = db.transaction(DB_STORE, 'readonly');
           var req = tx.objectStore(DB_STORE).get(key);
-          req.onsuccess = function () { resolve(req.result || null); };
-          req.onerror = function () { resolve(null); };
-        } catch (e) { resolve(null); }
+          req.onsuccess = function () { done(req.result || null); };
+          req.onerror = function () { done(null); };
+        } catch (e) { done(null); }
       });
     });
   }
@@ -701,30 +780,33 @@
     }).catch(function () { state.saved = new Set(); return false; });
   }
 
-  function offlineZipUrl(list) {
-    var query = list.length
-      ? '?' + list.map(function (f) { return 'mods=' + encodeURIComponent(f); }).join('&')
-      : '?mods=';
-    return state.server + '/g/g/fnf/mods.zip' + query;
+  function restoreStatus() {
+    if (Object.keys(state.hosted || {}).length) {
+      setStatus('Ready', 'ok',
+        'Mods load from the website, so they work on any device with internet.');
+    } else {
+      setStatus('Offline', 'warn',
+        'Could not reach the mod files. Check your internet connection, then press Refresh.');
+    }
   }
 
   function saveOffline(list, label) {
     list = (list || []).slice();
     if (state.saving) return;
-    if (!state.server) { toast('Start the local server to download mods.', 'err'); return; }
     if (!list.length) { toast('Pick at least one mod first.', 'err'); return; }
+
+    var files = selectionFiles(list);
+    if (!files.length) { toast('This mod has no online copy to download.', 'err'); return; }
 
     state.saving = true;
     setStatus('Saving ' + (label || 'mod') + ' to this browser\u2026', '');
     render();
 
-    fetch(offlineZipUrl(list), { cache: 'no-store' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.blob();
-      })
+    buildZip(files, function (done, total) {
+      setStatus('Saving ' + (label || 'mod') + ' \u2014 ' + done + '/' + total + ' files\u2026', '');
+    })
       .then(function (blob) {
-        if (!blob || !blob.size) throw new Error('the mod server returned an empty file');
+        if (!blob || !blob.size) throw new Error('the download was empty');
         return dbPut({
           key: selKey(list),
           mods: list,
@@ -739,14 +821,14 @@
       .then(function (size) {
         return refreshSaved().then(function () {
           state.saving = false;
-          setStatus(connectedLabel(), 'ok');
+          restoreStatus();
           render();
           toast((label || 'Mod') + ' saved for offline play (' + fmtBytes(size) + ').');
         });
       })
       .catch(function (err) {
         state.saving = false;
-        setStatus(connectedLabel(), 'ok');
+        restoreStatus();
         render();
         toast('Could not save offline: ' + err.message, 'err');
       });
@@ -784,8 +866,9 @@
     persistLocal();
     var list = Array.from(state.selected);
     var savedNow = list.length > 0 && state.saved.has(selKey(list));
-    if (!state.server && list.length && !savedNow) {
-      if (!window.confirm('These mods are not saved to this browser and the mod server is not running, so they cannot load.\n\nStart vanilla FNF anyway?')) return;
+    var hostedNow = selectionCovered(list);
+    if (list.length && !savedNow && !hostedNow) {
+      if (!window.confirm('These mods are not saved to this browser and no online copy was found, so they cannot load.\n\nStart vanilla FNF anyway?')) return;
     }
 
     var query = '';
@@ -811,59 +894,6 @@
     else saveOffline(list, 'Selection');
   });
   startBtn.addEventListener('click', startGame);
-
-  /* ---- mod server address ------------------------------------------
-     The server is a Node process normally on the same computer, but it can
-     also run on another machine on the same network (a desktop serving a
-     laptop or Chromebook). Type that machine's address here. */
-  function normalizeServer(raw) {
-    raw = String(raw || '').trim();
-    if (!raw) return '';
-    if (!/^[a-z]+:\/\//i.test(raw)) raw = 'http://' + raw;
-    try {
-      var u = new URL(raw);
-      if (!/^https?:$/i.test(u.protocol)) return '';
-      if (!u.hostname) return '';
-      return u.origin;
-    } catch (e) { return ''; }
-  }
-
-  serverBtn.addEventListener('click', function () {
-    if (serverBox.hidden) {
-      serverInput.value = state.server || lsGet(SERVER_KEY) || '';
-      serverBox.hidden = false;
-      try { serverInput.focus(); serverInput.select(); } catch (e) {}
-    } else {
-      serverBox.hidden = true;
-    }
-  });
-
-  serverConnect.addEventListener('click', function () {
-    var base = normalizeServer(serverInput.value);
-    if (!base) { toast('Use an address like http://192.168.1.20:8082', 'err'); return; }
-    lsSet(SERVER_KEY, base);
-    state.server = '';
-    serverConnect.disabled = true;
-    load().then(function (ok) {
-      serverConnect.disabled = false;
-      if (ok) {
-        serverBox.hidden = true;
-        toast('Connected to ' + shortHost(base) + '.');
-      } else {
-        toast('Could not reach ' + shortHost(base) + '. Check the address, that the server is running, and that both devices are on the same network.', 'err');
-      }
-    });
-  });
-
-  serverForget.addEventListener('click', function () {
-    try { localStorage.removeItem(SERVER_KEY); } catch (e) {}
-    serverInput.value = '';
-    state.server = '';
-    load().then(function (ok) {
-      if (ok) serverBox.hidden = true;
-      toast(ok ? 'Back to the default server.' : 'Forgot the server address.');
-    });
-  });
 
   load();
 })();

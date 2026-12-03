@@ -1,19 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T02:44:31.534Z",
+  "generatedAt": "2026-12-03T01:13:03.600Z",
   "mods": [
-    {
-      "folder": "IndieCross",
-      "title": "Indie Cross",
-      "author": "jarekboho",
-      "description": "Indie Cross V-Slice Port",
-      "apiVersion": "0.8.0",
-      "modVersion": "1.5.0",
-      "license": "CC BY 4.0,MIT",
-      "hasIcon": true,
-      "bytes": 1373461635,
-      "files": 1223
-    },
     {
       "folder": "Pico mix expansion + Icons",
       "title": "Pico mixes expansion",

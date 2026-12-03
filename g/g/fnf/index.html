@@ -15,20 +15,18 @@
 	<script src="gams-boot.js"></script>
 	<script>
 	/* ------------------------------------------------------------------
-	   Mod selection + offline bridge.
+	   Mod selection + zip builder.
 	   The engine discovers mods by fetching "mods.zip". The mod menu writes
 	   the chosen folders to localStorage (and passes them in ?mods=). This
-	   shim:
-	     - rewrites the request to the local server with only the selected
-	       folders (the server builds a filtered zip), and
-	     - if those exact mods were saved to this browser (mods.html "Save
-	       offline"), serves that stored copy instead, so the game still
-	       works with no server and no network.
+	   shim answers that request with:
+	     1. a copy saved into this browser by mods.html "Save offline", or
+	     2. a zip assembled here from the mod's own files, listed in
+	        mods/hosted.json (so any device with internet can play), or
+	     3. an empty zip, so the game still boots vanilla.
 	   Without a selection the game stays vanilla.
 	   ------------------------------------------------------------------ */
 	(function () {
 		var MODS_KEY = 'gamsFnfMods';
-		var SERVER_KEY = 'gamsFnfServer';
 		var MANAGED_KEY = 'gamsFnfManaged';
 		var DB_NAME = 'gams-fnf-offline';
 		var DB_STORE = 'zips';
@@ -56,30 +54,145 @@
 			if (query && query.has('mods')) return query.getAll('mods').filter(Boolean);
 			return read(MANAGED_KEY) === '1' ? savedList() : null;
 		}
-		function serverBase() {
-			var stored = read(SERVER_KEY);
-			if (stored) return stored.replace(/\/+$/, '');
-			try {
-				if (/^https?:$/.test(location.protocol) &&
-				    !/raw\.githubusercontent\.com$/i.test(location.hostname)) {
-					return location.origin.replace(/\/+$/, '');
-				}
-			} catch (e) { /* ignore */ }
-			return '';
-		}
 		function selectionKey(list) {
 			return (list || []).slice().sort().join('\u0000');
 		}
-		function serverUrl(list) {
-			var query = (list && list.length)
-				? '?' + list.map(function (m) { return 'mods=' + encodeURIComponent(m); }).join('&')
-				: '?mods=';
-			var base = serverBase();
-			return (base ? base + '/g/g/fnf/mods.zip' : 'mods.zip') + query;
+		function fileUrl(rel) {
+			var encoded = String(rel).split('/').map(encodeURIComponent).join('/');
+			try { return new URL(encoded, document.baseURI).href; } catch (e) { return encoded; }
+		}
+		function zipName(rel) {
+			return String(rel).replace(/^mods\//, '');
 		}
 
-		/* A valid, empty zip: 22 bytes. Used when offline and nothing was
-		   saved, so the game still boots as vanilla instead of hanging. */
+		/* ---- stored zip writer (same layout the mod server produced) ---- */
+		var CRC_TABLE = (function () {
+			var table = new Uint32Array(256);
+			for (var n = 0; n < 256; n++) {
+				var c = n;
+				for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+				table[n] = c >>> 0;
+			}
+			return table;
+		})();
+
+		function crc32(bytes) {
+			var c = 0xffffffff;
+			for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+			return (c ^ 0xffffffff) >>> 0;
+		}
+
+		function buildZip(files) {
+			var parts = [];
+			var central = [];
+			var offset = 0;
+			var dosTime = 0;
+			var dosDate = (45 << 9) | (1 << 5) | 1;
+			var encoder = new TextEncoder();
+			var index = 0;
+			var BATCH = 4;
+
+			return new Promise(function (resolve, reject) {
+				function nextBatch() {
+					if (index >= files.length) return finish();
+					var batch = files.slice(index, index + BATCH);
+					index += BATCH;
+					Promise.all(batch.map(function (file) {
+						return fetch(fileUrl(file.path), { cache: 'force-cache' })
+							.then(function (res) {
+								if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + file.path);
+								return res.arrayBuffer();
+							})
+							.then(function (buf) { return new Uint8Array(buf); });
+					})).then(function (buffers) {
+						for (var j = 0; j < buffers.length; j++) {
+							var data = buffers[j];
+							var name = encoder.encode(zipName(batch[j].path));
+							var crc = crc32(data);
+							var header = new Uint8Array(30);
+							var view = new DataView(header.buffer);
+							view.setUint32(0, 0x04034b50, true);
+							view.setUint16(4, 20, true);
+							view.setUint16(6, 0x0800, true);
+							view.setUint16(10, dosTime, true);
+							view.setUint16(12, dosDate, true);
+							view.setUint32(14, crc, true);
+							view.setUint32(18, data.length, true);
+							view.setUint32(22, data.length, true);
+							view.setUint16(26, name.length, true);
+							parts.push(header, name, data);
+
+							var entry = new Uint8Array(46);
+							var ev = new DataView(entry.buffer);
+							ev.setUint32(0, 0x02014b50, true);
+							ev.setUint16(4, 20, true);
+							ev.setUint16(6, 20, true);
+							ev.setUint16(8, 0x0800, true);
+							ev.setUint16(12, dosTime, true);
+							ev.setUint16(14, dosDate, true);
+							ev.setUint32(16, crc, true);
+							ev.setUint32(20, data.length, true);
+							ev.setUint32(24, data.length, true);
+							ev.setUint16(28, name.length, true);
+							ev.setUint32(42, offset, true);
+							central.push(entry, name);
+							offset += 30 + name.length + data.length;
+						}
+						nextBatch();
+					}).catch(reject);
+				}
+
+				function finish() {
+					var cdSize = central.reduce(function (n, p) { return n + p.length; }, 0);
+					var end = new Uint8Array(22);
+					var ev = new DataView(end.buffer);
+					ev.setUint32(0, 0x06054b50, true);
+					ev.setUint16(8, files.length, true);
+					ev.setUint16(10, files.length, true);
+					ev.setUint32(12, cdSize, true);
+					ev.setUint32(16, offset, true);
+					resolve(new Blob(parts.concat(central, [end]), { type: 'application/zip' }));
+				}
+
+				if (!files.length) return finish();
+				nextBatch();
+			});
+		}
+
+		/* ---- per-mod file lists ---------------------------------------- */
+		var hostedPromise = null;
+		function hostedMap() {
+			if (hostedPromise) return hostedPromise;
+			hostedPromise = fetch(new URL('mods/hosted.json', document.baseURI).href, { cache: 'no-store' })
+				.then(function (res) { return res.ok ? res.json() : null; })
+				.then(function (data) { return (data && data.mods && typeof data.mods === 'object') ? data.mods : {}; })
+				.catch(function () { return {}; });
+			return hostedPromise;
+		}
+
+		var zipCache = {};
+		function hostedUrl(list) {
+			var key = selectionKey(list);
+			if (zipCache[key] !== undefined) return Promise.resolve(zipCache[key]);
+			return hostedMap().then(function (map) {
+				var files = [];
+				(list || []).forEach(function (folder) {
+					var entry = map[folder];
+					if (entry && Array.isArray(entry.files)) {
+						entry.files.forEach(function (file) { files.push(file); });
+					}
+				});
+				if (!files.length) { zipCache[key] = null; return null; }
+				return buildZip(files).then(function (blob) {
+					var url = URL.createObjectURL(blob);
+					zipCache[key] = url;
+					return url;
+				});
+			}).catch(function () { zipCache[key] = null; return null; });
+		}
+
+		/* A valid, empty zip: 22 bytes. Used when nothing is available, so
+		   the game still boots as vanilla instead of hanging. */
 		var emptyUrl = null;
 		function emptyZipUrl() {
 			if (emptyUrl) return emptyUrl;
@@ -93,8 +206,20 @@
 		function dbOpen() {
 			if (dbPromise) return dbPromise;
 			dbPromise = new Promise(function (resolve) {
+				var settled = false;
+				/* Never let a stuck database stop the game from booting. */
+				var timer = setTimeout(function () {
+					if (settled) return;
+					settled = true; dbPromise = null;
+					resolve(null);
+				}, 4000);
+				function done(db) {
+					if (settled) return;
+					settled = true; clearTimeout(timer);
+					resolve(db);
+				}
 				try {
-					if (!window.indexedDB) { resolve(null); return; }
+					if (!window.indexedDB) { done(null); return; }
 					var req = indexedDB.open(DB_NAME, 1);
 					req.onupgradeneeded = function () {
 						var db = req.result;
@@ -102,9 +227,9 @@
 							db.createObjectStore(DB_STORE, { keyPath: 'key' });
 						}
 					};
-					req.onsuccess = function () { resolve(req.result); };
-					req.onerror = function () { resolve(null); };
-				} catch (e) { resolve(null); }
+					req.onsuccess = function () { done(req.result); };
+					req.onerror = function () { done(null); };
+				} catch (e) { done(null); }
 			});
 			return dbPromise;
 		}
@@ -112,12 +237,21 @@
 			return dbOpen().then(function (db) {
 				if (!db) return null;
 				return new Promise(function (resolve) {
+					var settled = false;
+					var timer = setTimeout(function () {
+						if (!settled) { settled = true; resolve(null); }
+					}, 4000);
+					function done(value) {
+						if (settled) return;
+						settled = true; clearTimeout(timer);
+						resolve(value);
+					}
 					try {
 						var tx = db.transaction(DB_STORE, 'readonly');
 						var req = tx.objectStore(DB_STORE).get(key);
-						req.onsuccess = function () { resolve(req.result || null); };
-						req.onerror = function () { resolve(null); };
-					} catch (e) { resolve(null); }
+						req.onsuccess = function () { done(req.result || null); };
+						req.onerror = function () { done(null); };
+					} catch (e) { done(null); }
 				});
 			});
 		}
@@ -144,10 +278,7 @@
 				if (String(method).toUpperCase() === 'GET' &&
 				    /(^|\/)mods\.zip(?:[?#].*)?$/.test(String(url))) {
 					var mods = selection();
-					if (mods !== null) {
-						this.__gamsMods = mods;
-						args[1] = serverUrl(mods);
-					}
+					if (mods !== null) this.__gamsMods = mods;
 				}
 			} catch (e) { /* never break the game over this */ }
 			return origOpen.apply(this, args);
@@ -158,10 +289,15 @@
 			var mods = self.__gamsMods;
 			if (!mods || self.__gamsResolved) return origSend.call(self, body);
 			self.__gamsResolved = true;
-			offlineUrl(mods).then(function (url) {
-				if (url) origOpen.call(self, 'GET', url);
-				else if (!navigator.onLine) origOpen.call(self, 'GET', emptyZipUrl());
+
+			function go(url) {
+				origOpen.call(self, 'GET', url || emptyZipUrl());
 				origSend.call(self, body);
+			}
+
+			offlineUrl(mods).then(function (saved) {
+				if (saved) return go(saved);
+				return hostedUrl(mods).then(go);
 			}).catch(function () {
 				origSend.call(self, body);
 			});
