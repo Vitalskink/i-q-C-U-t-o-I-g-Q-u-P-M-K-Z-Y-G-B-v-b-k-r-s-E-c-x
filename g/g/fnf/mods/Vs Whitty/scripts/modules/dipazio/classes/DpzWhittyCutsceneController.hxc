@@ -1,0 +1,392 @@
+package dipazio.whitty.util;
+
+import funkin.play.PlayState;
+import funkin.play.PlayStatePlaylist;
+import dipazio.whitty.song.DpzWhittySong;
+import dipazio.whitty.util.DpzWhittyTimeline;
+import dipazio.whitty.util.DpzWhittySignal;
+import funkin.util.ReflectUtil;
+import funkin.ui.FullScreenScaleMode;
+import funkin.audio.FunkinSound;
+import flixel.util.FlxTimer;
+import flixel.util.FlxTimerManager;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import flixel.tweens.FlxEase;
+import funkin.data.song.SongRegistry;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import funkin.modding.events.ScriptEvent;
+import flixel.FlxSprite;
+import funkin.util.TouchUtil;
+import flixel.sound.FlxSound;
+
+class DpzWhittyCutsceneController {
+    public var listeners:Array<Dynamic> = [];
+    public var argumentCount:Int = 0;
+    public var length(get, never):Int; // idk just in case
+
+    public var props:Array<Dynamic> = []; // I may have gone too far-, array of props used on this cutscene
+    public var music:FunkinSound;
+    public var skipText:FlxText;
+    public var cutsceneTimeline:DpzWhittyTimeline;
+    public var cutsceneConductor:DpzWhittyConductor;
+    public var cutsceneTimerManager:FlxTimerManager;
+
+    public var cutsceneSkipped:Bool = false;
+    public var canSkipCutscene:Bool = false;
+    public var finished:Bool = false;
+    public var isMobilePauseButtonPressed:Bool = false;
+
+    public var onCutsceneBeatHit:DpzWhittySignal; // Void->Void , called on each beat of the cutsceneConductor, set this on the DpzWhittySong.cutscene()
+    public var onPropsDestroy:DpzWhittySignal; // ScriptEvent->Array<Dynamic>->Void , called on each beat of the cutsceneConductor, set this on the DpzWhittySong.cutscene()
+
+    public var song:DpzWhittySong = null;
+    public var config(get, default):Dynamic = {};
+    public var ending:Bool = false;
+    public var variation:String = "";
+
+    public var _skippable:Bool = null; // Secondary, do not use it unless it's for special stuffy
+
+    public function get_config():Dynamic
+    {
+        if (DpzWhittyGlobalsModule.isEmptyStructure(this.config)) this.config = DpzWhittyCutsceneController.getDefaultCutsceneData();
+
+        return this.config;
+    }
+
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzWhittyCutsceneController<$type> ' + msg);
+    }
+
+    public function new(dpzSong:DpzWhittySong, ?data:Dynamic = null) {
+        song = dpzSong;
+        _skippable = null;
+        finished = false;
+        onCutsceneBeatHit = new DpzWhittySignal(0);
+        onPropsDestroy = new DpzWhittySignal(2);
+        this.config = data;
+        cutsceneTimerManager = new FlxTimerManager();
+        cutsceneTimeline = new DpzWhittyTimeline(config.timeline.time);
+        cutsceneTimeline.addFadeMusicMark(config.music.end.fadeTime, this.fadeOut);
+    }
+
+    public function destroy():Void { // bro kills himself
+        destroyProps();
+        cleanup();
+        PlayState.instance?.disableKeys = false;
+        song?.cutsceneController = null;
+    }
+
+    public function update(elapsed:Float):Void {
+        if (cutsceneTimerManager != null) cutsceneTimerManager.update(elapsed);
+        if (cutsceneTimeline != null) cutsceneTimeline.update(elapsed);
+        #if mobile isMobilePauseButtonPressed = TouchUtil.overlapsComplex(PlayState.instance.pauseButton) && TouchUtil.justPressed; #end
+
+        if (!finished && isSkippable() && (PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped && !canSkipCutscene && skipText != null) {
+            FlxTween.tween(skipText, {alpha: 1}, 0.5, {ease: FlxEase.quadOut}); // Non-pausable stuffy alr?
+            new FlxTimer().start(0.5, _ -> {canSkipCutscene = true;});
+        }
+
+        if (!finished && isSkippable() && (PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene) skip();
+        if (cutsceneConductor != null) cutsceneConductor.update(elapsed);
+    }
+
+    public function timer(?time:Float = 0, ?onComplete:FlxTimer->Void = null):FlxTimer {
+		return new FlxTimer(this.cutsceneTimerManager).start(time, onComplete);
+	}
+
+////--- Actual Methods
+    // Returns if the cutscene was loaded succesfully
+    public function start(isEnd:Bool, ?songVar:String = "default", ?data:Dynamic = null):Void {
+        //reset();
+        consoleMSG("STARTED CONTROLLER", "Start");
+        consoleMSG("new data: " + data, "Start");
+        finished = false;
+        ending = isEnd;
+        variation = songVar;
+        applyConfig(data);
+        createSkipText();
+
+        cutsceneConductor = new DpzWhittyConductor();
+        loadSong();
+        startMusic();
+        if (config.timeline.time != null) cutsceneTimeline.finalTime = config.timeline.time;
+        cutsceneTimeline?.onComplete = function() {
+            if (!config.music.endsCutscene) finish(null);
+        };
+        cutsceneTimeline?.addFadeMusicMark(config.music.end.fadeTime, this.fadeOut);
+        if (config.timeline.enabled) cutsceneTimeline?.start();
+    }
+
+    /**
+     * Solid finish, like cutting the cinematic off and playing the countdown or whatever comes next
+     */
+    public function finish(?fadeTween:FlxTween = null, ?destroys:Bool = true, ?skipped:Bool = false):Void {
+        finished = true;
+        skipText?.visible = false;
+        song?.onCutsceneEnd?.dispatch([ending, skipped]);
+        song?.endStory(ending);
+        if (destroys) this.destroy();
+    }
+
+    public function skip():Void {
+        cutsceneSkipped = true;
+        skipText?.destroy(); skipText = null;
+        music?.fadeOut(0.5, 0);
+        PlayState.instance?.camCutscene?.fade(0xFF000000, 0.5, false, function() {
+            PlayState.instance?.camCutscene?.fade(0xFF000000, 0.5, true, null, true);
+
+            finish(null, true, true);
+            if (song?.skipCutscene != null) song?.cutsceneSkip(ending, variation);
+            PlayState.instance?.justUnpaused = true;
+        }, true);
+    }
+
+    /**
+     * Smooth music transition to an ending, called automatically when a timeline is enabled and has time!
+     * For example, timeline.time = 20, and music.end.fadeTime = 5; then the music will start fading at 15 secs
+     * WHEN FINISHES, IT CALLS `finish()`!
+     * @param time extra parameter to set an specific time, overrides the data one
+     */
+    public function fadeOut(?time:Float = null, ?force:Bool = false, ?dummyFunc:Dynamic = null):Void {
+        consoleMSG("Fading out!", "Music");
+        if ((!force ?? true) && config.music.endsCutscene) return;
+        var fadeTime:Float = time ?? config.music.end.fadeTime;
+        if (music == null || !music.exists || fadeTime == null || fadeTime <= 0) finish(null);
+        else music?.fadeOut(fadeTime, 0, function (twn:FlxTween) {finish(twn); if (dummyFunc != null) dummyFunc();});
+    }
+
+////--- Helpers
+    // Sets/fusionates this configuration with the given data
+    public function applyConfig(data:Dynamic, ?overrides:Bool = true):Void {
+        if (DpzWhittyGlobalsModule.isEmptyStructure(data)) return;
+        if (overrides ?? true) this.config = DpzWhittyCutsceneController.getDefaultCutsceneData();
+        DpzWhittyGlobalsModule.applyFields(data, this.config);
+    }
+
+    public function generateSong():Bool {
+        var failed:Bool = true;
+        var musicID:String = this.config.music.id;
+        music = new FunkinSound();
+
+        if (!DpzWhittyGlobalsModule.isEmptyString(musicID)) {
+            var musicPath:String = null;
+            // tringy folder with data first
+            var extendedPath:String = Paths.music(musicID + "/" + musicID);
+            if (Assets.exists(extendedPath)) {
+                musicPath = extendedPath;
+                consoleMSG("Loaded extended music first: " + musicPath, "Music");
+            } else {
+                // fallback to loose file
+                var loosePath:String = Paths.music(musicID);
+                if (Assets.exists(loosePath)) {
+                    musicPath = loosePath;
+                    consoleMSG("Loaded loose music fallback: " + musicPath, "Music");
+                } else consoleMSG("WARNING: COULDN'T FIND MUSIC with ID: " + musicID, "Music");
+            }
+
+            if (musicPath != null) {
+                failed = false;
+                consoleMSG("Loaded with music Path " + musicPath, "Music");
+                music = FunkinSound.load(musicPath, 0, (config.music.looped ?? true), true);
+                music?.onComplete = function() {
+                    if (config.music.endsCutscene) finish(null);
+                };
+            }
+
+            var songMusicData:Null<SongMusicData> = SongRegistry.instance?.parseMusicData(musicID);
+            if (songMusicData?.timeChanges != null) cutsceneConductor?.mapTimeChanges(songMusicData.timeChanges);
+
+        } else consoleMSG("WARNING: EMPTY MUSIC ID", "Music");
+
+        if (failed) consoleMSG("Failed on generate song with id: " + musicID, "Music");
+        else consoleMSG("Generated song with id: " + musicID, "Music");
+        return failed;
+    }
+
+    /**
+     * Loads the music and the BPM
+     */
+    public function loadSong():Void {
+        music = new FunkinSound();
+
+        if (generateSong()) music?.destroy();
+
+        var forcedBPM:Float = config.bpm;
+        if (forcedBPM != null && forcedBPM > 0) // if has a BPM, even without music
+        {
+            consoleMSG("Setted BPM to: " + forcedBPM, "BPM");
+            cutsceneConductor?.forceBPM(forcedBPM);
+            cutsceneConductor?.onBeatHit?.add(() -> {onCutsceneBeatHit?.dispatch()});
+        }
+    }
+
+    // Starts the music, if the music is null, then loads it
+    public function startMusic():Void {
+        if (music == null) loadSong();
+
+        var startingTime:Float = 0; var fadeTime:Float = config.music.start.fadeTime ?? 0.0;
+        var validFadeTime:Bool = (fadeTime > 0); var vol:Float = config.music.start.finalVolume ?? 1.0;
+        final configTime:Dynamic = (config.music.start.position);
+        final musicLengthMs:Float = music.length;
+
+        if (Std.isOfType(configTime, String))
+        {
+            switch((configTime?.toLowerCase() ?? ""))
+            {
+                case "random":
+                    startingTime = FlxG.random.float(0, musicLengthMs);
+                default: // default or anything else
+                    startingTime = 0;
+            }
+        }
+        else if (Std.isOfType(configTime, Float))
+        {
+            if (configTime >= 0 && configTime < musicLengthMs / 1000) startingTime = configTime;
+        }
+        if (!validFadeTime) music?.volume = vol;
+        music?.play(true, startingTime);
+        if (validFadeTime) music.fadeIn(fadeTime, 0, vol);
+        cutsceneConductor?.play();
+        consoleMSG("Music volume: " + vol, "Music");
+    }
+
+    // Prepares the Skip Text
+    public function createSkipText():Void {
+        if (PlayState.instance?.controls == null) {
+            skipText = new FlxText();
+            skipText.destroy();
+            return;
+        }
+
+        skipText = new FlxText(936 * FullScreenScaleMode.wideScale.x, 618 * FullScreenScaleMode.wideScale.y, 0,
+        'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_ADVANCE", true) + ' ]', 20);
+
+        #if mobile skipText.text = 'Skip [Pause Button]'; skipText.x -= 136; #end
+
+        skipText.setFormat(Paths.font('vcr.ttf'), 40, 0xFFFFFFFF, "right", FlxTextBorderStyle.OUTLINE, 0xFF000000);
+        skipText.scrollFactor.set(); skipText.borderSize = 2; skipText.alpha = 0;
+        skipText.zIndex = 1000000; // Funi
+        PlayState.instance.add(skipText);
+        skipText.cameras = [PlayState.instance.camCutscene];
+        skipText.visible = isSkippable();
+    }
+
+    function isSkippable():Bool {
+        if (_skippable == true) return true;
+
+        if (PlayStatePlaylist.isStoryMode) return config.storymodeSkippable;
+        else return config.freeplaySkippable;
+    }
+
+    // Gets the default CutsceneController data
+    public static function getDefaultCutsceneData():Dynamic {
+        return {
+            freeplaySkippable: true, // Bool, bru-
+            storymodeSkippable: false, // Bool, Yeah I went lazy and stupid I know-
+            bpm: null, // Float, needs explanation?
+            timeline: {
+                enabled: false, // Bool, is the timeline even active?
+                time: null, // Float, the time in which the timeline ends
+                timeTolerance: null // Float, EXPERIMENTAL
+            },
+            music: {
+                id: null, // The song's name (is going to be "Paths.music(id)" when getting it!)
+                looped: true, // Bool, define sis the song is looped or not
+                endsCutscene: false, // Bool, defines if the cutscene ends when the music ends, USELESS IF ITS LOOPED!
+                start: {
+                    position: "default", // FLOAT OR STRING, the starting point of the song, "default" for 0,
+                                    // "random" for random, or a positive float, (if negative or null returns def)
+                    finalVolume: 1.0, // Float, The actual volume of the music
+                    fadeTime: 0.0 // Float, the time that takes the music for fading in
+                },
+                end: {
+                    fadeTime: 1.0 // Float, the time that takes the music for fading out
+                }
+            }
+        }
+    }
+
+    // Cleans THE DEFAULT STUFFY of the cutscene, 
+    public function cleanup():Void {
+        cutsceneTimeline?.destroy(); cutsceneTimeline = null;
+        cutsceneTimerManager?.clear(); cutsceneTimerManager = null;
+        cutsceneConductor?.stop(); cutsceneConductor = null;
+        music?.stop(); music = null;
+    }
+
+    // Cleans THE CUSTOM ADDED STUFFY of this cutscene, plus the skipText
+    public function destroyProps():Void {
+        skipText?.destroy(); skipText = null;
+        if (props == [] || props == null) return;
+
+        final event = new ScriptEvent("DPZ_PROPS_DESTROY", true);
+        onPropsDestroy?.dispatch([event, props]);
+        if (event.eventCanceled) return;
+
+        for (obj in props) {
+            if (obj == null) continue;
+
+            if (Std.isOfType(obj, FlxSprite)) {
+                PlayState.instance?.remove(obj, true); // Trying to remove dis
+                PlayState.instance?.currentStage?.remove(obj, true);
+                obj.kill();
+                obj.destroy();
+                continue;
+            }
+
+            if (Std.isOfType(obj, FlxSound)) {
+                obj.stop();
+                obj.destroy();
+                continue;
+            }
+
+            if (Std.isOfType(obj, FlxText)) { // idk ok?
+                PlayState.instance?.remove(obj, true);
+                PlayState.instance?.currentStage?.remove(obj, true);
+                obj.kill();
+                obj.destroy();
+                continue;
+            }
+
+            // fallback just in case
+            try {obj.destroy();} catch (e:Dynamic) {}
+        }
+
+        props = [];
+    }
+
+    // Adds an object to the props array, the word "prop" doesn't mean sound I think? but idc sounds good
+    public function addProp(daThinguie:Dynamic):Void {
+        if (daThinguie == null) return;
+        if (props == null) props = [];
+        props.push(daThinguie);
+    }
+
+////--- Lil timeline functions
+    public function addTimeMark(time:Float):DpzWhittyTimeMark
+    {
+        return cutsceneTimeline.addTimeMark(time);
+    }
+
+    public function removeTimeMark(time:Float):Void
+    {
+        cutsceneTimeline.removeTimeMark(time);
+    }
+
+    public function addMark(time:Float, func:Void->Void):DpzWhittyTimeMark
+    {
+        return cutsceneTimeline.add(time, func);
+    }
+
+    public function removeMark(time:Float, func:Void->Void):Void
+    {
+        cutsceneTimeline.remove(time, func);
+    }
+
+    public function removeTimeMarkByObject(mark:DpzWhittyTimeMark):Void
+    {
+        cutsceneTimeline.removeTimeMarkByObject(mark);
+    }
+}

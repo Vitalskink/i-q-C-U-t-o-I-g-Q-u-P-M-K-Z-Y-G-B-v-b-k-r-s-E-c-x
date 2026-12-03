@@ -1,0 +1,61 @@
+{
+  "version": "2.2.4",
+  "songName": "Overhead Erect",
+  "artist": "ChuckySkullHead",
+  "divisions": 96,
+  "looped": false,
+  "offsets": {
+    "instrumental": 0,
+    "altInstrumentals": {},
+    "vocals": {},
+    "altVocals": {}
+  },
+  "playData": {
+    "discordRPCImage": "https://github.com/Dipazio/FNF_General_Stuffy/blob/main/discordRPC/icon/whitty/whitty.png?raw=true",
+    "songVariations": [],
+    "stickerPack": "dpz_whitty-default",
+    "difficulties": [
+      "erect",
+      "nightmare"
+    ],
+    "characters": {
+      "player": "bf",
+      "girlfriend": "dpz_whitty_gf",
+      "opponent": "dpz_whitty",
+      "instrumental": "erect",
+      "altInstrumentals": [],
+      "opponentVocals": [
+        "whitty"
+      ],
+      "playerVocals": [
+        "bf"
+      ]
+    },
+    "stage": "dpz_whittyAlleyErect",
+    "noteStyle": "funkin",
+    "ratings": {
+      "erect": 11,
+      "nightmare": 13
+    },
+    "album": "dpz_whittyErect",
+    "previewStart": 0,
+    "previewEnd": 15000
+  },
+  "generatedBy": "Friday Night Funkin' - v0.7.5",
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 190,
+      "n": 4,
+      "d": 4,
+      "bt": [
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}

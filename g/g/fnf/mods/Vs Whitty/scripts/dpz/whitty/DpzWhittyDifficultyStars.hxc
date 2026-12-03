@@ -1,0 +1,87 @@
+package dipazio.whitty.freeplay;
+
+import funkin.modding.base.ScriptedFlxSpriteGroup;
+import funkin.graphics.FunkinSprite;
+import funkin.graphics.shaders.HSVShader;
+import dipazio.whitty.freeplay.DpzWhittyFreeplayFlames;
+import funkin.util.assets.FlxAnimationUtil;
+
+/**
+ * Fixed/Made by Dipazio347
+ */
+class DpzWhittyDifficultyStars extends ScriptedFlxSpriteGroup
+{
+  public static final STARS_ANIMATION:String = "dpz diff stars";
+  public static final STARS_NO_ANIMATION:String = "dpz no stars";
+  public static final MAX_STARS:Int = 20;
+  public static final ANIM_LENGTH:Int = 100;
+  /**
+   * Internal handler var for difficulty... ranges from 0... to FUCKING TWENTY!
+   * 0 is 0 STARS, 20 IS 20, LIKE IT SHOULD
+   */
+  public var curDifficulty(default, set):Int = 0;
+  public var difficulty:Int = 0;
+
+  public var stars:FunkinSprite;
+  public var flames:DpzWhittyFreeplayFlames;
+
+  var hsvShader:HSVShader;
+
+  public function new(x:Float, y:Float) {
+    super(x, y);
+
+    hsvShader = new HSVShader();
+
+    flames = new DpzWhittyFreeplayFlames(0, 0);
+
+    stars = FunkinSprite.createTextureAtlas(0, 0, "dpz/whitty/dpzdiffstars");
+    FlxAnimationUtil.addTextureAtlasAnimations(stars, [
+      {name: DpzWhittyDifficultyStars.STARS_NO_ANIMATION, prefix: DpzWhittyDifficultyStars.STARS_NO_ANIMATION},
+      {name: DpzWhittyDifficultyStars.STARS_ANIMATION, prefix: DpzWhittyDifficultyStars.STARS_ANIMATION}
+    ]);
+    stars.animation.play(DpzWhittyDifficultyStars.STARS_ANIMATION);
+
+    add(flames);
+    add(stars);
+
+    stars.shader = hsvShader;
+
+    for (memb in flames.members) {
+      memb.shader = hsvShader;
+    }
+    curDifficulty = 0;
+    flameCheck();
+  }
+
+  override function update(elapsed:Float):Void
+  {
+    super.update(elapsed);
+
+    if (stars?.getCurrentAnimation() != DpzWhittyDifficultyStars.STARS_ANIMATION) return;
+    if (stars?.animation?.curAnim?.curFrame >= boundValue() * DpzWhittyDifficultyStars.ANIM_LENGTH) {
+      stars?.animation?.play(DpzWhittyDifficultyStars.STARS_ANIMATION, true, false, (boundValue() - 1) * DpzWhittyDifficultyStars.ANIM_LENGTH);
+    }
+  }
+
+  public function flameCheck():Void {
+      this.flames?.flameCount = (curDifficulty > 10 ? curDifficulty - 10 : 0);
+  }
+
+  public function boundValue():Int {
+    return (curDifficulty > DpzWhittyDifficultyStars.MAX_STARS ? DpzWhittyDifficultyStars.MAX_STARS : curDifficulty);
+  }
+
+  public function set_curDifficulty(value:Int):Int {
+    if (curDifficulty == value) return;
+    curDifficulty = value;
+    flameCheck();
+    if (curDifficulty <= 0) {
+      stars?.animation?.play(DpzWhittyDifficultyStars.STARS_NO_ANIMATION, true, false, 0);
+    } else {
+      stars?.animation?.curAnim?.curFrame = Std.int((boundValue() - 1) * DpzWhittyDifficultyStars.ANIM_LENGTH);
+      stars?.animation?.play(DpzWhittyDifficultyStars.STARS_ANIMATION, true, false, (boundValue() - 1) * DpzWhittyDifficultyStars.ANIM_LENGTH);
+    }
+
+    return curDifficulty;
+  }
+}

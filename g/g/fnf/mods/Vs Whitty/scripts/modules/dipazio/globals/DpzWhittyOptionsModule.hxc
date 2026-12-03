@@ -1,0 +1,251 @@
+import flixel.FlxG;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import funkin.play.PlayState;
+import funkin.ui.options.PreferencesMenu;
+import funkin.ui.options.OptionsState;
+import funkin.modding.module.Module;
+import dipazio.whitty.util.DpzWhittyOrderedMap;
+import dipazio.whitty.util.DpzWhittyOptionPack;
+import dipazio.whitty.util.DpzWhittyControlBinder;
+import dipazio.whitty.util.DpzWhittyOptionBuilder;
+import StringTools;
+
+using StringTools;
+
+// General Dipazio module that adds Options and controls stuff
+class DpzWhittyOptionsModule extends Module {
+    public static final OPTIONS_MODULE_PRIORITY:Int = 370;
+    public static final OPTIONS_ID:String = "dipazio-mod";
+    public static final OPTIONS_CATEGORY:String = "Dipazio Options";
+    public static final NO_BOUND_TEXT:String = "---"; // Text when a control doesn't have a key linked
+    public static final DPZ_SAVE_KEY_LANG:String = "dipazioLang"; // Language getter 
+    public static final DPZ_SAVE_KEY_QUALITY:String = "dipazioQuality"; // Quality getter
+    public static final DPZ_SAVE_KEY_COMBOPOS:String = "dipazioComboPos"; // Stupid thing getter
+
+    public final languagesKeys:Array<String> = ["en", "es", "pt", "ru"]; // A NON VALID KEY WILL ALWAYS RETURN ENGLISH!
+    public final languagesDisplay:Array<String> = ["english", "spanish", "portuguese", "russian"]; // Use DpzWhittyGlobalsModule.capitalize!
+    public final qualities:Array<String> = ["low", "medium", "high"]; // Highest is the default
+
+    public var controlBinder:DpzWhittyControlBinder;
+    public var version:String = DpzWhittyGlobalsModule.version;
+    public var versionText:FlxText;
+
+    public var dipazioOptions:DpzWhittyOrderedMap; // Map<String, DpzWhittyOptionPack>
+
+////--- Building
+    // Returns if this is the Global Dipazio Options State
+    public function isMainModule():Bool {
+        return (this.moduleId == DpzWhittyGlobalsModule.getOptionsModule()?.moduleId);
+    }
+
+	public function new() {
+		super('DpzWhittyOptionsModule', DpzWhittyOptionsModule.OPTIONS_MODULE_PRIORITY);
+        dipazioOptions = new DpzWhittyOrderedMap();
+        controlBinder = new DpzWhittyControlBinder();
+        DpzWhittyGlobalsModule.registerOptionsModule(this);
+        // Options Setup
+        setOptions("dipazioLib", [addLanguageOption, addQualityOption, addComboPosOption], this);
+        setDefaultSave(DpzWhittyOptionsModule.DPZ_SAVE_KEY_LANG, languagesKeys[0]);
+        setDefaultSave(DpzWhittyOptionsModule.DPZ_SAVE_KEY_QUALITY, qualities[qualities.length - 1]);
+        setDefaultSave(DpzWhittyOptionsModule.DPZ_SAVE_KEY_COMBOPOS, false);
+    }
+
+    // This shi only does the offset thing
+    override public function onCountdownStart(event:CountdownScriptEvent):Void {
+        if (!isMainModule()) return;
+        super.onCountdownStart(event);
+        if (DpzWhittyGlobalsModule.getModOptions().get(DpzWhittyOptionsModule.DPZ_SAVE_KEY_COMBOPOS)) PlayState.instance?.comboPopUps?.offsets = [12, 320];
+    }
+
+    // Updates the control binding only on the options state
+    override public function onUpdate(event:UpdateScriptEvent):Void {
+        super.onUpdate(event);
+        if (!isMainModule()) return;
+        if (!DpzWhittyGlobalsModule.isStateOptions(FlxG.state)) return;
+        controlBinder?.update();
+	}
+
+    // Loads all the options when changing into an options state
+    override public function onStateChangeEnd(event:StateChangeScriptEvent):Void {
+        super.onStateChangeEnd(event);
+        if (!isMainModule()) return;
+        if (!DpzWhittyGlobalsModule.isStateOptions(event.targetState)) return;
+        controlBinder?.create();
+        buildDipazioCategory(event.targetState);
+        buildOptions(event.targetState);
+    }
+
+    // Destroys the cur control binder, and if this is the Global Module makes null the global DpzWhittyOptions
+    // ONLY DESTROY AT RELOADING WITH F5
+    override public function onDestroy(event:ScriptEvent):Void {
+        super.onDestroy(event);
+        if (!FlxG.keys.justPressed.F5) { // Shitty F5 reload thing
+            // DpzWhittyGlobalsModule.consoleMSG("Destroy on DpzWhittyOptions but this ain't a reset!");
+            return;
+        }
+        // DpzWhittyGlobalsModule.consoleMSG("FCKING DYING AT DPZ OPTIONS!!!");
+        controlBinder?.destroy();
+        controlBinder = null;
+        if (!isMainModule()) return;
+        DpzWhittyGlobalsModule.consoleMSG("Script Reload, restarting DpzWhittyOptions...", "OptionsReload");
+        DpzWhittyGlobalsModule.setDipazioValue(DpzWhittyGlobalsModule.dipazioOptionsField, null);
+    }
+
+    // Build all the registered options and the version text
+    public function buildOptions(state:Dynamic):Void {
+        final optionsPacks:Array<Dynamic> = dipazioOptions.getValues();
+        final traceInfo:Array<String> = [];
+        // Unpacking functions from DpzWhittyOptionPack
+        for (pack in optionsPacks) {
+            if (pack?.functions == null) continue;
+            for (option in pack.functions) option(event.targetState, pack.version); // Calling every function builder
+            traceInfo.push(pack?.packID + " v" + (pack?.version));
+        }
+        DpzWhittyGlobalsModule.consoleMSG("DpzWhitty Options Packs: " + (traceInfo?.join(" | ")), "OptionBuilding");
+    }
+
+    // Adds the Dipazio options category
+	public function buildDipazioCategory(state:FlxState) {
+        var codex = state.optionsCodex;
+		var dpzPrefs = codex.addPage(DpzWhittyOptionsModule.OPTIONS_ID, new PreferencesMenu());
+		dpzPrefs.onExit.add(() -> {
+			codex.switchPage('options');
+		});
+
+		dpzPrefs.preferenceDesc = [];
+		dpzPrefs.items.clear();	
+		dpzPrefs.preferenceItems.clear();
+
+		var options = codex.pages.get('options');
+        var items = options.items;
+		var targetOption = items.getItem("PREFERENCES") ?? null; // the option before the dpz optionsr
+		var dpzOption = options.createItem(DpzWhittyOptionsModule.OPTIONS_CATEGORY, () -> {codex.switchPage(DpzWhittyOptionsModule.OPTIONS_ID); dpzPrefs.itemDesc.text = dpzPrefs.preferenceDesc[dpzPrefs.items.selectedIndex];});
+
+		if (targetOption != null) {
+			items.members.remove(dpzOption);
+			items.members.insert(items.members.indexOf(targetOption) + 1, dpzOption);
+		}
+
+		for (i in 0...items.length) {
+			var item = items.members[i];
+			item.y = 100 * (i + 1);
+		}
+
+        versionText = new FlxText(10, FlxG.height - 25, FlxG.width, DpzWhittyOptionsModule.OPTIONS_CATEGORY + " v" + version, 16);
+        versionText.zIndex = 10000;
+        versionText.scrollFactor.set(0, 0);
+        versionText.setFormat("VCR OSD Mono", 16, 0xFFffffff, "left", FlxTextBorderStyle.OUTLINE, 0xFF000000);
+        codex.pages.get(DpzWhittyOptionsModule.OPTIONS_ID)?.add(versionText);
+	}
+
+////--- Options Registering
+    // Saves a default value so the game can't explode xd
+    public function setDefaultSave(saveKey:String, value:Dynamic) {
+        if (saveKey == null || value == null) return;
+        if (!DpzWhittyGlobalsModule.getModOptions().exists(saveKey)) DpzWhittyGlobalsModule.getModOptions().set(saveKey, value);
+    }
+
+    // Registers data to an options pack
+    public function setOptions(id:String, funcs:Array<Dynamic>, ?parent:Dynamic):DpzWhittyOptionPack {
+        if (DpzWhittyGlobalsModule.isEmptyString(id) || funcs == null) return null;
+        final packy:Dynamic = new DpzWhittyOptionPack(id, funcs, parent);
+        return setOptionPack(packy);
+    }
+
+    // Registers a whole Options pack
+    public function setOptionPack(pack:DpzWhittyOptionPack):DpzWhittyOptionPack {
+        dipazioOptions?.set(pack.packID, pack);
+        return pack;
+    }
+
+////--- Options Elements
+    public function addControlsHeader(ver:String, args:Array<Dynamic>) {DpzWhittyOptionBuilder.addControlsHeader(ver, args);}
+    public function addControlBind(ver:String, args:Array<Dynamic>) {DpzWhittyOptionBuilder.addControlBind(ver, args);}
+    public function addEnumOption(ver:String, args:Array<Dynamic>) {DpzWhittyOptionBuilder.addEnumOption(ver, args);}
+    public function addOrderedEnumOption(ver:String, args:Array<Dynamic>) {DpzWhittyOptionBuilder.addOrderedEnumOption(ver, args);}
+    public function addCheckBoxOption(ver:String, args:Array<Dynamic>) {DpzWhittyOptionBuilder.addCheckBoxOption(ver, args);}
+
+////--- Default DpzWhittyOptions
+	public function addLanguageOption(state:OptionsState, ?ver:String):Void {
+        addEnumOption(ver, [state, 'Language', "Changes the language used in Dipazio mods.",
+            DpzWhittyGlobalsModule.buildMapFromArrays(DpzWhittyGlobalsModule.capitalizeArray(languagesDisplay), languagesKeys),
+            DpzWhittyOptionsModule.DPZ_SAVE_KEY_LANG, getLanguageByKey]);
+	}
+
+    public function addQualityOption(state:OptionsState, ?ver:String):Void {
+        final capArray:Array<String> = DpzWhittyGlobalsModule.capitalizeArray(qualities);
+        addOrderedEnumOption(ver, [state, 'Visuals quality', 
+            "Changes the quality and extra details, Low it's literally no detail or shaders and High is the maximum quality.",
+            DpzWhittyGlobalsModule.buildMapFromArrays(capArray, qualities), capArray, DpzWhittyOptionsModule.DPZ_SAVE_KEY_QUALITY, getQualityByKey]);
+	}
+
+    public function addComboPosOption(state:OptionsState, ?ver:String):Void {
+        addCheckBoxOption(ver, [state, "Reposition Combo",
+            "Repositions the pop-ups so they don't overlap the characters\nNOTE: It's global, it may interfere with another mods",
+            DpzWhittyOptionsModule.DPZ_SAVE_KEY_COMBOPOS]);
+	}
+
+////--- Default DpzWhittyptions Getters
+    // Returns the current language key, or just blank if english, NULL SAFE
+    public function getLanguageKey(?testy:String):String {
+        var saved:String = (testy ?? DpzWhittyGlobalsModule.getModOptions()?.get(DpzWhittyOptionsModule.DPZ_SAVE_KEY_LANG))?.toLowerCase()?.trim();
+        if (saved == null || saved == languagesKeys[0] || !languagesKeys.contains(saved)) return ""; // Empty is english
+        return saved;
+    }
+
+    // Returns the display name of the language by its key, DEPENDS ON languagesKeys TO BE ORDERED! Always returns capitalized
+	public function getLanguageByKey(?eval:String):String {
+        var value:String = getLanguageKey(eval);
+        if (DpzWhittyGlobalsModule.isEmptyString(value)) return DpzWhittyGlobalsModule.capitalize(languagesDisplay[0]);
+        var langIndex:Int = languagesKeys.indexOf(value);
+        if (langIndex < 0 || langIndex >= languagesDisplay.length) langIndex = 0; // if the lang is invalid (most likely)
+        return DpzWhittyGlobalsModule.capitalize(languagesDisplay[langIndex]);
+	}
+
+    // Returns the key of the language by the display text, DEPENDS ON languagesKeys TO BE ORDERED!
+	public function getLanguageByDisplay(eval:String):String {
+        var value:String = eval?.toLowerCase()?.trim();
+        if (DpzWhittyGlobalsModule.isEmptyString(value)) return languagesKeys[0];
+        var langIndex:Int = languagesDisplay.indexOf(value);
+        if (langIndex < 0 || langIndex >= languagesKeys.length) langIndex = 0; // if the lang is invalid (most likely)
+        return languagesKeys[langIndex];
+	}
+
+    // Returns the current quality key
+    public function getQualityKey(?testy:String):String {
+        var saved:String = (testy ?? DpzWhittyGlobalsModule.getModOptions()?.get(DpzWhittyOptionsModule.DPZ_SAVE_KEY_QUALITY))?.toLowerCase()?.trim();
+        if (DpzWhittyGlobalsModule.isEmptyString(saved) || !qualities.contains(saved)) return qualities[qualities.length - 1]; // Default
+        return saved;
+    }
+
+    // Returns the current language's suffix, or just blank if english, NULL SAFE
+    public function getLanguageSuffix():String {
+        return DpzWhittyGlobalsModule.formatSuffix(getLanguageKey());
+    }
+
+    // Basically just capitalizes eval, safely!
+	public function getQualityByKey(?eval:String):String {
+        final value:String = getQualityKey(eval);
+        return DpzWhittyGlobalsModule.capitalize(value);
+	}
+
+    // Returns the quality as an int (0: low, 1: medium, 2: high and any other), NULL SAFE
+    public function getQualityInt(?eval:String):Int {
+        final value:String = qualities.indexOf(getQualityKey(eval));
+        return (value < 0 ? qualities.length - 1 : value);
+    }
+
+    // Validates if the saved quality level is greater than the arg level, NULL SAFE
+    // Works with strings AND ints: Low = 0, Medium = 1 and High = 2
+    public function qualityLevel(minimalLevel:Dynamic):Bool {
+        var stringey:String = null;
+        if (Std.isOfType(minimalLevel, String)) stringey = minimalLevel;
+        return getQualityInt() >= (stringey == null ? (minimalLevel ?? 0) : getQualityInt(stringey));
+    }
+
+    // Validates if the antialiasing should be active, NULL SAFE
+    public function usesAntialiasing():Bool {
+        return qualityLevel(1);
+    }
+}

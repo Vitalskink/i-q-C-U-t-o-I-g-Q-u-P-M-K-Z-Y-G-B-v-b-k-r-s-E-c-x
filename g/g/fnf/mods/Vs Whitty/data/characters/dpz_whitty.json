@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "danceEvery": 1,
+  "startingAnimation": "idle",
+  "name": "Whitty [vs. Whitty]",
+  "renderType": "multianimateatlas",
+  "assetPath": "dpz/whitty/character/whitty",
+  "offsets": [
+    -46,
+    0
+  ],
+  "cameraOffsets": [
+    20,
+    60
+  ],
+  "scale": 1,
+  "singTime": 8,
+  "isPixel": false,
+  "flipX": false,
+  "healthIcon": {
+    "id": "dpz_whitty",
+    "isPixel": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Idle"
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down"
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left"
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right"
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up"
+    },
+    {
+      "name": "cutscene",
+      "prefix": "Cutscene"
+    }
+  ]
+}

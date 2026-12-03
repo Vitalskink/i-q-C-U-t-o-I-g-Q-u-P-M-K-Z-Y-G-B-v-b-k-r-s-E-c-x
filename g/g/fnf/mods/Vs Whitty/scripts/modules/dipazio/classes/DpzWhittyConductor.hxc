@@ -1,0 +1,201 @@
+package dipazio.whitty.util;
+
+import dipazio.whitty.util.DpzWhittySignal;
+import funkin.util.Constants;
+import flixel.math.FlxMath;
+import funkin.data.song.SongTimeChange;
+import funkin.data.song.SongDataUtils;
+
+// Fkin stupid ass Conductor doesn't work without a song or smth so-
+class DpzWhittyConductor
+{
+    public var onMeasureHit(default, null):DpzWhittySignal;
+    public var onBeatHit(default, null):DpzWhittySignal;
+    public var onStepHit(default, null):DpzWhittySignal;
+
+    public var playing:Bool = false;
+    public var pitch:Float = 1.0;
+
+    var timeChanges:Array<SongTimeChange> = [];
+    public var currentTimeChange(default, null):Null<SongTimeChange>;
+
+    public var songPosition(default, null):Float = 0;
+    var songPositionDelta(default, null):Float = 0;
+
+    var prevTimestamp:Float = 0;
+    var prevTime:Float = 0;
+
+    public var bpm(get, never):Float;
+    var bpmOverride:Null<Float> = null;
+
+    function get_bpm():Float
+    {
+        if (bpmOverride != null) return bpmOverride;
+        if (currentTimeChange == null) return Constants.DEFAULT_BPM;
+        return currentTimeChange.bpm;
+    }
+
+    public var measureLengthMs(get, never):Float;
+    function get_measureLengthMs():Float {
+        return beatLengthMs * timeSignatureNumerator;
+    }
+
+    public var beatLengthMs(get, never):Float;
+    function get_beatLengthMs():Float {
+        return ((Constants.SECS_PER_MIN / bpm) * Constants.MS_PER_SEC) * (4 / timeSignatureDenominator);
+    }
+
+    public var stepLengthMs(get, never):Float;
+    function get_stepLengthMs():Float {
+        return beatLengthMs / Constants.STEPS_PER_BEAT;
+    }
+
+    public var timeSignatureNumerator(get, never):Int;
+    function get_timeSignatureNumerator():Int {
+        return currentTimeChange == null ? Constants.DEFAULT_TIME_SIGNATURE_NUM : currentTimeChange.timeSignatureNum;
+    }
+
+    public var timeSignatureDenominator(get, never):Int;
+    function get_timeSignatureDenominator():Int {
+        return currentTimeChange == null ? Constants.DEFAULT_TIME_SIGNATURE_DEN : currentTimeChange.timeSignatureDen;
+    }
+
+    public var currentMeasure(default, null):Int = 0;
+    public var currentBeat(default, null):Int = 0;
+    public var currentStep(default, null):Int = 0;
+
+    public var currentMeasureTime(default, null):Float = 0;
+    public var currentBeatTime(default, null):Float = 0;
+    public var currentStepTime(default, null):Float = 0;
+
+    public var instrumentalOffset:Float = 0;
+    public var formatOffset:Float = 0;
+
+    public var globalOffset(get, never):Int;
+    function get_globalOffset():Int {
+        return Preferences.globalOffset;
+    }
+
+    public var combinedOffset(get, never):Float;
+    function get_combinedOffset():Float {
+        return instrumentalOffset + formatOffset + globalOffset;
+    }
+
+    public function new() {
+        onMeasureHit = new DpzWhittySignal();
+        onStepHit = new DpzWhittySignal();
+        onBeatHit = new DpzWhittySignal();
+    }
+
+    public function play():Void {
+        playing = true;
+    }
+
+    public function pause():Void {
+        playing = false;
+    }
+
+    public function stop():Void {
+        playing = false;
+        songPosition = 0;
+    }
+
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzWhittyTimeline<$type> ' + msg);
+    }
+
+    public function update(elapsed:Float, applyOffsets:Bool = true):Void
+    {
+        if (playing) songPosition += elapsed * 1000 * pitch;
+
+        var songPos = songPosition + (applyOffsets ? combinedOffset : 0);
+
+        var oldMeasure = currentMeasure;
+        var oldBeat = currentBeat;
+        var oldStep = currentStep;
+
+        // pick current time change if any
+        currentTimeChange = timeChanges.length > 0 ? timeChanges[0] : null;
+
+        if (songPos > 0 && timeChanges.length > 0)
+        {
+            for (i in 0...timeChanges.length)
+            {
+                if (songPos >= timeChanges[i].timeStamp)
+                    currentTimeChange = timeChanges[i];
+                else
+                    break;
+            }
+        }
+
+        // fallback base values (works even without timeChanges)
+        var baseBeatTime:Float = 0;
+        var baseTimeStamp:Float = 0;
+
+        if (currentTimeChange != null)
+        {
+            baseBeatTime = currentTimeChange.beatTime;
+            baseTimeStamp = currentTimeChange.timeStamp;
+        }
+
+        currentStepTime = FlxMath.roundDecimal(
+            (baseBeatTime * Constants.STEPS_PER_BEAT)
+            + (songPos - baseTimeStamp) / stepLengthMs,
+            6
+        );
+
+        currentBeatTime = currentStepTime / Constants.STEPS_PER_BEAT;
+        currentMeasureTime = currentStepTime / (timeSignatureNumerator * Constants.STEPS_PER_BEAT);
+
+        currentStep = Math.floor(currentStepTime);
+        currentBeat = Math.floor(currentBeatTime);
+        currentMeasure = Math.floor(currentMeasureTime);
+
+        if (currentStep != oldStep)
+            onStepHit?.dispatch();
+
+        if (currentBeat != oldBeat)
+            onBeatHit?.dispatch();
+
+        if (currentMeasure != oldMeasure)
+            onMeasureHit?.dispatch();
+    }
+
+    // Needs explanation?
+    public function forceBPM(?bpm:Float):Void
+    {
+        bpmOverride = bpm;
+    }
+
+    // To be honest idk how tf dis works, but let's just put this in here-
+    public function mapTimeChanges(songTimeChanges:Array<SongTimeChange>):Void
+    {
+        timeChanges = [];
+        SongDataUtils.sortTimeChanges(songTimeChanges);
+
+        for (songTimeChange in songTimeChanges)
+        {
+            if (songTimeChange.timeStamp < 0.0)
+                songTimeChange.timeStamp = 0.0;
+
+            songTimeChange.beatTime = 0.0;
+
+            if (timeChanges.length > 0)
+            {
+                var prev = timeChanges[timeChanges.length - 1];
+                songTimeChange.beatTime =
+                    prev.beatTime +
+                    ((songTimeChange.timeStamp - prev.timeStamp)
+                    * prev.bpm / Constants.SECS_PER_MIN
+                    / Constants.MS_PER_SEC);
+            }
+
+            timeChanges.push(songTimeChange);
+        }
+    }
+
+    public function getTimeWithDelta():Float
+    {
+        return songPosition + songPositionDelta;
+    }
+}

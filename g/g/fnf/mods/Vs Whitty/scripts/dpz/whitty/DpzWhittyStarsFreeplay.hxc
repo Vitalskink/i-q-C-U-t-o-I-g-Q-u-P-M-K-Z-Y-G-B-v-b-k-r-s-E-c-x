@@ -1,0 +1,98 @@
+package dipazio.whitty.freeplay;
+
+import funkin.modding.module.Module;
+import funkin.modding.ModStore;
+import funkin.ui.freeplay.FreeplayState;
+
+/**
+ * By Dipazio347
+ */
+class DpzWhittyStarsFreeplay extends Module {
+    public final DONT_CHANGE_DIS_BY_ANY_CHANCE_SERIOUSLY_DIS_WORKS_FOR_COMPATIBILITY:String = "DipazioFreeplayStars";
+    public final version:Int = 1; // DON'T CHANGE THIS!
+    public var albumObj:Array<Dynamic> = []; // dpzStars | albumRoll
+
+    public function new() {
+        super("DpzWhittyStarsFreeplay");
+        registerModule(this);
+    }
+
+    // Gets the Dipazio Stars most recent module (or just registers null) 
+    public function getStored():Dynamic {
+        return ModStore.register(DONT_CHANGE_DIS_BY_ANY_CHANCE_SERIOUSLY_DIS_WORKS_FOR_COMPATIBILITY, null);
+    }
+
+    // Assures to register the most recent version // I think
+    public function registerModule(applier:Dynamic):Void {
+        var currentModule:Dynamic = getStored();
+        if (currentModule != null) {
+            final applierVersion:Int = applier.version;
+            final currentVersion:Int = currentModule.version;
+            if (applierVersion <= currentVersion) return; // If the applier version is newer or the same than the existing one
+        }
+        ModStore.stores.set(DONT_CHANGE_DIS_BY_ANY_CHANCE_SERIOUSLY_DIS_WORKS_FOR_COMPATIBILITY, applier);
+    }
+
+    // Returns if this is the main module
+    public function isMainModule():Bool {
+        return (this.moduleId == getStored()?.moduleId);
+    }
+
+    override public function onSubStateOpenBegin(event:SubStateScriptEvent) {
+        super.onSubStateOpenBegin(event);
+        if (!isMainModule()) return;
+        final freeplay = event.targetState;
+        if (!Std.isOfType(freeplay, FreeplayState)) return;
+        final albumRoll:Dynamic = freeplay.albumRoll;
+        if (albumRoll?.members == null) return;
+        if (albumRoll.members.contains(albumObj[0])) albumRoll.remove(albumObj[0]);
+        albumObj[0]?.destroy();
+        var dpzStars:DpzWhittyDifficultyStars = new DpzWhittyDifficultyStars(albumRoll.difficultyStars.x, albumRoll.difficultyStars.y);
+        albumRoll.add(dpzStars);
+        albumRoll.difficultyStars?.kill();
+        albumRoll.difficultyStars?.alpha = 0;
+        albumRoll.difficultyStars?.flames?.alpha = 0;
+        albumObj[0] = dpzStars;
+        albumObj[0]?.curDifficulty = 1;
+        albumObj[0]?.flames?.dum = false;
+    }
+
+    override function onUpdate(event:UpdateScriptEvent):Void {
+        super.onUpdate(event);
+        if (!isMainModule()) return;
+        final freeplay = FlxG.state?.subState;
+        if (!Std.isOfType(freeplay, FreeplayState)) return;
+        final stars:Dynamic = freeplay?.albumRoll?.difficultyStars;
+        final curSongDiff:Int = (freeplay?.currentCapsule?.freeplayData?.data?.getDifficulty(freeplay.currentDifficulty, freeplay.currentVariation)?.difficultyRating ?? 0);
+        albumObj[0]?.curDifficulty = (curSongDiff ?? 0);
+        if (stars?.flames == null) return;
+        if (stars?.x != null) albumObj[0]?.x = stars.x;
+        if (stars?.y != null) albumObj[0]?.y = stars.y;
+        albumObj[0]?.flameCheck();
+        albumObj[0]?.flames?.dum = true;
+        albumObj[0]?.stars?.visible = !hideOnStupidExceptions(freeplay);
+    }
+
+    override public function onFreeplayIntroDone(event:FreeplayScriptEvent):Void {
+        super.onFreeplayIntroDone(event);
+        albumObj[0]?.flames?.dum = false;
+    }
+
+    override public function onDestroy(event:ScriptEvent):Void {
+        super.onDestroy(event);
+        if (!FlxG.keys.justPressed.F5) return; // Shitty F5 reload thing
+        if (!isMainModule()) return;
+        trace("<DpzWhittyFreeplayStars> Script Reload, restarting DpzWhittyFreeplayStars...");
+        ModStore.stores?.set(DONT_CHANGE_DIS_BY_ANY_CHANCE_SERIOUSLY_DIS_WORKS_FOR_COMPATIBILITY, null);
+    }
+
+    // Exceptions that for some reason don't work with dis go here
+    private function hideOnStupidExceptions(freeplay:FreeplayState):Bool {
+        final capsule = freeplay.currentCapsule;
+        final data = capsule?.freeplayData;
+        final songId = data?.data?.id ?? "";
+        final variation = data?.curVariation ?? "default";
+        if (songId == "obliterated" && variation == "erect") return true; // Oblishitty, song isn't even more than 15-, anyways
+        return false;
+    }
+}

@@ -1,0 +1,84 @@
+package dipazio.whitty.stage;
+
+import funkin.modding.ModStore;
+import dipazio.whitty.stage.DpzWhittyStage;
+import flixel.FlxSprite;
+import funkin.play.PlayState;
+import funkin.play.character.CharacterType;
+import funkin.graphics.shaders.AdjustColorShader;
+
+class DpzWhittyWhittyAlleySpookyStage extends DpzWhittyStage
+{
+    var trashyFireGlow:FlxSprite;
+    function new(stageID:String) {
+        if (!DpzWhittyGlobalsModule.isValidDataID(stageID)) stageID = "dpz_whittyAlleySpooky";
+        super(stageID);
+    }
+
+    override function addCharacter(character:BaseCharacter, charType:CharacterType):Void {
+        super.addCharacter(character, charType);
+        if (!DpzWhittyGlobalsModule.getOptionsModule()?.qualityLevel(2) || character == null) return;
+
+        var sh = new AdjustColorShader();
+        sh.brightness = -40;
+        sh.contrast = -24;
+        sh.saturation = -30;
+        sh.hue = -20;
+
+        character.shader = sh;
+    }
+
+	inline private function useSpookyShaders():Bool {
+		return ModStore.get('SpookyMixOptions')?.data?.spookyShaders ?? true;
+	}
+
+    // The code form below comes from phillyStreetsSpooky!
+    var molochCandleGlow:FlxSprite;
+    override function buildStage() {
+        super.buildStage();
+        molochCandleGlow = new FlxSprite(0, 0);
+		molochCandleGlow.frames = Paths.getSparrowAtlas('phillyStreets/spooky/molochCandleGlow', "weekend1");
+		molochCandleGlow.animation.addByPrefix('idle', 'glowg');
+		molochCandleGlow.animation.play('idle');
+		molochCandleGlow.scrollFactor.set(1, 1);
+		molochCandleGlow.zIndex = 301;
+		if (useSpookyShaders()) molochCandleGlow.blend = 0;
+		molochCandleGlow.visible = false;
+		PlayState.instance.currentStage.add(molochCandleGlow);
+
+        trashyFireGlow = new FlxSprite(0, 0);
+		trashyFireGlow.frames = Paths.getSparrowAtlas('phillyStreets/spooky/molochCandleGlow', "weekend1");
+		trashyFireGlow.animation.addByPrefix('idle', 'glowg');
+		trashyFireGlow.animation.play('idle');
+        trashyFireGlow.scale.set(6.0, 5.0);
+        final scrollP:Dynamic = getNamedProp("trashFire").scrollFactor;
+		trashyFireGlow.scrollFactor.set(scrollP.x, scrollP.y);
+		trashyFireGlow.zIndex = getNamedProp("trashFire").zIndex + 1;
+		if (useSpookyShaders()) trashyFireGlow.blend = 0;
+        trashyFireGlow.alpha = 0.86;
+		trashyFireGlow.visible = false;
+		PlayState.instance.currentStage.add(trashyFireGlow);
+
+		PlayState.instance.currentStage?.refresh();
+    }
+
+    override function onUpdate(event:UpdateScriptEvent) {
+		super.onUpdate(event);
+
+		// TODO: Change dis lol
+		if (molochCandleGlow.visible == false
+			&& PlayState.instance.currentStage.getGirlfriend().characterId == "moloch" && useSpookyShaders()) {
+			molochCandleGlow.x = PlayState.instance.currentStage.getGirlfriend().x + 270;
+			molochCandleGlow.y = PlayState.instance.currentStage.getGirlfriend().y + 680;
+			molochCandleGlow.zIndex = PlayState.instance.currentStage.getGirlfriend().zIndex + 1;
+			PlayState.instance.currentStage.refresh(); // Apply z-index.
+			molochCandleGlow.visible = true;
+		}
+
+        if (trashyFireGlow.visible == false && PlayState.instance.currentStage.getGirlfriend().characterId == "moloch" && useSpookyShaders()) {
+			trashyFireGlow.x = PlayState.instance.currentStage.getNamedProp("trashFire")?.x + 200;
+			trashyFireGlow.y = PlayState.instance.currentStage.getNamedProp("trashFire")?.y + 90;
+			trashyFireGlow.visible = true;
+		}
+    }
+}

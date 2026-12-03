@@ -1,0 +1,22 @@
+package dipazio.whitty.character;
+
+import funkin.play.character.MultiSparrowCharacter;
+
+class DpzWhittyWhittyCrazyCharacter extends MultiSparrowCharacter {
+	function new() {
+		super('dpz_whitty-crazy');
+	}
+
+	function onNoteHit(event:HitNoteScriptEvent) {
+		switch (event.note.kind) {
+			case "w-rage":
+				if (!event.note.noteData.getMustHitNote()) {
+					holdTimer = 0;
+					this.playAnimation("crazyScream", true);
+					return;
+				}
+		}
+
+		super.onNoteHit(event);
+	}
+}

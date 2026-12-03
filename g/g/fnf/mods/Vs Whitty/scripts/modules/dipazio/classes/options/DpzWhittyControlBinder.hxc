@@ -1,0 +1,115 @@
+package dipazio.whitty.util;
+
+import flixel.util.IFlxDestroyable;
+import funkin.save.Save;
+import funkin.ui.Prompt;
+import funkin.ui.ButtonStyle;
+import funkin.ui.AtlasText;
+
+class DpzWhittyControlBinder implements IFlxDestroyable {
+    public static final NO_BOUND_TEXT:String = "---"; // Text when a control doesn't have a key linked
+    public var version:String = DpzWhittyGlobalsModule.version;
+    public var rebindPrompt:Prompt;
+    public var promptKey:Null<Int> = null;
+    public var controlID:Int = -1;
+    public var controlKey:String = null;
+
+    // Everyone knows abt Lebron, but dont forget abt us-
+    public function new() {}
+
+    // Creates the prompt
+    public function create():Void {
+        promptKey = null;
+        controlID = -1;
+        controlKey = null;
+        if (rebindPrompt != null && !rebindPrompt.destroyed) return;
+
+        rebindPrompt = new Prompt("\nPress any key to rebind\n\n\nBackspace to unbind\n    Escape to cancel", ButtonStyle.None);
+        rebindPrompt.create();
+        rebindPrompt.createBgFromMargin(100, 0xFFfafd6d);
+        rebindPrompt.back.scrollFactor.set(0, 0);
+        rebindPrompt.exists = false;
+    }
+
+    // Binding logic
+    public function update():Void {
+        if (rebindPrompt == null || !rebindPrompt.exists || rebindPrompt.destroyed) return;
+
+        final key = FlxG.keys.firstJustReleased();
+        if (key == -1 || key == promptKey) return;
+
+        switch (key) {
+            case 27: // ESCAPE - CANCEL
+            case 8: bindKey(0); // BACKSPACE - NONE
+            default: bindKey(key); // ANY - ACCEPT THE KEY
+        }
+
+        closeControlPrompt();
+    }
+
+    // Destroys the control prompt
+    public function destroy():Void {
+        rebindPrompt?.destroy();
+        rebindPrompt = null;
+    }
+
+    // Adds and opens the control prompt
+    public function openControlPrompt(controlIndex:Int, saveKey:String):Void {
+        var controls:Dynamic = FlxG.state?.optionsCodex?.pages?.get("controls");
+        if (controls == null) return;
+
+        controlID = controlIndex;
+        controlKey = saveKey;
+
+        controls.controlGrid.enabled = false;
+        controls.canExit = false;
+        rebindPrompt.exists = true;
+        controls.add(rebindPrompt);
+
+        promptKey = FlxG.keys.firstJustPressed();
+    }
+
+    // Closes and removes the control prompt
+    public function closeControlPrompt():Void {
+        var controls:Dynamic = FlxG.state?.optionsCodex?.pages?.get("controls");
+        if (controls == null) return;
+
+        controls.remove(rebindPrompt);
+        rebindPrompt.exists = false;
+        controls.controlGrid.enabled = true;
+        controls.canExit = true;
+
+        promptKey = null;
+    }
+
+    private function bindKey(bind:Int):Void {
+        var controls:Dynamic = FlxG.state?.optionsCodex?.pages?.get("controls");
+        if (controls == null || controlKey == null || controlID == null) return;
+
+        var newBind:Int = bind;
+        var savedKeys:Array<Int> = DpzWhittyGlobalsModule.getModOptions()?.get(controlKey);
+        var isNewNone:Bool = DpzWhittyGlobalsModule.isNoneKey(newBind);
+        if (savedKeys == null) return;
+
+        savedKeys[controlID] = newBind;
+
+        final item = controls.controlGrid.selectedItem;
+        item.label.text = (isNewNone ? DpzWhittyControlBinder.NO_BOUND_TEXT : DpzWhittyGlobalsModule.getNameFromKey(newBind)); // Name of the key or ---
+
+        if ((!isNewNone && DpzWhittyGlobalsModule.isNoneKey(savedKeys[0])) || (isNewNone && !DpzWhittyGlobalsModule.isNoneKey(savedKeys[1]))) {
+            savedKeys.reverse();
+            var newName:String = (DpzWhittyGlobalsModule.isNoneKey(savedKeys[0]) ? DpzWhittyControlBinder.NO_BOUND_TEXT : DpzWhittyGlobalsModule.getNameFromKey(savedKeys[0]));
+            var selected:Int = controls.controlGrid.selectedIndex;
+            if (selected % 2 == 1) {
+                var leftItem:AtlasText = controls.controlGrid.members[selected - 1];
+                leftItem.label.text = newName;
+                item.label.text = DpzWhittyControlBinder.NO_BOUND_TEXT;
+            } else {
+                var rightItem:AtlasText = controls.controlGrid.members[selected + 1];
+                rightItem.label.text = DpzWhittyControlBinder.NO_BOUND_TEXT;
+                item.label.text = newName;
+            }
+        }
+        Save.instance.flush();
+    }
+}

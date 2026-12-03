@@ -1,0 +1,123 @@
+package dipazio.whitty.freeplay;
+
+import flixel.FlxSprite;
+import flixel.util.FlxTimer;
+import funkin.ui.FullScreenScaleMode;
+import funkin.modding.base.ScriptedFlxSpriteGroup;
+
+/**
+ * Fixed/Made by Dipazio347
+ */
+class DpzWhittyFreeplayFlames extends ScriptedFlxSpriteGroup 
+{
+  public static final TOTAL_FLAMES:Int = 10;
+  var flameX(default, set):Float = (FlxG.width - 367) - FullScreenScaleMode.gameNotchSize.x;
+  var flameY(default, set):Float = 91;
+  var flameSpreadX(default, set):Float = 28;
+  var flameSpreadY(default, set):Float = 4.4; // Stupid visual fix
+
+  public var flameCount(default, set):Int = 0;
+
+  var flameTimer:Float = 0.25;
+  var elegantoFlames:Bool = true; // TODO: Hmmmmm, stupid slow stars appearing?
+
+  public function new(x:Float, y:Float) {
+    super(x, y);
+
+    for (i in 0...DpzWhittyFreeplayFlames.TOTAL_FLAMES) {
+      var flame:FlxSprite = new FlxSprite(flameX + (flameSpreadX * i), flameY + (flameSpreadY * i));
+      flame.frames = Paths.getSparrowAtlas("freeplay/freeplayFlame");
+      flame.animation.addByPrefix("flame", "fire loop full instance 1", FlxG.random.int(23, 25), false);
+      flame.animation.play("flame");
+      flame.alpha = 0;
+      flameCount = 0;
+
+      // sets the loop... maybe better way to do this lol!
+      flame.animation.onFinish.add(function(_) {
+        flame.animation.play("flame", true, false, 2);
+      });
+      add(flame);
+    }
+  }
+
+  var properPositions:Bool = false;
+  override public function update(elapsed:Float):Void {
+    super.update(elapsed);
+    if (!properPositions) {
+      setFlamePositions();
+      properPositions = true;
+    }
+  }
+
+  var timers:Array<FlxTimer> = [];
+  public function set_flameCount(value:Int):Int {
+    // Stop all existing timers.
+    // This fixes a bug where quickly switching difficulties would show flames.
+    if (properPositions != false) {
+      for (timer in timers) {
+        timer.active = false;
+        timer.destroy();
+        timers.remove(timer);
+      }
+    }
+
+    this.properPositions = false;
+    this.flameCount = value;
+    var visibleCount:Int = 0;
+    for (i in 0...DpzWhittyFreeplayFlames.TOTAL_FLAMES) {
+      if (members[i] == null) continue;
+      var flame:FlxSprite = members[i];
+      if (i < flameCount) {
+        if (flame.alpha == 0) {
+          var nextTimer:FlxTimer = new FlxTimer().start(flameTimer * visibleCount * (0.01), function(currentTimer:FlxTimer) {
+            if (i >= this.flameCount) {
+              trace('EARLY EXIT');
+              return;
+            }
+            timers.remove(currentTimer);
+            flame.animation.play("flame", true);
+            flame.alpha = 1;
+          });
+          timers.push(nextTimer);
+
+          visibleCount++;
+        }
+      } else {flame.alpha = 0;}
+    }
+    return this.flameCount;
+  }
+
+  var dum:Bool = false;
+  public function setFlamePositions() {
+    if (dum) return;
+    for (i in 0...DpzWhittyFreeplayFlames.TOTAL_FLAMES) {
+      final flame:FlxSprite = this.members[i];
+      flame.x = flameX + (flameSpreadX * i);
+      flame.y = flameY + (flameSpreadY * i);
+    }
+  }
+
+  public function set_flameX(value:Float):Float {
+    this.flameX = value;
+    setFlamePositions();
+    return this.flameX;
+  }
+
+  public function set_flameY(value:Float):Float {
+    this.flameY = value;
+    setFlamePositions();
+    return this.flameY;
+  }
+
+  public function set_flameSpreadX(value:Float):Float {
+    this.flameSpreadX = value;
+    setFlamePositions();
+    return this.flameSpreadX;
+  }
+
+  public function set_flameSpreadY(value:Float):Float {
+    this.flameSpreadY = value;
+    setFlamePositions();
+    return this.flameSpreadY;
+  }
+}

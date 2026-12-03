@@ -1,0 +1,60 @@
+{
+    "cameraZoom": 0.74,
+    "props": [
+        {
+            "name": "BG",
+            "zIndex": 10,
+            "position": [-540, -1275],
+            "scale": [1, 1],
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/erect/background"
+        },
+        {
+            "name": "smog",
+            "zIndex": 200,
+            "position": [-570, -1100],
+            "scale": [1, 1],
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/erect/smog",
+            "scroll": [0.9, 0.9]
+        },
+        {
+            "name": "volumetric",
+            "zIndex": 210,
+            "position": [-560, -1075],
+            "scale": [1, 1],
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/erect/volumetric",
+            "scroll": [0.8, 0.8],
+            "alpha": 0.57
+        },
+        {
+            "name": "FG",
+            "zIndex": 220,
+            "position": [-620, -1000],
+            "scale": [1, 1],
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/erect/foreground",
+            "scroll": [0.7, 0.7]
+        }
+    ],
+    "version": "1.0.0",
+    "characters": {
+        "bf": {
+            "zIndex": 120,
+            "position": [1150, 40],
+            "cameraOffsets": [-90, -100]
+        },
+        "gf": {
+            "zIndex": 100,
+            "position": [800, -30],
+            "cameraOffsets": [0, -100]
+        },
+        "dad": {
+            "zIndex": 110,
+            "position": [450, 40],
+            "cameraOffsets": [210, -100]
+        }
+    },
+    "name": "Whitty Alley [Erect]"
+}

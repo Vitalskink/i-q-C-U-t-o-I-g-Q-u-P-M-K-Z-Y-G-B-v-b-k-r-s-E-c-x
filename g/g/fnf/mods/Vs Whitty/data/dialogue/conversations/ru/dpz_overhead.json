@@ -1,0 +1,79 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#B3B3DFd8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Понятно, в чем дело."]
+        },
+        {
+            "speaker": "dpz_whitty_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["бреп баппити боп "]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Ты реально испитываешь меня на нервы, чувак."]
+        },
+        {
+            "speaker": "dpz_whitty_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["бип беп ску ду боп"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Может ты лучше сдохнешь в канаве."]
+        },
+        {
+            "speaker": "dpz_whitty_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["бепуби скуп"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["...Не заставляй меня это делать."]
+        }
+    ]
+}

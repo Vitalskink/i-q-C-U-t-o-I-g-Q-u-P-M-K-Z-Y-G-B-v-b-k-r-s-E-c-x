@@ -1,0 +1,65 @@
+{
+    "cameraZoom": 0.8,
+    "props": [
+        {
+            "danceEvery": 0,
+            "startingAnimation": "idle",
+            "name": "BG",
+            "zIndex": 10,
+            "position": [-420, -1000],
+            "scale": [1, 1],
+            "animType": "sparrow",
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/ballistic",
+            "scroll": [1.0, 1.0],
+            "animations": [
+                {
+                    "offsets": [0, 0],
+                    "flipY": false,
+                    "frameRate": 12,
+                    "prefix": "Moving0",
+                    "name": "idle",
+                    "looped": true,
+                    "flipX": false
+                },
+                {
+                    "offsets": [0, 0],
+                    "flipY": false,
+                    "frameRate": 0,
+                    "prefix": "Start0",
+                    "name": "start",
+                    "looped": false,
+                    "flipX": false
+                },
+                {
+                    "offsets": [0, 0],
+                    "flipY": false,
+                    "frameRate": 24,
+                    "prefix": "Startup0",
+                    "name": "cutscene",
+                    "looped": false,
+                    "flipX": false
+                }
+            ]
+        }
+    ],
+    "version": "1.0.0",
+    "characters": {
+        "bf": {
+            "zIndex": 400,
+            "position": [1100, 40],
+            "cameraOffsets": [-150, -100]
+        },
+        "gf": {
+            "zIndex": 300,
+            "position": [750, -30],
+            "cameraOffsets": [0, -100]
+        },
+        "dad": {
+            "zIndex": 350,
+            "position": [400, 40],
+            "cameraOffsets": [150, -100]
+        }
+    },
+    "name": "Whitty Alley (Ballistic)"
+}

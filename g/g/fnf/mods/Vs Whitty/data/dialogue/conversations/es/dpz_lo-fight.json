@@ -1,0 +1,91 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#B3B3DFd8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["..Quién-"]
+        },
+        {
+            "speaker": "dpz_whitty_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["beep boop"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Oh, ustedes dos."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": [
+                "Podrían por favor dejarme solo? No quiero que nadie sepa que estoy aquí."
+            ]
+        },
+        {
+            "speaker": "dpz_whitty_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["bip boop beep"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": [
+                "...Mira, No estoy buscando problemas esta noche, solo váyanse y todo estará bien."
+            ]
+        },
+        {
+            "speaker": "dpz_whitty_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["beepo bap skeboop"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["..."]
+        }
+    ]
+}

@@ -1,7 +1,7 @@
 import funkin.play.song.Song;
 import funkin.save.Save;
 
-class MonsterPicoMixSong extends Song
+class MonsterPicoMixSong extends funkin.play.song.Song
 {
   function new()
   {

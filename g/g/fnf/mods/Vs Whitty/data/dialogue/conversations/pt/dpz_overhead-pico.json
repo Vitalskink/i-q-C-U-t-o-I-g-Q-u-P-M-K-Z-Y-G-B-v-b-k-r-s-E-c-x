@@ -1,0 +1,79 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#B3B3DFd8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Entendi o que você tá aprontando."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["que que deu", ", ficou irritadinho é?"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Você tá testando meus limites, cara."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["ta com medinho de ir mais uma rodada, é?"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Que tal simplesmente morrer, então?"]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["heh, quero ver que vai morrer primeiro"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["...Não me faça fazer isso."]
+        }
+    ]
+}

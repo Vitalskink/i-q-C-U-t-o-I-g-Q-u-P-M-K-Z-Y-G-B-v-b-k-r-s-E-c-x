@@ -1,0 +1,33 @@
+{
+    "cameraZoom": 0.84,
+    "props": [
+        {
+            "name": "BG",
+            "zIndex": 10,
+            "position": [-420, -1000],
+            "scale": [1, 1],
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/BG",
+            "scroll": [1.0, 1.0]
+        }
+    ],
+    "version": "1.0.0",
+    "characters": {
+        "bf": {
+            "zIndex": 400,
+            "position": [1100, 40],
+            "cameraOffsets": [-150, -100]
+        },
+        "gf": {
+            "zIndex": 300,
+            "position": [750, -30],
+            "cameraOffsets": [0, -100]
+        },
+        "dad": {
+            "zIndex": 350,
+            "position": [400, 40],
+            "cameraOffsets": [250, -100]
+        }
+    },
+    "name": "Whitty Alley"
+}

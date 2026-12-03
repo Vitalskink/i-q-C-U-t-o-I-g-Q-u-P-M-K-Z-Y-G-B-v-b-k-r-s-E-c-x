@@ -1,0 +1,114 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#B3B3DFd8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["..Who-"]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Hey, chill man."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Just saw a guy with a bomb for a head and got a little curious."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Oh, sure..."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": [
+                "But would both of you just leave me be? I don't want anyone knowin' I'm here."
+            ]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Nah, heard someone's got eyes on you, y'know?"]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["I could spread the word for a little cash."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": [
+                "...Hey, I ain't lookin' for trouble tonight, just leave me alone."
+            ]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Yeah, not a chance."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+            "text": ["Relax, I ain't here to rat you out. Just got bored."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["..."]
+        }
+    ]
+}

@@ -1,0 +1,152 @@
+package dipazio.whitty.song;
+
+import funkin.audio.FunkinSound;
+import funkin.play.PlayState;
+import dipazio.whitty.song.DpzWhittySong;
+
+class DpzWhittyWhittyLoFightSong extends DpzWhittySong {
+    var cityAmbience:FunkinSound;
+
+    public function new(songID:String = null, ?params:Dynamic = {}, ?configuration:Dynamic = null) {
+        if (!DpzWhittyGlobalsModule.isValidDataID(songID)) songID = "dpz_lo-fight";
+        super(songID, params, configuration ?? {
+            start: {
+                cutscene: {
+                    enabled: true,
+                    freeplay: false,
+                    forbiddenVariants: ["erect", "spookymod"]
+                },
+                dialogue: {
+                    enabled: true,
+                    freeplay: false,
+                    forbiddenVariants: ["erect"]
+                }
+            }
+        });
+        cutscene = startExplodingCutscene;
+        skipCutscene = skippingFireAndAshes;
+        cutsceneDataGetter = getinAngryOnAFridayNightYe;
+	}
+
+    function skippingFireAndAshes(isEnd:Bool, variation:String) {
+        if (isEnd) return;
+        endingShi();
+    }
+
+    function getinAngryOnAFridayNightYe(end:Bool, variation:String):Dynamic {
+		return {
+            storymodeSkippable: true, // kind of boring ngl
+			freeplaySkippable: true,
+			timeline: {
+				enabled: false,
+				time: null
+			}
+		}
+	}
+
+    // Dummy helper
+    private function getCutsceneOffset():Float {
+        var playerCutOffset:Float = 454;
+        if (FlxG.onMobile) playerCutOffset = 684;
+        if (DpzWhittyPlayStateModule.isPico()) playerCutOffset += 160;
+        return playerCutOffset;
+    }
+
+    // Sets up city sounds, camera pos and whitty starts
+    function startExplodingCutscene(isEnd:Bool, variation:String) {
+        if (isEnd) {
+			this.cutsceneController?.finish();
+			return false;
+		}
+        var whitty = PlayState.instance.currentStage.getDad();
+        var player = PlayState.instance.currentStage.getBoyfriend();
+        if (whitty == null || player == null) {
+            this.cutsceneController?.finish();
+            return;
+        }
+
+        // Setup
+        final whittyCamPosX = whitty.getMidpoint().x - (FlxG.onMobile ? -60 : 40) + (130);
+        final whittyCamPosY = whitty.getMidpoint().y - 50;
+        cityAmbience = FunkinSound.load(Paths.sound("dpz/whitty/cutscene/city"), 0, true, true);
+        cityAmbience?.fadeIn();
+
+        PlayState.instance?.currentStage?.getGirlfriend()?.visible = false;
+        player.x += getCutsceneOffset();
+
+        // Camera
+        PlayState.instance?.resetCamera(false, true);
+        PlayState.instance?.camHUD?.visible = false;
+        PlayState.instance?.cameraFollowPoint?.setPosition(whittyCamPosX + 80, whittyCamPosY); // giving a lil "tween" effect
+        PlayState.instance?.tweenCameraToFollowPoint(0);
+        PlayState.instance?.cameraFollowPoint?.setPosition(whittyCamPosX, whittyCamPosY);
+
+        // Cutscene Start
+        whitty.playAnimation("cutscene", true);
+        whitty.animation.onFrameChange.add(onBurpBeepWhittying);
+        whitty.animation.onFinish.add(onBurpBeepStoppingShit);
+        PlayState.instance?.camCutscene?.fade(0xFF000000, 1.5, true, null, true);
+    }
+
+    // Whitty cutscene Animation
+    function onBurpBeepWhittying(name:String, frameNumber:Int, frameIndex:Int) {
+        if (name != "cutscene") return;
+
+        final isPico = DpzWhittyPlayStateModule.isPico();
+        var whitty = PlayState.instance.currentStage.getDad();
+        var player = PlayState.instance.currentStage.getBoyfriend();
+        var bfCamPosX = whitty.getMidpoint().x + 560; 
+        var bfCamPosY = whitty.getMidpoint().y + (FlxG.onMobile ? 30 : 112);
+
+        switch(frameNumber) {
+            case 0:
+                trace('play city sounds');
+            case 41:
+                trace('fire');
+                DpzWhittyGlobalsModule.playSound("dpz/whitty/cutscene/fire");
+            case 34:
+                trace('paper rip');
+                DpzWhittyGlobalsModule.playSound("dpz/whitty/cutscene/rip");
+            case 147:
+                trace('daPresentationShit');
+                DpzWhittyGlobalsModule.playSound("dpz/whitty/cutscene/" + (isPico ? "picoCoolShit" : "beepboop"));
+                PlayState.instance?.cameraFollowPoint?.setPosition(bfCamPosX, bfCamPosY);
+                player.playAnimation('sing' + (isPico ? "RIGHT" : "LEFT"), true);
+            case 152:
+                if (!isPico) return; // Only for pito, no wait, pico
+                trace('pico Special chit');
+                player?.playAnimation('singRIGHT', true);
+            case 154: // bf idle
+                if (!isPico && player?.getCurrentAnimation() != 'idle') player?.playAnimation('idle');
+            case 160: // pico idle
+                if (isPico && player?.getCurrentAnimation() != 'idle') player?.playAnimation('idle');
+        }
+    }
+
+    // Whitty cutscene Animation Ending
+    function onBurpBeepStoppingShit(name:String) {
+        if (name != "cutscene") return;
+        PlayState.instance.camCutscene.fade(0xFF000000, 1, false, function() {
+            endingShi();
+            PlayState.instance.camCutscene.fade(0xFF000000, 1.3, true, () -> {
+                this.cutsceneController?.finish(); // stopping cutscene
+            }, true);
+        }, true);
+    }
+
+    // Reestablishing props
+    private function endingShi():Void {
+        var whitty = PlayState.instance.currentStage.getDad();
+        whitty?.animation.onFrameChange.remove(onBurpBeepWhittying);
+        whitty?.animation.onFinish.remove(onBurpBeepStoppingShit);
+        whitty?.playAnimation("idle", true);
+
+        PlayState.instance.currentStage?.getGirlfriend()?.visible = true;
+        PlayState.instance.currentStage?.getBoyfriend()?.x -= getCutsceneOffset();
+
+        cityAmbience?.fadeOut(1, 0, function(_) {
+            cityAmbience?.destroy();
+            cityAmbience = null;
+        });
+    }
+}

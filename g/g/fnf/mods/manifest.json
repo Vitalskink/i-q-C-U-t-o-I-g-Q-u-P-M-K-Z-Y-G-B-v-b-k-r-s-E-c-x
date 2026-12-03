@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T01:13:03.600Z",
+  "generatedAt": "2026-12-03T12:49:10.180Z",
   "mods": [
     {
       "folder": "Pico mix expansion + Icons",
@@ -11,8 +11,20 @@
       "modVersion": "1.0.0",
       "license": "",
       "hasIcon": true,
-      "bytes": 133987206,
+      "bytes": 133987437,
       "files": 145
+    },
+    {
+      "folder": "Vs Whitty",
+      "title": "vs. Whitty - V-Slice Port",
+      "author": "Dipazio",
+      "description": "A port of the classic Whitty mod for V-Slice/Base Game!",
+      "apiVersion": "0.8.6",
+      "modVersion": "6.1.0",
+      "license": "Apache-2.0",
+      "hasIcon": true,
+      "bytes": 180745295,
+      "files": 241
     }
   ]
 }

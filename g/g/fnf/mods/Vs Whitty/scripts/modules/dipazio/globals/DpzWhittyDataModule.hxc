@@ -1,0 +1,89 @@
+import openfl.Assets;
+import funkin.Paths;
+import funkin.play.character.CharacterDataParser;
+import funkin.data.stage.StageRegistry;
+import funkin.util.SerializerUtil;
+import StringTools;
+
+using StringTools;
+
+// General Dipazio module for internal Data getters
+class DpzWhittyDataModule {
+    // Just traces some formatted information
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzWhittyDataModule<$type> ' + msg);
+    }
+
+    // Gets "a JSON like object" from a path, on "assets/data/...{pathy}"
+    public static function getDataFromPath(pathy:String):Dynamic {
+        final content:String = DpzWhittyDataModule.getTextFromPath("data/" + pathy + ".json");
+        if (content == null) return null;
+        var dum:Dynamic = null;
+        try {
+            dum = SerializerUtil.fromJSON(content); // invalid content 2
+        } catch (e:Dynamic) {
+            trace("Failed to get JSON Data from path: " + pathy);
+            trace(e);
+        }
+        return dum;
+    }
+
+    // Gets the direct text from a path, "assets/...{pathy}"
+    public static function getTextFromPath(pathy:String):String {
+        if (DpzWhittyGlobalsModule.isEmptyString(pathy)) return null; // invalid input
+        final fullFilePath:String = Paths.file(pathy);
+        if (!Assets.exists(fullFilePath)) {
+            trace("couldn't find text: " + fullFilePath);
+            return null; // no file
+        }
+        final rawContent:String = Assets.getText(fullFilePath)?.trim();
+        // trace(fullFilePath + ": " + rawContent);
+        return rawContent;
+    }
+
+    // Returns if a character exists on the characters list
+    public static function isCharacterListed(char:String):Bool {
+        return CharacterDataParser.listCharacterIds()?.contains(char) ?? false;
+    }
+
+    // Needs explanation?
+    public static function chartHasEvent(events:Array<Dynamic>, kind:String):Bool {
+        if (DpzWhittyGlobalsModule.isEmptyString(kind) || DpzWhittyGlobalsModule.isEmptyArray(events)) return false;
+        for (event in events) if (event.eventKind == kind) return true; // avoiding using .exists so we get a .00012% more performance!
+        return false;
+    }
+
+    public static function chartHasEvents(events:Array<Dynamic>, kinds:Array<String>):Bool {
+        if (DpzWhittyGlobalsModule.isEmptyArray(kinds) || DpzWhittyGlobalsModule.isEmptyArray(events)) return false;
+        for (event in events) {if (kinds.contains(event.eventKind)) return true;}
+        return false;
+    }
+
+    // Tries to get a prop data from a stage id, prob returns null!
+    public static function getPropDataFromStage(propName:String, stageName:String):Dynamic { // StageDataProp
+        if (DpzWhittyGlobalsModule.isEmptyString(propName) || DpzWhittyGlobalsModule.isEmptyString(stageName)) return null;
+        var data = StageRegistry.instance.fetchEntry(stageName)?._data?.props; // StageData
+        if (data == null) return null;
+        return data.find(p -> p?.name == propName);
+    }
+
+    // Copies the values from the base Difficulty to the newy Difficulty
+    public static function copyDifficulty(base:SongDifficulty, newy:SongDifficulty):Dynamic {
+        newy.songName = base.songName;
+        newy.songArtist = base.songArtist;
+        newy.charter = base.charter;
+        newy.timeFormat = base.timeFormat;
+        newy.divisions = base.divisions;
+        newy.timeChanges = base.timeChanges;
+        newy.looped = base.looped;
+        newy.generatedBy = base.generatedBy;
+        newy.offsets = base.offsets;
+        newy.difficultyRating = base.difficultyRating;
+        newy.album = base.album;
+        newy.stickerPack = base.stickerPack;
+        newy.stage = base.stage;
+        newy.noteStyle = base.noteStyle;
+        newy.characters = base.characters;
+        return newy;
+    }
+}

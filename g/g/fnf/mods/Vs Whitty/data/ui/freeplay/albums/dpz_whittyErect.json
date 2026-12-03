@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "name": "WHITTY ERECT",
+  "artists": ["ChuckySkullHead"],
+  "albumArtAsset": "dpz/whitty/album/whittyErect_album",
+  "albumTitleAsset": "dpz/whitty/album/whittyErect-text",
+  "albumTitleOffsets": [-18, -10],
+  "albumOSTName": "WHITTY ERECT OST",
+  "discordRPCImage": "https://github.com/Dipazio/FNF_General_Stuffy/blob/main/discordRPC/album/whitty/base/erect_ost.png?raw=true"
+}

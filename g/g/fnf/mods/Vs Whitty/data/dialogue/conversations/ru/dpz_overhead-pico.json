@@ -1,0 +1,79 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#B3B3DFd8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Я понял, что ты делаешь."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Что такое", ", разозлился?"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Ты реально испитываешь меня на нервы, чувак."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Нету сил на следующий раунд?"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Может ты лучше сдохнешь в канаве."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Хах, посмотрим, кто в итоге сдохнет в канаве."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["...Не заставляй меня это делать."]
+        }
+    ]
+}

@@ -1,0 +1,65 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#B3B3DFd8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["CHEGA."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["ELES JÁ PEGARAM TUDO O QUE EU TINHA."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": [
+                "EU TÔ NESSE CICLO DE FUGIR E SE ESCONDER DE COISAS QUE NÃO CONSIGO CONTROLAR."
+            ]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["MALDITO SEJA VOCÊ, MALDITO SEJA VOCÊ E A QUEM SEJA QUE TROUXE VOCÊ A ESTE MUNDO."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["ihhh"]
+        }
+    ]
+}

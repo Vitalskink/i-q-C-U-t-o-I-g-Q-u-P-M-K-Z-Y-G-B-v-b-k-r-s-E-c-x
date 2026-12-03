@@ -1,0 +1,23 @@
+- Fix Default stickers !--
+- Fix Pico stickers	!--
+- Whitty animate atlas !--
+- Whitty Crazy animate atlas
+- Overhead erect ending fade !--
+- Add russian translation !--
+- Add portuguese translation !--
+- Add italian translation
+- Add french translation
++ Spooky Mix
+	- Whitty suited up !--
+	- Rework Lo-Fight (Spooky Mix) !--
+	- Rework Overhead (Spooky Mix) !--
+	- Rework Ballistic (Spooky Mix) 
+	- Rework Back Alley Blitz Spooky Cover	!--
+	- Back Alley Blitz Spooky Album Text !--
+	- Make spooky work !--
+	- Spooky BG !--
+	- Spooky Whitty !--
+	- Spooky stickers !--
+	- Cutscene animation: Lo-fight
+	- Cutscene animation: Ballistic
+	- Dialogue assets for spooky

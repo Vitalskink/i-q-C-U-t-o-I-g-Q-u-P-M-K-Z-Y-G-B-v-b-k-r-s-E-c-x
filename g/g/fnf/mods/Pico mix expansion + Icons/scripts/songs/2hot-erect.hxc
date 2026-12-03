@@ -1,7 +1,7 @@
 import funkin.play.song.Song;
 import funkin.save.Save;
 
-class TwoHotErectMixSong extends Song
+class TwoHotErectMixSong extends funkin.play.song.Song
 {
   public function new()
   {

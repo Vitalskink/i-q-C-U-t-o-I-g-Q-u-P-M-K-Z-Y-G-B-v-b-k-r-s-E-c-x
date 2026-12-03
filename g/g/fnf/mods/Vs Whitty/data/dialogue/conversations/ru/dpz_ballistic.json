@@ -1,0 +1,65 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#B3B3DFd8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["ДОСТАТОЧНО."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["ОНИ ЗАБРАЛИ ВСЕ, ЧТО Я ИМЕЛ."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": [
+                "Я ПРОКЛЯТ БЕГАТЬ И ПРЯТАТЬСЯ ОТ ТОГО, ЧТО НЕ МОГУ КОНТРОЛИРОВАТЬ."
+            ]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["ПРОКЛИНАЮ ТЕБЯ, ПРОКЛИНАЮ ТЕБЯ И ДЕРЬМО, КОТОРОЕ ПОРОДИЛО ТЕБЯ НА СВЕТ."]
+        },
+        {
+            "speaker": "dpz_whitty_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["бапуп пибо"]
+        }
+    ]
+}

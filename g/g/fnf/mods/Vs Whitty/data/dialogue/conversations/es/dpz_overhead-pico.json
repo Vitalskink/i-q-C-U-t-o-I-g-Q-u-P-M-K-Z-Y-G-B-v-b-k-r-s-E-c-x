@@ -1,0 +1,79 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#B3B3DFd8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Veo lo que intentas."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Qué pasa", ", te calentaste un toque?"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Realmente estas llegando a mis límites, amigo."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["No hay huevos para otra ronda o que?"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Bueno y si mejor te vas bien a la mierda."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Ja, yo te mandaré ahí primero."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "alt",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["...No me obligues a hacerlo."]
+        }
+    ]
+}

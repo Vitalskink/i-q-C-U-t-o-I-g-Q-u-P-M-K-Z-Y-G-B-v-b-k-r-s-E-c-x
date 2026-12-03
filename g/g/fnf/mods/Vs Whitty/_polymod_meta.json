@@ -1,0 +1,40 @@
+{
+  "title": "vs. Whitty - V-Slice Port",
+  "id": "dpz_whitty_port",
+  "description": "A port of the classic Whitty mod for V-Slice/Base Game!",
+  "author": "Dipazio",
+  "contributors": [
+    {
+      "name": "Dipazio",
+      "role": "Mod porter, coder, artist, composer, etc",
+      "url": "https://github.com/Dipazio"
+    },
+    {
+      "name": "sock.clip",
+      "role": "Whitty creator, Original composer and artist",
+      "url": "https://www.instagram.com/sock.clip/"
+    },
+    {
+      "name": "ChuckySkullHead",
+      "role": "Whitty Erect Remixes",
+      "url": "https://x.com/ChuckySkullHead"
+    },
+    {
+      "name": "PhoebZ0",
+      "role": "Whitty Erect Stage"
+    },
+    {
+      "name": "Plantgamer09",
+      "role": "Lo-Fight (Pico Mix) Song",
+      "url": "https://gamebanana.com/members/2166559"
+    },
+    {
+      "name": "Neon Studios",
+      "role": "Overhead (Pico Mix) Song",
+      "url": "https://www.youtube.com/@NeonStudios763"
+    }
+  ],
+  "api_version": "0.8.6",
+  "mod_version": "6.1.0",
+  "license": "Apache-2.0"
+}

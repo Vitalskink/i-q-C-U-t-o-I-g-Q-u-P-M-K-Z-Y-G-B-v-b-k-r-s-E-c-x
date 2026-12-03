@@ -1,0 +1,67 @@
+package dipazio.whitty.stage;
+
+import funkin.play.PlayState;
+import funkin.graphics.FunkinSprite;
+import flixel.tweens.misc.VarTween;
+import flixel.tweens.FlxEase;
+import dipazio.whitty.stage.DpzWhittyStage;
+import funkin.util.Constants;
+
+class DpzWhittyWhittyBallisticAlleyStage extends DpzWhittyStage
+{
+    var funnyEffect:FunkinSprite;
+    var effectTween:VarTween = null;
+
+    function new(stageID:String) {
+        if (!DpzWhittyGlobalsModule.isValidDataID(stageID)) stageID = "dpz_whittyBallistic";
+        super(stageID);
+    }
+
+    override function onCreate(event:ScriptEvent):Void {
+        super.onCreate(event);
+        effectTween = null;
+    }
+
+    override function onCountdownStart(event:CountdownScriptEvent):Void {
+        super.onCountdownStart(event);
+        if (event.eventCanceled) return;
+        funnyEffect?.cameras = [PlayState.instance.camHUD];
+    }
+
+    override function buildStage() {
+        super.buildStage();
+
+        if (!DpzWhittyGlobalsModule.getOptionsModule()?.qualityLevel("medium")) return;
+
+        funnyEffect = new FunkinSprite().loadTexture('dpz/whitty/stage/thefunnyeffect');
+        funnyEffect.setGraphicSize(Std.int(FlxG.width * 1.2));
+        funnyEffect.scrollFactor.set();
+        funnyEffect.screenCenter();
+        funnyEffect.cameras = [PlayState.instance.camHUD];
+        funnyEffect.zIndex = 10000;
+        // funnyEffect.alpha = (PlayState.instance.health / Constants.HEALTH_MAX);
+        tweenEffect(0);
+
+        PlayState.instance?.add(funnyEffect);
+        PlayState.instance?.refresh();
+    }
+
+    public function onBeatHit(event:SongTimeScriptEvent):Void {
+        super.onBeatHit(event);
+        if (funnyEffect == null) return;
+        tweenEffect();
+        //effectTween = DpzWhittyPlayStateModule.tween(funnyEffect, {alpha: PlayState.instance.health / Constants.HEALTH_MAX}, 0.4, {ease: FlxEase.quartOut});
+    }
+
+    public function tweenEffect(?dur:Float, ?al:Float):Void {
+        if (funnyEffect?.alpha == al) {
+            effectTween == null;
+            return;
+        }
+        if (dur <= 0) {
+            funnyEffect?.alpha = al;
+            return;
+        }
+        effectTween = DpzWhittyPlayStateModule.tween(funnyEffect, {alpha: (al ?? (PlayState.instance.health / Constants.HEALTH_MAX))}, (dur ?? 0.4), {ease: FlxEase.quartOut});
+    }
+}

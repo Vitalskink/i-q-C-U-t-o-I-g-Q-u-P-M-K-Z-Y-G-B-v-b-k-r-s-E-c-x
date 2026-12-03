@@ -1,0 +1,65 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#B3B3DFd8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["ENOUGH."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["THEY'VE TAKEN ALL I EVER HAD."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": [
+                "I'VE BEEN DOOMED INTO AN ENDLESS CYCLE OF RUNNING AND HIDING FROM THINGS I CANNOT CONTROL."
+            ]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["CURSE YOU, CURSE YOU AND THE FILTH THAT BROUGHT YOU INTO THIS WORLD."]
+        },
+        {
+            "speaker": "dpz_whitty_pico",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["yikes."]
+        }
+    ]
+}

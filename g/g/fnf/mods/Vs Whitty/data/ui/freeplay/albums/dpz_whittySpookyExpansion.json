@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "name": "WHITTY SPOOKY EXPANSION",
+  "artists": ["Konundrumz", "Dipazio"],
+  "albumArtAsset": "dpz/whitty/album/whittySpookyExpansion_album",
+  "albumTitleAsset": "dpz/whitty/album/whittySpookyExpansion-text",
+  "albumTitleOffsets": [-40, 0],
+  "albumOSTName": "WHITTY EXP.",
+  "discordRPCImage": "https://github.com/Dipazio/FNF_General_Stuffy/blob/main/discordRPC/album/whitty/spooky.png?raw=true"
+}

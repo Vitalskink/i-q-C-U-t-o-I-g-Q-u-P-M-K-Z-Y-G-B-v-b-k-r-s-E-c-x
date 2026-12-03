@@ -1,0 +1,65 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#B3B3DFd8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["SUFICIENTE."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["ELLOS HAN TOMARON TODO LO QUE HE TENIDO."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": [
+                "HE SIDO CONDENADO A UN CICLO INFINITO DE CORRER Y ESCONDERSE DE COSAS QUE NO PUEDO CONTROLAR."
+            ]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "ballistic",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["MALDITO SEAS, MALDITO SEAS TU Y LA ZORRA QUE TE TRAJO A ESTE MUNDO."]
+        },
+        {
+            "speaker": "dpz_whitty_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["baboop peebo"]
+        }
+    ]
+}

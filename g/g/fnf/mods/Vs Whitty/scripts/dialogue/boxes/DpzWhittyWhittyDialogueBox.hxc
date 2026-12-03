@@ -1,0 +1,24 @@
+package dipazio.whitty.dialogue;
+
+import dipazio.whitty.dialogue.DpzWhittyDialogueBox;
+
+class DpzWhittyWhittyDialogueBox extends DpzWhittyDialogueBox
+{
+	public function new(boxID:String) {
+		if (!DpzWhittyGlobalsModule.isValidDataID(boxID)) boxID = "dpz_whitty";
+		super(boxID);
+	}
+
+	override public function preloadSpeakersAudios(conversation:Dynamic):Void {
+		return [getDefaultAudioPath(), "dpz/whitty/dialogue/whitty", "dpz/whitty/dialogue/ballistic"];
+	}
+
+	override public function getSpeakerAudioPath(speaker:String, ?currentSpeaker:Dynamic):String {
+		switch (speaker) {
+			case "dpz_whitty":
+				if (currentSpeaker.animation?.curAnim?.name == "ballistic") return "dpz/whitty/dialogue/ballistic";
+				else return "dpz/whitty/dialogue/whitty";
+		}
+		return super.getSpeakerAudioPath(speaker, currentSpeaker);
+	}
+}

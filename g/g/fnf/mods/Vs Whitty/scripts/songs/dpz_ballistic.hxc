@@ -1,0 +1,195 @@
+package dipazio.whitty.song;
+
+import funkin.audio.FunkinSound;
+import funkin.play.PlayState;
+import funkin.util.HapticUtil;
+import dipazio.whitty.song.DpzWhittySong;
+
+class DpzWhittyWhittyBallisticSong extends DpzWhittySong {
+    var windAmbience:FunkinSound;
+
+    public function new(songID:String = null, ?params:Dynamic = {}, ?configuration:Dynamic = null) {
+        if (!DpzWhittyGlobalsModule.isValidDataID(songID)) songID = "dpz_ballistic";
+        super(songID, params, configuration ?? {
+            start: {
+                video: {
+                    enabled: true,
+                    freeplay: false,
+                    forbiddenVariants: ["erect"]
+                },
+                cutscene: {
+                    enabled: true,
+                    freeplay: false,
+                    forbiddenVariants: ["erect"]
+                },
+                dialogue: {
+                    enabled: true,
+                    freeplay: false,
+                    forbiddenVariants: ["erect"]
+                }
+            }
+        });
+        this.onLocalVideoInit?.add(skippy, "ballistic_skip");
+        cutscene = startExplodingCutscene;
+        skipCutscene = skippingFireAndAshes;
+        cutsceneDataGetter = getinAngryOnAFridayNightYe;
+	}
+
+    private function getHUDEffect():Dynamic {
+        return DpzWhittyGlobalsModule.getScriptedField(PlayState.instance?.currentStage, "funnyEffect");
+    }
+
+    override public function onCreate(event:ScriptEvent):Void {
+        super.onCreate(event);
+        PlayState.instance?.currentStage?.getGirlfriend()?.playAnimation("scared", true, true);
+        PlayState.instance?.currentStage?.getGirlfriend()?.canPlayOtherAnims = false;
+    }
+
+    private function skippy(event:ScriptEvent):Void {
+        if (!DpzWhittyPlayStateModule.isPico() || DpzWhittyPlayStateModule.curSongVarVanilla() != "spooky") return;
+        event?.cancel(); // skips creating a video LOL, technically this doesn't matter? but just in case idk bru
+    }
+
+    override function startVideo(?isEnd:Bool = false, ?customID:String = null):Bool {
+        final dummy = super.startVideo(isEnd, customID);
+        if (dummy) {
+            getHUDEffect()?.alpha = 0.0;
+            getHUDEffect()?.cameras = [PlayState.instance.camCutscene];
+        }
+        return dummy;
+    }
+
+    override function startDialogue(?isEnd:Bool = false, ?customID:String = null, ?customVariation:String = null):Bool {
+        final dummy = super.startDialogue(isEnd, customID, customVariation);
+        DpzWhittyGlobalsModule.callScriptedFunction(PlayState.instance?.currentStage, "tweenEffect", [1.0]);
+        return dummy;
+    }
+
+    private function playBGAnim(anim:String):Void {
+        PlayState.instance?.currentStage?.getNamedProp('BG')?.playAnimation(anim, true);
+    }
+
+    function skippingFireAndAshes(isEnd:Bool, variation:String) {
+        if (isEnd) return;
+        endingShi();
+    }
+
+    function getinAngryOnAFridayNightYe(end:Bool, variation:String):Dynamic {
+		return {
+            storymodeSkippable: true, // kind of boring ngl
+			freeplaySkippable: true,
+			timeline: {
+				enabled: false,
+				time: null
+			}
+		}
+	}
+
+    function startExplodingCutscene(isEnd:Bool, variation:String) {
+        if (isEnd || DpzWhittyPlayStateModule.isPico(variation) || variation == "spooky") {
+			this.cutsceneController?.finish();
+			return false;
+		}
+        var whitty = PlayState.instance.currentStage.getDad();
+        var player = PlayState.instance.currentStage.getBoyfriend();
+        if (whitty == null || player == null) {
+            this.cutsceneController?.finish();
+            return;
+        }
+
+        // Setup and Camera
+        windAmbience = FunkinSound.load(Paths.sound('dpz/whitty/cutscene/windLmao'), 1.0, true);
+        windAmbience?.fadeIn();
+
+        PlayState.instance?.resetCamera(false, true);
+        PlayState.instance?.camHUD?.visible = false;
+        PlayState.instance?.cameraFollowPoint?.setPosition(whitty.getMidpoint().x + 250, whitty.getMidpoint().y - 200);
+
+        // Cutscene
+        playBGAnim("start");
+        whitty.playAnimation("cutscene", true);
+        whitty.animation.onFrameChange.add(onBurpBeepWhittying);
+        whitty.animation.onFinish.add(onBurpBeepStoppingShit);
+    }
+
+    // Whitty cutscene Animation
+    function onBurpBeepWhittying(name:String, frameNumber:Int, frameIndex:Int) {
+        if (name != "cutscene") return;
+
+        switch(frameNumber) {
+            case 0:
+                trace('hijuesuputamadrellamenadios, I mean, oh no');
+            case 52:
+                DpzWhittyGlobalsModule.playSound("dpz/whitty/cutscene/micBreak");
+            case 86:
+                DpzWhittyGlobalsModule.playSound("dpz/whitty/cutscene/slammin");
+            case 87:
+                DpzWhittyGlobalsModule.playSound("dpz/whitty/cutscene/micThrow");
+                HapticUtil.vibrate(0, 0.3, 0.2);
+            case 123:
+                DpzWhittyGlobalsModule.playSound("dpz/whitty/cutscene/rumb");
+            case 128: // Why?
+                DpzWhittyGlobalsModule.playSound("dpz/whitty/cutscene/souljaboyCrank");
+                HapticUtil.vibrate(0, 0.6, 0.35);
+                FlxG.camera?.shake(0.01, 3);
+                playBGAnim("cutscene");
+            case 135:
+                FlxG.camera?.stopFX();
+            case 158:
+                FlxG.camera.stopFX();
+                DpzWhittyGlobalsModule.playSound("dpz/whitty/cutscene/ouchMyToe"); // fkin ragebait worked
+                HapticUtil.vibrate(0, 4, 0.7);
+                FlxG.camera.shake(0.03, 6);
+        }
+    }
+
+    // Whitty cutscene Animation Ending
+    function onBurpBeepStoppingShit(name:String) {
+        if (name != "cutscene") return;
+        FlxG.camera.stopFX();
+        PlayState.instance?.camCutscene?.fade(0xFFFFFFFF, 0.4, false, function() {
+            endingShi();
+            PlayState.instance.camCutscene.fade(0xFFFFFFFF, 0.5, true, () -> {
+                DpzWhittyPlayStateModule.timer(1, (tmr) -> {this.cutsceneController?.finish();});
+            }, true);
+        }, true);
+    }
+
+    // Reestablishing props
+    private function endingShi(?toeSound:FunkinSound):Void {
+        getHUDEffect()?.cameras = [PlayState.instance.camCutscene];
+        var whitty = PlayState.instance.currentStage.getDad();
+        whitty?.animation.onFrameChange.remove(onBurpBeepWhittying);
+        whitty?.animation.onFinish.remove(onBurpBeepStoppingShit);
+        whitty?.playAnimation("idle", true);
+        playBGAnim("idle");
+
+        windAmbience?.fadeOut(1, 0, function(_) {
+            windAmbience?.destroy();
+            windAmbience = null;
+        });
+
+        toeSound?.fadeOut(1, 0, function(_) {
+            toeSound?.destroy();
+            toeSound = null;
+        });
+    }
+
+    // I don't know if this does something- but hey, why not
+   /* function fetchAssetPaths():Array<String> 
+	{
+		var results:Array<String> = super.fetchAssetPaths();
+
+        if (!PlayStatePlaylist.isStoryMode) return results; // idk man
+
+		results.push(Paths.sound('cutsceneWhitty/windLmao'));
+        results.push(Paths.sound('cutsceneWhitty/micBreak'));
+        results.push(Paths.sound('cutsceneWhitty/micThrow'));
+        results.push(Paths.sound('cutsceneWhitty/slammin'));
+        results.push(Paths.sound('cutsceneWhitty/ouchMyToe'));
+        results.push(Paths.sound('cutsceneWhitty/souljaboyCrank'));
+        results.push(Paths.sound('cutsceneWhitty/rumb'));
+
+		return results;
+	}*/
+}

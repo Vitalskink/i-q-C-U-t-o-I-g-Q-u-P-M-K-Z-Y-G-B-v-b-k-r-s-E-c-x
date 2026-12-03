@@ -1,0 +1,32 @@
+{
+    "version": "1.1.0",
+    "name": "Whitty Bubble",
+    "assetPath": "dpz/whitty/dialogue/bubble",
+    "isPixel": false,
+    "offsets": [-600, 60],
+    "scale": 1.0,
+    "text": {
+        "offsets": [110, 70],
+        "width": 900,
+        "color": "#3F2021",
+        "fontFamily": "DpzWhittyPixelArial11Bold",
+        "shadowColor": "#D89494",
+        "shadowWidth": 2
+    },
+
+    "animations": [
+        {
+            "name": "enter",
+            "prefix": "Open",
+            "offsets": [0, 0],
+            "frameRate": 24
+        },
+        {
+            "name": "idle",
+            "prefix": "Speech0000",
+            "offsets": [0, 0],
+            "frameRate": 0,
+            "looped": false
+        }
+    ]
+}

@@ -267,6 +267,20 @@
 			}).catch(function () { urlCache[key] = null; return null; });
 		}
 
+		/* Freeplay previews ask for a song's byte length (HEAD) and then a
+		   byte range of it. The engine sends "Accept-Ranges", which is not a
+		   CORS-safelisted request header: the browser preflights it, and raw
+		   file hosts answer that preflight with 403. Sending the header is
+		   meaningless anyway (it belongs on responses), so drop it. Plain
+		   HEAD and single-byte-range GETs stay preflight-free. */
+		var origSetRequestHeader = XMLHttpRequest.prototype.setRequestHeader;
+		XMLHttpRequest.prototype.setRequestHeader = function (name, value) {
+			try {
+				if (String(name).toLowerCase() === 'accept-ranges') return;
+			} catch (e) { /* keep going */ }
+			return origSetRequestHeader.call(this, name, value);
+		};
+
 		var origOpen = XMLHttpRequest.prototype.open;
 		var origSend = XMLHttpRequest.prototype.send;
 

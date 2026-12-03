@@ -1,0 +1,129 @@
+package dipazio.whitty.util;
+
+import funkin.util.ReflectUtil;
+import dipazio.whitty.song.DpzWhittySong;
+
+class DpzWhittySignal implements IFlxDestroyable {
+    public var functions:Dynamic = {}; // Map<String, Dynamic>
+    public var listeners(get, never):Array<Dynamic>; // Callers with no name, basically unnaccessable-
+    public function get_listeners():Array<Dynamic> {
+        return DpzWhittyGlobalsModule.getMapValues(functions);
+    }
+    public var unknownListeners:Array<Dynamic> = []; // Callers with no name, basically unnaccessable-
+    public var argumentCount:Int = 0;
+    public var length(get, never):Int; // idk just in case
+    public function get_length():Int {
+        return (listeners?.length ?? 0) + (unknownListeners?.length ?? 0);
+    }
+
+    public function new(?count:Int = 0) {
+        this.argumentCount = count ?? 0;
+        functions = {};
+        unknownListeners = [];
+    }
+
+    public function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzWhittySignal<$type> ' + msg);
+    }
+
+    // Adds a listener
+    public function add(func:Dynamic, ?name:String):Void {
+        if (func == null) {
+            consoleMSG("WARNING: Attempted to add a null caller", "Add"); // Great info right?
+            return;
+        }
+        if (!DpzWhittyGlobalsModule.isEmptyString(name)) { // sets a function with a name to be referred
+            if (ReflectUtil.getField(functions, name) == null) consoleMSG("Added caller '" + name + "'", "Add");
+            else consoleMSG("Overrided caller '" + name + "'", "Set");
+
+            ReflectUtil.setField(functions, name, func);
+        } else if (!unknownListeners.contains(func)) { // adds an anonymous function
+            unknownListeners.push(func);
+            consoleMSG("Added anonymous caller: " + func, "Add");
+        } else consoleMSG("WARNING: Listener is already on this signal: " + func, "AddAnonymous");
+    }
+
+    // Adds a listener which autodestroys after executing once
+    // NOTE: CONSIDER THAT THE GIVEN FUNCTION TECHNICALLY ISNT ON THE LISTENERS.
+    public function addOnce(func:Dynamic, ?name:String):Void {
+        if (func == null) return;
+
+        var wrapper:Dynamic = null;
+        final given:String = name;
+        wrapper = function(args:Array<Dynamic>) {
+            if (DpzWhittyGlobalsModule.isEmptyString(given)) {
+                remove(wrapper);
+            } else {
+                removeByName(name);
+            }
+            callWithArgs(func, args);
+        }
+
+        add(wrapper, given);
+    }
+
+    // Removes a listener by its name
+    public function removeByName(name:String):Void {
+        ReflectUtil.delete(functions, name);
+    }
+
+    // Removes a listener
+    public function remove(func:Dynamic):Void {
+        unknownListeners?.remove(func);
+    }
+
+    // Clears all
+    public function clear(?removeUnknown:Bool):Void {
+        DpzWhittyGlobalsModule.clearMap(functions);
+        if (removeUnknown ?? true) unknownListeners = [];
+    }
+
+    // Calls all the functions
+    // TODO: Rewrite this with ReflectUtil.callMethod (somehow)
+    public function dispatch(?arguments:Array<Dynamic> = []):Array<Dynamic> {
+        var args:Array<Dynamic> = arguments ?? [];
+        var returny:Array<Dynamic> = [];
+        for (l in listeners) {
+            if (l == null) continue;
+            returny.push(callWithArgs(l, args));
+        }
+        for (u in unknownListeners) {
+            if (u == null) continue;
+            returny.push(callWithArgs(u, args));
+        }
+        return returny;
+    }
+
+    // Calls a listener by name
+    public function call(name:String, ?arguments:Array<Dynamic> = []):Dynamic {
+        if (DpzWhittyGlobalsModule.isEmptyString(name)) return;
+        final cally = ReflectUtil.getField(functions, name);
+        if (cally == null) {
+            consoleMSG("WARNING: Couldn't call caller: " + name, "Call");
+            return;
+        }
+
+        return callWithArgs(cally, arguments);
+    }
+
+    // Calls a given func
+    public function callWithArgs(funky:Dynamic, args:Array<Dynamic>):Dynamic {
+        var returny:Dynamic;
+        /*consoleMSG(funky);
+        consoleMSG(args);*/
+        switch (this.argumentCount) { // FKIN HATE THIS BUT I DON'T HAVE too many OPTIONS
+            case 1: returny = funky(args[0]);
+            case 2: returny = funky(args[0], args[1]);
+            case 3: returny = funky(args[0], args[1], args[2]);
+            case 4: returny = funky(args[0], args[1], args[2], args[3]);
+            case 5: returny = funky(args[0], args[1], args[2], args[3], args[4]);
+            case 6: returny = funky(args[0], args[1], args[2], args[3], args[4], args[5]);
+            default: returny = funky();
+        }
+        return returny;
+    }
+
+    public function destroy():Void {
+        clear();
+    }
+}

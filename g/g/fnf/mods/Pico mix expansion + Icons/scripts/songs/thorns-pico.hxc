@@ -15,7 +15,7 @@ import funkin.audio.FunkinSound;
 
 import Date;
 
-class ThornsPicoMixSong extends Song
+class ThornsPicoMixSong extends funkin.play.song.Song
 {
   var hasPlayedCutscene:Bool;
 

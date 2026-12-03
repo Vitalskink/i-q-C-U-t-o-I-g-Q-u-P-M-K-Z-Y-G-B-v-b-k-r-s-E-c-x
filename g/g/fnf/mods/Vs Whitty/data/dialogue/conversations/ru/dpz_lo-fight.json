@@ -1,0 +1,91 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#B3B3DFd8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["..Кто-"]
+        },
+        {
+            "speaker": "dpz_whitty_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["бип буп"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["Ох, вы двое."]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": [
+                "Может соизволите оставить меня в покое? Я не хочу, что бы кто-то знал, что я здесь."
+            ]
+        },
+        {
+            "speaker": "dpz_whitty_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["бип буп бип"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": [
+                "...Слушай, я не ищу сегодня неприятностей, просто уйди и всё будет хорошо."
+            ]
+        },
+        {
+            "speaker": "dpz_whitty_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["бипо бап скибуп"]
+        },
+        {
+            "speaker": "dpz_whitty",
+            "speakerAnimation": "talk",
+            "box": "dpz_whitty",
+            "boxAnimation": "idle",
+
+            "text": ["..."]
+        }
+    ]
+}

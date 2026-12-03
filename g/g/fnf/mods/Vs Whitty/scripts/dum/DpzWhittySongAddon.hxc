@@ -1,0 +1,139 @@
+package dipazio.whitty.util;
+
+import funkin.util.assets.DataAssets;
+import funkin.data.song.SongRegistry;
+import funkin.util.ReflectUtil;
+import haxe.ds.StringMap;
+import funkin.data.song.SongChartData;
+import funkin.data.song.SongEventData;
+import StringTools;
+
+using StringTools;
+
+class DpzWhittySongAddon {
+    public static final DPZ_ADDON_CHART_FILE:String = "dipazio_chart";
+
+    public var addonMappings:StringMap; // Map<String, Map<String, Array<String>> // <Variation, <Difficulty, Mapping>>
+    public var addonChartDatas:StringMap; // Map<String, SongChartData> // <Mapping, ChartData>
+
+    public var lastVariation:String;
+    public var lastDifficulty:String;
+    public var lastCache:Array<SongEventData>; // I don't even know what I'm doing anymore-
+    public var defaultEvents:Array<SongEventData>;
+
+    public function new(songID:String) {
+        addonMappings = new StringMap();
+        addonChartDatas = new StringMap();
+        resetToSong();
+        loadAddonData(songID);
+    }
+
+    public function resetToSong():Void {
+        lastCache = null;
+        defaultEvents = null;
+        lastVariation = null;
+        lastDifficulty = null;
+    }
+
+    // Applies all the events contained in the referenced charts on the corresponding variation and difficulty
+    public function applyEvents(events:Dynamic, variation:String, difficulty:String, ?force:Bool):Array<SongEventData> {
+        trace("LAST CACHY: " + lastCache);
+        if (lastDifficulty == difficulty && lastVariation == variation && lastCache != null && !(force ?? false)) return lastCache;
+        if (defaultEvents == null) defaultEvents = events.copy();
+        events = defaultEvents.copy(); lastDifficulty = difficulty; lastVariation = variation;
+
+        final charts:Array<SongChartData> = getCharts(variation, difficulty);
+        if (events == null || DpzWhittyGlobalsModule.isEmptyArray(charts)) { // No events to push for variation + diff
+            lastCache = null;
+            return defaultEvents;
+        }
+        for (chart in charts) for (eventy in chart.events) events.push(eventy); // Pushing events
+        trace("EVENTSSS: " + events);
+        lastCache = events.copy(); // idk
+        return events; // yay
+    }
+
+    // Gets a Chart data from its mapping name
+    public function getNamedChart(mapping:String):SongChartData {
+        return addonChartDatas?.get(mapping);
+    }
+
+    // Gets all the charts reffering to a difficulty on a variation
+    public function getCharts(variation:String, diff:String):Array<SongChartData> {
+        final references:Array<String> = addonMappings?.get(variation)?.get(diff);
+        if (DpzWhittyGlobalsModule.isEmptyArray(references)) return [];
+
+        final charts:Array<SongChartData> = [];
+        for (r in references) {
+            final c:SongChartData = getNamedChart(r);
+            if (c != null) charts.push(c);
+        }
+        return charts;
+    }
+
+    public static function formatID(daID:String) {
+        return 'songs/$daID/' + DpzWhittySongAddon.DPZ_ADDON_CHART_FILE;
+    }
+
+    public static function parseAddonFile(songID:String):Dynamic {
+        final entryFilePath:String = DpzWhittySongAddon.formatID(songID);
+        return DpzWhittyDataModule.getDataFromPath(entryFilePath);
+    }
+
+    public static function parseMappingFile(songID:String, mappingName:String):String {
+        final mappingFilePath:String = DpzWhittySongAddon.formatID(songID) + "/" + mappingName;
+        return DpzWhittyDataModule.getTextFromPath("data/" + mappingFilePath + ".json");
+    }
+
+    public function loadAddonData(songID:String):Void {
+        if (DpzWhittyGlobalsModule.isEmptyString(songID)) return;
+
+        var addonData:Dynamic = DpzWhittySongAddon.parseAddonFile(songID);
+        addonMappings?.clear();
+        addonMappings = new StringMap();
+        final varsData:Dynamic = addonData?.data;
+        if (varsData == null) return;
+
+        // Reference parsing
+        // trace("Parsing references");
+        final variations:Array<String> = ReflectUtil.fields(varsData);
+        // trace(variations);
+        for (variation in variations) {
+            final referencesData:Array<Dynamic> = ReflectUtil.getField(varsData, variation); // Variations Object Mapping
+            final referencesDiff:StringMap = new StringMap(); // Temp
+            for (reference in referencesData) { // On each Mapping
+                for (difficulty in reference.diffs) { // Array<String>
+                    referencesDiff.set(difficulty, reference.ev); // Setting events reference to each diff
+                }
+            }
+            addonMappings.set(variation, referencesDiff);
+        }
+
+        addonChartDatas?.clear();
+        addonChartDatas = new StringMap();
+        // Actual events parsing
+        // trace("Parsing events");
+        final mappingsFolder:String = DpzWhittySongAddon.formatID(songID) + '/';
+        for (mapping in DataAssets.listDataFilesInPath(mappingsFolder, '.json')) {
+            final charty:SongChartData = SongRegistry.instance.parseEntryChartDataRaw(parseMappingFile(songID, mapping), mappingsFolder + mapping + ".json");
+            addonChartDatas.set(mapping, charty);
+        }
+        // trace("Done parsing addon events!: " + songID);
+    }
+}
+
+class DpzWhittyAddonChartData {
+    public var mappings:StringMap; // Map<String, SongChartData>
+
+    public function new() {
+        mappings = new StringMap();
+    }
+
+    public function setMapping(name:String, chart:SongChartData) {
+        mappings.set(name, chart);
+    }
+
+    // public var notes:Array<SongNoteData>; // Hmmm maybe? idk-
+    public var events:StringMap; // Map<String, Array<SongEventData>>
+
+}

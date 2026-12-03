@@ -1,0 +1,143 @@
+package dipazio.whitty.util;
+
+import flixel.FlxSprite;
+import funkin.save.Save;
+import funkin.ui.AtlasText;
+import funkin.ui.TextMenuItem;
+import funkin.ui.options.ControlsMenu;
+import funkin.ui.options.OptionsState;
+import dipazio.whitty.util.DpzWhittyControlBinder;
+
+// General function to build Options with versioning (I think)
+class DpzWhittyOptionBuilder {
+//// --- Controls
+    public static function addControlsHeader(version:String, args:Array<Dynamic>) {
+        // if (DpzWhittyGlobalsModule.versioningALowerB(version, "3.0")) { // EXAMPLE!
+            buildControlsHeaderV2(args[0], args[1], args[2]);
+        /* } else { buildControlsHeaderV3(); } */
+	}
+
+    public static function buildControlsHeaderV2(state:OptionsState, title:String = "<Title>"):Void {
+		var controls:Page = getControlsPage(state);
+        if (controls == null) return;
+
+        final itemY:Float = DpzWhittyOptionBuilder.getLastControlsY() + 70;
+        DpzWhittyGlobalsModule.getOptionsModule()?.controlBinder?.create();
+
+        controls.members[1].add(new AtlasText(0, itemY, title, "bold")).screenCenter(0x01); // this SHOULD be the headers
+    }
+
+    public static function addControlBind(version:String, args:Array<Dynamic>) {
+        buildControlBindV2(args[0], args[1], args[2], args[3]);
+	}
+
+    public static function buildControlBindV2(state:OptionsState, title:String = "<CONTROL>", saveKey:String) {
+		var controls:Page = getControlsPage(state);
+        if (controls == null) return;
+
+        final itemY:Float = DpzWhittyOptionBuilder.getLastControlsY() + 70;
+        DpzWhittyGlobalsModule.getOptionsModule()?.controlBinder?.create();
+
+        var labels:Dynamic = controls.labels;
+        var label:Dynamic = labels.add(new AtlasText(ControlsMenu.CONTROL_BASE_X, itemY, title, "bold"));
+        label.alpha = 0.6;
+
+		var savedKeys:Array<Int> = DpzWhittyGlobalsModule.getModOptions().get(saveKey);
+        for (i in 0...savedKeys.length) {
+            var keyName:String = (DpzWhittyGlobalsModule.isNoneKey(savedKeys[i]) ? DpzWhittyControlBinder.NO_BOUND_TEXT : DpzWhittyGlobalsModule.getNameFromKey(savedKeys[i]));
+
+            var item:TextMenuItem = new TextMenuItem(label.x + ControlsMenu.CONTROL_MARGIN_X + i * ControlsMenu.CONTROL_SPACING_X,
+                itemY, keyName, "default", () -> DpzWhittyGlobalsModule.getOptionsModule()?.controlBinder?.openControlPrompt(i, saveKey)
+            );
+            item.fireInstantly = true;
+            controls.controlGrid.addItem(item.name, item);
+        }
+
+        controls.controlGrid.onChange.removeAll();
+        controls.controlGrid.onChange.add(
+            (selected:TextMenuItem) -> {
+                controls.camFollow.y = selected.y;
+                labels.forEach((label:FlxSprite) -> label.alpha = 0.6);
+                labels.members[Std.int(controls.controlGrid.selectedIndex / 2)].alpha = 1.0;
+            }
+        );
+	}
+
+//// --- Enum
+    public static function addEnumOption(version:String, args:Array<Dynamic>) {
+        // if (DpzWhittyGlobalsModule.versioningALowerB(version, "3.0")) { // EXAMPLE!
+            buildEnumOptionV2(args[0], args[1], args[2], args[3], args[4], args[5]);
+        /* } else { buildEnumOptionV3(); } */
+	}
+
+    public static function buildEnumOptionV2(state:OptionsState, title:String = "<Preset>", desc:String = "<Desc>", enumArray:Dynamic, saveKey:String, defValue:String->String) {
+        if (DpzWhittyOptionBuilder.getDpzPage(state) == null) return;
+
+        DpzWhittyOptionBuilder.getDpzPage(state)?.createPrefItemEnum(
+            title, desc, enumArray,
+            (value:String, value2:Dynamic) -> {
+                DpzWhittyGlobalsModule.getModOptions()?.set(saveKey, value2);
+                Save.instance?.flush();
+            }, defValue(DpzWhittyGlobalsModule.getModOptions()?.get(saveKey))
+        );
+	}
+
+//// --- Ordered Enum
+    public static function addOrderedEnumOption(version:String, args:Array<Dynamic>) {
+        buildOrderedEnumOptionV2(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
+    }
+
+    public static function buildOrderedEnumOptionV2(state:OptionsState, title:String = "<Preset>", desc:String = "<Desc>", enumArray:Array<Dynamic> = [], order:Array<String>, saveKey:String, defValue:String->String) {
+		if (DpzWhittyOptionBuilder.getDpzPage(state) == null) return;
+
+        buildEnumOptionV2(state, title, desc, enumArray, saveKey, defValue);
+
+        // ALL THIS SHIT TO MAKE AN ORDERED ENUM WTH
+        var optionItem = DpzWhittyOptionBuilder.getDpzPage(state).items.getItem(title);
+        optionItem.keys = order;
+        for (i in 0...optionItem.keys.length) {
+            if (optionItem.keys[i] == defValue(DpzWhittyGlobalsModule.getModOptions().get(saveKey))) optionItem.index = i;
+        }
+        optionItem.currentKey = optionItem.keys[optionItem.index];
+        optionItem.lefthandText.text = optionItem.currentKey;
+	}
+
+//// --- Checkbox
+    public static function addCheckBoxOption(version:String, args:Array<Dynamic>) {
+        buildCheckBoxOptionV2(args[0], args[1], args[2], args[3]);
+	}
+
+    public static function buildCheckBoxOptionV2(state:OptionsState, title:String, description:String, key:String) {
+        buildEnumOptionV2(state, title, description, ["True" => true, "False" => false], key, function(?value:String):String {
+            return switch(value) {
+                case true: "True";
+                default: "False";
+            }
+        });
+	}
+
+// Helper function
+    public static function getLastControlsY():Float {
+        var controls:Page = getControlsPage(state);
+        if (controls == null) return 0;
+
+        var lastLabelY:Float = controls.labels.members[controls.labels.members.length - 1].y; // why tf isn't a "getLast" function bru
+        var lastHeaderY:Float = controls.members[1].members[controls.members[1].members.length - 1].y; // headers, probably
+        return (lastLabelY > lastHeaderY ? lastLabelY : lastHeaderY); // stupid
+    }
+
+    // Returns an option page, or js null
+    public static function getOptionsPage(state:OptionsState, id:String):Dynamic {
+        return state?.optionsCodex?.pages?.get(id);
+    }
+
+    // Returns my options page or null
+    public static function getDpzPage(state:OptionsState):Dynamic {
+        return DpzWhittyOptionBuilder.getOptionsPage(state, DpzWhittyOptionsModule.OPTIONS_ID);
+    }
+
+    // Returns the controls page or null
+    public static function getControlsPage(state:OptionsState):Dynamic {
+        return DpzWhittyOptionBuilder.getOptionsPage(state, "controls");
+    }
+}

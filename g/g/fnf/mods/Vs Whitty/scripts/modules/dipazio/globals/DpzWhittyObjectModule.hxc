@@ -1,0 +1,203 @@
+import flixel.FlxG;
+import funkin.save.Save;
+import funkin.ui.options.PreferencesMenu;
+import funkin.modding.module.Module;
+import funkin.ui.options.OptionsState;
+import funkin.graphics.FunkinSprite;
+import funkin.util.SortUtil;
+import flixel.util.FlxSort;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.PlayState;
+import funkin.util.HapticUtil;
+import funkin.util.TouchUtil;
+import funkin.modding.events.ScriptEvent;
+import funkin.modding.events.DialogueScriptEvent;
+import funkin.audio.FunkinSound;  
+import funkin.util.ReflectUtil;
+import flixel.tweens.FlxTweenManager;
+import openfl.utils.Assets;
+import funkin.audio.VoicesGroup;
+import flixel.tweens.misc.VarTween;
+import flixel.tweens.misc.NumTween;
+import flixel.tweens.FlxTween;
+import funkin.ui.ButtonStyle;
+import funkin.ui.AtlasText;
+import flixel.input.keyboard.FlxKeyboard;
+import funkin.util.assets.FlxAnimationUtil;
+import openfl.ui.Keyboard;
+import funkin.FunkinMemory;
+import funkin.ui.ButtonStyle;
+import funkin.ui.Prompt;
+import funkin.ui.TextMenuItem;
+import funkin.ui.options.ControlsMenu;
+import funkin.data.dialogue.ConversationRegistry;
+import funkin.util.InputUtil;
+import funkin.mobile.input.ControlsHandler;
+import funkin.play.stage.Bopper;
+import polymod.hscript.HScriptedClass;
+import funkin.util.Constants;
+import StringTools;
+
+using StringTools;
+
+// Just a thing to put the object builder functions
+class DpzWhittyObjectModule {
+    // Just traces some formatted information
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzWhittyObjectModule<$type> ' + msg);
+    }
+
+    // Believe it or not I always forget how to make one of these
+    public static function createSolidScreen(?color:FlxColor = null, ?camera:FlxCamera):FunkinSprite {
+        var bg:FunkinSprite = new FunkinSprite(0, 0).makeSolidColor(FlxG.width * 3, FlxG.height * 3, color ?? FlxColor.BLACK);
+		bg?.scrollFactor.set();
+		bg?.screenCenter();
+        if (camera != null) bg?.cameras = [camera];
+        return bg;
+    }
+
+    // Creates a simple lil atlas bopper
+    public static function buildAtlasBopper(path:String, anims:Array<Dynamic>, ?sharedLib:Bool = false):Bopper {
+        var dummy:Bopper = new Bopper(0);
+        dummy.loadTextureAtlas(path, (sharedLib ? "shared" : ""));
+        FlxAnimationUtil.addTextureAtlasAnimations(dummy, anims);
+        for (anim in anims) {
+            if (anim.offsets == null) dummy.setAnimationOffsets(anim.name, 0, 0);
+            else dummy.setAnimationOffsets(anim.name, anim.offsets[0], anim.offsets[1]);
+        }
+
+        var animationNames:Array<String> = dummy.animation.getNameList();
+        consoleMSG('Successfully loaded ' + animationNames.length + 'animations for bopper with path: ' + path, "BuildBopper");
+        return dummy;
+    }
+
+    // Ok. WHO THE FUCK CODED THE VOCALS SYSTEM? I WILL PROB KILL THAT MDFKER.
+    public static function loadVocalsWithInstSuffix(?addedSuffix:String, ?fallback:Bool):Void {
+        var vocals:Dynamic = PlayState.instance?.vocals;
+        var newVocals:VoicesGroup = new VoicesGroup();
+        if (vocals == null) {
+            consoleMSG("WARNING: PlayState vocals are null", "InstVocals");
+            return;
+        }
+        final fullSuffix:String = (PlayState.instance?.currentInstrumental ?? "") + (addedSuffix ?? "");
+        consoleMSG("Attempting to build inst vocals with suffix: " + fullSuffix, "InstVocals");
+        final replacement:VoicesGroup = DpzWhittyObjectModule.buildVocalsWithSuffix(PlayState.instance?.currentChart, fullSuffix);
+        if (replacement == null || replacement?.members?.length < 1) {
+            consoleMSG("No changeable vocals found (at all)", "InstVocals");
+            return;
+        }
+        final saveVocals:Bool = fallback ?? false; var newVocals:VoicesGroup;
+        if (saveVocals) {
+            newVocals = new VoicesGroup();
+            var playerToAdd:Array<Dynamic> = (replacement.playerVoices.length < 1) ? vocals.playerVoices : replacement.playerVoices;
+            var opponentToAdd:Array<Dynamic> = (replacement.opponentVoices.length < 1) ? vocals.opponentVoices : replacement.opponentVoices;
+
+            for (player in playerToAdd) newVocals.addPlayerVoice(player);
+            for (opponent in opponentToAdd) newVocals.addOpponentVoice(opponent);
+        }
+
+        PlayState.instance.vocals = (saveVocals ? newVocals : replacement);
+        consoleMSG("Vocal Count: " + PlayState.instance?.vocals?.members?.length, "InstVocals");
+        //trace("Loaded Song: " + songID + " | Variation: " + PlayState.instance.currentVariation, "InstVocals");
+    }
+
+    // Son.
+    public static function buildVocalsWithSuffix(diff:SongDifficulty, instId:String = ''):VoicesGroup {
+        if (diff == null || DpzWhittyGlobalsModule.isEmptyString(instId)) {
+            consoleMSG("NULL ATTEMPT TO LOAD VOCAL WITH SUFFIX: " + instId + " | Song: " + diff?.song?.id, "VocalInstSuffix");
+            return null;
+        }
+        var result:VoicesGroup = new VoicesGroup();
+        var playerVoiceList:Array<String> = DpzWhittyObjectModule.buildVoiceList(diff, true, instId);
+        var opponentVoiceList:Array<String> = DpzWhittyObjectModule.buildVoiceList(diff, false, instId);
+
+        // Add player vocals.
+        for (playerVoice in playerVoiceList)
+        {
+            consoleMSG("Evaluating (Player): " + playerVoice, "InstVocals");
+            if (!Assets.exists(playerVoice)) continue;
+            result.addPlayerVoice(FunkinSound.load(playerVoice, 1.0, false, false, false, false, null, null, true));
+        }
+
+        // Add opponent vocals.
+        for (opponentVoice in opponentVoiceList)
+        {
+            consoleMSG("Evaluating (Oppnt): " + opponentVoice, "InstVocals");
+            if (!Assets.exists(opponentVoice)) continue;
+            result.addOpponentVoice(FunkinSound.load(opponentVoice, 1.0, false, false, false, false, null, null, true));
+        }
+
+        if (result.members.length == 0) {
+            //var suffix:String = (variation != null && variation != '' && variation != 'default') ? '-$variation' : '';
+            // Try to use `Voices.ogg` if no other voices are found.
+            var legacyPath = Paths.voices(diff.song.id, instId);
+            if (Assets.exists(legacyPath)) {
+                result.addPlayerVoice(FunkinSound.load(legacyPath, 1.0, false, false, false, false, null, null, true));
+            }
+        }
+
+        if (result.members.length == 1) // It's legacy'ing somewhere and i can prove it
+        {
+            result.legacyVoiceSystem = true;
+            result.legacyVoiceUsesPlayer = result.getPlayerVoice(0) != null;
+        }
+
+        // Sometimes the sounds don't set their important value to true, so we have to do this manually.
+        result.forEach((snd:FunkinSound) -> snd.important = true);
+        result.playerVoicesOffset = diff.offsets.getVocalOffset(diff.characters.player, instId);
+        result.opponentVoicesOffset = diff.offsets.getVocalOffset(diff.characters.opponent, instId);
+
+        return result;
+    }
+
+    // General function to build a voice list, LIKE THEY SHOULD'VE CODED IT IN THE 1ST PLACE.
+    public static function buildVoiceList(diff:SongDifficulty, isPlayer:Bool, ?suff:String):Array<String>
+    {
+        var variation:String = suff ?? diff;
+        var suffix:String = (variation != null && variation != '' && variation != 'default') ? '-$variation' : '';
+        if (variation.startsWith("-") || variation.startsWith("_")) suffix = variation;
+        var vocals:Array<String> = isPlayer ? diff.characters?.playerVocals : diff.characters?.opponentVocals;
+        var player:String = isPlayer ? diff.characters?.player : diff.characters?.opponent;
+        var songID:String = diff.song?.id;
+
+        if (vocals != null) {
+            // The metadata explicitly defines the list of voices.
+            var playerIds:Array<String> = vocals ?? [player];
+            var playerVoices:Array<String> = playerIds.map((id) -> Paths.voices(songID, '-$id$suffix'));
+            var validVoices:Bool = true;
+
+            //consoleMSG("Evaluating (): " + playerVoices, "InstVocals");
+
+            // Check if all voice paths exist before returning
+            // If not, fallback to the default method for resolving voices
+            for (voice in playerVoices) {if (voice == null || !Assets.exists(voice)) validVoices = false;}
+            if (validVoices) {
+                consoleMSG("Vocal on " + isPlayer + " (Mult) : " + playerVoices, "InstVocals");
+                return playerVoices;
+            }
+        }
+
+        // Automatically resolve voices by removing suffixes.
+        // For example, if `Voices-bf-car-erect.ogg` does not exist, check for `Voices-bf-erect.ogg`.
+        // Then, check for  `Voices-bf-car.ogg`, then `Voices-bf.ogg`.
+        var playerVoice:String = Paths.voices(songID, '-${player}$suffix');
+
+        while (playerVoice != null && !Assets.exists(playerVoice)) { // Remove the last suffix. For example, bf-car becomes bf.
+            player = player.split('-').slice(0, -1).join('-');
+            playerVoice = player == '' ? null : Paths.voices(songID, '-${player}$suffix'); // Try again.
+        }
+
+        if (playerVoice == null) { // Try again without $suffix.
+            player = isPlayer ? diff.characters?.player : diff.characters?.opponent;
+            playerVoice = Paths.voices(songID, '-${player}');
+            while (playerVoice != null && !Assets.exists(playerVoice)) {
+                player = player.split('-').slice(0, -1).join('-'); // Remove the last suffix.
+                playerVoice = player == '' ? null : Paths.voices(songID, '-${player}$suffix'); // Try again.
+            }
+        }
+
+        consoleMSG("Vocal on " + isPlayer + " (Indv) : " + playerVoice, "InstVocals");
+
+        return playerVoice != null ? [playerVoice] : [];
+    }
+}

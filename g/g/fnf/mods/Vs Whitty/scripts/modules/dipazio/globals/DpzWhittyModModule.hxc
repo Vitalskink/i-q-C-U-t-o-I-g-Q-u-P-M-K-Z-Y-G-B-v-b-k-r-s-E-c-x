@@ -1,0 +1,45 @@
+package dipazio.whitty.module;
+
+import funkin.modding.module.Module;
+import funkin.ui.options.OptionsState;
+import funkin.modding.module.ModuleHandler;
+import dipazio.whitty.util.DpzWhittyOptionPack;
+
+// Base Modding Module to add dpzOptions easily
+class DpzWhittyModModule extends Module {
+    public static final DEFAULT_DPZ_MOD_MODULE_ID:String = "DpzWhittyModModule";
+    public var optionsPacks:Array<Dynamic> = [];
+
+	public function new(?id:String, ?prior:Int) { // NEEDS TO LOAD BEFORE DPZOPTIONS
+		super(id ?? DpzWhittyModModule.DEFAULT_DPZ_MOD_MODULE_ID, prior ?? DpzWhittyOptionsModule.OPTIONS_MODULE_PRIORITY - 1);
+    }
+
+    override public function onStateChangeEnd(event:StateChangeScriptEvent):Void {
+        super.onStateChangeEnd(event);
+        callOptionsDefaultValues();
+        if (!DpzWhittyGlobalsModule.isStateOptions(event.targetState)) return;
+        prepareOptionsToState();
+    }
+
+    // Base Options register
+    public function setOptions(id:String, funcs:Array<Dynamic>, defValues:Array<Array<Dynamic>> = []):Void {
+        if (DpzWhittyGlobalsModule.isEmptyString(id) || funcs == null) return null;
+        final packy:Dynamic = new DpzWhittyOptionPack(id, funcs, this);
+        for (d in defValues) packy?.setDefaultValue(d[0], d[1]);
+        optionsPacks?.push(packy);
+    }
+
+    // Options Defaults
+    public function callOptionsDefaultValues():Void {
+        if (DpzWhittyGlobalsModule.isEmptyArray(optionsPacks)) return;
+        for (pack in optionsPacks) pack?.callDefaults();
+    }
+
+    // Lil' helper
+    public function prepareOptionsToState():Void {
+        if (DpzWhittyGlobalsModule.isEmptyArray(optionsPacks)) return;
+        for (pack in optionsPacks) {
+            DpzWhittyGlobalsModule.getOptionsModule()?.setOptionPack(pack);
+        }
+    }
+}

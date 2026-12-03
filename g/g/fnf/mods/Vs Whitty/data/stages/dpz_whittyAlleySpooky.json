@@ -1,0 +1,62 @@
+{
+    "cameraZoom": 0.74,
+    "props": [
+        {
+            "name": "BG",
+            "zIndex": 10,
+            "position": [-540, -1000],
+            "scale": [1, 1],
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/spooky/BG",
+            "scroll": [1.0, 1.0]
+        },
+        {
+            "startingAnimation": "idle",
+            "name": "trashFire",
+            "zIndex": 500,
+            "position": [-320, -200],
+            "scale": [1.05, 1.05],
+            "isPixel": false,
+            "animType": "sparrow",
+            "assetPath": "dpz/whitty/stage/spooky/trashy",
+            "scroll": [1.12, 0.98],
+            "animations": [
+                {
+                    "name": "idle",
+                    "prefix": "trash instancia 1",
+                    "frameRate": 20,
+                    "looped": true
+                }
+            ]
+        },
+        {
+            "name": "randomLog",
+            "zIndex": 510,
+            "position": [2150, -680],
+            "scale": [1.7, 1.7],
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/spooky/randomLog",
+            "scroll": [1.62, 1.1]
+        }
+    ],
+    "version": "1.0.0",
+    "characters": {
+        "bf": {
+            "zIndex": 400,
+            "position": [1480, 200],
+            "cameraOffsets": [-300, -70]
+        },
+        "gf": {
+            "zIndex": 300,
+            "position": [920, 40],
+            "cameraOffsets": [-100, 20]
+        },
+        "dad": {
+            "zIndex": 350,
+            "position": [300, 210],
+            "cameraOffsets": [330, -50]
+        }
+    },
+    "name": "Whitty Alley (Spooky)",
+    "directory": ""
+}

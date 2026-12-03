@@ -10,7 +10,7 @@ import funkin.modding.base.ScriptedFlxSpriteGroup;
 import funkin.graphics.FunkinSprite;
 import funkin.audio.visualize.ABotVis;
 
-class NeneCarCharacter extends SparrowCharacter
+class NeneCarCharacter extends funkin.play.character.SparrowCharacter
 {
   function new()
   {

@@ -1,0 +1,5 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="pito.png">
+	<!-- Created copying a file made with some dude's bare hands -->
+	<SubTexture name="Pico0000" x="0" y="0" width="430" height="263"/>
+</TextureAtlas>

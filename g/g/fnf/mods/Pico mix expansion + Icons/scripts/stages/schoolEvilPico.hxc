@@ -5,7 +5,7 @@ import funkin.graphics.shaders.WiggleEffectType;
 import flixel.addons.effects.FlxTrail;
 import funkin.play.Countdown;
 
-class SchoolEvilPicoStage extends Stage
+class SchoolEvilPicoStage extends funkin.play.stage.Stage
 {
   function new()
   {

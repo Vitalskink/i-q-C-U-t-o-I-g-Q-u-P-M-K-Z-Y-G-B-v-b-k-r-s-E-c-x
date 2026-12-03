@@ -1,0 +1,10 @@
+import dipazio.whitty.song.DpzWhittySong;
+
+class BopeeboSong extends DpzWhittySong
+{
+    
+    public function new()
+    {
+        super('bopeebo');
+    }
+}

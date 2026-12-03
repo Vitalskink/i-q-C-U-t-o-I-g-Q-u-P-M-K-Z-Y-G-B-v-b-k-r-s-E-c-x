@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "name": "BACK ALLEY BLITZ",
+  "artists": ["sock.clip"],
+  "albumArtAsset": "dpz/whitty/album/backAlleyBlitz_album",
+  "albumTitleAsset": "dpz/whitty/album/backAlleyBlitz-text",
+  "albumTitleOffsets": [-10, -10],
+  "albumOSTName": "VS WHITTY OST",
+  "discordRPCImage": "https://github.com/Dipazio/FNF_General_Stuffy/blob/main/discordRPC/album/whitty/base/backAlleyBlitz.png?raw=true"
+}

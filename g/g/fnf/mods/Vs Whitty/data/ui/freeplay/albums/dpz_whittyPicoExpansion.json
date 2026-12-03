@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "name": "WHITTY PICO EXPANSION",
+  "artists": ["Plantgamer09", "Neon Studios", "Dipazio"],
+  "albumArtAsset": "dpz/whitty/album/whittyPicoExpansion_album",
+  "albumTitleAsset": "dpz/whitty/album/whittyPicoExpansion-text",
+  "albumTitleOffsets": [-10, -10],
+  "albumOSTName": "WHITTY EXP.",
+  "discordRPCImage": "https://github.com/Dipazio/FNF_General_Stuffy/blob/main/discordRPC/album/whitty/pico.png?raw=true"
+}

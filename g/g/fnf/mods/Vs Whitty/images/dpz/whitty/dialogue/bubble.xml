@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bubble.png">
+<!-- Created with whitty-executor.exe -->
+<SubTexture name="Open0000" x="0" y="0" width="39" height="118" frameX="-210" frameY="-0" frameWidth="1263" frameHeight="343"/>
+<SubTexture name="Open0001" x="39" y="0" width="317" height="150" frameX="-113" frameY="-60" frameWidth="1263" frameHeight="343"/>
+<SubTexture name="Open0002" x="356" y="0" width="835" height="230" frameX="-51" frameY="-80" frameWidth="1263" frameHeight="343"/>
+<SubTexture name="Open0003" x="1191" y="0" width="1263" height="253" frameX="-0" frameY="-90" frameWidth="1263" frameHeight="343"/>
+<SubTexture name="Open0004" x="1191" y="0" width="1263" height="253" frameX="-0" frameY="-90" frameWidth="1263" frameHeight="343"/>
+<SubTexture name="Speech0000" x="2454" y="0" width="1162" height="258" frameX="-0" frameY="-16" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0001" x="2454" y="0" width="1162" height="258" frameX="-0" frameY="-16" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0002" x="2454" y="0" width="1162" height="258" frameX="-0" frameY="-16" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0003" x="2454" y="0" width="1162" height="258" frameX="-0" frameY="-16" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0004" x="2454" y="0" width="1162" height="258" frameX="-0" frameY="-16" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0005" x="3616" y="0" width="1160" height="255" frameX="-4" frameY="-14" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0006" x="3616" y="0" width="1160" height="255" frameX="-4" frameY="-14" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0007" x="3616" y="0" width="1160" height="255" frameX="-4" frameY="-14" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0008" x="3616" y="0" width="1160" height="255" frameX="-4" frameY="-14" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0009" x="3616" y="0" width="1160" height="255" frameX="-4" frameY="-14" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0010" x="4776" y="0" width="1161" height="262" frameX="-6" frameY="-0" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0011" x="4776" y="0" width="1161" height="262" frameX="-6" frameY="-0" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0012" x="4776" y="0" width="1161" height="262" frameX="-6" frameY="-0" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0013" x="4776" y="0" width="1161" height="262" frameX="-6" frameY="-0" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0014" x="4776" y="0" width="1161" height="262" frameX="-6" frameY="-0" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0015" x="5937" y="0" width="1156" height="254" frameX="-9" frameY="-8" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0016" x="5937" y="0" width="1156" height="254" frameX="-9" frameY="-8" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0017" x="5937" y="0" width="1156" height="254" frameX="-9" frameY="-8" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0018" x="5937" y="0" width="1156" height="254" frameX="-9" frameY="-8" frameWidth="1167" frameHeight="274"/>
+<SubTexture name="Speech0019" x="5937" y="0" width="1156" height="254" frameX="-9" frameY="-8" frameWidth="1167" frameHeight="274"/>
+</TextureAtlas>

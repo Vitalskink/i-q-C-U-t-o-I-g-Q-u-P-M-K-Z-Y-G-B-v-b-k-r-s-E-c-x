@@ -10,7 +10,8 @@
  * stored zip the server used to build. Nothing is duplicated: the files
  * listed are the mod files already in the repo.
  *
- * Writes g/g/fnf/mods/hosted.json.
+ * Writes g/g/fnf/mods/hosted.json (the file list) and
+ * g/g/fnf/mods/manifest.json (the mod cards shown by the menu).
  */
 const fs = require('fs');
 const path = require('path');
@@ -18,6 +19,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const MODS_DIR = path.join(ROOT, 'g', 'g', 'fnf', 'mods');
 const HOSTED_JSON = path.join(MODS_DIR, 'hosted.json');
+const MANIFEST_JSON = path.join(MODS_DIR, 'manifest.json');
 
 const MOD_SKIP = new Set(['__MACOSX', '.git', 'node_modules', '.DS_Store']);
 
@@ -52,6 +54,7 @@ if (!folders.length) {
 }
 
 const hosted = { version: 2, mods: {} };
+const manifestMods = [];
 
 for (const folder of folders) {
   const full = path.join(MODS_DIR, folder);
@@ -64,13 +67,38 @@ for (const folder of folders) {
   collect(full, 'mods/' + folder, files);
   const bytes = files.reduce((sum, f) => sum + f.size, 0);
 
-  hosted.mods[folder] = { title: folder, bytes, files };
+  let meta = {};
+  try {
+    meta = JSON.parse(fs.readFileSync(path.join(full, '_polymod_meta.json'), 'utf8'));
+  } catch { /* keep the defaults below */ }
+
+  const title = String(meta.title || folder);
+  hosted.mods[folder] = { title, bytes, files };
+  manifestMods.push({
+    folder,
+    title,
+    author: String(meta.author || ''),
+    description: String(meta.description || ''),
+    apiVersion: String(meta.api_version || ''),
+    modVersion: String(meta.mod_version || ''),
+    license: String(meta.license || ''),
+    hasIcon: fs.existsSync(path.join(full, '_polymod_icon.png')),
+    bytes,
+    files: files.length
+  });
 
   console.log(folder);
   console.log('  files ' + files.length);
   console.log('  bytes ' + (bytes / 1048576).toFixed(1) + ' MB');
 }
 
-hosted.generatedAt = new Date().toISOString();
+const generatedAt = new Date().toISOString();
+
+hosted.generatedAt = generatedAt;
 fs.writeFileSync(HOSTED_JSON, JSON.stringify(hosted, null, 2) + '\n');
+
+const manifest = { version: 1, generatedAt, mods: manifestMods };
+fs.writeFileSync(MANIFEST_JSON, JSON.stringify(manifest, null, 2) + '\n');
+
 console.log('\nwrote ' + path.relative(ROOT, HOSTED_JSON));
+console.log('wrote ' + path.relative(ROOT, MANIFEST_JSON));

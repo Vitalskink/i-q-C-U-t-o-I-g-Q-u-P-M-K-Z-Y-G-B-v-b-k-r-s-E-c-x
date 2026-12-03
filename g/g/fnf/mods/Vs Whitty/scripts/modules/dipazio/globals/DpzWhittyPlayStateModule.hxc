@@ -1,0 +1,353 @@
+import flixel.FlxG;
+import funkin.save.Save;
+import funkin.ui.options.PreferencesMenu;
+import funkin.modding.module.Module;
+import funkin.ui.options.OptionsState;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import openfl.net.URLLoader;
+import openfl.net.URLRequest;
+import openfl.events.Event;
+import openfl.events.IOErrorEvent;
+import funkin.graphics.FunkinSprite;
+import funkin.util.SortUtil;
+import flixel.util.FlxSort;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.PlayState;
+import funkin.util.HapticUtil;
+import funkin.util.TouchUtil;
+import funkin.modding.events.ScriptEvent;
+import funkin.modding.events.DialogueScriptEvent;
+import funkin.audio.FunkinSound;  
+import funkin.util.ReflectUtil;
+import flixel.tweens.FlxTweenManager;
+import flixel.tweens.misc.VarTween;
+import flixel.tweens.misc.NumTween;
+import flixel.tweens.FlxTween;
+import funkin.ui.ButtonStyle;
+import funkin.ui.AtlasText;
+import flixel.input.keyboard.FlxKeyboard;
+import openfl.ui.Keyboard;
+import funkin.ui.ButtonStyle;
+import funkin.ui.Prompt;
+import funkin.ui.TextMenuItem;
+import funkin.ui.options.ControlsMenu;
+import funkin.data.dialogue.ConversationRegistry;
+import funkin.util.InputUtil;
+import funkin.mobile.input.ControlsHandler;
+import flixel.util.FlxTimerManager;
+import StringTools;
+import flixel.util.FlxTimer;
+import funkin.play.stage.Stage;
+import dipazio.whitty.song.DpzWhittySong;
+import funkin.play.song.Song;
+import funkin.Conductor;
+import flixel.util.FlxColor;
+import flixel.tweens.misc.ColorTween;
+import flixel.math.FlxPoint;
+import funkin.play.components.HealthIcon;
+
+using StringTools;
+
+// General Dipazio module for general PlayState functionalities
+class DpzWhittyPlayStateModule extends Module {
+    public static var tweenManager:FlxTweenManager = null; // Stuffy to prevent tweens not being paused or causing troubles
+    public static var timerManager:FlxTimerManager = null; // Stuffy to prevent timers not being paused or causing troubles
+
+	public function new() {
+		super('DpzWhittyPlayStateModule', 360);
+    }
+
+    // Just traces some formatted information
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzWhittyPlayStateModule<$type> ' + msg);
+    }
+
+    public static function dispatchDpzSongEvent(eventType:String, event:Dynamic):Void {
+        DpzWhittySong.instance?.dispatchCustomEvent(eventType, event);
+    }
+
+    override public function onPause(event:PauseScriptEvent):Void {
+        super.onPause(event);
+        DpzWhittyPlayStateModule.tweens()?.active = false;
+        DpzWhittyPlayStateModule.timers()?.active = false;
+    }
+
+    override public function onResume(event:ScriptEvent):Void {
+        super.onResume(event);
+        DpzWhittyPlayStateModule.tweens()?.active = true;
+        DpzWhittyPlayStateModule.timers()?.active = true;
+    }
+
+    override public  function onGameOver(event:ScriptEvent):Void {
+        DpzWhittyPlayStateModule.destroyAllTweens();
+        DpzWhittyPlayStateModule.destroyAllTimers();
+        DpzWhittyPlayStateModule.tweens()?.active = false;
+        DpzWhittyPlayStateModule.timers()?.active = false;
+        super.onGameOver(event);
+    }
+
+    override public function onStateChangeBegin(event:StateChangeScriptEvent):Void {
+        DpzWhittyPlayStateModule.destroyAllTweens();
+        DpzWhittyPlayStateModule.destroyAllTimers();
+        super.onStateChangeBegin(event);
+        DpzWhittySong.instance = null; // funi
+    }
+
+    public function onStateChangeEnd(event:StateChangeScriptEvent):Void {
+        super.onStateChangeEnd(event);
+    }
+
+    public function onSubStateOpenBegin(event:SubStateScriptEvent):Void {
+        dispatchDpzSongEvent("SUBSTATE_OPEN_BEGIN", event);
+        super.onSubStateOpenBegin(event);
+    }
+
+    public function onSubStateOpenEnd(event:SubStateScriptEvent):Void {
+        dispatchDpzSongEvent("SUBSTATE_OPEN_END", event);
+        super.onSubStateOpenEnd(event);
+    }
+
+    public function onSubStateCloseBegin(event:SubStateScriptEvent):Void {
+        dispatchDpzSongEvent("SUBSTATE_CLOSE_BEGIN", event);
+        super.onSubStateCloseBegin(event);
+    }
+
+    public function onSubStateCloseEnd(event:SubStateScriptEvent):Void {
+        dispatchDpzSongEvent("SUBSTATE_CLOSE_END", event);
+        super.onSubStateCloseEnd(event);
+    }
+
+    override public function onDestroy(event:ScriptEvent):Void {
+        DpzWhittyPlayStateModule.destroyAllTweens();
+        DpzWhittyPlayStateModule.destroyAllTimers();
+        super.onDestroy(event);
+        DpzWhittyPlayStateModule.tweens()?.active = true;
+        DpzWhittyPlayStateModule.timers()?.active = true;
+    }
+
+    override public function onSongStart(event:ScriptEvent):Void {
+        super.onSongStart(event);
+        DpzWhittyPlayStateModule.tweens()?.active = true;
+        DpzWhittyPlayStateModule.timers()?.active = true;
+    }
+
+    override public function onCountdownStart(event:CountdownScriptEvent):Void {
+        super.onCountdownStart(event);
+        DpzWhittyPlayStateModule.tweens()?.active = true;
+        DpzWhittyPlayStateModule.timers()?.active = true;
+    }
+
+    override public function onUpdate(event:UpdateScriptEvent):Void {
+        super.onUpdate(event);
+        if (DpzWhittyPlayStateModule.tweenManager != null && DpzWhittyPlayStateModule.tweenManager.active) DpzWhittyPlayStateModule.tweenManager.update(event.elapsed);
+        if (DpzWhittyPlayStateModule.timerManager != null && DpzWhittyPlayStateModule.timerManager.active) DpzWhittyPlayStateModule.timerManager.update(event.elapsed);
+	}
+
+    // Shakes cameras, yeah that's it-
+    public static function shakeCameras(gameVal:Float, hudVal:Float, duration:Float = 0.63):Void {
+        if (duration == null || duration <= 0) return;
+        if (gameVal != null) PlayState.instance?.camGame?.shake(gameVal, duration);
+        if (hudVal != null) PlayState.instance?.camHUD?.shake(hudVal, duration);
+    }
+
+    // Bruh.
+    public static function stopShakingCameras(game:Bool = true, hud:Bool = true):Void {
+        if (game) PlayState.instance?.camGame?.stopShake();
+        if (hud) PlayState.instance?.camHUD?.stopShake();
+    }
+
+    public static function addToPlayStateBehind(object:Dynamic, reference:Dynamic):Void {
+        if (PlayState.instance == null || object == null || reference == null) return;
+        PlayState.instance?.insert(PlayState.instance?.members?.indexOf(reference), object);
+    }
+
+    // Changes a healthicon to another
+    public static function changeHealthIcon(isPlayer:Bool, icon:String, ?force:Bool, ?offsets:FlxPoint,
+        ?scale:Float, ?flipX:Bool, ?isPixel:Bool, ?shouldBop:Bool):Void
+    {
+        if (PlayState.instance == null || DpzWhittyGlobalsModule.isEmptyString(icon) || isPlayer == null) return;
+
+        final off:Array<Float> = [offsets?.x ?? 0.0, offsets?.y ?? 0.0];
+        final healthIconData:Dynamic = {
+            id: icon ?? Constants.DEFAULT_HEALTH_ICON,
+            shouldBop: shouldBop ?? true,
+            scale: scale ?? 1.0,
+            flipX: flipX ?? false,
+            isPixel: isPixel ?? false,
+            offsets: off,
+        };
+
+        if (isPlayer) {
+            if (PlayState.instance?.iconP1 != null) {
+                consoleMSG('Applying Player health icon: ${healthIconData.id}', "changeIcon");
+                PlayState.instance?.iconP1?.configure(healthIconData);
+            } else if (force) {
+                PlayState.instance?.iconP1 = new HealthIcon('bf', 0);
+                PlayState.instance?.iconP1?.y = PlayState.instance?.healthBar.y - (PlayState.instance?.iconP1.height / 2);
+                PlayState.instance?.iconP1?.configure(healthIconData);
+                PlayState.instance?.iconP1?.zIndex = 850;
+                PlayState.instance?.add(iconP1);
+                PlayState.instance?.iconP1.cameras = [PlayState.instance?.camHUD];
+            } else {
+                consoleMSG("Null Player HealthIcon", "changeIcon");
+            }
+        } else {
+            if (PlayState.instance?.iconP2 != null) {
+                consoleMSG('Applying Opponent health icon: ${healthIconData.id}', "changeIcon");
+                PlayState.instance?.iconP2?.configure(healthIconData);
+            } else if (force) {
+                PlayState.instance?.iconP2 = new HealthIcon('dad', 1);
+                PlayState.instance?.iconP2?.y = PlayState.instance?.healthBar.y - (PlayState.instance?.iconP2.height / 2);
+                PlayState.instance?.iconP2?.configure(healthIconData);
+                PlayState.instance?.iconP2?.zIndex = 850;
+                if (PlayState.instance.iconP1 != null) DpzWhittyPlayStateModule.addToPlayStateBehind(PlayState.instance.iconP2, PlayState.instance.iconP1);
+                else PlayState.instance?.add(iconP2);
+                PlayState.instance?.iconP2.cameras = [PlayState.instance?.camHUD];
+            } else {
+                consoleMSG("Null Opponent HealthIcon", "changeIcon");
+            }
+        }
+        if (force) { // just in case
+            PlayState.instance.refresh();
+        }
+        consoleMSG("Changed " + (isPlayer ? "Player" : "Opponent")+ "HealthIcon to <" + icon+ ">.", "changeIcon");
+    }
+
+////--- Global Tween/Timer Manager
+    // Creates a timer in the DpzWhittyManager
+    public static function timer(?time:Float = 0, ?onComplete:FlxTimer->Void = null):FlxTimer {
+		return new FlxTimer(DpzWhittyPlayStateModule.timerManager).start(time, onComplete);
+	}
+
+    // Cancels and Destroys every timer of the DpzWhittyManager without calling its onComplete
+    public static function destroyAllTimers():Void {
+        DpzWhittyPlayStateModule.timers().forEach((t)-> {DpzWhittyPlayStateModule.timers().remove(t); t?.cancel(); t?.destroy(); t = null;});
+        DpzWhittyPlayStateModule.timers().clear();
+    }
+
+    // Creates a tween in the DpzWhittyManager
+    public static function tween(Object:Dynamic, Values:Dynamic, ?Duration:Float = 1.0, ?Options:Dynamic):VarTween {
+		return DpzWhittyPlayStateModule.tweens().tween(Object, Values, Duration, Options);
+	}
+
+    // Creates a numTween in the DpzWhittyManager
+    public static function numTween(FromValue:Float, ToValue:Float, ?Duration:Float = 1.0, ?Options:Dynamic, ?TweenFunction:Float->Void):NumTween
+	{
+		return DpzWhittyPlayStateModule.tweens().num(FromValue, ToValue, Duration, Options, TweenFunction);
+	}
+
+    // Creates a colorTween in the DpzWhittyManager
+    public static function colorTween(?Sprite:Dynamic, Duration:Float = 1, FromColor:FlxColor, ToColor:FlxColor, ?Options:Dynamic):ColorTween
+    {
+		return DpzWhittyPlayStateModule.tweens().color(Sprite, Duration, FromColor, ToColor, Options);
+	}
+
+    // Cancels every tween related to the obj, the global or the DpzWhittyManager ones!
+    public static function cancelTweensOf(obj:Dynamic, ?fields:Array<String>):Void {
+        if (obj == null) return;
+        FlxTween.cancelTweensOf(obj, fields);
+        DpzWhittyPlayStateModule.tweens().cancelTweensOf(obj, fields);
+    }
+
+    // Completes every tween related to the obj, the global or the DpzWhittyManager ones!
+    public static function completeTweensOf(obj:Dynamic, ?fields:Array<String>):Void {
+        if (obj == null) return;
+        FlxTween.completeTweensOf(obj, fields);
+        DpzWhittyPlayStateModule.tweens().completeTweensOf(obj, fields);
+    }
+
+    // Cancels and Destroys every tween of the DpzWhittyManager
+    public static function destroyAllTweens():Void {
+        DpzWhittyPlayStateModule.tweens().forEach((t)-> {DpzWhittyPlayStateModule.tweens().remove(t); t?.cancel(); t?.destroy(); t = null;});
+        DpzWhittyPlayStateModule.tweens().clear();
+    }
+
+    // For some reason a static var can't have a getter? So let's use dis ones
+    public static function timers():FlxTimerManager {
+        if (DpzWhittyPlayStateModule.timerManager == null) DpzWhittyPlayStateModule.timerManager = new FlxTimerManager();
+        return DpzWhittyPlayStateModule.timerManager;
+    }
+
+    // Returns the global manager, if it's null, then creates it!
+    public static function tweens():FlxTweenManager {
+        if (DpzWhittyPlayStateModule.tweenManager == null) DpzWhittyPlayStateModule.tweenManager = new FlxTweenManager();
+        return DpzWhittyPlayStateModule.tweenManager;
+    }
+
+////--- Misc Getters
+    // Inserts steps, returns seconds (NOT ms); CAN RETURN NULL!
+    public static function getStepTimeInSeconds(stepTime:Float):Float {
+        if (stepTime == null || Conductor.instance == null) return null;
+        return Conductor.instance?.getStepTimeInMs(stepTime) / 1000;
+    }
+
+////--- PlayState Getters
+    // Gets the current stage, CAN RETURN NULL
+    public static function getCurrentStage():Stage {
+        if (PlayState.instance?.currentStage == null) {
+            consoleMSG("PlayState or currentStage Null!", "Stage");
+			return null;
+		}
+		return PlayState.instance.currentStage;
+    }
+
+    // Gets the current stage's ID on lowercase, NULL SAFE
+    public static function curStageID():String {
+        return DpzWhittyPlayStateModule.getCurrentStage()?.id?.toLowerCase() ?? "";
+	}
+
+    // Gets the current song, CAN RETURN NULL
+    public static function getCurrentSong():Song {
+        if (PlayState.instance?.currentSong == null) {
+            consoleMSG("PlayState or currentSong Null!", "Song");
+			return null;
+		}
+		return PlayState.instance.currentSong;
+    }
+
+    // Gets the current song's ID on lowercase, NULL SAFE
+    public static function curSongID():String {
+        return DpzWhittyPlayStateModule.getCurrentSong()?.id?.toLowerCase() ?? "";
+	}
+
+    // Gets the current song's variation on lowercase, NULL SAFE
+    // U probably want to use this on a DpzWhittySong related thing
+    public static function curSongVar():String {
+        if (DpzWhittySong.instance != null) {
+            consoleMSG("Getting custom variation...", "Variation");
+            return DpzWhittySong.instance?.getCurrentVariation();
+        }
+        else return DpzWhittyPlayStateModule.curSongVarVanilla();
+	}
+
+    // Returns the base game variation, regardless the getCurrentVariation() of a DpzWhittySong
+    // USE ON VANILLA FNF SONGS!
+    public static function curSongVarVanilla():String {
+        consoleMSG("Getting vanilla variation...", "Variation");
+        if (PlayState.instance?.currentVariation == null) {
+            consoleMSG("PlayState or currentVariation Null!", "Variation");
+			return "";
+		}
+		return PlayState.instance.currentVariation.toLowerCase() ?? "";
+    }
+
+    // Validates if the current variation is the default one, CAN RETURN A FALSE NEGATIVE IF THE VARIATION IS NULL; NULL SAFE
+    public static function isDefaultVar(?variation:String = null):Bool {
+        var vari:String = variation ?? DpzWhittyPlayStateModule.curSongVar();
+		return (vari == Constants.DEFAULT_VARIATION || DpzWhittyGlobalsModule.isEmptyString(vari));
+	}
+
+    // Validates if the current variation is related to pico, NULL SAFE
+    public static function isPico(?literal:Bool = false, ?evaluated:String = null):Bool {
+        var lit:Bool = literal ?? false;
+		var varia:String = (DpzWhittyGlobalsModule.isEmptyString(evaluated) ? DpzWhittyPlayStateModule.curSongVar() : evaluated);
+		return (lit ? varia == "pico" : StringTools.contains(varia, "pico"));
+	}
+
+    // Validates if the current variation is an erect variation, kinda stupid but shhh
+    public static function isErect(?evaluated:String = null):Bool {
+		var varia:String = (DpzWhittyGlobalsModule.isEmptyString(evaluated) ? DpzWhittyPlayStateModule.curSongVar() : evaluated);
+		return (varia == "erect");
+	}
+}

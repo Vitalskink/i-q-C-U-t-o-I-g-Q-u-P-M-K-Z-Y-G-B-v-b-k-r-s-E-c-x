@@ -1,0 +1,32 @@
+{
+    "version": "1.0.0",
+    "name": "Whitty",
+    "assetPath": "dpz/whitty/dialogue/bomb",
+    "flipX": false,
+    "isPixel": false,
+    "scale": 1,
+    "offsets": [-330, -50],
+    "animations": [
+        {
+            "name": "talk",
+            "prefix": "Whitty Normal",
+            "offsets": [0, 0],
+            "frameRate": 0,
+            "looped": false
+        },
+        {
+            "name": "alt",
+            "prefix": "Whitty Agitated",
+            "offsets": [0, 0],
+            "frameRate": 0,
+            "looped": false
+        },
+        {
+            "name": "ballistic",
+            "prefix": "Whitty Crazy",
+            "offsets": [0, 0],
+            "looped": true,
+            "frameRate": 24
+        }
+    ]
+}

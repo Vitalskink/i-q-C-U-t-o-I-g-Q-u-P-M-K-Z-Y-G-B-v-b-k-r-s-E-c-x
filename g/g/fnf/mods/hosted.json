@@ -2,8 +2,8 @@
   "version": 2,
   "mods": {
     "Pico mix expansion + Icons": {
-      "title": "Pico mix expansion + Icons",
-      "bytes": 133987206,
+      "title": "Pico mixes expansion",
+      "bytes": 133987437,
       "files": [
         {
           "path": "mods/Pico mix expansion + Icons/CREDITS.txt",
@@ -323,67 +323,67 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/characters/monster-dark.hxc",
-          "size": 1869
+          "size": 1891
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/characters/nene-car.hxc",
-          "size": 10730
+          "size": 10752
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/characters/nene-opp.hxc",
-          "size": 10735
+          "size": 10694
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/characters/pico-car.hxc",
-          "size": 14163
+          "size": 14185
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/2hot-erect.hxc",
-          "size": 344
+          "size": 361
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/high-pico.hxc",
-          "size": 427
-        },
-        {
-          "path": "mods/Pico mix expansion + Icons/scripts/songs/lit-up-erect.hxc",
-          "size": 433
-        },
-        {
-          "path": "mods/Pico mix expansion + Icons/scripts/songs/milf-pico.hxc",
-          "size": 427
-        },
-        {
-          "path": "mods/Pico mix expansion + Icons/scripts/songs/monster-pico.hxc",
-          "size": 433
-        },
-        {
-          "path": "mods/Pico mix expansion + Icons/scripts/songs/satin-panties-pico.hxc",
           "size": 444
         },
         {
+          "path": "mods/Pico mix expansion + Icons/scripts/songs/lit-up-erect.hxc",
+          "size": 450
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/scripts/songs/milf-pico.hxc",
+          "size": 444
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/scripts/songs/monster-pico.hxc",
+          "size": 450
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/scripts/songs/satin-panties-pico.hxc",
+          "size": 461
+        },
+        {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/test-pico.hxc",
-          "size": 427
+          "size": 444
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/thorns-pico.hxc",
-          "size": 5370
+          "size": 5387
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/tutorial-pico.hxc",
-          "size": 435
+          "size": 452
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/winter-horrorland-pico.hxc",
-          "size": 453
+          "size": 470
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/stages/mainStagePico.hxc",
-          "size": 2471
+          "size": 2489
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/stages/schoolEvilPico.hxc",
-          "size": 1742
+          "size": 1760
         },
         {
           "path": "mods/Pico mix expansion + Icons/shared/images/characters/monster-dark.png",
@@ -586,7 +586,977 @@
           "size": 209
         }
       ]
+    },
+    "Vs Whitty": {
+      "title": "vs. Whitty - V-Slice Port",
+      "bytes": 180745295,
+      "files": [
+        {
+          "path": "mods/Vs Whitty/data/characters/dpz_whitty-crazy.json",
+          "size": 2616
+        },
+        {
+          "path": "mods/Vs Whitty/data/characters/dpz_whitty-suit.json",
+          "size": 793
+        },
+        {
+          "path": "mods/Vs Whitty/data/characters/dpz_whitty.json",
+          "size": 844
+        },
+        {
+          "path": "mods/Vs Whitty/data/characters/dpz_whitty_gf.json",
+          "size": 2244
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/boxes/dpz_unknown.json",
+          "size": 664
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/boxes/dpz_whitty.json",
+          "size": 749
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/dpz_ballistic-pico.json",
+          "size": 1604
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/dpz_ballistic.json",
+          "size": 1608
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/dpz_lo-fight-pico.json",
+          "size": 3041
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/dpz_lo-fight.json",
+          "size": 2241
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/dpz_overhead-pico.json",
+          "size": 2003
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/dpz_overhead.json",
+          "size": 1930
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/dpz_unknown.json",
+          "size": 469
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/es/dpz_ballistic-pico.json",
+          "size": 1619
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/es/dpz_ballistic.json",
+          "size": 1625
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/es/dpz_lo-fight-pico.json",
+          "size": 3062
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/es/dpz_lo-fight.json",
+          "size": 2247
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/es/dpz_overhead-pico.json",
+          "size": 2002
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/es/dpz_overhead.json",
+          "size": 1932
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/pt/dpz_ballistic-pico.json",
+          "size": 1613
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/pt/dpz_ballistic.json",
+          "size": 1619
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/pt/dpz_lo-fight-pico.json",
+          "size": 3061
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/pt/dpz_lo-fight.json",
+          "size": 3062
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/pt/dpz_overhead-pico.json",
+          "size": 2014
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/pt/dpz_overhead.json",
+          "size": 1913
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/ru/dpz_ballistic-pico.json",
+          "size": 1732
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/ru/dpz_ballistic.json",
+          "size": 1738
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/ru/dpz_lo-fight-pico.json",
+          "size": 3388
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/ru/dpz_lo-fight.json",
+          "size": 2393
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/ru/dpz_overhead-pico.json",
+          "size": 2173
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/conversations/ru/dpz_overhead.json",
+          "size": 2069
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/speakers/dpz_whitty.json",
+          "size": 766
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/speakers/dpz_whitty_bf.json",
+          "size": 339
+        },
+        {
+          "path": "mods/Vs Whitty/data/dialogue/speakers/dpz_whitty_pico.json",
+          "size": 338
+        },
+        {
+          "path": "mods/Vs Whitty/data/levels/DpzWhittyBonusWeek.json",
+          "size": 1887
+        },
+        {
+          "path": "mods/Vs Whitty/data/levels/dpz_unknown.json",
+          "size": 188
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_ballistic/dpz_ballistic-chart-erect.json",
+          "size": 358994
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_ballistic/dpz_ballistic-chart-pico.json",
+          "size": 280306
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_ballistic/dpz_ballistic-chart.json",
+          "size": 245568
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_ballistic/dpz_ballistic-metadata-erect.json",
+          "size": 1873
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_ballistic/dpz_ballistic-metadata-pico.json",
+          "size": 1360
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_ballistic/dpz_ballistic-metadata.json",
+          "size": 1349
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_lo-fight/dpz_lo-fight-chart-erect.json",
+          "size": 124964
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_lo-fight/dpz_lo-fight-chart-pico.json",
+          "size": 129798
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_lo-fight/dpz_lo-fight-chart-spookymod.json",
+          "size": 100736
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_lo-fight/dpz_lo-fight-chart.json",
+          "size": 65897
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_lo-fight/dpz_lo-fight-metadata-erect.json",
+          "size": 1298
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_lo-fight/dpz_lo-fight-metadata-pico.json",
+          "size": 1333
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_lo-fight/dpz_lo-fight-metadata-spookymod.json",
+          "size": 1337
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_lo-fight/dpz_lo-fight-metadata.json",
+          "size": 1340
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_overhead/dpz_overhead-chart-erect.json",
+          "size": 265537
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_overhead/dpz_overhead-chart-pico.json",
+          "size": 187366
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_overhead/dpz_overhead-chart-spookymod.json",
+          "size": 200771
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_overhead/dpz_overhead-chart.json",
+          "size": 158180
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_overhead/dpz_overhead-metadata-erect.json",
+          "size": 1300
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_overhead/dpz_overhead-metadata-pico.json",
+          "size": 1310
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_overhead/dpz_overhead-metadata-spookymod.json",
+          "size": 1366
+        },
+        {
+          "path": "mods/Vs Whitty/data/songs/dpz_overhead/dpz_overhead-metadata.json",
+          "size": 1340
+        },
+        {
+          "path": "mods/Vs Whitty/data/stages/dpz_unknown.json",
+          "size": 434
+        },
+        {
+          "path": "mods/Vs Whitty/data/stages/dpz_whittyAlley.json",
+          "size": 801
+        },
+        {
+          "path": "mods/Vs Whitty/data/stages/dpz_whittyAlleyErect.json",
+          "size": 1647
+        },
+        {
+          "path": "mods/Vs Whitty/data/stages/dpz_whittyAlleySpooky.json",
+          "size": 1737
+        },
+        {
+          "path": "mods/Vs Whitty/data/stages/dpz_whittyBallistic.json",
+          "size": 1895
+        },
+        {
+          "path": "mods/Vs Whitty/data/stages/dpz_whittyBallisticErect.json",
+          "size": 2521
+        },
+        {
+          "path": "mods/Vs Whitty/data/stickerpacks/dpz_whitty-ballistic-default.json",
+          "size": 580
+        },
+        {
+          "path": "mods/Vs Whitty/data/stickerpacks/dpz_whitty-ballistic-pico.json",
+          "size": 797
+        },
+        {
+          "path": "mods/Vs Whitty/data/stickerpacks/dpz_whitty-default.json",
+          "size": 553
+        },
+        {
+          "path": "mods/Vs Whitty/data/stickerpacks/dpz_whitty-pico.json",
+          "size": 770
+        },
+        {
+          "path": "mods/Vs Whitty/data/stickerpacks/dpz_whitty-spooky.json",
+          "size": 753
+        },
+        {
+          "path": "mods/Vs Whitty/data/ui/freeplay/albums/dpz_backAlleyBlitz.json",
+          "size": 419
+        },
+        {
+          "path": "mods/Vs Whitty/data/ui/freeplay/albums/dpz_whittyErect.json",
+          "size": 413
+        },
+        {
+          "path": "mods/Vs Whitty/data/ui/freeplay/albums/dpz_whittyPicoExpansion.json",
+          "size": 447
+        },
+        {
+          "path": "mods/Vs Whitty/data/ui/freeplay/albums/dpz_whittySpookyExpansion.json",
+          "size": 435
+        },
+        {
+          "path": "mods/Vs Whitty/fonts/DpzWhittyPixelArial11Bold.ttf",
+          "size": 24516
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/backAlleyBlitz-text.png",
+          "size": 26999
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/backAlleyBlitz-text.xml",
+          "size": 1980
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/backAlleyBlitz_album.png",
+          "size": 280539
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyErect-text.png",
+          "size": 24982
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyErect-text.xml",
+          "size": 2017
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyErect_album.png",
+          "size": 802575
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyPicoExpansion-text.png",
+          "size": 30560
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyPicoExpansion-text.xml",
+          "size": 2001
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyPicoExpansion_album-old.png",
+          "size": 182432
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyPicoExpansion_album.png",
+          "size": 187494
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittySpookyExpansion-text.png",
+          "size": 29350
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittySpookyExpansion-text.xml",
+          "size": 1978
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittySpookyExpansion_album.png",
+          "size": 210328
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/cuttinDeezeBalls.png",
+          "size": 7603332
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/cuttinDeezeBalls.xml",
+          "size": 38881
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/divineComedy.png",
+          "size": 1875471
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/gf.png",
+          "size": 1021290
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/gf.xml",
+          "size": 8171
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty/Animation.json",
+          "size": 59160
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty/spritemap1.json",
+          "size": 6355
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty/spritemap1.png",
+          "size": 1104368
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty-crazy.png",
+          "size": 7892034
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty-crazy.xml",
+          "size": 18381
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty-suit/Animation.json",
+          "size": 15021
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty-suit/spritemap1.json",
+          "size": 1502
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty-suit/spritemap1.png",
+          "size": 481189
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/dialogue/bomb.png",
+          "size": 205334
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/dialogue/bomb.xml",
+          "size": 583
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/dialogue/bubble.png",
+          "size": 56470
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/dialogue/bubble.xml",
+          "size": 3458
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/dialogue/pf.png",
+          "size": 25563
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/dialogue/pf.xml",
+          "size": 205
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/dialogue/pito.png",
+          "size": 40543
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/dialogue/pito.xml",
+          "size": 231
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/dpzdiffstars/Animation.json",
+          "size": 30551
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/dpzdiffstars/spritemap1.json",
+          "size": 467
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/dpzdiffstars/spritemap1.png",
+          "size": 4160
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/ballistic.png",
+          "size": 7628762
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/ballistic.xml",
+          "size": 1639
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/BG.png",
+          "size": 398546
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/erect/background-ballistic.png",
+          "size": 4310642
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/erect/background-ballistic.xml",
+          "size": 529
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/erect/background.png",
+          "size": 1449043
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/erect/foreground-ballistic.png",
+          "size": 765415
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/erect/foreground-ballistic.xml",
+          "size": 540
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/erect/foreground.png",
+          "size": 204705
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/erect/Smog.png",
+          "size": 572203
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/erect/stuff here made by PhoebZ0.txt",
+          "size": 0
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/erect/volumetric.png",
+          "size": 395838
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/spooky/BG.png",
+          "size": 964219
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/spooky/randomLog.png",
+          "size": 62877
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/spooky/trashy.png",
+          "size": 1502443
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/spooky/trashy.xml",
+          "size": 2077
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stage/thefunnyeffect.png",
+          "size": 487155
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/bf/whittyCrazySticker1.png",
+          "size": 27808
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/bf/whittyCrazySticker2.png",
+          "size": 26885
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/bf/whittyCrazySticker3.png",
+          "size": 30391
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/bf/whittySticker1.png",
+          "size": 20106
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/bf/whittySticker2.png",
+          "size": 21478
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/bf/whittySticker3.png",
+          "size": 19162
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/pico/whittyCrazySticker1.png",
+          "size": 27763
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/pico/whittyCrazySticker2.png",
+          "size": 26593
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/pico/whittyCrazySticker3.png",
+          "size": 30125
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/pico/whittySticker1.png",
+          "size": 20805
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/pico/whittySticker2.png",
+          "size": 22162
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/pico/whittySticker3.png",
+          "size": 20089
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/spooky/whittySticker1.png",
+          "size": 21359
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/spooky/whittySticker2.png",
+          "size": 19871
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/stickerpack/spooky/whittySticker3.png",
+          "size": 21323
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/storymenu/bonusWeek.png",
+          "size": 7101
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/storymenu/whitty.png",
+          "size": 472451
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/storymenu/whitty.xml",
+          "size": 2024
+        },
+        {
+          "path": "mods/Vs Whitty/images/freeplay/icons/dpz_julianpixel.png",
+          "size": 1969
+        },
+        {
+          "path": "mods/Vs Whitty/images/freeplay/icons/dpz_julianpixel.xml",
+          "size": 865
+        },
+        {
+          "path": "mods/Vs Whitty/images/freeplay/icons/dpz_whitty-crazypixel.png",
+          "size": 14874
+        },
+        {
+          "path": "mods/Vs Whitty/images/freeplay/icons/dpz_whitty-crazypixel.xml",
+          "size": 1505
+        },
+        {
+          "path": "mods/Vs Whitty/images/freeplay/icons/dpz_whittypixel.png",
+          "size": 5532
+        },
+        {
+          "path": "mods/Vs Whitty/images/freeplay/icons/dpz_whittypixel.xml",
+          "size": 870
+        },
+        {
+          "path": "mods/Vs Whitty/images/icons/icon-dpz_whitty-crazy.png",
+          "size": 18614
+        },
+        {
+          "path": "mods/Vs Whitty/images/icons/icon-dpz_whitty.png",
+          "size": 14871
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/characters/dpz_whitty-crazy.hxc",
+          "size": 494
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/dialogue/boxes/DpzWhittyWhittyDialogueBox.hxc",
+          "size": 844
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/dpz/whitty/DpzWhittyDifficultyFlames.hxc",
+          "size": 3754
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/dpz/whitty/DpzWhittyDifficultyStars.hxc",
+          "size": 3026
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/dpz/whitty/DpzWhittyStarsFreeplay.hxc",
+          "size": 4465
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/dum/DpzWhittySongAddon.hxc",
+          "size": 5798
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyConductor.hxc",
+          "size": 6435
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyCutsceneController.hxc",
+          "size": 16380
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyCutsceneSprite.hxc",
+          "size": 1633
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyOrderedMap.hxc",
+          "size": 908
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittySignal.hxc",
+          "size": 4926
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyTimeline.hxc",
+          "size": 6600
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyTimeMark.hxc",
+          "size": 1726
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyVideoSprite.hxc",
+          "size": 5850
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/options/DpzWhittyControlBinder.hxc",
+          "size": 4457
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/options/DpzWhittyOptionBuilder.hxc",
+          "size": 6674
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/options/DpzWhittyOptionPack.hxc",
+          "size": 1013
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/globals/DpzWhittyCutsceneModule.hxc",
+          "size": 4865
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/globals/DpzWhittyDataModule.hxc",
+          "size": 3912
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/globals/DpzWhittyGlobalsModule.hxc",
+          "size": 17250
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/globals/DpzWhittyModModule.hxc",
+          "size": 1839
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/globals/DpzWhittyObjectModule.hxc",
+          "size": 10057
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/globals/DpzWhittyOptionsModule.hxc",
+          "size": 13058
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/globals/DpzWhittyPlayStateModule.hxc",
+          "size": 15902
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/objects/DpzWhittyDialogueBox.hxc",
+          "size": 2734
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/objects/DpzWhittyLevel.hxc",
+          "size": 2039
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/objects/DpzWhittySong.hxc",
+          "size": 29504
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/objects/DpzWhittySpriteConversation.hxc",
+          "size": 1529
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/objects/DpzWhittyStage.hxc",
+          "size": 4516
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/objects/DpzWhittySwitchableSong.hxc",
+          "size": 6661
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/modules/dipazio/shaders/DpzWhittyAdjustColorShader.hxc",
+          "size": 3113
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/songs/bopeebo.hxc",
+          "size": 166
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/songs/dpz_ballistic.hxc",
+          "size": 7635
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/songs/dpz_lo-fight.hxc",
+          "size": 6071
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/songs/dpz_overhead.hxc",
+          "size": 631
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/stages/dpz_whittyAlleySpooky.hxc",
+          "size": 3486
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/stages/dpz_whittyBallisticAlley.hxc",
+          "size": 2389
+        },
+        {
+          "path": "mods/Vs Whitty/scripts/stages/dpz_whittyBallisticAlleyErect.hxc",
+          "size": 260
+        },
+        {
+          "path": "mods/Vs Whitty/shaders/dpz/whitty/adjustColor.frag",
+          "size": 593
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_ballistic/Inst-erect.ogg",
+          "size": 5116927
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_ballistic/Inst-pico.ogg",
+          "size": 3678430
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_ballistic/Inst.ogg",
+          "size": 3193912
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_ballistic/Voices-bf-erect.ogg",
+          "size": 11465841
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_ballistic/Voices-pico-pico.ogg",
+          "size": 3635851
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_ballistic/Voices-whitty-erect.ogg",
+          "size": 10380418
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_ballistic/Voices-whitty-pico.ogg",
+          "size": 3549869
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_ballistic/Voices-whitty.ogg",
+          "size": 2880746
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_lo-fight/Inst-erect.ogg",
+          "size": 4667402
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_lo-fight/Inst-pico.ogg",
+          "size": 2900318
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_lo-fight/Inst-spookymod.ogg",
+          "size": 2750083
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_lo-fight/Inst.ogg",
+          "size": 2155360
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_lo-fight/Voices-bf-erect.ogg",
+          "size": 4570025
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_lo-fight/Voices-pico-pico.ogg",
+          "size": 6306668
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_lo-fight/Voices-spooky-spookymod.ogg",
+          "size": 2685466
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_lo-fight/Voices-whitty-erect.ogg",
+          "size": 3665758
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_lo-fight/Voices-whitty-pico.ogg",
+          "size": 2867834
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_lo-fight/Voices-whitty-spookymod.ogg",
+          "size": 2715095
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_lo-fight/Voices-whitty.ogg",
+          "size": 1611272
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_overhead/Inst-erect.ogg",
+          "size": 4640888
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_overhead/Inst-pico.ogg",
+          "size": 7540655
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_overhead/Inst-spookymod.ogg",
+          "size": 3020342
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_overhead/Inst.ogg",
+          "size": 2183682
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_overhead/Voices-bf-erect.ogg",
+          "size": 4616059
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_overhead/Voices-spooky-spookymod.ogg",
+          "size": 3070911
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_overhead/Voices-whitty-erect.ogg",
+          "size": 4473656
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_overhead/Voices-whitty-spookymod.ogg",
+          "size": 3085710
+        },
+        {
+          "path": "mods/Vs Whitty/songs/dpz_overhead/Voices-whitty.ogg",
+          "size": 1899418
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/beepboop.ogg",
+          "size": 10607
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/city.ogg",
+          "size": 279272
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/fire.ogg",
+          "size": 44231
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/micBreak.ogg",
+          "size": 40215
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/micCrack.ogg",
+          "size": 36749
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/micThrow.ogg",
+          "size": 52735
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/ouchMyToe.ogg",
+          "size": 114048
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/picoCoolShit.ogg",
+          "size": 25050
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/rip.ogg",
+          "size": 30588
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/rumb.ogg",
+          "size": 274515
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/slammin.ogg",
+          "size": 82953
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/souljaboyCrank.ogg",
+          "size": 62974
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/cutscene/windLmao.ogg",
+          "size": 285584
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/dialogue/ballistic.ogg",
+          "size": 12799
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/dialogue/whitty.ogg",
+          "size": 10812
+        },
+        {
+          "path": "mods/Vs Whitty/sounds/dpz/whitty/dipaziolib/pixelText.ogg",
+          "size": 4567
+        },
+        {
+          "path": "mods/Vs Whitty/TO-DO.txt",
+          "size": 684
+        },
+        {
+          "path": "mods/Vs Whitty/videos/videos/dpz_ballistic-pico.mp4",
+          "size": 18791901
+        },
+        {
+          "path": "mods/Vs Whitty/_polymod_icon.png",
+          "size": 887328
+        },
+        {
+          "path": "mods/Vs Whitty/_polymod_meta.json",
+          "size": 1083
+        }
+      ]
     }
   },
-  "generatedAt": "2026-12-03T01:13:03.874Z"
+  "generatedAt": "2026-12-03T12:49:10.180Z"
 }

@@ -1,0 +1,79 @@
+package dipazio.whitty.dialogue;
+
+import funkin.play.cutscene.dialogue.DialogueBox;
+import funkin.play.PlayState;
+import funkin.audio.FunkinSound; 
+
+// This shouldn't even exist frrr, Fucking Crew what are u doin-
+class DpzWhittyDialogueBox extends DialogueBox
+{
+	public static final DEFAULT_SPEAKER_VOLUME:Float = 0.6;
+	public var speakerSound(get, default):FunkinSound;
+	public var currentSpeakerSound:String = null;
+
+	public function new(boxID:String) {
+		boxID = DpzWhittyGlobalsModule.sanitizeDataID(boxID);
+		super(boxID);
+	}
+
+	// Null safe thinguie
+	public function get_speakerSound():FunkinSound {
+		if (speakerSound == null) {
+			speakerSound = loadAudioPath();
+			this.textDisplay?.sounds = [speakerSound];
+		}
+		else if (!speakerSound.alive) speakerSound.revive();
+		return speakerSound;
+	}
+
+	// Gets the default audio path of this DialogueBox
+	public function getDefaultAudioPath():String {
+		return "dpz/whitty/dipaziolib/pixelText"; // please let this be an actual sound
+	}
+
+	// OVERRIDE DIS, not full paths!
+	public function preloadSpeakersAudios(conversation:Dynamic):Void {
+		return [];
+	}
+
+	// Gets an audio path according to a speaker
+	public function getSpeakerAudioPath(speaker:String, ?currentSpeaker:Dynamic):String {
+		return null; // clearly u have to override dis
+	}
+
+	// Loads the speakerSound according to a given sound path
+	public function loadAudioPath(?path:String = null):Void {
+		DpzWhittyGlobalsModule.consoleMSG("DpzWhittyDialogueBox<Load> Loading Audio Path " + path);
+		speakerSound = FunkinSound.load(Paths.sound(path ?? getDefaultAudioPath()), DpzWhittyDialogueBox.DEFAULT_SPEAKER_VOLUME);
+		currentSpeakerSound = path ?? getDefaultAudioPath();
+	}
+
+	// Loads the speaker Sound or the default one in case the speaker doesn't have one
+	public function loadSpeakerAudio():Void {
+		var speaker:Dynamic = PlayState.instance?.currentConversation?.currentSpeaker;
+        var speakerID:String = speaker?.id;
+        if (speakerID == null) return; // idk just in case
+
+        var audio:String = getSpeakerAudioPath(speakerID, speaker) ?? getDefaultAudioPath();
+		if (currentSpeakerSound == audio) return;
+
+		loadAudioPath(audio);
+    }
+
+	override public function setText(newText:String):Void {
+		loadSpeakerAudio();
+		this.textDisplay?.sounds = [speakerSound];
+		super.setText(newText);
+	}
+
+	override public function onDialogueStart(event:DialogueScriptEvent):Void {
+		preloadSpeakersAudios(event?.conversation);
+		super.onDialogueStart(event);
+	}
+
+	override function onDestroy(event:ScriptEvent):Void
+	{
+		super.onDestroy(event);
+		currentSpeakerSound = ""; // This so the next time we reload the first speaker sound!
+	}
+}

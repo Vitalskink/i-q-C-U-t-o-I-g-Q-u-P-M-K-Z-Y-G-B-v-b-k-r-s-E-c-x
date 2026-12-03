@@ -1,0 +1,44 @@
+package dipazio.whitty.conversation;
+
+import funkin.play.cutscene.dialogue.Conversation;
+import dipazio.whitty.util.DpzWhittyCutsceneSprite;
+
+// A conversation which includes a sprite on the background
+class DpzWhittySpriteConversation extends Conversation {
+    public var cutsceneSprite:DpzWhittyCutsceneSprite = null;
+    public var imagesChange:Array<Int> = []; // TODO: Maybe adding a get/set for dis?
+    public var cutscenePath:String = null;
+
+    function new(conversationID:String) {
+        if (!DpzWhittyGlobalsModule.isValidDataID(conversationID)) conversationID = "dpz_unknown";
+        super(conversationID);
+        imagesChange = [];
+        cutscenePath = null;
+    }
+
+    override function onCreate(event:ScriptEvent):Void {
+        super.onCreate(event);
+        cutsceneSprite = new DpzWhittyCutsceneSprite(cutscenePath);
+        add(cutsceneSprite);
+        refresh();
+    }
+
+    override function startConversation():Void {
+        super.startConversation();
+        cutsceneSprite?.restartFrame();
+    }
+
+    override function onDialogueLine(event:DialogueScriptEvent):Void {
+        super.onDialogueLine(event);
+        if (imagesChange.contains(currentDialogueEntry)) cutsceneSprite?.advanceFrame();
+    }
+
+    override function onDestroy(event:ScriptEvent):Void {
+        if (cutsceneSprite != null) {
+            cutsceneSprite.destroy();
+            remove(cutsceneSprite);
+            cutsceneSprite = null;
+        }
+        super.onDestroy(event);
+    }
+}

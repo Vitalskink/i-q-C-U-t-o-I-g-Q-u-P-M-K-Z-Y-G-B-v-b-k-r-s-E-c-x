@@ -1,0 +1,16 @@
+{
+    "version": "1.0.0",
+    "name": "Boyfriend (Bonus Week)",
+    "assetPath": "dpz/whitty/dialogue/pf",
+    "flipX": false,
+    "isPixel": false,
+    "scale": 1,
+    "offsets": [310, -40],
+    "animations": [
+        {
+            "name": "talk",
+            "prefix": "BF",
+            "frameRate": 0
+        }
+    ]
+}

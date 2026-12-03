@@ -1,0 +1,85 @@
+{
+    "cameraZoom": 0.65,
+    "props": [
+        {
+            "danceEvery": 0,
+            "startingAnimation": "idle",
+            "name": "BG",
+            "zIndex": 10,
+            "position": [-540, -1275],
+            "animType": "sparrow",
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/erect/background-ballistic",
+            "scroll": [1.0, 1.0],
+            "alpha": 1,
+            "animations": [
+                {
+                    "offsets": [0, 0],
+                    "flipY": false,
+                    "frameRate": 6,
+                    "prefix": "background idle",
+                    "name": "idle",
+                    "looped": true,
+                    "flipX": false
+                }
+            ]
+        },
+        {
+            "name": "smog",
+            "zIndex": 200,
+            "position": [-570, -1100],
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/erect/smog",
+            "scroll": [0.9, 0.9]
+        },
+        {
+            "name": "volumetric",
+            "zIndex": 210,
+            "position": [-560, -1075],
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/erect/volumetric",
+            "scroll": [0.8, 0.8]
+        },
+        {
+            "danceEvery": 0,
+            "startingAnimation": "idle",
+            "name": "FG",
+            "zIndex": 220,
+            "position": [-620, -1000],
+            "animType": "sparrow",
+            "isPixel": false,
+            "assetPath": "dpz/whitty/stage/erect/foreground-ballistic",
+            "scroll": [0.7, 0.7],
+            "animations": [
+                {
+                    "offsets": [0, 0],
+                    "flipY": false,
+                    "frameRate": 6,
+                    "prefix": "foreground idle",
+                    "name": "idle",
+                    "looped": true,
+                    "flipX": false
+                }
+            ]
+        }
+    ],
+    "version": "1.0.0",
+    "characters": {
+        "bf": {
+            "zIndex": 120,
+            "position": [1150, 40],
+            "cameraOffsets": [-90, -100]
+        },
+        "gf": {
+            "zIndex": 100,
+            "position": [800, -30],
+            "cameraOffsets": [0, -100]
+        },
+        "dad": {
+            "zIndex": 110,
+            "position": [450, 40],
+            "cameraOffsets": [210, -100]
+        }
+    },
+    "name": "Whitty Alley (Ballistic) [Erect]"
+}

@@ -1,0 +1,16 @@
+{
+    "version": "1.0.0",
+    "name": "Pico (Bonus Week)",
+    "assetPath": "dpz/whitty/dialogue/pito",
+    "flipX": false,
+    "isPixel": false,
+    "scale": 1,
+    "offsets": [220, -40],
+    "animations": [
+        {
+            "name": "talk",
+            "prefix": "Pico",
+            "frameRate": 0
+        }
+    ]
+}

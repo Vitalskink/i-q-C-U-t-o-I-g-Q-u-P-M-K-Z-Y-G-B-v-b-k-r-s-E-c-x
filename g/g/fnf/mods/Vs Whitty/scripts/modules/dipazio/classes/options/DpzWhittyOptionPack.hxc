@@ -1,0 +1,28 @@
+package dipazio.whitty.util;
+
+class DpzWhittyOptionPack {
+    public var parentModule:Dynamic = null; // Uhhh idk alr?
+    public var packID:String = null; // not going to be too much used tbh
+    public var version:String = DpzWhittyGlobalsModule.version;
+    public var functions:Array<Dynamic> = [];
+    public var defaultValues:Array<Array<Dynamic>> = [];
+
+    public function new(?id:String, ?funcs:Array<Dynamic>, ?module:Dynamic) {
+        this.packID = id;
+        this.functions = funcs;
+        this.parentModule = module;
+    }
+
+    public function setDefaultValue(key:String, value:Dynamic):Void {
+        if (defaultValues == null) defaultValues = [];
+        defaultValues.push([key, value]);
+    }
+
+    public function callDefaults():Void {
+        if (defaultValues == null) defaultValues = [];
+        for (v in defaultValues) {
+            if (v[0] == null) continue;
+            DpzWhittyGlobalsModule.getOptionsModule()?.setDefaultSave(v[0], v[1]);
+        }
+    }
+}

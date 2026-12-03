@@ -1,0 +1,59 @@
+package dipazio.whitty.util;
+
+import flixel.FlxG;
+import funkin.graphics.FunkinSprite;
+import flixel.math.FlxMath;
+
+// A lil sprite for cutscenes
+class DpzWhittyCutsceneSprite extends FunkinSprite {
+    var totalFrames:Int = 0;
+    var curFrame:Int = 0;
+
+    public function new(?path:String) {
+        super();
+        setUpSprite(path);
+    }
+
+    // Loads a spritesheet
+    public function setUpSprite(cutscenePath:String):Void {
+        if (DpzWhittyGlobalsModule.isEmptyString(cutscenePath)) {
+            trace("DpzWhittyCutsceneSprite: Null or empty cutscene path on setup!");
+            return;
+        }
+        this.zIndex = 100;
+        loadSparrow(cutscenePath);
+
+        totalFrames = this.numFrames;
+        restartFrame();
+
+		setGraphicSize(0, Std.int(FlxG.height));
+		scrollFactor.set();
+		screenCenter();
+        alpha = 1.0; // TODO: maybe add a tween to make this more fancy?
+    }
+
+    // Bounds and updates the current frame
+    public function refreshFrame():Void {
+        if (frames.frames.length < 1) return;
+        curFrame = FlxMath.bound(curFrame, 0, frames.frames.length - 1);
+        this.frame = this.frames.frames[curFrame];
+    }
+
+    // Sets and refreshes the sprite to a frame
+    public function setFrame(fr:Int):Void {
+        if (fr == null || fr < 0) return;
+        curFrame = fr;
+        refreshFrame();
+    }
+
+    // Advances just one frame
+    public function advanceFrame():Void {
+        curFrame++;
+        refreshFrame();
+    }
+
+    // Restarts to frame 0
+    public function restartFrame():Void {
+        setFrame(0);
+    }
+}

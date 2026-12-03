@@ -1,0 +1,231 @@
+package dipazio.whitty.util;
+
+import dipazio.whitty.util.DpzWhittySignal;
+import dipazio.whitty.util.DpzWhittyTimeMark;
+
+class DpzWhittyTimeline
+{
+    /**
+     * The current timeline progress
+     */
+    public var time:Float = 0;
+
+    /**
+     * The timeline measure
+     * If null, the timeline will never complete automatically, it would've to be stopped manually by the user.
+     */
+    public var finalTime:Null<Float> = null;
+
+    /**
+     * If true, this timeline will conitnue it's progress
+     */
+    public var active:Bool = true;
+
+    /**
+     * If this Timeline has reached it's `finalTime`
+     */
+    public var completed:Bool = false;
+
+    /**
+     * Array of all the timemarks created, even the canceled ones
+     */
+    public var timeMarks:Array<DpzWhittyTimeMark> = [];
+
+    /**
+     * Time difference in  which some timemarks may union together
+     * WARNING: this is experimental
+     */
+    public var timeTolerance:Float = 0.0001;
+
+    /**
+     * Special TimeMark used on the DpzWhittyCutsceneController class
+     * Marks the time when the music should start fading out
+     */
+    public var fadeMusicTimeMark:DpzWhittyTimeMark = null;
+
+    /**
+     * Dispatched when `time` reaches `finalTime`
+     * NOTE: if it hasn't a `finalTime` this WON'T be dispatched
+     */
+    public var onComplete:Void->Void = null;
+
+    public function new(?totalTime:Float = null, ?timeTol:Float = null) {
+        this.active = false;
+        this.time = 0;
+        this.timeMarks = [];
+        this.finalTime = totalTime;
+        if (timeTol != null) this.timeTolerance = timeTol;
+    }
+
+    public function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzWhittyTimeline<$type> ' + msg);
+    }
+
+    inline private function sameTime(a:Float, b:Float):Bool {
+        return Math.abs(a - b) < (timeTolerance);
+    }
+
+    public function update(elapsed:Float):Void
+    {
+        if (!active || completed) return;
+
+        var prevTime = time;
+        time += elapsed;
+
+        // only check completion if finalTime is defined
+        if (finalTime != null && time >= finalTime)
+        {
+            time = finalTime;
+            completed = true;
+            consoleMSG("ENDED TIMELINE", "Status");
+            if (onComplete != null) onComplete();
+            return;
+        }
+
+        var _tM = timeMarks;
+        var len = _tM.length;
+
+        for (i in 0...len) {
+            var mark = _tM[i];
+            if (mark == null) continue;
+            if (mark.canceled || mark.completed) continue;
+
+            var t = mark.timemark;
+            if (t < 0) {
+                mark.cancel();
+                continue;
+            }
+
+            if (t > time) break; // the timeMarks are sorted, ...right?
+
+            if (prevTime < t && time >= t) {
+                mark.completed = true;
+                mark.execute();
+            }
+        }
+    }
+
+    public function addFadeMusicMark(fadeTime:Float, func:Dynamic):Void {
+        if (fadeTime == null || fadeTime <= 0 || this.finalTime == null) return;
+        if (fadeMusicTimeMark != null) this.removeTimeMarkByObject(fadeMusicTimeMark);
+        this.fadeMusicTimeMark = this.add(this.finalTime - fadeTime, function() {
+            func(null, false);
+        });
+    }
+
+    /**
+     * Returns existing mark if one with the same time already exists
+     * NOTE: Not for public use, however it's public-, Gets affected by the `timeTolerance` variable
+     */
+    public function addTimeMark(time:Float):DpzWhittyTimeMark
+    {
+        for (mark in timeMarks)
+        {
+            if (mark == null) continue;
+            if (!mark.canceled && sameTime(mark.timemark, time))
+                return mark;
+        }
+
+        var mark:DpzWhittyTimeMark = new DpzWhittyTimeMark(time);
+        timeMarks.push(mark);
+        timeMarks.sort((a, b) -> 
+            a.timemark < b.timemark ? -1 : (a.timemark > b.timemark ? 1 : 0)
+        );
+        return mark;
+    }
+
+    /**
+     * Removes an existing mark according to the time argument
+     * The literal opposite of `addTimeMark()`
+     */
+    public function removeTimeMark(time:Float):Void
+    {
+        for (mark in timeMarks)
+        {
+            if (mark == null) continue;
+            if (!mark.canceled && sameTime(mark.timemark, time))
+            {
+                mark.destroy();
+                timeMarks.remove(mark);
+                return;
+            }
+        }
+    }
+
+    /**
+     * Actual function to use when adding timemarks!
+     * @param time the time in seconds in which the `func` SHOULD execute
+     * @return the TimeMark created or in which the func it's located
+     */
+    public function add(time:Float, func:Void->Void):DpzWhittyTimeMark
+    {
+        var mark = addTimeMark(time);
+        mark.add(func);
+        return mark;
+    }
+
+    /**
+     * The literal opposite of `add()`
+     */
+    public function remove(time:Float, func:Void->Void):Void
+    {
+        for (mark in timeMarks)
+        {
+            if (mark == null) continue;
+            if (!mark.canceled && sameTime(mark.timemark, time))
+            {
+                mark.remove(func);
+                if (mark.length <= 0)
+                {
+                    mark.destroy();
+                    timeMarks.remove(mark);
+                }
+                return;
+            }
+        }
+    }
+
+    /**
+     * Removes a Timermark if it's included on the `timeMarks`
+     * @param mark MUST BE THE EXACT SAME ONE getted by the `addTimeMark` or `add`
+     */
+    public function removeTimeMarkByObject(mark:DpzWhittyTimeMark):Void
+    {
+        if (mark == null) return;
+        mark.destroy();
+        timeMarks.remove(mark);
+    }
+
+    public function start():Void {
+        reset();
+        resume();
+    }
+
+    public function destroy():Void { // basically a "stop()" func
+        pause();
+        clear();
+    }
+
+    public function reset():Void {
+        consoleMSG("RESETED TIMELINE", "Status");
+        time = 0;
+        completed = false;
+        for (mark in timeMarks) {
+            mark?.completed = false;
+            mark?.canceled = false; // Let's keep an eye on this alr?
+        }
+    }
+
+    public function clear():Void {
+        for (m in timeMarks) m?.destroy();
+        timeMarks = [];
+    }
+
+    public function pause():Void {
+        active = false;
+    }
+
+    public function resume():Void {
+        active = true;
+    }
+}
