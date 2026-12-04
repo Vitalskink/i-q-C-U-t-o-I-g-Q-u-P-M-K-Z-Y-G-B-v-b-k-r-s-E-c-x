@@ -715,7 +715,7 @@
     },
     "Vs Whitty": {
       "title": "vs. Whitty - V-Slice Port",
-      "bytes": 180745509,
+      "bytes": 180745468,
       "files": [
         {
           "path": "mods/Vs Whitty/_polymod_icon.png",
@@ -1395,7 +1395,7 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyVideoSprite.hxc",
-          "size": 5850
+          "size": 5809
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/options/DpzWhittyControlBinder.hxc",
@@ -1684,6 +1684,6 @@
       ]
     }
   },
-  "contentHash": "38f1d9e6821acdadee83980ff2926480138b72d0",
-  "generatedAt": "2026-12-04T12:49:51.007Z"
+  "contentHash": "518d2194691bcce5bfe8747153f51ba66ce3a472",
+  "generatedAt": "2026-12-04T12:52:06.835Z"
 }

@@ -14,7 +14,7 @@ import funkin.play.PlayState;
 
 // Fkin ass class for a skippable video cuz the funkin pause is stupid!
 // Trying to make this compatible for html5 for no reason lol
-class DpzWhittyVideoSprite extends #if html5 FlxVideo #elseif hxvlc FunkinVideoSprite #else FlxSprite #end
+class DpzWhittyVideoSprite extends funkin.graphics.video.FlxVideo
 {
     public var onVideoStart:DpzWhittySignal = null;
     public var onVideoEnd:DpzWhittySignal = null;
