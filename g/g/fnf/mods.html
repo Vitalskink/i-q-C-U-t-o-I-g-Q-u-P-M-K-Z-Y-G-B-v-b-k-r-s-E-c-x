@@ -105,6 +105,7 @@
   .chip.big { color: #fca5a5; border-color: #7f1d1d; background: rgba(127,29,29,.22); }
   .chip.mid { color: #fcd34d; border-color: #78350f; background: rgba(120,53,15,.2); }
   .chip.saved { color: #86efac; border-color: #166534; background: rgba(22,101,52,.25); }
+  .chip.stale { color: #fcd34d; border-color: #78350f; background: rgba(120,53,15,.2); }
 
   /* Blue "Beta" dot for mods that are still being tested. */
   .beta {
@@ -239,7 +240,9 @@
     mods: [],
     selected: new Set(),
     saved: new Set(),
+    savedStale: new Set(),
     hosted: {},
+    hostedVersion: null,
     loading: false,
     saving: false
   };
@@ -346,7 +349,7 @@
         var batch = files.slice(index, index + BATCH);
         index += BATCH;
         Promise.all(batch.map(function (file) {
-          return fetch(fileUrl(file.path), { cache: 'force-cache' })
+          return fetch(fileUrl(file.path), { cache: 'no-cache' })
             .then(function (res) {
               if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + file.path);
               return res.arrayBuffer();
@@ -431,6 +434,7 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function (data) {
+      state.hostedVersion = (data && (data.contentHash || data.generatedAt)) || null;
       return (data && data.mods && typeof data.mods === 'object') ? data.mods : {};
     });
   }
@@ -604,9 +608,11 @@
         onlineChip.title = 'Loads from the website, so it works without a local copy';
         meta.appendChild(onlineChip);
       }
-      if (state.saved.has(mod.folder)) {
-        var savedChip = chip('Saved offline');
-        savedChip.className += ' saved';
+      var modSaved = state.saved.has(mod.folder);
+      var modStale = modSaved && state.savedStale.has(mod.folder);
+      if (modSaved) {
+        var savedChip = chip(modStale ? 'Offline copy is old' : 'Saved offline');
+        savedChip.className += modStale ? ' stale' : ' saved';
         meta.appendChild(savedChip);
       }
 
@@ -619,14 +625,16 @@
       }, selected ? 'Take this mod out of the build' : 'Add this mod to the build');
       actions.appendChild(add);
 
-      var isSaved = state.saved.has(mod.folder);
-      var saveCard = makeButton(isSaved ? 'Saved \u2713' : 'Save offline', isSaved ? 'on' : '', function () {
+      var isSaved = modSaved && !modStale;
+      var saveCard = makeButton(isSaved ? 'Saved \u2713' : (modStale ? 'Update offline' : 'Save offline'), isSaved ? 'on' : '', function () {
         if (isSaved) removeOffline([mod.folder], mod.title || mod.folder);
         else saveOffline([mod.folder], mod.title || mod.folder);
       }, isSaved
         ? 'Stored in this browser \u2014 click to remove the offline copy'
         : (hostedNow
-            ? 'Download this mod into the browser so it plays offline'
+            ? (modStale
+                ? 'The mod changed since this copy was saved \u2014 download the new version'
+                : 'Download this mod into the browser so it plays offline')
             : 'This mod has no online copy to download'));
       saveCard.disabled = state.saving || (!isSaved && !hostedNow);
       actions.appendChild(saveCard);
@@ -655,9 +663,11 @@
   function updateFooter() {
     var n = state.selected.size;
     var list = Array.from(state.selected);
-    var savedNow = n > 0 && state.saved.has(selKey(list));
+    var key = selKey(list);
+    var savedNow = n > 0 && state.saved.has(key) && !state.savedStale.has(key);
+    var staleNow = n > 0 && state.savedStale.has(key);
     var hostedNow = selectionCovered(list);
-    var canSave = savedNow || hostedNow;
+    var canSave = savedNow || staleNow || hostedNow;
     warn.hidden = n <= 1;
     var text;
     if (!n) text = 'No mods selected \u2014 vanilla FNF';
@@ -666,17 +676,21 @@
     if (n > 0) {
       text += savedNow
         ? ' \u00b7 <span style="color:#86efac">saved offline</span>'
-        : (hostedNow
-            ? ' \u00b7 <span style="color:#8d99a8">' + (LOCAL ? 'plays from this folder' : 'plays from the website') + '</span>'
-            : ' \u00b7 <span style="color:#8d99a8">not available</span>');
+        : (staleNow
+            ? ' \u00b7 <span style="color:#fbbf24">offline copy is old</span>'
+            : (hostedNow
+                ? ' \u00b7 <span style="color:#8d99a8">' + (LOCAL ? 'plays from this folder' : 'plays from the website') + '</span>'
+                : ' \u00b7 <span style="color:#8d99a8">not available</span>'));
     }
     selInfo.innerHTML = text;
     startBtn.disabled = state.loading;
     saveBtn.disabled = state.loading || state.saving || !n || !canSave;
-    saveBtn.textContent = savedNow ? 'Saved \u2713' : 'Save offline';
+    saveBtn.textContent = savedNow ? 'Saved \u2713' : (staleNow ? 'Update offline' : 'Save offline');
     saveBtn.title = savedNow
       ? 'This selection is stored in the browser \u2014 click to remove the offline copy'
-      : 'Download the selected mods into this browser so they play offline';
+      : (staleNow
+          ? 'The mods changed since this copy was saved \u2014 download the new version'
+          : 'Download the selected mods into this browser so they play offline');
   }
 
   function toggleMod(mod) {
@@ -786,13 +800,13 @@
     });
   }
 
-  function dbKeys() {
+  function dbAll() {
     return dbOpen().then(function (db) {
       if (!db) return [];
       return new Promise(function (resolve) {
         try {
           var tx = db.transaction(DB_STORE, 'readonly');
-          var req = tx.objectStore(DB_STORE).getAllKeys();
+          var req = tx.objectStore(DB_STORE).getAll();
           req.onsuccess = function () { resolve(req.result || []); };
           req.onerror = function () { resolve([]); };
         } catch (e) { resolve([]); }
@@ -801,10 +815,22 @@
   }
 
   function refreshSaved() {
-    return dbKeys().then(function (keys) {
-      state.saved = new Set(keys.filter(function (k) { return typeof k === 'string'; }));
+    return dbAll().then(function (records) {
+      state.saved = new Set();
+      state.savedStale = new Set();
+      (records || []).forEach(function (record) {
+        if (!record || typeof record.key !== 'string') return;
+        state.saved.add(record.key);
+        if (state.hostedVersion && record.version !== state.hostedVersion) {
+          state.savedStale.add(record.key);
+        }
+      });
       return true;
-    }).catch(function () { state.saved = new Set(); return false; });
+    }).catch(function () {
+      state.saved = new Set();
+      state.savedStale = new Set();
+      return false;
+    });
   }
 
   function restoreStatus() {
@@ -839,6 +865,7 @@
           mods: list,
           blob: blob,
           size: blob.size,
+          version: state.hostedVersion,
           savedAt: Date.now()
         }).then(function (ok) {
           if (!ok) throw new Error('the browser refused to store it (storage full?)');
@@ -917,7 +944,8 @@
   refreshBtn.addEventListener('click', load);
   saveBtn.addEventListener('click', function () {
     var list = Array.from(state.selected);
-    if (list.length && state.saved.has(selKey(list))) removeOffline(list, 'this selection');
+    var key = selKey(list);
+    if (list.length && state.saved.has(key) && !state.savedStale.has(key)) removeOffline(list, 'this selection');
     else saveOffline(list, 'Selection');
   });
   startBtn.addEventListener('click', startGame);

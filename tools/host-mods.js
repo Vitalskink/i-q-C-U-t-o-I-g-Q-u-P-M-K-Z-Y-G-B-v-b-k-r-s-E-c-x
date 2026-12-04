@@ -15,6 +15,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const MODS_DIR = path.join(ROOT, 'g', 'g', 'fnf', 'mods');
@@ -55,6 +56,7 @@ if (!folders.length) {
 
 const hosted = { version: 2, mods: {} };
 const manifestMods = [];
+const fingerprint = crypto.createHash('sha1');
 
 for (const folder of folders) {
   const full = path.join(MODS_DIR, folder);
@@ -65,6 +67,7 @@ for (const folder of folders) {
 
   const files = [];
   collect(full, 'mods/' + folder, files);
+  files.sort((a, b) => a.path.localeCompare(b.path));
   const bytes = files.reduce((sum, f) => sum + f.size, 0);
 
   let meta = {};
@@ -74,6 +77,8 @@ for (const folder of folders) {
 
   const title = String(meta.title || folder);
   hosted.mods[folder] = { title, bytes, files };
+  fingerprint.update(folder + '\n');
+  for (const file of files) fingerprint.update(file.path + '\0' + file.size + '\n');
   manifestMods.push({
     folder,
     title,
@@ -94,6 +99,9 @@ for (const folder of folders) {
 
 const generatedAt = new Date().toISOString();
 
+/* Changes whenever a mod file changes. Saved offline copies carry this value,
+   so a rebuilt game can tell an old zip from a current one. */
+hosted.contentHash = fingerprint.digest('hex');
 hosted.generatedAt = generatedAt;
 fs.writeFileSync(HOSTED_JSON, JSON.stringify(hosted, null, 2) + '\n');
 
