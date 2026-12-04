@@ -4,7 +4,7 @@ import funkin.audio.FunkinSound;
 import funkin.play.PlayState;
 import dipazio.whitty.song.DpzWhittySong;
 
-class DpzWhittyWhittyLoFightSong extends DpzWhittySong {
+class DpzWhittyWhittyLoFightSong extends dipazio.whitty.song.DpzWhittySong {
     var cityAmbience:FunkinSound;
 
     public function new(songID:String = null, ?params:Dynamic = {}, ?configuration:Dynamic = null) {

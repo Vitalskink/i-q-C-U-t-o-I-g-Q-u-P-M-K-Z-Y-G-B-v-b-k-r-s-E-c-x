@@ -2,7 +2,7 @@ package dipazio.whitty.dialogue;
 
 import dipazio.whitty.dialogue.DpzWhittyDialogueBox;
 
-class DpzWhittyWhittyDialogueBox extends DpzWhittyDialogueBox
+class DpzWhittyWhittyDialogueBox extends dipazio.whitty.dialogue.DpzWhittyDialogueBox
 {
 	public function new(boxID:String) {
 		if (!DpzWhittyGlobalsModule.isValidDataID(boxID)) boxID = "dpz_whitty";

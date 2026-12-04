@@ -5,7 +5,7 @@ import funkin.play.PlayState;
 import funkin.util.HapticUtil;
 import dipazio.whitty.song.DpzWhittySong;
 
-class DpzWhittyWhittyBallisticSong extends DpzWhittySong {
+class DpzWhittyWhittyBallisticSong extends dipazio.whitty.song.DpzWhittySong {
     var windAmbience:FunkinSound;
 
     public function new(songID:String = null, ?params:Dynamic = {}, ?configuration:Dynamic = null) {

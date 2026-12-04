@@ -7,7 +7,7 @@ import flixel.tweens.FlxEase;
 import dipazio.whitty.stage.DpzWhittyStage;
 import funkin.util.Constants;
 
-class DpzWhittyWhittyBallisticAlleyStage extends DpzWhittyStage
+class DpzWhittyWhittyBallisticAlleyStage extends dipazio.whitty.stage.DpzWhittyStage
 {
     var funnyEffect:FunkinSprite;
     var effectTween:VarTween = null;

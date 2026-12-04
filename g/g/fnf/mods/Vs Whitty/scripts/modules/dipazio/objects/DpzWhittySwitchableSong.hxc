@@ -11,7 +11,7 @@ import funkin.Conductor;
  * Class which allows a song variation to be changed for another one without reloading all the data
  * NOTE: the songs MUST have the variation on the congVariatirons field on the song metadata!
  */
-class DpzWhittySwitchableSong extends DpzWhittySong
+class DpzWhittySwitchableSong extends dipazio.whitty.song.DpzWhittySong
 {
     public var changeMap:Map = {};
     public var invertMap:Map = {};

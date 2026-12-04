@@ -3,7 +3,7 @@
   "mods": {
     "Pico mix expansion + Icons": {
       "title": "Pico mixes expansion",
-      "bytes": 133987437,
+      "bytes": 133987412,
       "files": [
         {
           "path": "mods/Pico mix expansion + Icons/CREDITS.txt",
@@ -327,7 +327,7 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/characters/nene-car.hxc",
-          "size": 10752
+          "size": 10727
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/characters/nene-opp.hxc",
@@ -589,7 +589,7 @@
     },
     "Vs Whitty": {
       "title": "vs. Whitty - V-Slice Port",
-      "bytes": 180745295,
+      "bytes": 180745509,
       "files": [
         {
           "path": "mods/Vs Whitty/data/characters/dpz_whitty-crazy.json",
@@ -1213,7 +1213,7 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/dialogue/boxes/DpzWhittyWhittyDialogueBox.hxc",
-          "size": 844
+          "size": 868
         },
         {
           "path": "mods/Vs Whitty/scripts/dpz/whitty/DpzWhittyDifficultyFlames.hxc",
@@ -1257,7 +1257,7 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyTimeMark.hxc",
-          "size": 1726
+          "size": 1746
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyVideoSprite.hxc",
@@ -1325,7 +1325,7 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/objects/DpzWhittySwitchableSong.hxc",
-          "size": 6661
+          "size": 6681
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/shaders/DpzWhittyAdjustColorShader.hxc",
@@ -1333,31 +1333,31 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/songs/bopeebo.hxc",
-          "size": 166
+          "size": 186
         },
         {
           "path": "mods/Vs Whitty/scripts/songs/dpz_ballistic.hxc",
-          "size": 7635
+          "size": 7655
         },
         {
           "path": "mods/Vs Whitty/scripts/songs/dpz_lo-fight.hxc",
-          "size": 6071
+          "size": 6091
         },
         {
           "path": "mods/Vs Whitty/scripts/songs/dpz_overhead.hxc",
-          "size": 631
+          "size": 651
         },
         {
           "path": "mods/Vs Whitty/scripts/stages/dpz_whittyAlleySpooky.hxc",
-          "size": 3486
+          "size": 3507
         },
         {
           "path": "mods/Vs Whitty/scripts/stages/dpz_whittyBallisticAlley.hxc",
-          "size": 2389
+          "size": 2410
         },
         {
           "path": "mods/Vs Whitty/scripts/stages/dpz_whittyBallisticAlleyErect.hxc",
-          "size": 260
+          "size": 288
         },
         {
           "path": "mods/Vs Whitty/shaders/dpz/whitty/adjustColor.frag",
@@ -1558,5 +1558,5 @@
       ]
     }
   },
-  "generatedAt": "2026-12-04T01:41:00.496Z"
+  "generatedAt": "2026-12-04T01:56:13.195Z"
 }

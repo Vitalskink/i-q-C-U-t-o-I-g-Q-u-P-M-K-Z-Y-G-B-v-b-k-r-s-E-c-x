@@ -3,7 +3,7 @@ package dipazio.whitty.song;
 import dipazio.whitty.song.DpzWhittySong;
 import funkin.play.PlayState;
 
-class DpzWhittyWhittyOverheadSong extends DpzWhittySong {
+class DpzWhittyWhittyOverheadSong extends dipazio.whitty.song.DpzWhittySong {
     public function new(songID:String = null, ?params:Dynamic = {}, ?configuration:Dynamic = null) {
         if (!DpzWhittyGlobalsModule.isValidDataID(songID)) songID = "dpz_overhead";
         super(songID, params, configuration ?? {

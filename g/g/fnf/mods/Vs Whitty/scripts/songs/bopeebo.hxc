@@ -1,6 +1,6 @@
 import dipazio.whitty.song.DpzWhittySong;
 
-class BopeeboSong extends DpzWhittySong
+class BopeeboSong extends dipazio.whitty.song.DpzWhittySong
 {
     
     public function new()

@@ -2,7 +2,7 @@ package dipazio.whitty.util;
 
 import dipazio.whitty.util.DpzWhittySignal;
 
-class DpzWhittyTimeMark extends DpzWhittySignal {
+class DpzWhittyTimeMark extends dipazio.whitty.util.DpzWhittySignal {
     /**
      * If this timemark has dispatched `execute()` (or at least tried)
      */

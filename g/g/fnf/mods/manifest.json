@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T01:41:00.496Z",
+  "generatedAt": "2026-12-04T01:56:13.195Z",
   "mods": [
     {
       "folder": "Pico mix expansion + Icons",
@@ -11,7 +11,7 @@
       "modVersion": "1.0.0",
       "license": "",
       "hasIcon": true,
-      "bytes": 133987437,
+      "bytes": 133987412,
       "files": 145
     },
     {
@@ -23,7 +23,7 @@
       "modVersion": "6.1.0",
       "license": "Apache-2.0",
       "hasIcon": true,
-      "bytes": 180745295,
+      "bytes": 180745509,
       "files": 241
     }
   ]

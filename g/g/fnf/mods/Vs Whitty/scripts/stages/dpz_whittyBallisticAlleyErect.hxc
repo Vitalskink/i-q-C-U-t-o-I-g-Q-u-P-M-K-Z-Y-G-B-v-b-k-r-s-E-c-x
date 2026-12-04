@@ -1,8 +1,8 @@
-package dipaizo.stage;
+package dipazio.whitty.stage;
 
 import dipazio.whitty.stage.DpzWhittyWhittyBallisticAlleyStage;
 
-class DpzWhittyWhittyBallisticAlleyErectStage extends DpzWhittyWhittyBallisticAlleyStage
+class DpzWhittyWhittyBallisticAlleyErectStage extends dipazio.whitty.stage.DpzWhittyWhittyBallisticAlleyStage
 {
     function new() {
         super('dpz_whittyBallisticErect');
