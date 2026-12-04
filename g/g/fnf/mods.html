@@ -106,6 +106,19 @@
   .chip.mid { color: #fcd34d; border-color: #78350f; background: rgba(120,53,15,.2); }
   .chip.saved { color: #86efac; border-color: #166534; background: rgba(22,101,52,.25); }
 
+  /* Blue "Beta" dot for mods that are still being tested. */
+  .beta {
+    position: absolute; top: 10px; right: 10px;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+    border: 1px solid #60a5fa;
+    color: #fff; font-size: 10px; font-weight: 800;
+    letter-spacing: .04em; text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(29,78,216,.45);
+    pointer-events: none; user-select: none;
+  }
+
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
   button {
     font: inherit; font-size: 13px; font-weight: 600; color: var(--text);
@@ -215,6 +228,12 @@
   var DB_NAME = 'gams-fnf-offline';
   var DB_STORE = 'zips';
   var WARNING = 'More than 1 mod can potentially cause bugs and/or crashes.';
+
+  /* Local test builds serve the game from this computer instead of the site. */
+  var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+
+  /* New mods stay flagged until their bugs are confirmed fixed. */
+  var BETA = { 'Vs Whitty': true };
 
   var state = {
     mods: [],
@@ -476,7 +495,7 @@
       state.selected = new Set(readSaved());
       if (filesOk) {
         setStatus('Ready', 'ok',
-          'Mods load from the website, so they work on any device with internet. ' +
+          (LOCAL ? 'Mods load from this folder. ' : 'Mods load from the website, so they work on any device with internet. ') +
           'Press Start to play, or Save offline to keep a copy in this browser.');
       } else {
         setStatus('Offline', 'warn',
@@ -521,6 +540,14 @@
     state.mods.forEach(function (mod) {
       var card = document.createElement('article');
       card.className = 'card' + (state.selected.has(mod.folder) ? ' on' : '');
+
+      if (BETA[mod.folder]) {
+        var beta = document.createElement('span');
+        beta.className = 'beta';
+        beta.textContent = 'Beta';
+        beta.title = 'New mod \u2014 still being tested';
+        card.appendChild(beta);
+      }
 
       var thumb = document.createElement('div');
       thumb.className = 'thumb';
@@ -640,7 +667,7 @@
       text += savedNow
         ? ' \u00b7 <span style="color:#86efac">saved offline</span>'
         : (hostedNow
-            ? ' \u00b7 <span style="color:#8d99a8">plays from the website</span>'
+            ? ' \u00b7 <span style="color:#8d99a8">' + (LOCAL ? 'plays from this folder' : 'plays from the website') + '</span>'
             : ' \u00b7 <span style="color:#8d99a8">not available</span>');
     }
     selInfo.innerHTML = text;

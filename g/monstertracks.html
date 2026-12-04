@@ -57,6 +57,28 @@ let zipUrl = "data:application/x-zip-compressed;base64,UEsDBBQACAAIAKiZcVsAAAAAA
 unzipWebpFromDataUri(zipUrl).then(blobUrls => {
   blobUrlss = blobUrls
 
+  /* This copy does not need Poki's ads or telemetry, and the SDK's proxy
+     calls (null.json?…) 404 when the game is served as plain files. Swap it
+     for a tiny no-op so the game's "ready" queue still resolves. */
+  blobUrlss["poki-sdk-core-v2.263.0.js"] = URL.createObjectURL(new Blob([[
+    "window.PokiSDK={",
+    "init:function(){return Promise.resolve();},",
+    "initWithVideoHB:function(){return Promise.resolve();},",
+    "commercialBreak:function(){return Promise.resolve();},",
+    "rewardedBreak:function(){return Promise.resolve(false);},",
+    "getLeaderboard:function(){return Promise.resolve([]);},",
+    "getSharableURL:function(){return Promise.reject(new Error('offline'));},",
+    "getURLParam:function(){return '';},",
+    "customEvent:function(){},gameLoadingStart:function(){},gameLoadingFinished:function(){},",
+    "gameplayStart:function(){},gameplayStop:function(){},gameLoadingProgress:function(){},",
+    "happyTime:function(){},setPlayerAge:function(){},setDebug:function(){},",
+    "setDebugTouchOverlayController:function(){},togglePlayerAdvertisingConsent:function(){},",
+    "logError:function(){},sendHighscore:function(){},displayAd:function(){},destroyAd:function(){},",
+    "roundStart:function(){},roundEnd:function(){},muteAd:function(){},disableProgrammatic:function(){},",
+    "gameInteractive:function(){}",
+    "};"
+  ].join("")], { type: "text/javascript" }));
+
 
 
     
@@ -91,18 +113,40 @@ unzipWebpFromDataUri(zipUrl).then(blobUrls => {
         return el;
     };
 
-    
+    function setScriptSrc(el, name, value) {
+        const filename = extractFilename(value);
+        const replacement = blobUrlss[filename];
+        return ORIGINAL_SET_ATTRIBUTE.call(el, name, replacement || value);
+    }
+
+    /* The site shell also patches HTMLScriptElement.setAttribute, and that
+       runs before this one, so a plain Element.prototype patch never sees
+       scripts such as the Poki SDK. Patch the script class as well. */
+    const ORIGINAL_SCRIPT_SET_ATTRIBUTE = HTMLScriptElement.prototype.setAttribute;
+    HTMLScriptElement.prototype.setAttribute = function(name, value) {
+        if (String(name).toLowerCase() === 'src') return setScriptSrc(this, name, value);
+        return ORIGINAL_SCRIPT_SET_ATTRIBUTE.call(this, name, value);
+    };
+
     Element.prototype.setAttribute = function(name, value) {
-        if (this.tagName === 'SCRIPT' && name === 'src') {
-            const filename = extractFilename(value);
-            const replacement = blobUrlss[filename];
-            if (replacement) {
-             
-                return ORIGINAL_SET_ATTRIBUTE.call(this, name, replacement);
-            }
+        if (this.tagName === 'SCRIPT' && String(name).toLowerCase() === 'src') {
+            return setScriptSrc(this, name, value);
         }
 
         return ORIGINAL_SET_ATTRIBUTE.call(this, name, value);
+    };
+
+    /* The game's page points at webapp/…, but the zip keeps those files at
+       its root. Rewrite them to their blob URLs before the page is parsed,
+       otherwise the cover and the shared CSS/JS 404 against the site. */
+    const ORIGINAL_DOC_WRITE = document.write;
+    document.write = function(markup) {
+        if (typeof markup === 'string') {
+            markup = markup.replace(/webapp\/([A-Za-z0-9_.\-]+)/g, function (match, name) {
+                return blobUrlss[name] || match;
+            });
+        }
+        return ORIGINAL_DOC_WRITE.call(this, markup);
     };
 
     function extractFilename(url) {
@@ -164,7 +208,6 @@ Object.defineProperty(HTMLMediaElement.prototype, 'src', {
 // fetch
 const originalFetch = window.fetch;
 window.fetch = function(resource, init) {
-
   if (typeof resource === "string") {
   //console.log(resource)
     resource = rewriteURL(resource);
