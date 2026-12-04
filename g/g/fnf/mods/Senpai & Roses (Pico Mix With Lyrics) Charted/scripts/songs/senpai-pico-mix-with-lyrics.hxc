@@ -1,0 +1,233 @@
+import flixel.FlxSprite;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import funkin.Conductor;
+import funkin.effects.RetroCameraFade;
+import funkin.graphics.FunkinSprite;
+import funkin.graphics.shaders.DropShadowShader;
+import funkin.mobile.input.ControlsHandler;
+import funkin.play.PlayState;
+import funkin.play.PlayStatePlaylist;
+import funkin.play.character.CharacterType;
+import funkin.play.song.Song;
+import funkin.save.Save;
+import funkin.util.FlxTweenUtil;
+import funkin.util.SongSequence;
+
+
+
+class SenpaiPicoMixWithLyricsSong extends Song
+{
+  var hasPlayedCutscene:Bool;
+  var angry:Bool = false;
+
+  var sequence:SongSequence;
+
+  public function new()
+  {
+    super('senpai-pico-mix-with-lyrics');
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentDifficulty == 'hard')
+    {
+      return !Save.instance.hasBeatenSong(this.id, null, '');
+    }
+    return false;
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+
+    // Skip the cutscene unless we are in Story Mode, or Pico Mix specifically.
+    if (!PlayStatePlaylist.isStoryMode) hasPlayedCutscene = true;
+
+    // Skip the cutscene if we're playtesting in the Chart Editor.
+    if (PlayState.instance.isChartingMode && !hasPlayedCutscene) hasPlayedCutscene = true;
+
+    if (!hasPlayedCutscene)
+    {
+      trace('Pausing countdown to play cutscene.');
+
+      hasPlayedCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      //  pausing is breaking a lot in the erect stage for some reason disabling this for the sake of not running into issues atm
+      //  PlayState.instance.currentStage.pause();
+
+      transitionToDialogue();
+    }
+    else if (PlayState.instance.camHUD.alpha < 1)
+    {
+      FlxTween.cancelTweensOf(PlayState.instance.camHUD);
+      FlxTween.tween(PlayState.instance.camHUD, {alpha: 1}, 0.5, {ease: FlxEase.expoIn});
+      PlayState.instance.disableKeys = false;
+    }
+  }
+
+  function transitionToDialogue()
+  {
+    trace('Transitioning to dialogue.');
+
+    PlayState.instance.disableKeys = true;
+
+    PlayState.instance.camCutscene.visible = true;
+
+    var black:FlxSprite = new FunkinSprite(-20, -20).makeSolidColor(FlxG.width * 1.5, FlxG.height * 1.5, 0xFF000000);
+    black.cameras = [PlayState.instance.camCutscene];
+    black.zIndex = 1000000;
+    PlayState.instance.add(black);
+
+    black.alpha = 1.0;
+
+    var tweenFunction = function(x) {
+      var xSnapped = Math.floor(x * 8) / 8;
+      // black.alpha = 1.0 - xSnapped;
+    };
+
+    new FlxTimer().start(0.25, _ -> {
+      PlayState.instance.remove(black);
+      RetroCameraFade.fadeBlack(PlayState.instance.camGame, 12, 2);
+    });
+
+    FlxTween.num(0.0, 1.0, 2.0,
+      {
+        ease: FlxEase.linear,
+        startDelay: 0.25,
+        onComplete: function(input) {
+          startDialogue();
+        }
+      }, tweenFunction);
+  }
+
+  function startDialogue()
+  {
+    PlayState.instance.disableKeys = false;
+    PlayState.instance.camHUD.alpha = 0;
+    PlayState.instance.startConversation('senpai-pico-mix-with-lyrics');
+  }
+
+  public override function onDialogueEnd()
+  {
+    // We may need to wait for the outro to play.
+    PlayState.instance.currentStage.resume();
+    Countdown.performCountdown();
+  }
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    hasPlayedCutscene = false;
+    angry = false;
+
+    // Move pop ups
+    PlayState.instance.comboPopUps.offsets =
+    {
+      if (!ControlsHandler.usingExternalInputDevice && Preferences.controlsScheme == 'Arrows')
+      {
+        // Mobile Offset
+        [30, 350];
+      }
+      else if (Preferences.downscroll)
+      {
+        // Downscroll Offset
+        [550, -190];
+      }
+      else
+      {
+        // Upscroll Offset
+        [550, 350];
+      }
+    };
+
+    PlayState.instance.comboPopUps.offsets[0] += (FlxG.width - FlxG.initialWidth) / 2;
+  }
+
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+
+    hasPlayedCutscene = true;
+    angry = false;
+
+    if (PlayState.instance.currentStage.getDad().alpha == 0)
+    {
+      RetroCameraFade.fadeBlack(PlayState.instance.camGame, 10, 1);
+      PlayState.instance.currentStage.getDad().alpha = 1;
+    }
+  }
+
+  function onPause(event:ScriptEvent):Void
+  {
+    super.onPause(event);
+
+    FlxTweenUtil.pauseTweensOf(PlayState.instance.camHUD);
+  }
+
+  function onResume(event:ScriptEvent):Void
+  {
+    super.onResume(event);
+
+    FlxTweenUtil.resumeTweensOf(PlayState.instance.camHUD);
+  }
+
+  function onSongLoaded(event:SongLoadScriptEvent)
+  {
+    sequence?.destroy();
+
+    var sequenceData = [
+      {
+        time: Conductor.instance.getBeatTimeInMs(60) / 1000,
+        callback: () -> {
+          angry = true;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(70) / 1000,
+        callback: () -> {
+          angry = false;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(188) / 1000,
+        callback: () -> {
+          angry = true;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(231) / 1000,
+        callback: () -> {
+          FlxTween.tween(PlayState.instance.camHUD, {alpha: 0}, 2, {
+            ease: FlxEase.smoothStepInOut,
+            onComplete: _ -> PlayState.instance.disableKeys = true
+          });
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(285.25) / 1000,
+        callback: () -> {
+          PlayState.instance.currentStage.getDad().alpha = 0;
+        }
+      },
+    ];
+
+    sequence = new SongSequence(sequenceData);
+    sequence.startTime = 0;
+  }
+
+  function onDestroy(event:ScriptEvent):Void
+  {
+    super.onDestroy(event);
+
+    sequence?.destroy();
+  }
+}

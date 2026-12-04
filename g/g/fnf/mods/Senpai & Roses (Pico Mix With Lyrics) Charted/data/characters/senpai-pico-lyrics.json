@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "name": "Senpai (Pico Lyrics)",
+  "assetPath": "characters/senpai",
+  "renderType": "multisparrow",
+  "singTime": 8.0,
+  "isPixel": true,
+  "scale": 6,
+  "healthIcon": {
+    "id": "senpai",
+    "isPixel": true
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Senpai Idle instance 10",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "SENPAI LEFT NOTE instance 10",
+      "offsets": [5, 0]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "SENPAI DOWN NOTE instance 10",
+      "offsets": [2, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "SENPAI UP NOTE instance 10",
+      "offsets": [2, 6]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "SENPAI RIGHT NOTE instance 10",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "idle-angry",
+      "prefix": "Angry Senpai Idle instance 10",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT-angry",
+      "prefix": "Angry Senpai LEFT NOTE instance 10",
+      "offsets": [4, 1]
+    },
+    {
+      "name": "singDOWN-angry",
+      "prefix": "Angry Senpai DOWN NOTE instance 10",
+      "offsets": [1, 1]
+    },
+    {
+      "name": "singUP-angry",
+      "prefix": "Angry Senpai UP NOTE instance 10",
+      "offsets": [1, 6]
+    },
+    {
+      "name": "singRIGHT-angry",
+      "prefix": "Angry Senpai RIGHT NOTE instance 10",
+      "offsets": [-1, 0]
+    },
+    {
+      "assetPath": "characters/Senpai_Censored",
+      "name": "singLEFT-censor",
+      "prefix": "Censored Angry Senpai LEFT NOTE instance 10",
+      "offsets": [6.6, 0]
+    },
+    {
+      "assetPath": "characters/Senpai_Censored",
+      "name": "singDOWN-censor",
+      "prefix": "Censored Angry Senpai DOWN NOTE instance 10",
+      "offsets": [2.33, 0]
+    },
+    {
+      "assetPath": "characters/Senpai_Censored",
+      "name": "singUP-censor",
+      "prefix": "Censored Angry Senpai UP NOTE instance 10",
+      "offsets": [0.83, 6.16]
+    },
+    {
+      "assetPath": "characters/Senpai_Censored",
+      "name": "singRIGHT-censor",
+      "prefix": "Censored Angry Senpai RIGHT NOTE instance 10",
+      "offsets": [0, 0]
+    }
+  ]
+}

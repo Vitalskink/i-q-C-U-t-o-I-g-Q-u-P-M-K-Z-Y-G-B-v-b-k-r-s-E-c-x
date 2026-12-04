@@ -1,0 +1,79 @@
+{
+  "id": "senpai-roses-pico-lyrics",
+  "title": "Senpai & Roses (Pico Mix With Lyrics) Charted",
+  "description": "I wanna go to Pico Town (There is cussing in the lyrics)",
+  "contributors": [
+    {
+      "name": "Sammy The Goog",
+      "role": "Charts + Events + Code + Albums",
+      "email": "sammytheman61@gmail.com",
+      "url": "https://www.youtube.com/@SammyTheGoog"
+    },
+    {
+      "name": "toffee.caramel",
+      "role": "Helped code Roses Stage Switches",
+      "email": "null",
+      "url": "https://www.youtube.com/@toffee_caramel"
+    },
+    {
+      "name": "NicoisNXXT",
+      "role": "Wrote the lyrics",
+      "email": "null",
+      "url": "https://www.youtube.com/@NicoisNXXT"
+    },
+    {
+      "name": "SpeedyD33",
+      "role": "Senpai lyrics",
+      "email": "null",
+      "url": "https://www.youtube.com/@SpeedyD33"
+    },
+    {
+      "name": "wrathstetic",
+      "role": "Pico lyrics",
+      "email": "null",
+      "url": "https://www.youtube.com/@wrathstetic"
+    },
+    {
+      "name": "RichieWoah ! - FNF",
+      "role": "Senpai Mixing",
+      "email": "null",
+      "url": "https://www.youtube.com/@RichieFNF"
+    },
+    {
+      "name": "Drakefox16",
+      "role": "Roses Mixing",
+      "email": "null",
+      "url": "https://www.youtube.com/@Drakefox16"
+    },
+    {
+      "name": "RecD",
+      "role": "Roses Reference",
+      "email": "null",
+      "url": "https://www.youtube.com/@recorderdude"
+    },
+    {
+      "name": "tekbeen",
+      "role": "Senpai & Pico album art assets",
+      "email": "null",
+      "url": "https://www.youtube.com/@tekbeen"
+    },
+    {
+      "name": "MAZ12211",
+      "role": "Made the Extra Song Credits mod",
+      "email": "null",
+      "url": "https://www.youtube.com/@MAZSideStuff"
+    },
+    {
+      "name": "Funkin' Crew",
+      "role": "The reason we exist",
+      "email": "null",
+      "url": "https://www.newgrounds.com/portal/view/770371"
+    }
+  ],
+  "optionalDependencies": {
+    "extra-song-credits": ">=1.0.5"
+  },
+  "api_version": "0.8.6",
+  "mod_version": "2.3.0",
+  "license": "CC BY-NC-ND 4.0"
+}

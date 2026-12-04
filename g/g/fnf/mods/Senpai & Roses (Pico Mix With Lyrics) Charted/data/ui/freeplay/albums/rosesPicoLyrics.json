@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "name": "Roses Pico Lyrics",
+  "artists": ["NicoisNXXT", "SpeedyD33", "wrathstetic"],
+  "albumArtAsset": "freeplay/albumRoll/RosesPicoLyrics",
+  "albumTitleAsset": "freeplay/albumRoll/expansion2-text",
+  "discordRPCImage": "https://i.imgur.com/2Pxls0o.png"
+}

@@ -1,0 +1,42 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+
+using StringTools;
+
+class SenpaiPicoLyricsCharacter extends MultiSparrowCharacter
+{
+  function new()
+  {
+    super('senpai-pico-lyrics');
+  }
+
+  override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false)
+  {
+    if (PlayState.instance?.currentSong?.scriptHas('angry') && PlayState.instance?.currentSong?.angry)
+    {
+      super.playAnimation(name + '-angry', restart, ignoreOther);
+    }
+    else
+    {
+      super.playAnimation(name, restart, ignoreOther, reversed);
+    }
+  }
+
+  function onNoteHit(event:HitNoteScriptEvent)
+  {
+    super.onNoteHit(event);
+
+    if (!event.note.noteData.getMustHitNote() && characterType == CharacterType.DAD)
+    {
+      // Override the hit note animation.
+      switch (event.note.kind)
+      {
+        case "censor":
+        holdTimer = 0;
+        this.playSingAnimation(event.note.noteData.getDirection(), false, 'censor');
+        return;
+      }
+    }
+  }
+}

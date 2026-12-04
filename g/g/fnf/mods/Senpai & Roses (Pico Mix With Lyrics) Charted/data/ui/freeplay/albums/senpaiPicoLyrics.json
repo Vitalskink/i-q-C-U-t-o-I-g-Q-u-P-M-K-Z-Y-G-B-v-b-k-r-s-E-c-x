@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "name": "Senpai Pico Lyrics",
+  "artists": ["NicoisNXXT", "SpeedyD33", "wrathstetic"],
+  "albumArtAsset": "freeplay/albumRoll/SenpaiPicoLyrics",
+  "albumTitleAsset": "freeplay/albumRoll/expansion2-text",
+  "discordRPCImage": "https://i.imgur.com/XyyGr2m.png"
+}

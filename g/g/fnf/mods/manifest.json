@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T01:56:13.195Z",
+  "generatedAt": "2026-12-04T12:49:51.007Z",
   "mods": [
     {
       "folder": "Pico mix expansion + Icons",
@@ -13,6 +13,18 @@
       "hasIcon": true,
       "bytes": 133987412,
       "files": 145
+    },
+    {
+      "folder": "Senpai & Roses (Pico Mix With Lyrics) Charted",
+      "title": "Senpai & Roses (Pico Mix With Lyrics) Charted",
+      "author": "",
+      "description": "I wanna go to Pico Town (There is cussing in the lyrics)",
+      "apiVersion": "0.8.6",
+      "modVersion": "2.3.0",
+      "license": "CC BY-NC-ND 4.0",
+      "hasIcon": true,
+      "bytes": 3329102,
+      "files": 30
     },
     {
       "folder": "Vs Whitty",

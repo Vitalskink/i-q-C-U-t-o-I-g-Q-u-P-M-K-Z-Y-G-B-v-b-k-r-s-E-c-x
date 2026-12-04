@@ -1,0 +1,34 @@
+{
+  "version": "2.2.4",
+  "songName": "Senpai (Pico Mix With Lyrics)",
+  "artist": "NicoisNXXT (ft. SpeedyD33 & wrathstetic)",
+  "charter": "Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["hard"],
+    "characters": {
+      "player": "pico-pixel",
+      "girlfriend": "nene-pixel",
+      "opponent": "senpai-pico-lyrics",
+      "opponentVocals": [],
+      "playerVocals": []
+    },
+    "stage": "schoolErect",
+    "noteStyle": "pixel",
+    "ratings": {
+      "hard": 3
+    },
+    "album": "senpaiPicoLyrics",
+    "previewStart": 0.416746543087425,
+    "previewEnd": 0.66679446893988
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.6",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 144,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

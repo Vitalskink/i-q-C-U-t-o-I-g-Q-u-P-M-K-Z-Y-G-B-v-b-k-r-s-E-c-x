@@ -1,0 +1,14 @@
+import funkin.ui.story.Level;
+
+class Week6PicoLyricsLevel extends Level
+{
+  function new()
+  {
+    super('Week6PicoLyrics');
+  }
+
+  override function getSongDisplayNames(difficultyId:String):Array<String>
+  {
+    return ["Senpai", "(Pico Mix With Lyrics)", "Roses", "(Pico Mix With Lyrics)"];
+  }
+}

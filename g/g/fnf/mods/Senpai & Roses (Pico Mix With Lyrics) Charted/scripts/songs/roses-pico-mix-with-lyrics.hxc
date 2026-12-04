@@ -1,0 +1,474 @@
+import flixel.FlxSprite;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import funkin.Conductor;
+import funkin.effects.RetroCameraFade;
+import funkin.graphics.FunkinSprite;
+import funkin.graphics.shaders.DropShadowShader;
+import funkin.mobile.input.ControlsHandler;
+import funkin.play.PlayState;
+import funkin.play.PlayStatePlaylist;
+import funkin.play.character.CharacterType;
+import funkin.play.song.Song;
+import funkin.save.Save;
+import funkin.util.FlxTweenUtil;
+import funkin.util.SongSequence;
+
+class RosesPicoMixWithLyricsSong extends Song
+{
+  var hasPlayedCutscene:Bool;
+  var reset:Bool = false;
+  var angry:Bool = true;
+
+  var sequence:SongSequence;
+
+  public function new()
+  {
+    super('roses-pico-mix-with-lyrics');
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentDifficulty == 'hard')
+    {
+      return !Save.instance.hasBeatenSong(this.id, null, '');
+    }
+    return false;
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+
+    // Skip the cutscene unless we are in Story Mode, or Pico Mix specifically.
+    if (!PlayStatePlaylist.isStoryMode) hasPlayedCutscene = true;
+
+    // Skip the cutscene if we're playtesting in the Chart Editor.
+    if (PlayState.instance.isChartingMode && !hasPlayedCutscene) hasPlayedCutscene = true;
+
+    if (!hasPlayedCutscene)
+    {
+      trace('Pausing countdown to play cutscene.');
+
+      hasPlayedCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      startDialogue();
+    }
+    else if (PlayState.instance.camHUD.alpha < 1) FlxTween.tween(PlayState.instance.camHUD, {alpha: 1}, 0.5);
+  }
+
+  function startDialogue()
+  {
+    var targetDialogue = 'roses-pico-mix-with-lyrics';
+    if (!Preferences.naughtyness) targetDialogue += "-censored";
+
+    trace('Playing dialogue...');
+    PlayState.instance.startConversation(targetDialogue);
+
+    //PlayState.instance.camHUD.alpha = 0;
+  }
+
+  public override function onDialogueEnd()
+  {
+    // We may need to wait for the outro to play.
+    Countdown.performCountdown();
+  }
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    hasPlayedCutscene = false;
+    reset = false;
+    angry = true;
+
+    PlayState.instance.tweenCameraToPosition(751.5, 463, 0, FlxEase.instant);
+    PlayState.instance.currentStage.getDad().alpha =
+    PlayState.instance.iconP2.alpha = 0;
+
+    PlayState.instance.opponentStrumline.visible = false;
+
+    // Move pop ups
+    PlayState.instance.comboPopUps.offsets =
+    {
+      if (!ControlsHandler.usingExternalInputDevice && Preferences.controlsScheme == 'Arrows')
+      {
+        // Mobile Offset
+        [30, 350];
+      }
+      else if (Preferences.downscroll)
+      {
+        // Downscroll Offset
+        [550, -190];
+      }
+      else
+      {
+        // Upscroll Offset
+        [550, 350];
+      }
+    };
+
+    PlayState.instance.comboPopUps.offsets[0] += (FlxG.width - FlxG.initialWidth) / 2;
+
+    // Oh boy I love manually recreating stages through a song script
+    skyOG = FunkinSprite.create(539, 324.5, "weeb/weebSky", "week6");
+    skyOG.scale.set(6, 6);
+    skyOG.scrollFactor.set(0.2, 0.2);
+    skyOG.zIndex = 15;
+    PlayState.instance.currentStage.add(skyOG);
+
+    backTreesOG = FunkinSprite.create(560.5, 322.5, "weeb/weebBackTrees", "week6");
+    backTreesOG.scale.set(6, 6);
+    backTreesOG.scrollFactor.set(0.5, 0.5);
+    backTreesOG.zIndex = 17;
+    PlayState.instance.currentStage.add(backTreesOG);
+
+    schoolOG = FunkinSprite.create(461.5, 364.5, "weeb/weebSchool", "week6");
+    schoolOG.scale.set(6, 6);
+    schoolOG.scrollFactor.set(0.75, 0.75);
+    schoolOG.zIndex = 25;
+    PlayState.instance.currentStage.add(schoolOG);
+
+    streetOG = FunkinSprite.create(503, 431, "weeb/weebStreet", "week6");
+    streetOG.scale.set(6, 6);
+    streetOG.zIndex = 35;
+    PlayState.instance.currentStage.add(streetOG);
+
+    treesFGOG = FunkinSprite.create(527.5, 408.5, "weeb/weebTreesBack", "week6");
+    treesFGOG.scale.set(6, 6);
+    treesFGOG.zIndex = 45;
+    PlayState.instance.currentStage.add(treesFGOG);
+
+    treesBGOG = FunkinSprite.createPacker(474, 230, "weeb/weebTrees", "week6");
+    treesBGOG.animation.addByPrefix('treeLoopOG', '', 12, true);
+    treesBGOG.animation.play('treeLoopOG', true);
+    treesBGOG.scale.set(6, 6);
+    treesBGOG.zIndex = 65;
+    PlayState.instance.currentStage.add(treesBGOG);
+
+    petalsOG = FunkinSprite.createSparrow(757.5, 362.5, "weeb/petals", "week6");
+    petalsOG.animation.addByPrefix('leavesOG', 'PETALS ALL', 24, true);
+    petalsOG.animation.play('leavesOG', true);
+    petalsOG.scale.set(6, 6);
+    petalsOG.scrollFactor.set(0.85, 0.85);
+    petalsOG.zIndex = 75;
+    PlayState.instance.currentStage.add(petalsOG);
+
+    PlayState.instance.currentStage.getNamedProp('freaks').zIndex = 80;
+    PlayState.instance.currentStage.getNamedProp('freaks').alpha = 0.0001;
+
+    skyOG.alpha = backTreesOG.alpha = schoolOG.alpha =
+    streetOG.alpha = treesFGOG.alpha = treesBGOG.alpha = petalsOG.alpha =
+    PlayState.instance.currentStage.getNamedProp('freaks').alpha = 0.0001;
+
+    skyOG.antialiasing = backTreesOG.antialiasing = schoolOG.antialiasing = streetOG.antialiasing =
+    treesFGOG.antialiasing = treesBGOG.antialiasing = petalsOG.antialiasing = false;
+
+    PlayState.instance.currentStage.refresh();
+  }
+
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+
+    hasPlayedCutscene = true;
+    angry = true;
+
+    PlayState.instance.camCutscene?.stopFX();
+    PlayState.instance.tweenCameraToPosition(751.5, 463, 3, FlxEase.smoothStepInOut);
+
+    if (PlayState.instance.playerStrumline.alpha < 1)
+    {
+      FlxTween.cancelTweensOf(PlayState.instance.playerStrumline);
+      FlxTween.tween(PlayState.instance.playerStrumline, {alpha: 1}, 0.5, {ease: FlxEase.expoIn});
+    }
+
+    if (reset)
+    {
+      RetroCameraFade.fadeBlack(PlayState.instance.camGame, 10, 1);
+      setShader(true);
+      reset = false;
+
+      PlayState.instance.currentStage.getNamedProp('school').alpha =
+      PlayState.instance.currentStage.getNamedProp('treesBG').alpha = 1;
+
+      skyOG.alpha = backTreesOG.alpha = schoolOG.alpha =
+      streetOG.alpha = treesFGOG.alpha = treesBGOG.alpha = petalsOG.alpha =
+      PlayState.instance.currentStage.getNamedProp('freaks').alpha = 0.0001;
+    }
+
+    if (PlayState.instance.currentStage.getDad().alpha > 0)
+    {
+      PlayState.instance.currentStage.getDad().alpha =
+      PlayState.instance.iconP2.alpha = 0;
+
+      PlayState.instance.opponentStrumline.visible = false;
+    }
+  }
+
+  function onGameOver(event:ScriptEvent):Void
+  {
+    super.onGameOver(event);
+    sequence?.destroy();
+
+    PlayState.instance.camCutscene?.stopFX();
+    PlayState.instance.opponentStrumline.visible = false;
+
+    if (PlayState.instance.playerStrumline.alpha < 1)
+    {
+      FlxTween.cancelTweensOf(PlayState.instance.playerStrumline);
+      PlayState.instance.playerStrumline.alpha = 1;
+    }
+  }
+
+  function onPause(event:ScriptEvent):Void
+  {
+    super.onPause(event);
+
+    PlayState.instance.camCutscene?.active = false;
+    FlxTweenUtil.pauseTweensOf(PlayState.instance.camHUD);
+  }
+
+  function onResume(event:ScriptEvent):Void
+  {
+    super.onResume(event);
+
+    PlayState.instance.camCutscene?.active = true;
+    FlxTweenUtil.resumeTweensOf(PlayState.instance.camHUD);
+  }
+
+  function onSongLoaded(event:SongLoadScriptEvent)
+  {
+    sequence?.destroy();
+
+    var sequenceData = [
+      {
+        time: Conductor.instance.getBeatTimeInMs(6) / 1000,
+        callback: () -> {
+          PlayState.instance.currentStage.getDad().alpha =
+          PlayState.instance.iconP2.alpha = 1;
+
+          PlayState.instance.opponentStrumline.visible = true;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(40) / 1000,
+        callback: () -> {
+          FlxTween.tween(PlayState.instance.playerStrumline, {alpha: 0.0001}, 16);
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(71) / 1000,
+        callback: () -> {
+          RetroCameraFade.fadeToBlack(PlayState.instance.camGame, 10, 0.4);
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(72) / 1000,
+        callback: () -> {
+          RetroCameraFade.fadeBlack(PlayState.instance.camGame, 10, 0.4);
+          PlayState.instance.camCutscene.fade(0xFFFFFFFF, 0.5, true, null, false);
+          setShader(false);
+          reset = true;
+          angry = false;
+
+          PlayState.instance.currentStage.getNamedProp('school').alpha =
+          PlayState.instance.currentStage.getNamedProp('treesBG').alpha = 0.0001;
+
+          skyOG.alpha = backTreesOG.alpha = schoolOG.alpha =
+          streetOG.alpha = treesFGOG.alpha = treesBGOG.alpha = petalsOG.alpha =
+          PlayState.instance.currentStage.getNamedProp('freaks').alpha = 1;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(79.50) / 1000,
+        callback: () -> {
+          angry = true;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(80.65) / 1000,
+        callback: () -> {
+          angry = false;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(90) / 1000,
+        callback: () -> {
+          PlayState.instance.camCutscene.fade(0x80000000, 0.2, false, null, false);
+          PlayState.instance.currentStage.getNamedProp('freaks').idleSuffix = '-scared';
+          angry = true;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(92) / 1000,
+        callback: () -> {
+          PlayState.instance.camCutscene.fade(0x80000000, 0.2, true, null, false);
+          PlayState.instance.currentStage.getNamedProp('freaks').idleSuffix = '';
+          angry = false;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(96) / 1000,
+        callback: () -> {
+          FlxTween.tween(PlayState.instance.playerStrumline, {alpha: 1}, 2.67, {ease: FlxEase.sineInOut});
+        }
+      },
+
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(101.35) / 1000,
+        callback: () -> {
+          RetroCameraFade.fadeToBlack(PlayState.instance.camGame, 15, 1.13);
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(104) / 1000,
+          callback: () -> {
+          RetroCameraFade.fadeBlack(PlayState.instance.camGame, 10, 0.4);
+          PlayState.instance.camCutscene.fade(0xFFFFFFFF, 0.5, true, null, false);
+          setShader(true);
+          reset = false;
+          angry = true;
+
+          PlayState.instance.currentStage.getNamedProp('school').alpha =
+          PlayState.instance.currentStage.getNamedProp('treesBG').alpha = 1;
+
+          skyOG.alpha = backTreesOG.alpha = schoolOG.alpha =
+          streetOG.alpha = treesFGOG.alpha = treesBGOG.alpha = petalsOG.alpha =
+          PlayState.instance.currentStage.getNamedProp('freaks').alpha = 0.0001;
+
+          PlayState.instance.opponentStrumline.visible = false;
+        }
+      },
+    ];
+
+    sequence = new SongSequence(sequenceData);
+    sequence.startTime = 0;
+  }
+
+  function onDestroy(event:ScriptEvent):Void
+  {
+    super.onDestroy(event);
+    sequence?.destroy();
+  }
+
+  function setShader(isOn:Bool):Void
+  {
+    var allChars = [PlayState.instance.currentStage.getBoyfriend(),
+      PlayState.instance.currentStage.getGirlfriend(), PlayState.instance.currentStage.getDad()];
+
+    // See, I found a better solution, that may work for anything instead of just characters.
+    // now, this iterates through all stage members, which includes the stage images!
+    if (!isOn)
+    {
+      for (stageObj in PlayState.instance.currentStage.members)
+      {
+        if (stageObj is FlxSprite)
+        {
+          stageObj.shader = null;
+        }
+      }
+      return;
+    }
+
+    for (char in allChars)
+    {
+      switch (char.characterType)
+      {
+        case CharacterType.BF:
+          var rim = new DropShadowShader();
+          rim.setAdjustColor(-66, -10, 24, -23);
+          rim.color = 0xFF52351d;
+          rim.distance = 5;
+          rim.attachedSprite = char;
+          rim.angle = 90;
+          char.shader = rim;
+
+          if (char.characterId == 'pico-pixel')
+          {
+            rim.loadAltMask(Paths.image('weeb/erect/masks/picoPixel_mask'));
+          }
+          else
+          {
+            rim.loadAltMask(Paths.image('weeb/erect/masks/bfPixel_mask'));
+          }
+
+          rim.maskThreshold = 1;
+          rim.useAltMask = true;
+
+          char.animation.onFrameChange.add(function() {
+            if (PlayState.instance.currentStage.getBoyfriend() != null)
+            {
+              rim.updateFrameInfo(PlayState.instance.currentStage.getBoyfriend().frame);
+            }
+          });
+
+        case CharacterType.GF:
+          var rim = new DropShadowShader();
+          rim.setAdjustColor(-66, -10, 24, -23);
+          rim.color = 0xFF52351d;
+          rim.distance = 5;
+          rim.attachedSprite = char;
+          rim.setAdjustColor(-42, -10, 5, -25);
+          rim.angle = 90;
+          char.shader = rim;
+          rim.distance = 3;
+          rim.threshold = 0.3;
+
+          if (char.characterId == 'nene-pixel')
+          {
+            rim.loadAltMask(Paths.image('weeb/erect/masks/nenePixel_mask'));
+            char.addSunsetShaders();
+          }
+          else
+          {
+            rim.loadAltMask(Paths.image('weeb/erect/masks/gfPixel_mask'));
+          }
+
+          rim.maskThreshold = 1;
+          rim.useAltMask = true;
+
+          char.animation.onFrameChange.add(function() {
+            if (PlayState.instance.currentStage.getGirlfriend() != null)
+            {
+              rim.updateFrameInfo(PlayState.instance.currentStage.getGirlfriend().frame);
+            }
+          });
+
+        case CharacterType.DAD:
+          var rim = new DropShadowShader();
+          rim.setAdjustColor(-66, -10, 24, -23);
+          rim.color = 0xFF52351d;
+          rim.distance = 5;
+          rim.attachedSprite = char;
+          rim.angle = 90;
+          char.shader = rim;
+
+          rim.loadAltMask(Paths.image('weeb/erect/masks/senpai_mask'));
+          rim.maskThreshold = 1;
+          rim.useAltMask = true;
+
+          char.animation.onFrameChange.add(function() {
+            if (PlayState.instance.currentStage.getDad() != null)
+            {
+              rim.updateFrameInfo(PlayState.instance.currentStage.getDad().frame);
+            }
+          });
+
+        default:
+      }
+    }
+  }
+}

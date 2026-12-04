@@ -6,6 +6,50 @@
       "bytes": 133987412,
       "files": [
         {
+          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/high/high-metadata.json",
+          "size": 78
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/lit-up/lit-up-metadata.json",
+          "size": 79
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/milf/milf-metadata.json",
+          "size": 78
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/monster/monster-metadata.json",
+          "size": 78
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/satin-panties/satin-panties-metadata.json",
+          "size": 78
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/test/test-metadata.json",
+          "size": 78
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/thorns/thorns-metadata.json",
+          "size": 78
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/tutorial/tutorial-metadata.json",
+          "size": 78
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/winter-horrorland/winter-horrorland-metadata.json",
+          "size": 78
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/_polymod_icon.png",
+          "size": 1631076
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/_polymod_meta.json",
+          "size": 209
+        },
+        {
           "path": "mods/Pico mix expansion + Icons/CREDITS.txt",
           "size": 840
         },
@@ -386,14 +430,6 @@
           "size": 1760
         },
         {
-          "path": "mods/Pico mix expansion + Icons/shared/images/characters/monster-dark.png",
-          "size": 3043875
-        },
-        {
-          "path": "mods/Pico mix expansion + Icons/shared/images/characters/monster-dark.xml",
-          "size": 15015
-        },
-        {
           "path": "mods/Pico mix expansion + Icons/shared/images/characters/Monster_Assets.png",
           "size": 1301060
         },
@@ -402,12 +438,12 @@
           "size": 15020
         },
         {
-          "path": "mods/Pico mix expansion + Icons/shared/images/characters/neneOpp.png",
-          "size": 4493364
+          "path": "mods/Pico mix expansion + Icons/shared/images/characters/monster-dark.png",
+          "size": 3043875
         },
         {
-          "path": "mods/Pico mix expansion + Icons/shared/images/characters/neneOpp.xml",
-          "size": 22418
+          "path": "mods/Pico mix expansion + Icons/shared/images/characters/monster-dark.xml",
+          "size": 15015
         },
         {
           "path": "mods/Pico mix expansion + Icons/shared/images/characters/Nene_car.png",
@@ -416,6 +452,14 @@
         {
           "path": "mods/Pico mix expansion + Icons/shared/images/characters/Nene_car.xml",
           "size": 10916
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/shared/images/characters/neneOpp.png",
+          "size": 4493364
+        },
+        {
+          "path": "mods/Pico mix expansion + Icons/shared/images/characters/neneOpp.xml",
+          "size": 22418
         },
         {
           "path": "mods/Pico mix expansion + Icons/shared/images/characters/Pico_BurpsChristmas.png",
@@ -540,50 +584,132 @@
         {
           "path": "mods/Pico mix expansion + Icons/songs/winter-horrorland/Voices-pico-christmas-pico.ogg",
           "size": 3210658
+        }
+      ]
+    },
+    "Senpai & Roses (Pico Mix With Lyrics) Charted": {
+      "title": "Senpai & Roses (Pico Mix With Lyrics) Charted",
+      "bytes": 3329102,
+      "files": [
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/_merge/data/extraSongCredits.json",
+          "size": 140
         },
         {
-          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/high/high-metadata.json",
-          "size": 78
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/_polymod_icon.png",
+          "size": 113630
         },
         {
-          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/lit-up/lit-up-metadata.json",
-          "size": 79
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/_polymod_meta.json",
+          "size": 2160
         },
         {
-          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/milf/milf-metadata.json",
-          "size": 78
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/characters/senpai-pico-lyrics.json",
+          "size": 2239
         },
         {
-          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/monster/monster-metadata.json",
-          "size": 78
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/dialogue/conversations/roses-pico-mix-with-lyrics-censored.json",
+          "size": 862
         },
         {
-          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/satin-panties/satin-panties-metadata.json",
-          "size": 78
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/dialogue/conversations/roses-pico-mix-with-lyrics.json",
+          "size": 862
         },
         {
-          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/test/test-metadata.json",
-          "size": 78
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/dialogue/conversations/senpai-pico-mix-with-lyrics-censored.json",
+          "size": 1021
         },
         {
-          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/thorns/thorns-metadata.json",
-          "size": 78
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/dialogue/conversations/senpai-pico-mix-with-lyrics.json",
+          "size": 1025
         },
         {
-          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/tutorial/tutorial-metadata.json",
-          "size": 78
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/levels/Week6PicoLyrics.json",
+          "size": 1473
         },
         {
-          "path": "mods/Pico mix expansion + Icons/_merge/data/songs/winter-horrorland/winter-horrorland-metadata.json",
-          "size": 78
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/songs/roses-pico-mix-with-lyrics/roses-pico-mix-with-lyrics-chart.json",
+          "size": 45024
         },
         {
-          "path": "mods/Pico mix expansion + Icons/_polymod_icon.png",
-          "size": 1631076
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/songs/roses-pico-mix-with-lyrics/roses-pico-mix-with-lyrics-metadata.json",
+          "size": 825
         },
         {
-          "path": "mods/Pico mix expansion + Icons/_polymod_meta.json",
-          "size": 209
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/songs/roses-pico-mix-with-lyrics/subtitles/song-lyrics.srt",
+          "size": 5672
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/songs/senpai-pico-mix-with-lyrics/senpai-pico-mix-with-lyrics-chart.json",
+          "size": 57871
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/songs/senpai-pico-mix-with-lyrics/senpai-pico-mix-with-lyrics-metadata.json",
+          "size": 769
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/songs/senpai-pico-mix-with-lyrics/subtitles/song-lyrics.srt",
+          "size": 6732
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/ui/freeplay/albums/rosesPicoLyrics.json",
+          "size": 293
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/data/ui/freeplay/albums/senpaiPicoLyrics.json",
+          "size": 295
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/images/freeplay/albumRoll/rosesPicoLyrics.png",
+          "size": 120119
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/images/freeplay/albumRoll/senpaiPicoLyrics.png",
+          "size": 118839
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/images/icons/icon-senpai-censor.png",
+          "size": 1484
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/characters/senpai-pico-lyrics.hxc",
+          "size": 1125
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/dialogue/conversations/senpai-pico-mix-with-lyrics-censored.hxc",
+          "size": 717
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/dialogue/conversations/senpai-pico-mix-with-lyrics.hxc",
+          "size": 700
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/levels/Week6PicoLyrics.hxc",
+          "size": 311
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/songs/roses-pico-mix-with-lyrics.hxc",
+          "size": 14944
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/songs/senpai-pico-mix-with-lyrics.hxc",
+          "size": 6040
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/shared/images/characters/Senpai_Censored.png",
+          "size": 134237
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/shared/images/characters/Senpai_Censored.xml",
+          "size": 16506
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/songs/roses-pico-mix-with-lyrics/Inst.ogg",
+          "size": 1151334
+        },
+        {
+          "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/songs/senpai-pico-mix-with-lyrics/Inst.ogg",
+          "size": 1521853
         }
       ]
     },
@@ -591,6 +717,18 @@
       "title": "vs. Whitty - V-Slice Port",
       "bytes": 180745509,
       "files": [
+        {
+          "path": "mods/Vs Whitty/_polymod_icon.png",
+          "size": 887328
+        },
+        {
+          "path": "mods/Vs Whitty/_polymod_meta.json",
+          "size": 1083
+        },
+        {
+          "path": "mods/Vs Whitty/data/characters/dpz_whitty_gf.json",
+          "size": 2244
+        },
         {
           "path": "mods/Vs Whitty/data/characters/dpz_whitty-crazy.json",
           "size": 2616
@@ -602,10 +740,6 @@
         {
           "path": "mods/Vs Whitty/data/characters/dpz_whitty.json",
           "size": 844
-        },
-        {
-          "path": "mods/Vs Whitty/data/characters/dpz_whitty_gf.json",
-          "size": 2244
         },
         {
           "path": "mods/Vs Whitty/data/dialogue/boxes/dpz_unknown.json",
@@ -716,10 +850,6 @@
           "size": 2069
         },
         {
-          "path": "mods/Vs Whitty/data/dialogue/speakers/dpz_whitty.json",
-          "size": 766
-        },
-        {
           "path": "mods/Vs Whitty/data/dialogue/speakers/dpz_whitty_bf.json",
           "size": 339
         },
@@ -728,12 +858,16 @@
           "size": 338
         },
         {
-          "path": "mods/Vs Whitty/data/levels/DpzWhittyBonusWeek.json",
-          "size": 1887
+          "path": "mods/Vs Whitty/data/dialogue/speakers/dpz_whitty.json",
+          "size": 766
         },
         {
           "path": "mods/Vs Whitty/data/levels/dpz_unknown.json",
           "size": 188
+        },
+        {
+          "path": "mods/Vs Whitty/data/levels/DpzWhittyBonusWeek.json",
+          "size": 1887
         },
         {
           "path": "mods/Vs Whitty/data/songs/dpz_ballistic/dpz_ballistic-chart-erect.json",
@@ -888,6 +1022,10 @@
           "size": 24516
         },
         {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/backAlleyBlitz_album.png",
+          "size": 280539
+        },
+        {
           "path": "mods/Vs Whitty/images/dpz/whitty/album/backAlleyBlitz-text.png",
           "size": 26999
         },
@@ -896,8 +1034,8 @@
           "size": 1980
         },
         {
-          "path": "mods/Vs Whitty/images/dpz/whitty/album/backAlleyBlitz_album.png",
-          "size": 280539
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyErect_album.png",
+          "size": 802575
         },
         {
           "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyErect-text.png",
@@ -908,8 +1046,12 @@
           "size": 2017
         },
         {
-          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyErect_album.png",
-          "size": 802575
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyPicoExpansion_album-old.png",
+          "size": 182432
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyPicoExpansion_album.png",
+          "size": 187494
         },
         {
           "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyPicoExpansion-text.png",
@@ -920,12 +1062,8 @@
           "size": 2001
         },
         {
-          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyPicoExpansion_album-old.png",
-          "size": 182432
-        },
-        {
-          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittyPicoExpansion_album.png",
-          "size": 187494
+          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittySpookyExpansion_album.png",
+          "size": 210328
         },
         {
           "path": "mods/Vs Whitty/images/dpz/whitty/album/whittySpookyExpansion-text.png",
@@ -934,10 +1072,6 @@
         {
           "path": "mods/Vs Whitty/images/dpz/whitty/album/whittySpookyExpansion-text.xml",
           "size": 1978
-        },
-        {
-          "path": "mods/Vs Whitty/images/dpz/whitty/album/whittySpookyExpansion_album.png",
-          "size": 210328
         },
         {
           "path": "mods/Vs Whitty/images/dpz/whitty/character/cuttinDeezeBalls.png",
@@ -960,18 +1094,6 @@
           "size": 8171
         },
         {
-          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty/Animation.json",
-          "size": 59160
-        },
-        {
-          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty/spritemap1.json",
-          "size": 6355
-        },
-        {
-          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty/spritemap1.png",
-          "size": 1104368
-        },
-        {
           "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty-crazy.png",
           "size": 7892034
         },
@@ -990,6 +1112,18 @@
         {
           "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty-suit/spritemap1.png",
           "size": 481189
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty/Animation.json",
+          "size": 59160
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty/spritemap1.json",
+          "size": 6355
+        },
+        {
+          "path": "mods/Vs Whitty/images/dpz/whitty/character/whitty/spritemap1.png",
+          "size": 1104368
         },
         {
           "path": "mods/Vs Whitty/images/dpz/whitty/dialogue/bomb.png",
@@ -1546,17 +1680,10 @@
         {
           "path": "mods/Vs Whitty/videos/videos/dpz_ballistic-pico.mp4",
           "size": 18791901
-        },
-        {
-          "path": "mods/Vs Whitty/_polymod_icon.png",
-          "size": 887328
-        },
-        {
-          "path": "mods/Vs Whitty/_polymod_meta.json",
-          "size": 1083
         }
       ]
     }
   },
-  "generatedAt": "2026-12-04T01:56:13.195Z"
+  "contentHash": "38f1d9e6821acdadee83980ff2926480138b72d0",
+  "generatedAt": "2026-12-04T12:49:51.007Z"
 }

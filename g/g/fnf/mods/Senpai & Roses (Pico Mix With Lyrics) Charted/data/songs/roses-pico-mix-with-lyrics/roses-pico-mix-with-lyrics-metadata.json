@@ -1,0 +1,35 @@
+{
+  "version": "2.2.4",
+  "songName": "Roses (Pico Mix With Lyrics)",
+  "artist": "NicoisNXXT (ft. SpeedyD33 & wrathstetic)",
+  "charter": "Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["hard"],
+    "characters": {
+      "player": "pico-pixel",
+      "girlfriend": "nene-pixel",
+      "opponent": "senpai-pico-lyrics",
+      "opponentVocals": [],
+      "playerVocals": []
+    },
+    "stage": "schoolErect",
+    "noteStyle": "pixel",
+    "ratings": {
+      "hard": 3
+    },
+    "album": "rosesPicoLyrics",
+    "discordRPCImage": "https://i.imgur.com/jiae0v2.png",
+    "previewStart": 0.351141726997635,
+    "previewEnd": 0.70228345399527
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.6",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 120,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}
