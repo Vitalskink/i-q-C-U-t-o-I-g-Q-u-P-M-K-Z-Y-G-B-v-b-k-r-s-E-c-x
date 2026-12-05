@@ -2,7 +2,8 @@ import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import funkin.play.cutscene.dialogue.Conversation;
 
-class SenpaiPicoLyricsCensoredConversation extends Conversation
+// Fully qualified so Polymod uses ScriptedConversation and the overrides run.
+class SenpaiPicoLyricsCensoredConversation extends funkin.play.cutscene.dialogue.Conversation
 {
   function new()
   {

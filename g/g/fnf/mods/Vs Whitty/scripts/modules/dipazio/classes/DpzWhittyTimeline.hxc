@@ -126,7 +126,7 @@ class DpzWhittyTimeline
                 return mark;
         }
 
-        var mark:DpzWhittyTimeMark = new DpzWhittyTimeMark(time);
+        var mark:DpzWhittyTimeMark = new dipazio.whitty.util.DpzWhittyTimeMark(time);
         timeMarks.push(mark);
         timeMarks.sort((a, b) -> 
             a.timemark < b.timemark ? -1 : (a.timemark > b.timemark ? 1 : 0)

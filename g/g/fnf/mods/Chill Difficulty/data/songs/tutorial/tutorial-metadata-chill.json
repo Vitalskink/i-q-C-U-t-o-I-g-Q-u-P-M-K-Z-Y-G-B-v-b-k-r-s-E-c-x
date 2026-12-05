@@ -1,0 +1,21 @@
+{
+	"timeFormat": "ms",
+	"artist": "Ethi",
+	"charter": "Mykarm",
+	"playData": {
+		"ratings": {"chill": 0 },
+		"stage": "mainStageErect",
+		"characters": { "opponent": "gf-chill-warm", "player": "bf-chill","instrumental":"chill"},
+		"difficulties": ["chill"],
+		"noteStyle": "funkin",
+    	"album": "volumechill",
+		"previewStart": 0,
+		"previewEnd": 15000
+	},
+	"songName": "Tutorial Chill",
+	"timeChanges": [
+		{"t": 0, "bpm": 100}
+	],
+	"generatedBy": "Psych Engine v1.0 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

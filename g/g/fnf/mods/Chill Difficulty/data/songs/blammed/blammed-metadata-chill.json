@@ -1,0 +1,24 @@
+{
+	"timeFormat": "ms",
+	"artist": "turtleman42",
+	"charter": "Mykarm",
+	"playData": {
+		"difficulties": ["chill"],
+		"stage": "phillyTrainErect",
+		"noteStyle": "funkin",
+    	"album": "volumechillold",
+    	"ratings": {"chill": 3 },
+		"characters": {
+		  "player": "bf-chill",
+		  "girlfriend": "gf-chill-cold",
+		  "opponent": "pico",
+		  "instrumental":"chill"
+		}
+	},
+	"songName": "Blammed Chill",
+	"timeChanges": [
+		{"t": 0, "bpm": 165}
+	],
+	"generatedBy": "Psych Engine v1.0 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

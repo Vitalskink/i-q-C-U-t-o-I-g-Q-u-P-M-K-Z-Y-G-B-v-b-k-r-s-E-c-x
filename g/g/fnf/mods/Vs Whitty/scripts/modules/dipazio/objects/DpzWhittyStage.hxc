@@ -11,7 +11,7 @@ class DpzWhittyStage extends Stage
     public function new(stageID:String) {
         stageID = DpzWhittyGlobalsModule.sanitizeDataID(stageID);
         super(stageID);
-        onRestart = new DpzWhittySignal(1);
+        onRestart = new dipazio.whitty.util.DpzWhittySignal(1);
     }
 
     public static function consoleMSG(msg:Dynamic, type:String = ""):Void {

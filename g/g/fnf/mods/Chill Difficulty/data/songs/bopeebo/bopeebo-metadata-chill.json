@@ -1,0 +1,19 @@
+{
+	"timeFormat": "ms",
+	"artist": "turtleman42",
+	"charter": "Mykarm & Anoshyton",
+	"playData": {
+		"stage": "mainStageErect",
+		"noteStyle": "funkin",
+    	"album": "volumechillold",
+    	"ratings": {"chill": 0 },
+		"difficulties": ["chill"],
+		"characters": {"girlfriend": "gf-chill-warm", "opponent": "dad", "player": "bf-chill","instrumental":"chill"}
+	},
+	"songName": "Bopeebo Chill",
+	"timeChanges": [
+		{"t": 0, "bpm": 100}
+	],
+	"generatedBy": "Psych Engine v1.0 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

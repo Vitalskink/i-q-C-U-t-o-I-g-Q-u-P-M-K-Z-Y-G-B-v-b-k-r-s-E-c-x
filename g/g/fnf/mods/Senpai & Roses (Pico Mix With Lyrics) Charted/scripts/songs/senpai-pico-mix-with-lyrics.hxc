@@ -17,7 +17,10 @@ import funkin.util.SongSequence;
 
 
 
-class SenpaiPicoMixWithLyricsSong extends Song
+// Fully qualified: Polymod only maps Song to its ScriptedSong bridge class when
+// the extends path is the full class path. A bare "extends Song" creates a plain
+// Song, so onSongLoaded/onCreate/scriptHas never reach this script.
+class SenpaiPicoMixWithLyricsSong extends funkin.play.song.Song
 {
   var hasPlayedCutscene:Bool;
   var angry:Bool = false;

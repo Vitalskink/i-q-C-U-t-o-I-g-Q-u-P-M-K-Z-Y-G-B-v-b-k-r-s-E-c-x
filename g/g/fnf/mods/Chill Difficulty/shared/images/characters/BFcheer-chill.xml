@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="BFCheer-chill.png">
+	<!-- Created with Adobe Animate version 21.0.6.41649 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Boyfriend YEAH cheer0000" x="11" y="11" width="434" height="454" frameX="-1" frameY="0" frameWidth="435" frameHeight="456"/>
+	<SubTexture name="Boyfriend YEAH cheer0001" x="11" y="11" width="434" height="454" frameX="-1" frameY="0" frameWidth="435" frameHeight="456"/>
+	<SubTexture name="Boyfriend YEAH cheer0002" x="458" y="11" width="425" height="428" frameX="-4" frameY="-27" frameWidth="435" frameHeight="456"/>
+	<SubTexture name="Boyfriend YEAH cheer0003" x="458" y="11" width="425" height="428" frameX="-4" frameY="-27" frameWidth="435" frameHeight="456"/>
+	<SubTexture name="Boyfriend YEAH cheer0004" x="11" y="478" width="432" height="435" frameX="0" frameY="-21" frameWidth="435" frameHeight="456"/>
+	<SubTexture name="Boyfriend YEAH cheer0005" x="11" y="478" width="432" height="435" frameX="0" frameY="-21" frameWidth="435" frameHeight="456"/>
+	<SubTexture name="Boyfriend YEAH cheer0006" x="11" y="478" width="432" height="435" frameX="0" frameY="-21" frameWidth="435" frameHeight="456"/>
+	<SubTexture name="Boyfriend YEAH cheer0007" x="11" y="478" width="432" height="435" frameX="0" frameY="-21" frameWidth="435" frameHeight="456"/>
+	<SubTexture name="Boyfriend YEAH cheer0008" x="11" y="478" width="432" height="435" frameX="0" frameY="-21" frameWidth="435" frameHeight="456"/>
+</TextureAtlas>

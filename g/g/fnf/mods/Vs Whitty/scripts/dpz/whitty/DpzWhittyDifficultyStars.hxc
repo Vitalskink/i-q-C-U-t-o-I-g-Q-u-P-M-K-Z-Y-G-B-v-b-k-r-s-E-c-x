@@ -32,7 +32,7 @@ class DpzWhittyDifficultyStars extends ScriptedFlxSpriteGroup
 
     hsvShader = new HSVShader();
 
-    flames = new DpzWhittyFreeplayFlames(0, 0);
+    flames = new dipazio.whitty.freeplay.DpzWhittyFreeplayFlames(0, 0);
 
     stars = FunkinSprite.createTextureAtlas(0, 0, "dpz/whitty/dpzdiffstars");
     FlxAnimationUtil.addTextureAtlasAnimations(stars, [

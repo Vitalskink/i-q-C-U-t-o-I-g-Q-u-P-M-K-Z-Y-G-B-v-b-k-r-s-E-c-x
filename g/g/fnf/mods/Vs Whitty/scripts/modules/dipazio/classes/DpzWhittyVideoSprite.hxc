@@ -41,8 +41,8 @@ class DpzWhittyVideoSprite extends funkin.graphics.video.FlxVideo
         consoleMSG('WARNING: Somehow, DpzWhittyVideo playback is not supported on your platform');
         #end
 
-        onVideoStart = new DpzWhittySignal();
-        onVideoEnd = new DpzWhittySignal();
+        onVideoStart = new dipazio.whitty.util.DpzWhittySignal();
+        onVideoEnd = new dipazio.whitty.util.DpzWhittySignal();
         if (filePath != null) playVid(filePath);
     }
 

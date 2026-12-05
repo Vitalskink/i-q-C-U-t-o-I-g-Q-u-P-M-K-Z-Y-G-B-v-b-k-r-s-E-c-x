@@ -36,5 +36,6 @@
   ],
   "api_version": "0.8.6",
   "mod_version": "6.1.0",
+  "beta": true,
   "license": "Apache-2.0"
 }

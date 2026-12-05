@@ -18,7 +18,7 @@ class DpzWhittySpriteConversation extends Conversation {
 
     override function onCreate(event:ScriptEvent):Void {
         super.onCreate(event);
-        cutsceneSprite = new DpzWhittyCutsceneSprite(cutscenePath);
+        cutsceneSprite = new dipazio.whitty.util.DpzWhittyCutsceneSprite(cutscenePath);
         add(cutsceneSprite);
         refresh();
     }

@@ -4,7 +4,10 @@ import funkin.play.PlayState;
 
 using StringTools;
 
-class SenpaiPicoLyricsCharacter extends MultiSparrowCharacter
+// Fully qualified: Polymod only maps MultiSparrowCharacter to its Scripted bridge
+// when the extends path is the full class path. A bare "extends MultiSparrowCharacter"
+// creates a plain MultiSparrowCharacter, so playAnimation/onNoteHit never reach this script.
+class SenpaiPicoLyricsCharacter extends funkin.play.character.MultiSparrowCharacter
 {
   function new()
   {
@@ -13,7 +16,11 @@ class SenpaiPicoLyricsCharacter extends MultiSparrowCharacter
 
   override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false)
   {
-    if (PlayState.instance?.currentSong?.scriptHas('angry') && PlayState.instance?.currentSong?.angry)
+    var song = PlayState.instance?.currentSong;
+    var angry = song != null && song.scriptHas != null && song.scriptHas('angry') && song.scriptGet('angry');
+
+    // Censor animations already use the angry art, so don't stack "-angry" on them.
+    if (angry && name.indexOf('-censor') == -1)
     {
       super.playAnimation(name + '-angry', restart, ignoreOther);
     }
@@ -30,7 +37,8 @@ class SenpaiPicoLyricsCharacter extends MultiSparrowCharacter
     if (!event.note.noteData.getMustHitNote() && characterType == CharacterType.DAD)
     {
       // Override the hit note animation.
-      switch (event.note.kind)
+      // NoteSprite has no plain "kind" field; read it through get_kind().
+      switch (event.note.get_kind())
       {
         case "censor":
         holdTimer = 0;

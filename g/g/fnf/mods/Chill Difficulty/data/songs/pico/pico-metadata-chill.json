@@ -1,0 +1,19 @@
+{
+	"timeFormat": "ms",
+	"artist": "turtleman42",
+	"charter": "Mykarm",
+	"playData": {
+		"stage": "phillyTrainErect",
+		"noteStyle": "funkin",
+		"difficulties": ["chill"],
+    	"album": "volumechillold",
+    	"ratings": {"chill": 1 },
+		"characters": {"girlfriend": "gf-chill-cold", "opponent": "pico", "player": "bf-chill","instrumental":"chill"}
+	},
+	"songName": "Pico Chill",
+	"timeChanges": [
+		{"t": 0, "bpm": 150}
+	],
+	"generatedBy": "Psych Engine v1.0 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

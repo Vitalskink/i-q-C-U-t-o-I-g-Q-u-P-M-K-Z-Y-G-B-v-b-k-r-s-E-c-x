@@ -1,0 +1,77 @@
+import funkin.modding.module.Module;
+import funkin.play.PlayState;
+import funkin.modding.events.HitNoteScriptEvent;
+import funkin.modding.events.UpdateScriptEvent;
+import funkin.save.Save;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.math.FlxMath;
+import flixel.FlxG;
+
+class Camera extends Module
+{
+    public function new()
+    {
+        super("CameraNoteMovement");
+
+        if (Save.instance.modOptions["camMoveEnabled"] == null)
+            Save.instance.modOptions["camMoveEnabled"] = true;
+
+        if (Save.instance.modOptions["camMoveAmount"] == null)
+            Save.instance.modOptions["camMoveAmount"] = 50.0;
+
+        if (Save.instance.modOptions["camMoveTween"] == null)
+            Save.instance.modOptions["camMoveTween"] = 1.0;
+
+        Save.instance.flush();
+    }
+
+    var offsetX:Float = 0;
+    var offsetY:Float = 0;
+    var targetAngle:Float = 0;
+
+    override function onNoteHit(event:HitNoteScriptEvent):Void
+    {
+        if (PlayState.instance == null) return;
+        if (Save.instance.modOptions["camMoveEnabled"] != true) return;
+
+        var amount:Float = Save.instance.modOptions["camMoveAmount"];
+        var tweenTime:Float = Save.instance.modOptions["camMoveTween"];
+
+        var dir:Int = event.note.noteData.getDirection();
+
+        switch(dir)
+        {
+            case 0:
+                offsetX = -amount;
+                targetAngle = -0.4;
+
+            case 1:
+                offsetY = amount;
+
+            case 2:
+                offsetY = -amount;
+
+            case 3:
+                offsetX = amount;
+                targetAngle = 0.4;
+        }
+
+        FlxTween.cancelTweensOf(PlayState.instance.camGame);
+        FlxTween.tween(PlayState.instance.camGame, {angle: targetAngle}, tweenTime, {ease: FlxEase.circOut});
+    }
+
+    override function onUpdate(event:UpdateScriptEvent):Void
+    {
+        if (PlayState.instance == null) return;
+        if (Save.instance.modOptions["camMoveEnabled"] != true) return;
+
+        var lerpVal:Float = FlxMath.bound(FlxG.elapsed * 8, 0, 1);
+
+        offsetX = FlxMath.lerp(offsetX, 0, lerpVal);
+        offsetY = FlxMath.lerp(offsetY, 0, lerpVal);
+
+        FlxG.camera.targetOffset.x = offsetX;
+        FlxG.camera.targetOffset.y = offsetY;
+    }
+}

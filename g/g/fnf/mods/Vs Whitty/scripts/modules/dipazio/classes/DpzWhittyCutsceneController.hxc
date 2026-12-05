@@ -63,11 +63,11 @@ class DpzWhittyCutsceneController {
         song = dpzSong;
         _skippable = null;
         finished = false;
-        onCutsceneBeatHit = new DpzWhittySignal(0);
-        onPropsDestroy = new DpzWhittySignal(2);
+        onCutsceneBeatHit = new dipazio.whitty.util.DpzWhittySignal(0);
+        onPropsDestroy = new dipazio.whitty.util.DpzWhittySignal(2);
         this.config = data;
         cutsceneTimerManager = new FlxTimerManager();
-        cutsceneTimeline = new DpzWhittyTimeline(config.timeline.time);
+        cutsceneTimeline = new dipazio.whitty.util.DpzWhittyTimeline(config.timeline.time);
         cutsceneTimeline.addFadeMusicMark(config.music.end.fadeTime, this.fadeOut);
     }
 
@@ -108,7 +108,7 @@ class DpzWhittyCutsceneController {
         applyConfig(data);
         createSkipText();
 
-        cutsceneConductor = new DpzWhittyConductor();
+        cutsceneConductor = new dipazio.whitty.util.DpzWhittyConductor();
         loadSong();
         startMusic();
         if (config.timeline.time != null) cutsceneTimeline.finalTime = config.timeline.time;

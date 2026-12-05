@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="freeplay album credits assets v4(1).png">
+	<!-- Created with Adobe Animate version 21.0.6.41649 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="char mixes v10000" x="11" y="11" width="316" height="141"/>
+	<SubTexture name="char mixes v10001" x="11" y="165" width="316" height="141"/>
+</TextureAtlas>

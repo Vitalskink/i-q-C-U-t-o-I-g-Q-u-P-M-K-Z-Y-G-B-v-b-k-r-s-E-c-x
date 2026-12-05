@@ -233,9 +233,6 @@
   /* Local test builds serve the game from this computer instead of the site. */
   var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
 
-  /* New mods stay flagged until their bugs are confirmed fixed. */
-  var BETA = { 'Vs Whitty': true };
-
   var state = {
     mods: [],
     selected: new Set(),
@@ -545,7 +542,8 @@
       var card = document.createElement('article');
       card.className = 'card' + (state.selected.has(mod.folder) ? ' on' : '');
 
-      if (BETA[mod.folder]) {
+      /* Beta comes from "beta": true in the mod's _polymod_meta.json. */
+      if (mod.beta) {
         var beta = document.createElement('span');
         beta.className = 'beta';
         beta.textContent = 'Beta';

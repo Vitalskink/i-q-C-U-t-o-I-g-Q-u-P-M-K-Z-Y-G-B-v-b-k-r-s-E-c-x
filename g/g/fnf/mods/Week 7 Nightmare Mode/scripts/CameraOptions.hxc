@@ -1,0 +1,117 @@
+import funkin.modding.module.Module;
+import funkin.ui.options.OptionsState;
+import funkin.save.Save;
+import flixel.FlxSprite;
+
+class CameraOptions extends Module
+{
+    var preferences;
+    var built:Bool = false;
+
+    public function new()
+    {
+        super("CameraNoteMovement Options", 22);
+
+        if (Save.instance.modOptions["camMoveEnabled"] == null)
+            Save.instance.modOptions["camMoveEnabled"] = true;
+
+        if (Save.instance.modOptions["camMoveAmount"] == null)
+            Save.instance.modOptions["camMoveAmount"] = "50";
+
+        if (Save.instance.modOptions["camMoveTween"] == null)
+            Save.instance.modOptions["camMoveTween"] = "1";
+
+        Save.instance.flush();
+    }
+
+    override function onStateChangeEnd(event)
+    {
+        super.onStateChangeEnd(event);
+
+        if (Std.isOfType(event.targetState, OptionsState))
+        {
+            preferences = event.targetState.optionsCodex.pages.get("preferences");
+
+            if (preferences != null && !built)
+            {
+                buildItems();
+                built = true;
+            }
+        }
+        else
+        {
+            preferences = null;
+            built = false;
+        }
+    }
+
+    function buildItems():Void
+    {
+        if (preferences == null) return;
+
+        createSeparator("# Camera Note Movement");
+
+        preferences.createPrefItemCheckbox(
+            "Enable Camera Movement",
+            "Camera moves when hitting notes",
+            function(value:Bool)
+            {
+                Save.instance.modOptions["camMoveEnabled"] = value;
+                Save.instance.flush();
+            },
+            Save.instance.modOptions["camMoveEnabled"]
+        );
+
+        preferences.createPrefItemEnum(
+            "Camera Movement Amount",
+            "How far the camera moves",
+            [
+                "20" => "20",
+                "40" => "40",
+                "50" => "50",
+                "80" => "80",
+                "100" => "100"
+            ],
+            function(value:String)
+            {
+                Save.instance.modOptions["camMoveAmount"] = value;
+                Save.instance.flush();
+            },
+            Save.instance.modOptions["camMoveAmount"]
+        );
+
+        preferences.createPrefItemEnum(
+            "Camera Tween Time",
+            "Camera rotation speed",
+            [
+                "0.2" => "0.2",
+                "0.5" => "0.5",
+                "1" => "1",
+                "1.5" => "1.5"
+            ],
+            function(value:String)
+            {
+                Save.instance.modOptions["camMoveTween"] = value;
+                Save.instance.flush();
+            },
+            Save.instance.modOptions["camMoveTween"]
+        );
+
+        createSeparator("# End Camera Movement");
+    }
+
+    function createSeparator(text:String):Void
+    {
+        preferences.items.createItem(
+            0,
+            (120 * preferences.items.length) + 30,
+            text,
+            "bold",
+            function(){},
+            true
+        );
+
+        preferences.preferenceItems.add(new FlxSprite().makeGraphic(0,0,0x00000000));
+        preferences.preferenceDesc.push("");
+    }
+}

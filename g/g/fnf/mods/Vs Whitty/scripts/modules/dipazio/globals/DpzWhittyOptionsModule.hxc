@@ -41,8 +41,8 @@ class DpzWhittyOptionsModule extends Module {
 
 	public function new() {
 		super('DpzWhittyOptionsModule', DpzWhittyOptionsModule.OPTIONS_MODULE_PRIORITY);
-        dipazioOptions = new DpzWhittyOrderedMap();
-        controlBinder = new DpzWhittyControlBinder();
+        dipazioOptions = new dipazio.whitty.util.DpzWhittyOrderedMap();
+        controlBinder = new dipazio.whitty.util.DpzWhittyControlBinder();
         DpzWhittyGlobalsModule.registerOptionsModule(this);
         // Options Setup
         setOptions("dipazioLib", [addLanguageOption, addQualityOption, addComboPosOption], this);
@@ -149,7 +149,7 @@ class DpzWhittyOptionsModule extends Module {
     // Registers data to an options pack
     public function setOptions(id:String, funcs:Array<Dynamic>, ?parent:Dynamic):DpzWhittyOptionPack {
         if (DpzWhittyGlobalsModule.isEmptyString(id) || funcs == null) return null;
-        final packy:Dynamic = new DpzWhittyOptionPack(id, funcs, parent);
+        final packy:Dynamic = new dipazio.whitty.util.DpzWhittyOptionPack(id, funcs, parent);
         return setOptionPack(packy);
     }
 

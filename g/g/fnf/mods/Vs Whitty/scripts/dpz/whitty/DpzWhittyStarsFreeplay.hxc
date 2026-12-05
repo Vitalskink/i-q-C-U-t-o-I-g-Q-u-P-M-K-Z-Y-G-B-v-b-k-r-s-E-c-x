@@ -47,7 +47,7 @@ class DpzWhittyStarsFreeplay extends Module {
         if (albumRoll?.members == null) return;
         if (albumRoll.members.contains(albumObj[0])) albumRoll.remove(albumObj[0]);
         albumObj[0]?.destroy();
-        var dpzStars:DpzWhittyDifficultyStars = new DpzWhittyDifficultyStars(albumRoll.difficultyStars.x, albumRoll.difficultyStars.y);
+        var dpzStars:DpzWhittyDifficultyStars = new dipazio.whitty.freeplay.DpzWhittyDifficultyStars(albumRoll.difficultyStars.x, albumRoll.difficultyStars.y);
         albumRoll.add(dpzStars);
         albumRoll.difficultyStars?.kill();
         albumRoll.difficultyStars?.alpha = 0;

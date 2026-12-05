@@ -66,15 +66,15 @@ class DpzWhittySong extends Song
         setUpCallers();
         setUpHistoryUtils();
         DpzWhittyGlobalsModule.applyFields(configuration, config);
-        addonHandler = new DpzWhittySongAddon(this.id);
+        addonHandler = new dipazio.whitty.util.DpzWhittySongAddon(this.id);
     }
 
     private function setUpCallers():Void { // * Dies for stupidity
-        onRestart = new DpzWhittySignal(1);
+        onRestart = new dipazio.whitty.util.DpzWhittySignal(1);
         onRestart.add(function(event:ScriptEvent) {
             currentStoryStep = -1;
         });
-        onSubStateOpen = new DpzWhittySignal(2);
+        onSubStateOpen = new dipazio.whitty.util.DpzWhittySignal(2);
         onSubStateOpen.add(function(event:ScriptEvent, ending:Bool) {
             if (ending && event.targetState != null && Std.isOfType(event.targetState, PauseSubState)) {
                 var pauseSubState:PauseSubState = event.targetState;
@@ -90,14 +90,14 @@ class DpzWhittySong extends Song
                 pauseSubState?.changeSelection();
             }
         });
-        onSubStateClose = new DpzWhittySignal(2);
-        onDialogueEnd = new DpzWhittySignal(1);
-        onInitialDialogueEnd = new DpzWhittySignal(1);
-        onFinalDialogueEnd = new DpzWhittySignal(1);
-        onLocalVideoInit = new DpzWhittySignal(1);
-        onLocalVideoStart = new DpzWhittySignal(1);
-        onLocalVideoEnd = new DpzWhittySignal(1);
-        onCutsceneEnd = new DpzWhittySignal(2);
+        onSubStateClose = new dipazio.whitty.util.DpzWhittySignal(2);
+        onDialogueEnd = new dipazio.whitty.util.DpzWhittySignal(1);
+        onInitialDialogueEnd = new dipazio.whitty.util.DpzWhittySignal(1);
+        onFinalDialogueEnd = new dipazio.whitty.util.DpzWhittySignal(1);
+        onLocalVideoInit = new dipazio.whitty.util.DpzWhittySignal(1);
+        onLocalVideoStart = new dipazio.whitty.util.DpzWhittySignal(1);
+        onLocalVideoEnd = new dipazio.whitty.util.DpzWhittySignal(1);
+        onCutsceneEnd = new dipazio.whitty.util.DpzWhittySignal(2);
     }
 
     private function setUpHistoryUtils():Void {
@@ -500,7 +500,7 @@ class DpzWhittySong extends Song
         }
         else {
             (end ? storyController.end : storyController.start).cutscene = true;
-            cutsceneController = new DpzWhittyCutsceneController(this);
+            cutsceneController = new dipazio.whitty.util.DpzWhittyCutsceneController(this);
             cutsceneController?.start(end, variation, getCutsceneData(end, variation));
             return cutscene(end, variation);
         }
@@ -530,7 +530,7 @@ class DpzWhittySong extends Song
         this.onLocalVideoInit?.dispatch(eventI);
         if (eventI.canceled) return;
 
-        cutsceneVideo = new DpzWhittyVideoSprite();
+        cutsceneVideo = new dipazio.whitty.util.DpzWhittyVideoSprite();
         if (cutsceneVideo?.bitmap == null) return endStory(end);
 
         var _config:Dynamic = config.start.video.local;

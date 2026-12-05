@@ -1,6 +1,368 @@
 {
   "version": 2,
   "mods": {
+    "Chill Difficulty": {
+      "title": "Fnf Chill Difficulty",
+      "bytes": 97728299,
+      "files": [
+        {
+          "path": "mods/Chill Difficulty/_merge/data/players/bf.json",
+          "size": 75
+        },
+        {
+          "path": "mods/Chill Difficulty/_merge/data/songs/blammed/blammed-metadata.json",
+          "size": 81
+        },
+        {
+          "path": "mods/Chill Difficulty/_merge/data/songs/bopeebo/bopeebo-metadata.json",
+          "size": 81
+        },
+        {
+          "path": "mods/Chill Difficulty/_merge/data/songs/fresh/fresh-metadata.json",
+          "size": 83
+        },
+        {
+          "path": "mods/Chill Difficulty/_merge/data/songs/guns/guns-metadata.json",
+          "size": 81
+        },
+        {
+          "path": "mods/Chill Difficulty/_merge/data/songs/high/high-metadata.json",
+          "size": 81
+        },
+        {
+          "path": "mods/Chill Difficulty/_merge/data/songs/philly-nice/philly-nice-metadata.json",
+          "size": 81
+        },
+        {
+          "path": "mods/Chill Difficulty/_merge/data/songs/pico/pico-metadata.json",
+          "size": 81
+        },
+        {
+          "path": "mods/Chill Difficulty/_merge/data/songs/south/south-metadata.json",
+          "size": 83
+        },
+        {
+          "path": "mods/Chill Difficulty/_merge/data/songs/tutorial/tutorial-metadata.json",
+          "size": 81
+        },
+        {
+          "path": "mods/Chill Difficulty/_polymod_icon.png",
+          "size": 48965
+        },
+        {
+          "path": "mods/Chill Difficulty/_polymod_meta.json",
+          "size": 242
+        },
+        {
+          "path": "mods/Chill Difficulty/data/characters/bf-car-chill.json",
+          "size": 2873
+        },
+        {
+          "path": "mods/Chill Difficulty/data/characters/bf-chill.json",
+          "size": 2797
+        },
+        {
+          "path": "mods/Chill Difficulty/data/characters/gf-car-chill.json",
+          "size": 958
+        },
+        {
+          "path": "mods/Chill Difficulty/data/characters/gf-chill-cold.json",
+          "size": 1916
+        },
+        {
+          "path": "mods/Chill Difficulty/data/characters/gf-chill-warm.json",
+          "size": 1957
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/blammed/blammed-chart-chill.json",
+          "size": 52806
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/blammed/blammed-metadata-chill.json",
+          "size": 560
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/bopeebo/bopeebo-chart-chill.json",
+          "size": 13497
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/bopeebo/bopeebo-metadata-chill.json",
+          "size": 543
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/fresh/fresh-chart-chill.json",
+          "size": 126685
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/fresh/fresh-metadata-chill.json",
+          "size": 1055
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/guns/guns-chart-chill.json",
+          "size": 191994
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/guns/guns-metadata-chill.json",
+          "size": 1033
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/high/high-chart-chill.json",
+          "size": 48485
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/high/high-metadata-chill.json",
+          "size": 1076
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/philly-nice/philly-nice-chart-chill.json",
+          "size": 53126
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/philly-nice/philly-nice-metadata-chill.json",
+          "size": 1061
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/pico/pico-chart-chill.json",
+          "size": 49296
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/pico/pico-metadata-chill.json",
+          "size": 531
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/south/south-chart-chill.json",
+          "size": 42886
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/south/south-metadata-chill.json",
+          "size": 1056
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/tutorial/tutorial-chart-chill.json",
+          "size": 9810
+        },
+        {
+          "path": "mods/Chill Difficulty/data/songs/tutorial/tutorial-metadata-chill.json",
+          "size": 525
+        },
+        {
+          "path": "mods/Chill Difficulty/data/ui/freeplay/albums/volumechill.json",
+          "size": 221
+        },
+        {
+          "path": "mods/Chill Difficulty/data/ui/freeplay/albums/volumechillold.json",
+          "size": 227
+        },
+        {
+          "path": "mods/Chill Difficulty/images/freeplay/albumRoll/volumechill-text.png",
+          "size": 14758
+        },
+        {
+          "path": "mods/Chill Difficulty/images/freeplay/albumRoll/volumechill-text.xml",
+          "size": 366
+        },
+        {
+          "path": "mods/Chill Difficulty/images/freeplay/albumRoll/volumechill.png",
+          "size": 153642
+        },
+        {
+          "path": "mods/Chill Difficulty/images/freeplay/albumRoll/volumechillold-text.png",
+          "size": 30750
+        },
+        {
+          "path": "mods/Chill Difficulty/images/freeplay/albumRoll/volumechillold-text.xml",
+          "size": 395
+        },
+        {
+          "path": "mods/Chill Difficulty/images/freeplay/albumRoll/volumechillold.png",
+          "size": 142080
+        },
+        {
+          "path": "mods/Chill Difficulty/images/freeplay/freeplaychill.png",
+          "size": 3782
+        },
+        {
+          "path": "mods/Chill Difficulty/scripts/characters/gf-chill-warm.hxc",
+          "size": 1277
+        },
+        {
+          "path": "mods/Chill Difficulty/scripts/menus/freeplay/freeplayChill.hxc",
+          "size": 586
+        },
+        {
+          "path": "mods/Chill Difficulty/scripts/stages/mainStageErect.hxc",
+          "size": 2256
+        },
+        {
+          "path": "mods/Chill Difficulty/shaders/snow.frag",
+          "size": 2631
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/bfCar-chill.png",
+          "size": 1723006
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/bfCar-chill.xml",
+          "size": 38350
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/BFcheer-chill.png",
+          "size": 188076
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/BFcheer-chill.xml",
+          "size": 1526
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/bfChill.png",
+          "size": 3853430
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/bfChill.xml",
+          "size": 57962
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/gfCar-chill.png",
+          "size": 2007041
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/gfCar-chill.xml",
+          "size": 5022
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/gfChill-cold.png",
+          "size": 4883068
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/gfChill-cold.xml",
+          "size": 20089
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/gfChill-warm.png",
+          "size": 3686123
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/characters/gfChill-warm.xml",
+          "size": 21700
+        },
+        {
+          "path": "mods/Chill Difficulty/shared/images/resultScreen/diff_chill.png",
+          "size": 3202
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/blammed/Inst-chill.ogg",
+          "size": 3676872
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/blammed/Voices-bf-chill.ogg",
+          "size": 1957739
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/blammed/Voices-pico-chill.ogg",
+          "size": 2185794
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/bopeebo/Inst-chill.ogg",
+          "size": 5216980
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/bopeebo/Voices-bf-chill.ogg",
+          "size": 3065784
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/bopeebo/Voices-dad-chill.ogg",
+          "size": 3075116
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/fresh/Inst-chill.ogg",
+          "size": 4164453
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/fresh/Voices-bf-chill.ogg",
+          "size": 2402945
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/fresh/Voices-dad-chill.ogg",
+          "size": 1975310
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/guns/Inst-chill.ogg",
+          "size": 6090432
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/guns/Voices-bf-chill.ogg",
+          "size": 3683257
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/guns/Voices-tankman-chill.ogg",
+          "size": 2644264
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/high/Inst-chill.ogg",
+          "size": 2894295
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/high/Voices-bf-chill.ogg",
+          "size": 2727686
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/high/Voices-mom-car-chill.ogg",
+          "size": 2728308
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/philly-nice/Inst-chill.ogg",
+          "size": 3811010
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/philly-nice/Voices-bf-chill.ogg",
+          "size": 2511851
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/philly-nice/Voices-pico-chill.ogg",
+          "size": 2119927
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/pico/Inst-chill.ogg",
+          "size": 4203174
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/pico/Voices-bf-chill.ogg",
+          "size": 2316123
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/pico/Voices-pico-chill.ogg",
+          "size": 2598216
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/pico/Voices-pico-pico.ogg",
+          "size": 956058
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/south/Inst-chill.ogg",
+          "size": 4119671
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/south/Voices-bf-chill.ogg",
+          "size": 2330606
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/south/Voices-spooky-chill.ogg",
+          "size": 2502272
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/tutorial/Inst-chill.ogg",
+          "size": 1476181
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/tutorial/Voices-bf-chill.ogg",
+          "size": 1277870
+        },
+        {
+          "path": "mods/Chill Difficulty/songs/tutorial/Voices-gf-chill.ogg",
+          "size": 1517998
+        }
+      ]
+    },
     "Pico mix expansion + Icons": {
       "title": "Pico mixes expansion",
       "bytes": 133987412,
@@ -589,7 +951,7 @@
     },
     "Senpai & Roses (Pico Mix With Lyrics) Charted": {
       "title": "Senpai & Roses (Pico Mix With Lyrics) Charted",
-      "bytes": 3329102,
+      "bytes": 3330480,
       "files": [
         {
           "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/_merge/data/extraSongCredits.json",
@@ -673,27 +1035,27 @@
         },
         {
           "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/characters/senpai-pico-lyrics.hxc",
-          "size": 1125
+          "size": 1690
         },
         {
           "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/dialogue/conversations/senpai-pico-mix-with-lyrics-censored.hxc",
-          "size": 717
+          "size": 827
         },
         {
           "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/dialogue/conversations/senpai-pico-mix-with-lyrics.hxc",
-          "size": 700
+          "size": 810
         },
         {
           "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/levels/Week6PicoLyrics.hxc",
-          "size": 311
+          "size": 400
         },
         {
           "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/songs/roses-pico-mix-with-lyrics.hxc",
-          "size": 14944
+          "size": 15196
         },
         {
           "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/scripts/songs/senpai-pico-mix-with-lyrics.hxc",
-          "size": 6040
+          "size": 6292
         },
         {
           "path": "mods/Senpai & Roses (Pico Mix With Lyrics) Charted/shared/images/characters/Senpai_Censored.png",
@@ -715,7 +1077,7 @@
     },
     "Vs Whitty": {
       "title": "vs. Whitty - V-Slice Port",
-      "bytes": 180745468,
+      "bytes": 180746113,
       "files": [
         {
           "path": "mods/Vs Whitty/_polymod_icon.png",
@@ -723,7 +1085,7 @@
         },
         {
           "path": "mods/Vs Whitty/_polymod_meta.json",
-          "size": 1083
+          "size": 1100
         },
         {
           "path": "mods/Vs Whitty/data/characters/dpz_whitty_gf.json",
@@ -1355,11 +1717,11 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/dpz/whitty/DpzWhittyDifficultyStars.hxc",
-          "size": 3026
+          "size": 3050
         },
         {
           "path": "mods/Vs Whitty/scripts/dpz/whitty/DpzWhittyStarsFreeplay.hxc",
-          "size": 4465
+          "size": 4489
         },
         {
           "path": "mods/Vs Whitty/scripts/dum/DpzWhittySongAddon.hxc",
@@ -1367,11 +1729,11 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyConductor.hxc",
-          "size": 6435
+          "size": 6495
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyCutsceneController.hxc",
-          "size": 16380
+          "size": 16460
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyCutsceneSprite.hxc",
@@ -1387,7 +1749,7 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyTimeline.hxc",
-          "size": 6600
+          "size": 6620
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyTimeMark.hxc",
@@ -1395,7 +1757,7 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/DpzWhittyVideoSprite.hxc",
-          "size": 5809
+          "size": 5849
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/classes/options/DpzWhittyControlBinder.hxc",
@@ -1423,7 +1785,7 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/globals/DpzWhittyModModule.hxc",
-          "size": 1839
+          "size": 1859
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/globals/DpzWhittyObjectModule.hxc",
@@ -1431,7 +1793,7 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/globals/DpzWhittyOptionsModule.hxc",
-          "size": 13058
+          "size": 13118
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/globals/DpzWhittyPlayStateModule.hxc",
@@ -1447,15 +1809,15 @@
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/objects/DpzWhittySong.hxc",
-          "size": 29504
+          "size": 29764
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/objects/DpzWhittySpriteConversation.hxc",
-          "size": 1529
+          "size": 1549
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/objects/DpzWhittyStage.hxc",
-          "size": 4516
+          "size": 4536
         },
         {
           "path": "mods/Vs Whitty/scripts/modules/dipazio/objects/DpzWhittySwitchableSong.hxc",
@@ -1682,8 +2044,70 @@
           "size": 18791901
         }
       ]
+    },
+    "Week 7 Nightmare Mode": {
+      "title": "Week 7 Nightmare Mode",
+      "bytes": 5576849,
+      "files": [
+        {
+          "path": "mods/Week 7 Nightmare Mode/_polymod_icon.png",
+          "size": 249559
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/_polymod_meta.json",
+          "size": 414
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/data/levels/week7ERECT.json",
+          "size": 661
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/data/songs/gun/gun-chart.json",
+          "size": 310198
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/data/songs/gun/gun-metadata.json",
+          "size": 1063
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/data/songs/stres/stres-chart.json",
+          "size": 251022
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/data/songs/stres/stres-metadata.json",
+          "size": 1070
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/scripts/Camera.hxc",
+          "size": 2265
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/scripts/CameraOptions.hxc",
+          "size": 3171
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/scripts/events/cameraFadeEvent.hxc",
+          "size": 6609
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/scripts/notekinds/PlayAnimationNote.hxc",
+          "size": 2588
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/songs/fu/Inst.ogg",
+          "size": 1271543
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/songs/gun/Inst.ogg",
+          "size": 1863086
+        },
+        {
+          "path": "mods/Week 7 Nightmare Mode/songs/stres/Inst.ogg",
+          "size": 1613600
+        }
+      ]
     }
   },
-  "contentHash": "518d2194691bcce5bfe8747153f51ba66ce3a472",
-  "generatedAt": "2026-12-04T13:37:05.103Z"
+  "contentHash": "85b2794ccb024d1d824e6b6e839c6814cecb5f2a",
+  "generatedAt": "2026-12-05T03:54:52.049Z"
 }

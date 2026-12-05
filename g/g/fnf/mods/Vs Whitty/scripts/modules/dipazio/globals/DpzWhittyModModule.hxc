@@ -24,7 +24,7 @@ class DpzWhittyModModule extends Module {
     // Base Options register
     public function setOptions(id:String, funcs:Array<Dynamic>, defValues:Array<Array<Dynamic>> = []):Void {
         if (DpzWhittyGlobalsModule.isEmptyString(id) || funcs == null) return null;
-        final packy:Dynamic = new DpzWhittyOptionPack(id, funcs, this);
+        final packy:Dynamic = new dipazio.whitty.util.DpzWhittyOptionPack(id, funcs, this);
         for (d in defValues) packy?.setDefaultValue(d[0], d[1]);
         optionsPacks?.push(packy);
     }

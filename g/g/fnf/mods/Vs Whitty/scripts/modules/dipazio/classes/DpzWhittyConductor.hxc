@@ -82,9 +82,9 @@ class DpzWhittyConductor
     }
 
     public function new() {
-        onMeasureHit = new DpzWhittySignal();
-        onStepHit = new DpzWhittySignal();
-        onBeatHit = new DpzWhittySignal();
+        onMeasureHit = new dipazio.whitty.util.DpzWhittySignal();
+        onStepHit = new dipazio.whitty.util.DpzWhittySignal();
+        onBeatHit = new dipazio.whitty.util.DpzWhittySignal();
     }
 
     public function play():Void {

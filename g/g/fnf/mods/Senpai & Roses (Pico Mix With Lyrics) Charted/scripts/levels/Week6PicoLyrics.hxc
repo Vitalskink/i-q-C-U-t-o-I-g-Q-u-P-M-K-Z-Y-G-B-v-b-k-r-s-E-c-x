@@ -1,6 +1,7 @@
 import funkin.ui.story.Level;
 
-class Week6PicoLyricsLevel extends Level
+// Fully qualified so Polymod uses ScriptedLevel and the overrides run.
+class Week6PicoLyricsLevel extends funkin.ui.story.Level
 {
   function new()
   {

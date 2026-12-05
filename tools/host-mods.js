@@ -87,6 +87,7 @@ for (const folder of folders) {
     apiVersion: String(meta.api_version || ''),
     modVersion: String(meta.mod_version || ''),
     license: String(meta.license || ''),
+    beta: meta.beta === true,
     hasIcon: fs.existsSync(path.join(full, '_polymod_icon.png')),
     bytes,
     files: files.length

@@ -1,7 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T13:37:05.103Z",
+  "generatedAt": "2026-12-05T03:54:52.049Z",
   "mods": [
+    {
+      "folder": "Chill Difficulty",
+      "title": "Fnf Chill Difficulty",
+      "author": "",
+      "description": "Adds new Chill Difficulty to the freeplay menu",
+      "apiVersion": "0.8.3",
+      "modVersion": "1.0.0",
+      "license": "Apache-2.0",
+      "beta": false,
+      "hasIcon": true,
+      "bytes": 97728299,
+      "files": 89
+    },
     {
       "folder": "Pico mix expansion + Icons",
       "title": "Pico mixes expansion",
@@ -10,6 +23,7 @@
       "apiVersion": "0.8.2",
       "modVersion": "1.0.0",
       "license": "",
+      "beta": false,
       "hasIcon": true,
       "bytes": 133987412,
       "files": 145
@@ -22,8 +36,9 @@
       "apiVersion": "0.8.6",
       "modVersion": "2.3.0",
       "license": "CC BY-NC-ND 4.0",
+      "beta": false,
       "hasIcon": true,
-      "bytes": 3329102,
+      "bytes": 3330480,
       "files": 30
     },
     {
@@ -34,9 +49,23 @@
       "apiVersion": "0.8.6",
       "modVersion": "6.1.0",
       "license": "Apache-2.0",
+      "beta": true,
       "hasIcon": true,
-      "bytes": 180745468,
+      "bytes": 180746113,
       "files": 241
+    },
+    {
+      "folder": "Week 7 Nightmare Mode",
+      "title": "Week 7 Nightmare Mode",
+      "author": "",
+      "description": "fan port of a Kawai 7UP Remixes",
+      "apiVersion": "0.8.5",
+      "modVersion": "1.0.5",
+      "license": "Apache-2.0",
+      "beta": false,
+      "hasIcon": true,
+      "bytes": 5576849,
+      "files": 14
     }
   ]
 }

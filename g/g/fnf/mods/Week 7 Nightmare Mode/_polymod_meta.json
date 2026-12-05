@@ -1,0 +1,23 @@
+{
+  "title": "Week 7 Nightmare Mode",
+  "description": "fan port of a Kawai 7UP Remixes",
+  "contributors": [
+  {
+    "name": "Kawai 7UP + Hola + Kenny + Seal",
+    "role": "Musician"
+  },
+
+  {
+    "name": "kayfnf/KayDan",
+    "role": "Charter"
+  },
+
+  {
+    "name": "Funkin' Crew",
+    "role": "Artist"
+  }
+],
+  "api_version": "0.8.5",
+  "mod_version": "1.0.5",
+  "license": "Apache-2.0"
+}

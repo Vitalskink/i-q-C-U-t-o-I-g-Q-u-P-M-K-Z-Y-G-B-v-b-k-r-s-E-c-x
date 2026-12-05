@@ -1,0 +1,10 @@
+{
+  "title": "Fnf Chill Difficulty",
+  "description": "Adds new Chill Difficulty to the freeplay menu",
+  "contributors": [{
+    "name": "Mykarm"
+  }],
+  "api_version": "0.8.3",
+  "mod_version": "1.0.0",
+  "license": "Apache-2.0"
+}
