@@ -1,0 +1,131 @@
+{
+  "title": "FNF: SPOOKY MIX",
+  "description": "Unlocks the Spooky Kids as a playable character with all new remixes.",
+  "id": "SpookyMix",
+  "contributors": [
+    {
+    "name": "Denoohay",
+	  "role": "Director, Artist, Coder",
+	  "url": "https://twitter.com/Denoohay"
+    },
+    {
+      "name": "givemethesalt",
+	  "role": "Artist, Composer",
+	  "url": "https://twitter.com/7saltybro"
+    },
+    {
+    "name": "RubyyyButCool",
+	  "role": "Composer, Charter, Voice of Monster and Moloch",
+	  "url": "https://twitter.com/Rubyyy_but_cool"
+    },
+    {
+    "name": "Official_NO",
+	  "role": "Pixel Artist",
+	  "url": "https://twitter.com/official_no6"
+    },
+    {
+    "name": "LeGooey",
+	  "role": "Artist, Composer, Charter, Coder, VA",
+	  "url": "https://twitter.com/LeGooey"
+    },
+    {
+    "name": "swagsalt",
+	  "role": "Artist, Composer, Charter, VA",
+	  "url": "https://twitter.com/swagsalt"
+    },
+    {
+    "name": "Andrewman_19",
+	  "role": "Artist, Composer, VA",
+	  "url": "https://twitter.com/andrewman_19"
+    },
+    {
+    "name": "Clarky_Dev",
+	  "role": "Composer, Charter, VA",
+	  "url": "https://twitter.com/Clarky_Dev"
+    },
+    {
+    "name": "MayeIsHere",
+	  "role": "Composer, Charter",
+	  "url": "https://twitter.com/MayeIsHere"
+    },
+    {
+      "name": "ChuckySkullHead",
+	  "role": "Composer, Charter",
+	  "url": "https://twitter.com/ChuckySkullHead"
+    },
+    {
+      "name": "eden_essence",
+	  "role": "Composer",
+	  "url": "https://twitter.com/edxn_essence"
+    },
+    {
+      "name": "Jotacast",
+	  "role": "Composer",
+	  "url": "https://twitter.com/castingjota"
+    },
+    {
+      "name": "Y_F_MUS",
+	  "role": "Composer",
+	  "url": "https://twitter.com/imjustheresoth1"
+    },
+    {
+      "name": "Vaderlings",
+	  "role": "Composer",
+	  "url": "https://twitter.com/vaderlings"
+    },
+    {
+      "name": "Rofos",
+	  "role": "Composer",
+	  "url": "https://twitter.com/HristoRofos"
+    },
+    {
+      "name": "SillyRetto",
+	  "role": "Composer",
+	  "url": "https://twitter.com/SillyRetto"
+    },
+    {
+      "name": "Thrick",
+	  "role": "Composer",
+	  "url": "https://twitter.com/Thrick_"
+    },
+    {
+      "name": "SolarDTM",
+	  "role": "Composer",
+	  "url": "https://twitter.com/SolarDTM"
+    },
+    {
+      "name": "KrakenPower",
+	  "role": "Composer",
+	  "url": "https://twitter.com/KrakenPower1"
+    },
+    {
+      "name": "RandoHorn",
+	  "role": "Composer",
+	  "url": "https://twitter.com/Randohorn"
+    },
+    {
+      "name": "alwk",
+	  "role": "Composer",
+	  "url": "https://twitter.com/alwkzzz"
+    },
+    {
+      "name": "SBMB",
+	  "role": "Composer",
+	  "url": "https://twitter.com/That_SBMB"
+    },
+    {
+      "name": "Rareblin",
+	  "role": "Composer",
+	  "url": "https://twitter.com/uncommonblin"
+    },
+    {
+      "name": "Thrick",
+	  "role": "Composer",
+	  "url": "https://twitter.com/Thrick_"
+    }
+  ],
+  "api_version": "0.8.0",
+  "mod_version": "2.0.10",
+  "beta": true,
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,77 @@
+{
+  "version": "1.0.0",
+  "name": "Daddy Dearest (Spooky)",
+  "assetPath": "shared:characters/scarydaddy",
+  "healthIcon": {
+    "id": "dad"
+  },
+  "singTime": 8.0,
+  "renderType": "animateatlas",
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "daddyIdle",
+      "offsets": [-60, -70]
+    },
+    {
+      "name": "idle-hold",
+      "prefix": "daddyIdle",
+      "frameIndices": [11, 12, 13, 14],
+      "looped": true,
+      "offsets": [-60, -70]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "daddyLeft",
+      "offsets": [-60, -70]
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "daddyLeft",
+      "frameIndices": [11, 12, 13, 14],
+      "looped": true,
+      "offsets": [-60, -70]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "daddyDown",
+      "offsets": [-60, -70]
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "daddyDown",
+      "frameIndices": [12, 13, 14, 15],
+      "looped": true,
+      "offsets": [-60, -70]
+    },
+    {
+      "name": "singUP",
+      "prefix": "daddyUp",
+      "offsets": [-60, -70]
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "daddyUp",
+      "frameIndices": [12, 13, 14, 15],
+      "looped": true,
+      "offsets": [-60, -70]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "daddyRight",
+      "offsets": [-60, -70]
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "daddyRight",
+      "frameIndices": [11, 12, 13, 14],
+      "looped": true,
+      "offsets": [-60, -70]
+    },
+    {
+      "name": "scare",
+      "prefix": "daddyDihrest",
+      "offsets": [-60, -70]
+    }
+  ]
+}

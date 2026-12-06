@@ -1,0 +1,28 @@
+import funkin.ui.story.StoryMenuState;
+import funkin.modding.module.Module;
+import funkin.util.ReflectUtil;
+import funkin.save.Save;
+
+class SpookyStoryModeMenu extends Module {
+	public function new() {
+		super('SpookyStoryModeMenu', 1, {
+			state: StoryMenuState
+		});
+	}
+
+	override function onUpdate(event:UpdateScriptEvent) {
+		super.onUpdate(event);
+
+		if (FlxG.state.levelProps != null) {
+			if (FlxG.state.currentLevelId == 'fool') {
+				if (Save.instance.hasBeatenSong('ooga-boogey', ['easy'], '')
+					|| Save.instance.hasBeatenSong('ooga-boogey', ['normal'], '')
+					|| Save.instance.hasBeatenSong('ooga-boogey', ['hard'], '')) {
+					FlxG.state.levelProps.members[0].visible = true;
+				} else {
+					FlxG.state.levelProps.members[0].visible = false;
+				}
+			}
+		}
+	}
+}

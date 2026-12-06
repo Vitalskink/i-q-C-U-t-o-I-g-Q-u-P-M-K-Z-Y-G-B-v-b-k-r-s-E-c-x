@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "name": "Moloch (Punkmen)",
+  "assetPath": "shared:characters/moloch/molochPunkmen",
+  "startingAnimation": "danceRight",
+  "offsets": [50, 30],
+  "cameraOffsets": [50, 20],
+  "healthIcon": {
+    "id": "moloch"
+  },
+  "renderType": "animateatlas",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "danceLeft",
+      "prefix": "molochDanceLeft",
+      "offsets": [-110, -10]
+    },
+    {
+      "name": "danceRight",
+      "prefix": "molochDanceRight",
+      "offsets": [-110, -10]
+    }
+  ]
+}

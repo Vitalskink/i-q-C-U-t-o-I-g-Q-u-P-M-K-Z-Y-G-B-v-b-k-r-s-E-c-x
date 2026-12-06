@@ -1,0 +1,231 @@
+import funkin.PlayerSettings;
+import funkin.modding.module.Module;
+import funkin.util.ReflectUtil;
+import funkin.ui.options.OptionsState;
+import funkin.audio.FunkinSound;
+import funkin.ui.FullScreenScaleMode;
+import flixel.FlxSprite;
+import openfl.media.Sound;
+import funkin.ui.freeplay.FreeplayState;
+import funkin.ui.story.StoryMenuState;
+import funkin.ui.mainmenu.MainMenuState;
+import funkin.ui.title.TitleState;
+import funkin.ui.charSelect.CharSelectSubState;
+import flixel.util.FlxSave;
+import funkin.Assets;
+import funkin.ui.title.TitleState;
+#if FEATURE_DEBUG_MENU import funkin.ui.debug.DebugMenuSubState; #end
+#if FEATURE_CHART_EDITOR import funkin.ui.debug.charting.ChartEditorState; #end
+
+class SpookyMenuOption extends Module {
+	var addedTitle:Bool = false;
+	var save:FlxSave;
+
+	var menuTheme(default, set):String = "freakyMenu";
+	var oldTheme:String;
+
+	final TITLE_TEXT_OFFSET(get, never):Int;
+
+	function get_TITLE_TEXT_OFFSET():Int {
+		return FlxG.onMobile ? 100 : 150;
+	}
+
+	public function new() {
+		super('SpookyMenuOption');
+		save = new FlxSave();
+		save.bind("SpookyMixOptions", "FunkinCrew");
+		menuTheme = getMusicId();
+		oldTheme = getMusicId();
+		if (save.data.SpookyMixMenu == 'Spooky Selected')
+			save.data.SpookyMixMenu = 'Spooky Kids Selected';
+	}
+
+	function set_menuTheme(value:String) {
+		var baseAssetPath:String = Paths.music("freakyMenu/freakyMenu");
+		var newAssetPath:String = Assets.getPath(Paths.music(value + "/" + value));
+
+		if (FlxG.onMobile) {
+			var newAssetPath:String = Paths.music(value + "/" + value);
+			Assets.cache.setSound(baseAssetPath, Assets.getSound(newAssetPath));
+			Assets.cache.removeSound(newAssetPath);
+		} else {
+			Assets.cache.setSound(baseAssetPath, Sound.fromFile(newAssetPath));
+		}
+	}
+
+	var newIcon = null;
+	var curIcon = Constants.TITLE;
+	var changedIntroText:Bool = false;
+
+	override function onUpdate(event:UpdateScriptEvent) {
+		super.onUpdate(event);
+
+		// TITLE SCREEN
+
+		if (FlxG.state is TitleState) {
+			FlxG.mouse.visible = false;
+
+				if (oldTheme != getMusicId()) {
+					menuTheme = getMusicId();
+				oldTheme = getMusicId();
+				}
+
+			if (save.data.SpookyMixMenu == 'Always On'
+				|| (save.data.SpookyMixMenu == 'Spooky Kids Selected' && save.data.rememberedStartupCharacter == "spookymod")) {
+				if (!changedIntroText) {
+					changedIntroText = true;
+					var fullText:String = Assets.getText(Paths.txt('introTextSpooky'));
+					var firstArray:Array<String> = fullText.split('\n').filter(function(s:String) return s != '');
+					var swagGoodArray:Array<Array<String>> = [];
+					for (i in firstArray) {
+						swagGoodArray.push(i.split('--'));
+					}
+					FlxG.state.curWacky = swagGoodArray[FlxG.random.int(0, swagGoodArray.length - 1)];
+				}
+
+				if (FlxG.state.logoBl != null && FlxG.state.gfDance != null && FlxG.state.titleText != null && FlxG.state.skippedIntro && !addedTitle) {
+					addedTitle = true;
+
+					addTitleScreenObjects();
+				}
+			}
+		}
+
+		// MENU BACKGROUND
+		if (FlxG.state is MainMenuState) {
+			if (oldTheme != getMusicId()) {
+				menuTheme = getMusicId();
+				oldTheme = getMusicId();
+			}
+			if (FlxG.state.magenta != null) {
+				if (save.data.SpookyMixMenu == 'Always On'
+					|| (save.data.SpookyMixMenu == 'Spooky Kids Selected' && save.data.rememberedStartupCharacter == "spookymod")) {
+					if (FlxG.state.magenta.graphic.key == 'assets/images/menuBGMagenta.png') {
+						FlxG.state.magenta.loadGraphic(Paths.image('SpookyMenuBGMagenta'));
+						FlxG.state.members[0].loadGraphic(Paths.image('SpookyMenuBG'));
+					}
+				} else {
+					if (FlxG.state.magenta.graphic.key == 'assets/images/SpookyMenuBGMagenta.png') {
+						FlxG.state.magenta.loadGraphic(Paths.image('menuBGMagenta'));
+						FlxG.state.members[0].loadGraphic(Paths.image('menuBG'));
+					}
+				}
+			}
+		}
+
+		if (FlxG.state is OptionsState) {
+			if (FlxG.state.members[0] != null) {
+				if (save.data.SpookyMixMenu == 'Always On'
+					|| (save.data.SpookyMixMenu == 'Spooky Kids Selected' && save.data.rememberedStartupCharacter == "spookymod")) {
+					if (FlxG.state?.members[0]?.graphic.key == 'assets/images/menuBG.png')
+						FlxG.state.members[0].loadGraphic(Paths.image('SpookyMenuBG'));
+				} else {
+					if (FlxG.state?.members[0]?.graphic.key == 'assets/images/SpookyMenuBG.png')
+						FlxG.state.members[0].loadGraphic(Paths.image('menuBG'));
+				}
+			}
+		}
+
+		if (!FlxG.onMobile) {
+		if (!FlxG.state.subState is DebugMenuSubState) {
+			if (FlxG.state.subState.members[3] != null) {
+				if (save.data.SpookyMixMenu == 'Always On'
+					|| (save.data.SpookyMixMenu == 'Spooky Kids Selected' && save.data.rememberedStartupCharacter == "spookymod")) {
+					if (FlxG.state.subState.members[3].graphic.assetPath == 'assets/images/menuDesat.png') {
+						FlxG.state.subState.members[3].loadGraphic(Paths.image('menuDesatSpooky'));
+					}
+				} else {
+					if (FlxG.state.subState.members[3].graphic.assetPath == 'assets/images/menuDesatSpooky.png') {
+						FlxG.state.subState.members[3].loadGraphic(Paths.image('menuDesat'));
+					}
+				}
+			}
+		}
+
+		if (FlxG.state is ChartEditorState) {
+			if (FlxG.state.menuBG != null) {
+				if (FlxG.state.selectedVariation == 'spooky')
+					if (FlxG.state.menuBG.graphic.assetPath == 'assets/images/menuDesat.png') {
+						FlxG.state.menuBG.loadGraphic(Paths.image('menuDesatSpooky'));
+					}
+			} else {
+				if (FlxG.state.menuBG.graphic.assetPath == 'assets/images/menuDesatSpooky.png') {
+					FlxG.state.menuBG.loadGraphic(Paths.image('menuDesat'));
+				}
+			}
+		}
+		}
+
+		if (FlxG.state is OptionsState) {
+			if (oldTheme != getMusicId()) {
+				FlxG.sound.music.stop();
+				menuTheme = getMusicId();
+				FunkinSound.playMusic('freakyMenu', {
+					startingVolume: 1.0,
+					overrideExisting: true,
+					restartTrack: false,
+					// Continue playing this music between states, until a different music track gets played.
+					persist: true
+				});
+			}
+			oldTheme = getMusicId();
+		}
+	}
+
+	public function onStateChangeEnd(event:StateChangeScriptEvent) {
+		addedTitle = false;
+	}
+
+	public function getMusicId():String {
+		if (save.data.SpookyMixMenu == 'Always On'
+			|| (save.data.SpookyMixMenu == 'Spooky Kids Selected' && save.data.rememberedStartupCharacter == "spookymod"))
+			return "gettinSpooky";
+		else
+			return "freakyMenu";
+	}
+
+	function addTitleScreenObjects():Void {
+		if (oldTheme != getMusicId()) {
+			menuTheme = getMusicId();
+			oldTheme = getMusicId();
+		}
+
+		FlxG.state.logoBl.frames = Paths.getSparrowAtlas('spookyLogo');
+		FlxG.state.logoBl.y = 9;
+		FlxG.state.logoBl.screenCenter(0x01);
+		FlxG.state.logoBl.animation.addByPrefix('bump', 'logo', 24);
+
+		skidDance = new FlxSprite(FlxG.state.logoBl.x - 275, 283);
+		skidDance.frames = Paths.getSparrowAtlas('skidDanceTitle');
+		skidDance.animation.addByPrefix('dance', 'skidDance instance 1', 24, true);
+		skidDance.animation.play('dance');
+		skidDance.shader = FlxG.state.swagShader.shader;
+		skidDance.visible = false;
+		FlxG.state.add(skidDance);
+
+		pumpDance = new FlxSprite(FlxG.state.logoBl.x + 565, 277);
+		pumpDance.frames = Paths.getSparrowAtlas('pumpDanceTitle');
+		pumpDance.animation.addByPrefix('dance', 'pumpDance instance 1', 24, true);
+		pumpDance.animation.play('dance');
+		pumpDance.shader = FlxG.state.swagShader.shader;
+		pumpDance.visible = false;
+		FlxG.state.add(pumpDance);
+
+		if (FlxG.onMobile) {
+			FlxG.state.titleText.frames = Paths.getSparrowAtlas('titleEnterSpooky_mobile');
+		} else {
+			FlxG.state.titleText.frames = Paths.getSparrowAtlas('titleEnterSpooky');
+		}
+
+		FlxG.state.titleText.x = TITLE_TEXT_OFFSET + (FullScreenScaleMode.gameCutoutSize.x / 2);
+		FlxG.state.titleText.animation.addByPrefix('idle', "Press Enter to Begin", 24);
+		FlxG.state.titleText.animation.addByPrefix('press', "ENTER PRESSED", 24);
+		FlxG.state.titleText.animation.play('idle');
+		FlxG.state.titleText.y = 605;
+
+		skidDance.visible = true;
+		pumpDance.visible = true;
+
+		FlxG.state.gfDance.visible = false;
+	}
+}

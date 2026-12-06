@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "name": "Monster (Christmas Spooky)",
+  "assetPath": "shared:characters/monsterSpooky",
+  "healthIcon": {
+    "id": "monster"
+  },
+  "offsets": [-70, 12],
+  "renderType": "animateatlas",
+  "cameraOffsets": [-30, 80],
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "monsterChristmasIdle",
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "idle-hold",
+      "prefix": "monsterChristmasIdle",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "monsterChristmasLeft",
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "monsterChristmasLeft",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "monsterChristmasDown",
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "monsterChristmasDown",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singUP",
+      "prefix": "monsterChristmasUp",
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "monsterChristmasUp",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "monsterChristmasRight",
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "monsterChristmasRight",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [-60, -10]
+    }
+  ]
+}

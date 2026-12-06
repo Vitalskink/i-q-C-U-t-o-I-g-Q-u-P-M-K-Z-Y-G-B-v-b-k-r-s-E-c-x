@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "name": "Ooga Booga",
+  "assetPath": "shared:characters/OogaBooga",
+  "offsets": [0, 10],
+  "cameraOffsets": [50, -100],
+  "healthIcon": {
+    "id": "ooga-booga"
+  },
+  "renderType": "animateatlas",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "oogaIdle"
+    },
+    {
+      "name": "idle-hold",
+      "prefix": "oogaIdle",
+      "looped": true,
+      "frameIndices": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "oogaLeft"
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "oogaRight"
+    },
+    {
+      "name": "singUP",
+      "prefix": "oogaUp"
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "oogaDown"
+    },
+    {
+      "name": "voiceLine",
+      "prefix": "oogaBooga"
+    }
+  ]
+}

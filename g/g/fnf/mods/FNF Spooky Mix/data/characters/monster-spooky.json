@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "name": "Monster (Spooky)",
+  "assetPath": "shared:characters/monsterSpooky",
+  "healthIcon": {
+    "id": "monster"
+  },
+  "offsets": [-70, 60],
+  "renderType": "animateatlas",
+  "cameraOffsets": [-30, 80],
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "monsterIdle",
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "idle-hold",
+      "prefix": "monsterIdle",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "monsterLeft",
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "monsterLeft",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "monsterDown",
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "monsterDown",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singUP",
+      "prefix": "monsterUp",
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "monsterUp",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "monsterRight",
+      "offsets": [-60, -10]
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "monsterRight",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [-60, -10]
+    }
+  ]
+}

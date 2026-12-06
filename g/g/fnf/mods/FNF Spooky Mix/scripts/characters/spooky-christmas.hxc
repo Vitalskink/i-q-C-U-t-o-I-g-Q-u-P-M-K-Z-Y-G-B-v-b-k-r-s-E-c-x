@@ -1,0 +1,7 @@
+import spookymix.characters.SpookyPlayableCharacter;
+
+class SpookyChristmasCharacter extends SpookyPlayableCharacter {
+	public function new() {
+		super('spooky-christmas');
+	}
+}

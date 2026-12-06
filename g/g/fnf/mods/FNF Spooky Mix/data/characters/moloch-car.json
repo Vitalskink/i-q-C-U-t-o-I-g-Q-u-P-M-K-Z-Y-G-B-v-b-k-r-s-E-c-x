@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "name": "Moloch (Car)",
+  "assetPath": "shared:characters/moloch/moloch",
+  "startingAnimation": "danceRight",
+  "offsets": [50, 30],
+  "cameraOffsets": [50, 200],
+  "healthIcon": {
+    "id": "moloch"
+  },
+  "renderType": "animateatlas",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "danceLeft",
+      "prefix": "molochCarDanceLeft",
+      "offsets": [0, -10]
+    },
+    {
+      "name": "danceRight",
+      "prefix": "molochCarDanceRight",
+      "offsets": [0, -10]
+    },
+    {
+      "name": "combo50",
+      "prefix": "molochCarCombo",
+      "offsets": [0, -10]
+    },
+    {
+      "name": "combo200",
+      "prefix": "molochCarCombo",
+      "offsets": [0, -10]
+    },
+    {
+      "name": "drop10",
+      "prefix": "molochCarMiss",
+      "offsets": [0, -10]
+    }
+  ]
+}

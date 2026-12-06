@@ -1,0 +1,69 @@
+import flixel.util.FlxSave;
+import funkin.play.stage.Stage;
+import funkin.graphics.shaders.AdjustColorShader;
+
+class SkidsAtticEvilStage extends Stage {
+	function new() {
+		super('skidsAtticEvil');
+		save = new FlxSave();
+		save.bind("SpookyMixOptions", "FunkinCrew");
+	}
+
+	var colorShaderBf:AdjustColorShader;
+	var colorShaderDad:AdjustColorShader;
+
+	function buildStage() {
+		super.buildStage();
+
+		colorShaderBf = new AdjustColorShader();
+		colorShaderDad = new AdjustColorShader();
+
+		if (save.data.spookyShaders != false) {
+			colorShaderBf.brightness = -39;
+			colorShaderBf.contrast = -1;
+			colorShaderBf.saturation = -2;
+			colorShaderBf.hue = -40;
+
+			colorShaderDad.brightness = -31;
+			colorShaderDad.contrast = -16;
+			colorShaderDad.saturation = 0;
+			colorShaderDad.hue = -28;
+
+			getNamedProp('glow').blend = 0;
+		}
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void {
+		super.onUpdate(event);
+
+		if (save.data.spookyShaders != false) {
+			if (getBoyfriend() != null && getBoyfriend().shader == null) {
+				getBoyfriend().shader = colorShaderBf;
+				getDad().shader = colorShaderDad;
+			}
+		} else {
+			if (getBoyfriend() != null) {
+				getBoyfriend().color = 0xFFA8B3;
+				getDad().color = 0xFFA8B3;
+			}
+		}
+	}
+
+	override function onGameOver(event:ScriptEvent):Void {
+		super.onGameOver(event);
+
+		if (save.data.spookyShaders != false)
+			getBoyfriend().shader = null;
+		else
+			getBoyfriend().color = 0xFFFFFF;
+	}
+
+	override function onSongRetry(event:ScriptEvent):Void {
+		super.onSongRetry(event);
+
+		if (save.data.spookyShaders != false)
+			getBoyfriend().shader = colorShaderBf;
+		else
+			getBoyfriend().color = 0xFFA8B3;
+	}
+}

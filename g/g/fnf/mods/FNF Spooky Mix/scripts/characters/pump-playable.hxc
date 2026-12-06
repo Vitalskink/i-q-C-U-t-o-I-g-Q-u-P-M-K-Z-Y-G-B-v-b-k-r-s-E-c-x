@@ -1,0 +1,7 @@
+import spookymix.characters.SpookyPlayableCharacter;
+
+class PumpPlayableCharacter extends SpookyPlayableCharacter {
+	public function new() {
+		super('pump-playable');
+	}
+}

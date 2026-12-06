@@ -1,0 +1,71 @@
+import funkin.play.character.AnimateAtlasCharacter;
+import funkin.play.PlayState;
+import flixel.util.FlxSort;
+import funkin.Conductor;
+
+class MolochStressCharacter extends AnimateAtlasCharacter {
+	var shootTimes:Array<Float> = [];
+	var shootDirs:Array<Int> = [];
+	var adjustColor:AdjustColorShader;
+
+	function new() {
+		super('moloch-stress');
+		ignoreExclusionPref.push("shoot1");
+		ignoreExclusionPref.push("shoot2");
+		ignoreExclusionPref.push("shoot3");
+		ignoreExclusionPref.push("shoot4");
+	}
+
+	override function onCreate(event:ScriptEvent):Void {
+		super.onCreate(event);
+		this.playAnimation('idle', true, true);
+		initTimemap();
+	}
+
+	function reset():Void {
+		initTimemap();
+	}
+
+	function initTimemap():Void {
+		trace('Initializing Otis timings...');
+		shootTimes = [];
+		shootDirs = [];
+		var animChart:SongDifficulty = PlayState.instance.currentSong.getDifficulty('picospeaker', PlayState.instance.currentVariation);
+		if (animChart == null) {
+			trace('Initializing Otis (speaker) failed; no `picospeaker` chart found for this song.');
+			return;
+		} else {
+			trace('Initializing Otis (speaker); found `picospeaker` chart, continuing...');
+		}
+		var animNotes:Array<SongNoteData> = animChart.notes;
+		animNotes.sort(function(a:SongNoteData, b:SongNoteData):Int {
+			return FlxSort.byValues(FlxSort.ASCENDING, a.time, b.time);
+		});
+		for (note in animNotes) {
+			shootTimes.push(note.time);
+			shootDirs.push(note.data);
+		}
+	}
+
+	override function onUpdate(event:UpdateScriptEvent):Void {
+		super.onUpdate(event);
+		while (shootTimes.length > 0 && shootTimes[0] <= Conductor.instance.songPosition) {
+			var nextTime:Float = shootTimes.shift();
+			var nextDir:Int = shootDirs.shift();
+			playPicoAnimation(nextDir);
+		}
+	}
+
+	function playPicoAnimation(direction:Int):Void {
+		switch (direction) {
+			case 0:
+				this.playAnimation('shoot1', true, true);
+			case 1:
+				this.playAnimation('shoot2', true, true);
+			case 2:
+				this.playAnimation('shoot3', true, true);
+			case 3:
+				this.playAnimation('shoot4', true, true);
+		}
+	}
+}

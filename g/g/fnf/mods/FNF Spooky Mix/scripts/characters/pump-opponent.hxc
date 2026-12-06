@@ -1,0 +1,24 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+
+class PumpOpponentCharacter extends MultiSparrowCharacter {
+	function new() {
+		super('pump-opponent');
+	}
+
+	function onNoteHit(event:HitNoteScriptEvent) {
+		if (!event.note.noteData.getMustHitNote() && characterType != CharacterType.BF) {
+			switch (event.note.kind) {
+				case "Cheer":
+					holdTimer = 0;
+					this.playAnimation('cheer', false);
+				case "cheer":
+					holdTimer = 0;
+					this.playAnimation('cheer', false);
+				default:
+					holdTimer = 0;
+					this.playSingAnimation(event.note.noteData.getDirection(), false);
+			}
+		}
+	}
+}

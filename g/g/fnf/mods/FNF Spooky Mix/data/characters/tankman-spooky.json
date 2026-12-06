@@ -1,0 +1,286 @@
+{
+	"version": "1.0.0",
+	"renderType": "multianimateatlas",
+	"offsets": [0,-50],
+	"danceEvery": 4,
+	"scale": 0.9,
+	"name": "Tankman (Spooky)",
+	"cameraOffsets": [30,20],
+	"startingAnimation": "danceRight",
+	"assetPath": "shared:characters/punkman",
+	"healthIcon": {
+		"id": "tankman-spooky"
+	},
+	"animations": [
+		{
+			"prefix": "punkmanIdle",
+			"frameIndices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23,
+				24,
+				25,
+				26,
+				27,
+				28
+			],
+			"name": "danceRight",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanIdle",
+			"frameIndices": [
+				17,
+				18,
+				19,
+				20
+			],
+			"looped": true,
+			"name": "danceRight-hold",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanIdle",
+			"frameIndices": [
+				29,
+				30,
+				31,
+				32,
+				33,
+				34,
+				35,
+				36,
+				37,
+				38,
+				39,
+				40,
+				41,
+				42,
+				43,
+				44,
+				45,
+				46,
+				47,
+				48,
+				49,
+				50,
+				51,
+				52,
+				53,
+				54,
+				55,
+				56,
+				57,
+				58,
+				59
+			],
+			"name": "danceLeft",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanIdle",
+			"frameIndices": [
+				19,
+				20,
+				17,
+				18
+			],
+			"looped": true,
+			"name": "danceLeft-hold",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanLeft",
+			"name": "singLEFT",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanLeft",
+			"frameIndices": [4, 5, 6, 7],
+			"looped": true,
+			"name": "singLEFT-hold",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanDown",
+			"name": "singDOWN",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanDown",
+			"frameIndices": [4, 5, 6, 7],
+			"looped": true,
+			"name": "singDOWN-hold",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanUp",
+			"name": "singUP",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanUp",
+			"frameIndices": [4, 5, 6, 7],
+			"looped": true,
+			"name": "singUP-hold",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanRight",
+			"name": "singRIGHT",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanRight",
+			"frameIndices": [4, 5, 6, 7],
+			"looped": true,
+			"name": "singRIGHT-hold",
+      "offsets": [130, 60]
+		},
+		{
+			"frameIndices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"prefix": "punkmanUgh",
+			"name": "ugh",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanSpookyDance",
+			"frameIndices": [0, 1, 2, 3, 4, 5, 6, 7],
+			"name": "danceRight-spooky",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanSpookyDance",
+			"frameIndices": [8, 9, 10, 11, 12, 13, 14, 15],
+			"name": "danceLeft-spooky",
+      "offsets": [130, 60]
+		},
+		{
+			"prefix": "punkmanPrettyGood",
+			"name": "hehPrettyGood",
+			"assetPath": "shared:characters/punkmanStress",
+      "offsets": [338, 279]
+		},
+		{
+			"frameRate": 24,
+			"prefix": "punkmanDies",
+			"assetPath": "shared:characters/punkmanStress",
+			"name": "weirdAppears",
+      "offsets": [338, 279]
+		},
+	{
+      "name": "danceLeft-monster",
+      "prefix": "monsterIdle",
+	  "assetPath": "shared:characters/monsterSpooky",
+      "offsets": [108, 167]
+    },
+    {
+      "name": "danceLeft-hold-monster",
+      "prefix": "monsterIdle",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+	  "assetPath": "shared:characters/monsterSpooky",
+      "offsets": [108, 167]
+    },
+	{
+      "name": "danceRight-monster",
+      "prefix": "monsterIdle",
+	  "assetPath": "shared:characters/monsterSpooky",
+      "offsets": [108, 167]
+    },
+    {
+      "name": "danceRight-hold-monster",
+      "prefix": "monsterIdle",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+	  "assetPath": "shared:characters/monsterSpooky",
+      "offsets": [108, 167]
+    },
+    {
+      "name": "singLEFT-monster",
+      "prefix": "monsterLeft",
+	  "assetPath": "shared:characters/monsterSpooky",
+      "offsets": [108, 167]
+    },
+    {
+      "name": "singLEFT-hold-monster",
+      "prefix": "monsterLeft",
+	  "assetPath": "shared:characters/monsterSpooky",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [108, 167]
+    },
+    {
+      "name": "singDOWN-monster",
+      "prefix": "monsterDown",
+	  "assetPath": "shared:characters/monsterSpooky",
+      "offsets": [108, 167]
+    },
+    {
+      "name": "singDOWN-hold-monster",
+      "prefix": "monsterDown",
+	  "assetPath": "shared:characters/monsterSpooky",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [108, 167]
+    },
+    {
+      "name": "singUP-monster",
+      "prefix": "monsterUp",
+	  "assetPath": "shared:characters/monsterSpooky",
+      "offsets": [108, 167]
+    },
+    {
+      "name": "singUP-hold-monster",
+      "prefix": "monsterUp",
+	  "assetPath": "shared:characters/monsterSpooky",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [108, 167]
+    },
+    {
+      "name": "singRIGHT-monster",
+      "prefix": "monsterRight",
+	  "assetPath": "shared:characters/monsterSpooky",
+      "offsets": [108, 167]
+    },
+    {
+      "name": "singRIGHT-hold-monster",
+      "prefix": "monsterRight",
+	  "assetPath": "shared:characters/monsterSpooky",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15, 16, 17],
+      "offsets": [108, 167]
+    }
+	]
+}

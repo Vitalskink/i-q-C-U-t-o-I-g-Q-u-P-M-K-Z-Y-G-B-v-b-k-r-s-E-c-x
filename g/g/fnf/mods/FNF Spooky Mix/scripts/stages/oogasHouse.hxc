@@ -1,0 +1,392 @@
+import flixel.util.FlxSave;
+import flixel.FlxSprite;
+import flixel.math.FlxPoint;
+import flixel.util.FlxTimer;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import funkin.play.PlayState;
+import funkin.play.PlayStatePlaylist;
+import funkin.play.stage.Stage;
+import funkin.input.Controls;
+import funkin.audio.FunkinSound;
+import funkin.graphics.FunkinSprite;
+import funkin.modding.base.ScriptedFunkinSprite;
+import funkin.ui.FullScreenScaleMode;
+import funkin.util.TouchUtil;
+
+class OogasHouse extends Stage {
+	var coverscreen:FlxSprite;
+	var endingcoverleft:FlxSprite;
+	var endingcoverright:FlxSprite;
+
+	var hasPlayedInGameCutscene:Bool = false;
+	var hasPlayedCutscene:Bool = false;
+	var cutsceneSkipped:Bool = false;
+	var canSkipCutscene:Bool = false;
+
+	var hasPlayedEndCutscene:Bool = false;
+	var endCutsceneSound:FunkinSound;
+
+	var cutsceneSound:FunkinSound;
+	var oogaBoogaVoice:FunkinSound;
+
+	var isMobilePauseButtonPressed:Bool = false;
+
+	function new() {
+		super('oogasHouse');
+		save = new FlxSave();
+		save.bind("SpookyMixOptions", "FunkinCrew");
+	}
+
+	/**
+	 * Replay the cutscene after leaving the song.
+	 */
+	function onCreate(event:ScriptEvent):Void {
+		super.onCreate(event);
+
+		hasPlayedInGameCutscene = false;
+		hasPlayedCutscene = false;
+		cutsceneSkipped = false;
+		canSkipCutscene = false;
+		hasPlayedEndCutscene = false;
+	}
+
+	public override function onCountdownStart(event:CountdownScriptEvent):Void {
+		super.onCountdownStart(event);
+
+		if (!hasPlayedInGameCutscene
+			&& PlayState.instance.currentStage.getBoyfriend().characterId == 'spooky-nogreen'
+			&& PlayState.instance.currentStage.getDad().characterId == 'ooga-booga'
+			&& PlayStatePlaylist.isStoryMode) {
+			trace('Pausing countdown to play in game cutscene');
+
+			hasPlayedInGameCutscene = true;
+
+			event.cancel(); // CANCEL THE COUNTDOWN!
+
+			PlayState.instance.camHUD.visible = false;
+			introboogaCutscene();
+		} else {
+			hasPlayedInGameCutscene = true;
+			hasPlayedCutscene = true;
+			cutsceneSkipped = true;
+			canSkipCutscene = true;
+
+			if (!PlayStatePlaylist.isStoryMode) {
+				FlxG.camera.focusOn(new FlxPoint(PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.x,
+					PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.y));
+				PlayState.instance.cameraFollowPoint.setPosition(PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.x,
+					PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.y);
+			}
+		}
+	}
+
+	var spookyPlayer:ScriptedFunkinSprite;
+	var boogaOpponent:ScriptedFunkinSprite;
+	var skipText:FlxText;
+
+	function introboogaCutscene() {
+		PlayState.instance.isInCutscene = true;
+
+		coverscreen = new FlxSprite(-100, -100).makeGraphic(FlxG.width * 2, FlxG.height * 2, 0xFF000000);
+		coverscreen.visible = true;
+		PlayState.instance.add(coverscreen);
+		coverscreen.cameras = [PlayState.instance.camCutscene];
+
+		skipText = new FlxText(FlxG.width
+			- 344, 618 * FullScreenScaleMode.wideScale.y, 0,
+			'Skip [ '
+			+ PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_ADVANCE", true)
+			+ ' ]', 20);
+		if (FlxG.onMobile) {
+			skipText.text = 'Skip [Pause Button]';
+			skipText.x -= 136;
+		}
+		skipText.setFormat(Paths.font('vcr.ttf'), 40, 0xFFFFFFFF, "right", FlxTextBorderStyle.OUTLINE, 0xFF000000);
+		skipText.scrollFactor.set();
+		skipText.borderSize = 2;
+		skipText.alpha = 0;
+		add(skipText);
+
+		skipText.cameras = [PlayState.instance.camCutscene];
+
+		theCutscene = FunkinSprite.createTextureAtlas((FlxG.width / 2) - 640, 0, "spookyStages/oogasHouse/cutscene/ending");
+		theCutscene.zIndex = 10000;
+		theCutscene.alpha = 0;
+		PlayState.instance.currentStage.add(theCutscene);
+		theCutscene.cameras = [PlayState.instance.camHUD];
+		theCutscene.applyStageMatrix = true;
+
+		endingcoverleft = new FlxSprite(theCutscene.x - 500, 0).makeGraphic(500, 720, 0xFF000000);
+		endingcoverleft.zIndex = 100001;
+		endingcoverleft.alpha = 0;
+		PlayState.instance.currentStage.add(endingcoverleft);
+		endingcoverleft.cameras = [PlayState.instance.camHUD];
+
+		endingcoverright = new FlxSprite(theCutscene.x + 1279, 0).makeGraphic(500, 720, 0xFF000000);
+		endingcoverright.zIndex = 100001;
+		endingcoverright.alpha = 0;
+		PlayState.instance.currentStage.add(endingcoverright);
+		endingcoverright.cameras = [PlayState.instance.camHUD];
+
+
+		spookyPlayer = FunkinSprite.createTextureAtlas(PlayState.instance.currentStage.getBoyfriend().x + 3, PlayState.instance.currentStage.getBoyfriend().y + 20, "spookyStages/oogasHouse/cutscene/spooky");
+		spookyPlayer.zIndex = PlayState.instance.currentStage.getBoyfriend().zIndex - 1;
+		PlayState.instance.currentStage.add(spookyPlayer);
+		spookyPlayer.applyStageMatrix = true;
+
+		boogaOpponent = FunkinSprite.createTextureAtlas(PlayState.instance.currentStage.getDad().x - 530, PlayState.instance.currentStage.getDad().y - 105, "spookyStages/oogasHouse/cutscene/booga");
+		boogaOpponent.zIndex = PlayState.instance.currentStage.getDad().zIndex + 1;
+		PlayState.instance.currentStage.add(boogaOpponent);
+		boogaOpponent.applyStageMatrix = true;
+		boogaOpponent.alpha = 0;
+
+
+		PlayState.instance.currentStage.refresh();
+
+		PlayState.instance.currentStage.getBoyfriend().visible = false;
+		PlayState.instance.currentStage.getDad().visible = false;
+
+		PlayState.instance.resetCamera(false, true);
+
+		oogaBoogaVoice = FunkinSound.load(Paths.sound("cutscene/ooga-boogey/yougotspooked"), true);
+		cutsceneSound = FunkinSound.load(Paths.sound("cutscene/ooga-boogey/oogaboogeyintro"), true);
+
+		// tween telports camera to position. follow point needs to be set to stay in place
+		PlayState.instance.currentCameraZoom = 0.8;
+		FlxG.camera.focusOn(new FlxPoint(PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.x + 1500,
+			PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.y));
+		PlayState.instance.cameraFollowPoint.setPosition(PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.x + 1500,
+			PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.y);
+
+		if (hasPlayedCutscene != true) {
+			new FlxTimer().start(2, _ -> {
+				if (hasPlayedCutscene != true) {
+					coverscreen.visible = false;
+					PlayState.instance.camCutscene.fade(0xFF000000, 2, true, null, true);
+					PlayState.instance.cameraFollowPoint.setPosition(PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.x,
+						PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.y);
+					spookyPlayer.anim.play("");
+					cutsceneSound.play(false);
+				}
+				new FlxTimer().start(3.4, _ -> {
+					if (hasPlayedCutscene != true) {
+						PlayState.instance.cameraFollowPoint.setPosition(PlayState.instance.currentStage.getDad().cameraFocusPoint.x - 500,
+							PlayState.instance.currentStage.getDad().cameraFocusPoint.y - 30);
+					}
+
+					new FlxTimer().start(1, _ -> {
+						if (hasPlayedCutscene != true) {
+							PlayState.instance.tweenCameraZoom(2.2, 6, false, FlxEase.quadIn);
+						}
+
+						
+
+						new FlxTimer().start(5, _ -> {
+							if (hasPlayedCutscene != true) {
+								boogaOpponent.anim.play("");
+								boogaOpponent.alpha = 1;
+								oogaBoogaVoice.play(false);
+							}
+
+							new FlxTimer().start(7, _ -> {
+								if (hasPlayedCutscene != true) {
+									PlayState.instance.tweenCameraZoom(1, 1, false, FlxEase.quadInOut);
+									PlayState.instance.cameraFollowPoint.setPosition(PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.x,
+										PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.y);
+								}
+
+								new FlxTimer().start(1, _ -> {
+									if (hasPlayedCutscene != true) {
+										PlayState.instance.startCountdown();
+										PlayState.instance.isInCutscene = false;
+
+										FlxTween.tween(skipText, {alpha: 0}, 0.5, {ease: FlxEase.quadOut});
+										spookyPlayer.visible = false;
+										PlayState.instance.currentStage.getBoyfriend().visible = true;
+										boogaOpponent.visible = false;
+										PlayState.instance.currentStage.getDad().visible = true;
+
+										hasPlayedCutscene = true;
+									}
+								});
+							});
+						});
+					});
+				});
+			});
+		}
+	}
+
+	function skipCutscene() {
+		PlayState.instance.isInCutscene = false;
+		cutsceneSkipped = true;
+		hasPlayedCutscene = true;
+		PlayState.instance.camCutscene.fade(0xFF000000, 0.5, false, null, true);
+
+		new FlxTimer().start(0.5, _ -> {
+			hasPlayedCutscene = true;
+			PlayState.instance.justUnpaused = true;
+			PlayState.instance.camCutscene.fade(0xFF000000, 0.5, true, null, true);
+
+			coverscreen.visible = false;
+			oogaBoogaVoice.stop();
+			cutsceneSound.stop();
+
+			PlayState.instance.cancelAllCameraTweens();
+			PlayState.instance.currentCameraZoom = 0.6;
+			FlxG.camera.focusOn(new FlxPoint(PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.x,
+				PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.y));
+			PlayState.instance.cameraFollowPoint.setPosition(PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.x,
+				PlayState.instance.currentStage.getGirlfriend().cameraFocusPoint.y);
+
+			PlayState.instance.startCountdown();
+
+			skipText.visible = false;
+			spookyPlayer.visible = false;
+			boogaOpponent.visible = false;
+			PlayState.instance.currentStage.getBoyfriend().visible = true;
+			PlayState.instance.currentStage.getDad().visible = true;
+		});
+	}
+
+	var lamp:FunkinSprite;
+	var lampLight:FunkinSprite;
+
+
+	function buildStage() {
+		super.buildStage();
+
+		lamp = FunkinSprite.createTextureAtlas(570, -400, "spookyStages/oogasHouse/lamp");
+		lamp.anim.play("");
+		lamp.scrollFactor.set(1.3, 1.3);
+		lamp.zIndex = 400;
+		lamp.applyStageMatrix = true;
+		PlayState.instance.add(lamp);
+
+		lampLight = FunkinSprite.createTextureAtlas(lamp.x, lamp.y, "spookyStages/oogasHouse/lampLight");
+		lampLight.anim.play("");
+		lampLight.scrollFactor.set(1.3, 1.3);
+		lampLight.zIndex = lamp.zIndex - 1;
+		lampLight.alpha = 0.3;
+		lampLight.applyStageMatrix = true;
+		PlayState.instance.add(lampLight);
+
+
+		lamp.animation.onFinish.add(function() {
+			lamp.anim.play("");
+			lampLight.anim.play("");
+		});
+
+		PlayState.instance.currentStage.refresh(); // Apply z-index.
+
+		getNamedProp('topBlack').color = 0xFF000000;
+		getNamedProp('bottomBlack').color = 0xFF000000;
+		getNamedProp('leftBlack').color = 0xFF000000;
+		getNamedProp('rightBlack').color = 0xFF000000;
+
+		if (save.data.spookyShaders != false) {
+			getNamedProp('bottomBlue').color = 0xFF485D6D;
+			getNamedProp('leftBlue').color = 0xFF485D6D;
+			getNamedProp('rightBlue').color = 0xFF485D6D;
+
+			getNamedProp('bottomBlue').blend = 9;
+			getNamedProp('leftBlue').blend = 9;
+			getNamedProp('rightBlue').blend = 9;
+		} else {
+			getNamedProp('bottomBlue').color = 0xFF14161C;
+			getNamedProp('leftBlue').color = 0xFF14161C;
+			getNamedProp('rightBlue').color = 0xFF14161C;
+
+			getNamedProp('bottomBlue').alpha = 0.7;
+			getNamedProp('leftBlue').alpha = 0.7;
+			getNamedProp('rightBlue').alpha = 0.7;
+		}
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void {
+		super.onUpdate(event);
+
+		PlayState.instance.currentStage.getGirlfriend().visible = false;
+
+		if (FlxG.onMobile) {
+			isMobilePauseButtonPressed = TouchUtil.overlapsComplex(PlayState.instance.pauseButton) && TouchUtil.justPressed;
+		}
+
+		if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && cutsceneSkipped == false) {
+			if (canSkipCutscene == false) {
+				trace('cant skip yet!');
+				FlxTween.tween(skipText, {alpha: 1}, 0.5, {ease: FlxEase.quadOut});
+				new FlxTimer().start(0.5, _ -> {
+					canSkipCutscene = true;
+					trace('can skip!');
+				});
+			}
+		}
+
+		if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed)
+			&& cutsceneSkipped == false
+			&& canSkipCutscene == true) {
+			hasPlayedCutscene = true;
+			skipCutscene();
+			trace('skipped');
+		}
+	}
+
+	public override function onSongEnd(event:CountdownScriptEvent):Void {
+		super.onSongEnd(event);
+		if (!PlayStatePlaylist.isStoryMode)
+			hasPlayedEndCutscene = true;
+		// only play this on story mode..
+
+		if (!hasPlayedEndCutscene && PlayStatePlaylist.isStoryMode) {
+			hasPlayedEndCutscene = true;
+
+			event.cancel();
+
+			startEndingCutscene();
+		} else {
+			// Make sure the cutscene can play again next time!
+			hasPlayedEndCutscene = false;
+			// DO NOT CANCEL THE EVENT!
+		}
+	}
+
+	var theCutscene:ScriptedFunkinSprite;
+
+	function startEndingCutscene() {
+		PlayState.instance.isInCutscene = true;
+
+		PlayState.instance.camCutscene.visible = false;
+		PlayState.instance.playerStrumline.visible = false;
+		PlayState.instance.opponentStrumline.visible = false;
+		PlayState.instance.healthBar.visible = false;
+		PlayState.instance.healthBarBG.visible = false;
+		PlayState.instance.iconP1.visible = false;
+		PlayState.instance.iconP2.visible = false;
+		PlayState.instance.scoreText.visible = false;
+
+		theCutscene.alpha = 1;
+		endingcoverleft.alpha = 1;
+		endingcoverright.alpha = 1;
+		PlayState.instance.currentStage.refresh();
+
+		PlayState.instance.isInCutscene = true;
+		hasPlayedEndCutscene = true;
+
+		theCutscene.anim.play("");
+		endCutsceneSound = FunkinSound.load(Paths.sound("cutscene/ooga-boogey/oogaboogeyending"), true);
+		endCutsceneSound.play(false);
+
+		new FlxTimer().start(4.588, _ -> {
+			endCutsceneSound = FunkinSound.load(Paths.sound("cutscene/ooga-boogey/oogaboogeyending2"), true);
+			endCutsceneSound.play(false);
+		});
+
+		new FlxTimer().start(10.4, function(tmr) {
+			PlayState.instance.endSong(true);
+		});
+	}
+}

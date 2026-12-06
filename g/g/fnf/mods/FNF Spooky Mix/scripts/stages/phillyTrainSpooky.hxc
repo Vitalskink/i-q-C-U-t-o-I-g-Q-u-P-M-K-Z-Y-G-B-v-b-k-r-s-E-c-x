@@ -1,0 +1,294 @@
+import flixel.util.FlxSave;
+import flixel.FlxSprite;
+import flixel.sound.FlxSound;
+import flixel.addons.display.FlxBackdrop;
+import flixel.addons.display.FlxRuntimeShader;
+import funkin.Conductor;
+import funkin.play.PlayState;
+import funkin.play.stage.Stage;
+import funkin.play.character.CharacterType;
+import funkin.modding.base.ScriptedFlxRuntimeShader;
+import funkin.audio.FunkinSound;
+import funkin.data.song.SongRegistry;
+import funkin.graphics.shaders.DropShadowShader;
+import funkin.graphics.FunkinSprite;
+
+class PhillyTrainSpookyStage extends Stage {
+	function new() {
+		super('phillyTrainSpooky');
+		save = new FlxSave();
+		save.bind("SpookyMixOptions", "FunkinCrew");
+	}
+
+	var LIGHT_COUNT:Int = 5;
+
+	var lightShader:FlxRuntimeShader;
+	var trainSound:FlxSound;
+
+	var bottomSmokeAdd:FlxBackdrop;
+	var clouds:FlxBackdrop;
+
+	var limo:FunkinSprite;
+
+	var makeGhostsAppear:Bool = false;
+
+
+	function buildStage() {
+		super.buildStage();
+
+		bottomSmokeAdd = new FlxBackdrop(Paths.image('philly/spooky/bottomSmokeAdd'), 0x01);
+		bottomSmokeAdd.setPosition(0, 1007);
+		bottomSmokeAdd.scrollFactor.set(1.2, 1);
+		bottomSmokeAdd.zIndex = 410;
+		if (save.data.spookyShaders != false)
+			bottomSmokeAdd.blend = 0;
+		bottomSmokeAdd.velocity.x = 200;
+
+		PlayState.instance.currentStage.add(bottomSmokeAdd);
+
+		clouds = new FlxBackdrop(Paths.image('philly/spooky/clouds'), 0x01);
+		clouds.setPosition(0, 496);
+		clouds.scrollFactor.set(1, 1);
+		clouds.zIndex = 425;
+		clouds.velocity.x = 50;
+
+		PlayState.instance.currentStage.add(clouds);
+
+		limo = FunkinSprite.createTextureAtlas(200, 400, "philly/spooky/limoDrive", "week3");
+		limo.scrollFactor.set(1, 1);
+		limo.zIndex = 59;
+		limo.applyStageMatrix = true;
+		PlayState.instance.currentStage.add(limo);
+
+		PlayState.instance.currentStage.refresh(); // Apply z-index.
+
+		// NOTE: You pass the constructor variables directly, not as an array.
+		lightShader = ScriptedFlxRuntimeShader.init('BuildingEffectShader', 1.0);
+		trainSound = new FlxSound().loadEmbedded(Paths.sound('carPass1', "week4"));
+		FlxG.sound.list.add(trainSound);
+
+		if (save.data.spookyShaders != false)
+			getNamedProp("topGradient").blend = 0;
+		else
+			getNamedProp("topGradient").visible = false;
+
+		for (i in 0...LIGHT_COUNT) {
+			var light:FlxSprite = getNamedProp('mansionWindow');
+			light.shader = lightShader;
+			light.visible = false;
+		}
+
+		if (FlxG.random.int(1, 20) == 1)
+			getNamedProp('weird').alpha = 1;
+	}
+
+	var trainMoving:Bool = false;
+	var trainFrameTiming:Float = 0;
+	var trainFinishing:Bool = false;
+	var trainCooldown:Int = 0;
+
+	function onUpdate(event:UpdateScriptEvent):Void {
+		super.onUpdate(event);
+
+		if (save.data.spookyShaders != false) {} else {
+			if (getBoyfriend() != null) {
+				getBoyfriend().color = 0xA6B3BC;
+				getGirlfriend().color = 0xA6B3BC;
+				getDad().color = 0xA6B3BC;
+			}
+		}
+
+		// Update beat lights
+		var shaderInput:Float = (Conductor.instance.beatLengthMs / 1000) * event.elapsed * 1.5;
+		lightShader.scriptCall('update', [shaderInput]);
+
+		var amount:Int = 1;
+
+		// Update train
+		if (trainMoving) {
+			trainFrameTiming += event.elapsed;
+
+			if (trainFrameTiming >= 1 / 24) {
+				updateTrainPos();
+				trainFrameTiming = 0;
+			}
+		}
+	}
+
+	override function addCharacter(character:BaseCharacter, charType:CharacterType):Void {
+		// Apply the shader automatically to each character as it gets added.
+		super.addCharacter(character, charType);
+		if (save.data.spookyShaders != false) {
+			trace('Applied stage shader to ' + character.characterName);
+
+			var rim = new DropShadowShader();
+			character.shader = rim;
+			rim.color = 0xFF1C2628;
+			rim.attachedSprite = character;
+			rim.setAdjustColor(-20, -30, -45, -20); // b, h, c, s
+			rim.angle = 120;
+
+			switch (charType) {
+				case CharacterType.BF:
+					character.animation.onFrameChange.add(function() {
+						if (getBoyfriend() != null) {
+							rim.updateFrameInfo(getBoyfriend().frame);
+						}
+					});
+
+				case CharacterType.DAD:
+					character.animation.onFrameChange.add(function() {
+						if (getDad() != null) {
+							rim.updateFrameInfo(getDad().frame);
+						}
+					});
+
+				case CharacterType.GF:
+					character.animation.onFrameChange.add(function() {
+						if (getGirlfriend() != null) {
+							rim.updateFrameInfo(getGirlfriend().frame);
+						}
+					});
+
+				default:
+			}
+		}
+	}
+
+	override function onGameOver(event:ScriptEvent):Void {
+		super.onGameOver(event);
+		if (save.data.spookyShaders != false)
+			getBoyfriend().shader = null;
+		else
+			getBoyfriend().color = 0xFFFFFF;
+
+		getNamedProp('ghostLeft').alpha = 0;
+		getNamedProp('ghostRight').alpha = 0;
+
+		// getNamedProp('ghostLeft').animation.play('spawnOut');
+		// getNamedProp('ghostRight').animation.play('spawnOut');
+
+		makeGhostsAppear = false;
+	}
+
+	override function onSongRetry(event:ScriptEvent):Void {
+		super.onSongRetry(event);
+		if (save.data.spookyShaders != false) {} else {
+			getBoyfriend().color = 0xA6B3BC;
+		}
+
+		getNamedProp('ghostLeft').alpha = 0;
+		getNamedProp('ghostRight').alpha = 0;
+
+		// getNamedProp('ghostLeft').animation.play('spawnOut');
+		// getNamedProp('ghostRight').animation.play('spawnOut');
+
+		makeGhostsAppear = false;
+	}
+
+	function onBeatHit(event:SongTimeScriptEvent):Void {
+		super.onBeatHit(event);
+		// Update train cooldown
+		if (!trainMoving)
+			trainCooldown += 1;
+
+		// Start train
+		if (event.beat % 8 == 1 && FlxG.random.bool(30) && !trainMoving && trainCooldown > 8) {
+			trainCooldown = FlxG.random.int(-4, 0);
+			trainStart();
+		}
+
+		// Update lights
+		if (event.beat % 4 == 0) {
+			// Reset opacity
+			lightShader.scriptCall('reset');
+
+			getNamedProp('mansionWindow').visible = true;
+		}
+	}
+
+	function trainStart():Void {
+		trainMoving = true;
+		trainSound.play(true);
+	}
+
+	var startedMoving:Bool = false;
+
+	function updateTrainPos():Void {
+		startedMoving = true;
+
+		if (startedMoving) {
+			limo.anim.play("");
+			limo.animation.onFinish.add(function() {
+				limo.anim.stop();
+				trainReset();
+			});
+		}
+	}
+
+	function trainReset():Void {
+		trainMoving = false;
+		trainFinishing = false;
+		startedMoving = false;
+	}
+
+	public override function onSongEvent(scriptEvent:SongEventScriptEvent) {
+		super.onSongEvent(scriptEvent);
+
+		if (scriptEvent.eventData.eventKind == "PicoGhosts") // ghost appear animation time 0.625, ghost dissapear is 1.25
+		{
+			makeGhostsAppear = true;
+
+			if (scriptEvent.eventData.value.ghostsFade == 0) {
+				getNamedProp('ghostLeft').animation.play('spawnOut');
+				getNamedProp('ghostRight').animation.play('spawnOut');
+
+				new FlxTimer().start(1.25, function(tmr) {
+					if (makeGhostsAppear == true) {
+						getNamedProp('ghostLeft').alpha = 0;
+						getNamedProp('ghostRight').alpha = 0;
+
+						makeGhostsAppear = false;
+					}
+				});
+			} else if (scriptEvent.eventData.value.ghostsFade == 1) {
+				getNamedProp('ghostLeft').animation.play('spawnIn');
+				getNamedProp('ghostRight').animation.play('spawnIn');
+
+				getNamedProp('ghostLeft').alpha = 1;
+				getNamedProp('ghostRight').alpha = 1;
+
+				new FlxTimer().start(0.625, function(tmr) {
+					if (makeGhostsAppear == true) {
+						getNamedProp('ghostLeft').animation.play('idle');
+						getNamedProp('ghostRight').animation.play('idle');
+
+						makeGhostsAppear = false;
+					}
+				});
+			}
+		}
+	}
+
+	/**
+	 * If your stage uses additional assets not specified in the JSON,
+	 * make sure to specify them like this, or they won't get cached in the loading screen.
+	 */
+	function fetchAssetPaths():Array<String> {
+		var results:Array<String> = super.fetchAssetPaths();
+
+		results.push(Paths.image('limo/spooky/FGbushDorothy'));
+		results.push(Paths.image('limo/spooky/FGbushStarbucks'));
+
+		results.push(Paths.animateAtlas("philly/spooky/limoDrive", "week3"));
+
+		results.push(Paths.animateAtlas("carPass1", "week4"));
+
+		return results;
+	}
+
+	function kill() {
+		super.kill();
+		lightShader = null;
+	}
+}

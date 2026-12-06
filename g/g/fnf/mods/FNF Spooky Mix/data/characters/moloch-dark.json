@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "name": "Moloch (Dark)",
+  "assetPath": "shared:characters/moloch/molochDark",
+  "startingAnimation": "danceRight",
+  "atlasSettings": {"useRenderTexture": true},
+  "offsets": [50, 30],
+  "cameraOffsets": [50, 200],
+  "healthIcon": {
+    "id": "moloch"
+  },
+  "renderType": "animateatlas",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "danceLeft",
+      "prefix": "molochDanceLeft",
+      "offsets": [0, -10]
+    },
+    {
+      "name": "danceRight",
+      "prefix": "molochDanceRight",
+      "offsets": [0, -10]
+    },
+    {
+      "name": "combo50",
+      "prefix": "molochCombo",
+      "offsets": [0, -10]
+    },
+    {
+      "name": "combo200",
+      "prefix": "molochCombo",
+      "offsets": [0, -10]
+    },
+    {
+      "name": "drop10",
+      "prefix": "molochMiss",
+      "offsets": [0, -10]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+import funkin.ui.mainmenu.MainMenuState;
+import funkin.modding.module.Module;
+import funkin.util.ReflectUtil;
+import funkin.PlayerSettings;
+import flixel.util.FlxTimer;
+import funkin.Preferences;
+import funkin.ui.mainmenu.MainMenuState;
+import funkin.util.WindowUtil;
+
+class SpookyMainMenu extends Module {
+	public function new() {
+		super('SpookyMainMenu', 1, {
+			state: MainMenuState
+		});
+	}
+
+		var openingLink:Bool = false;
+
+	override function onUpdate(event:UpdateScriptEvent) {
+		super.onUpdate(event);
+		if (ReflectUtil.getClassNameOf(FlxG.state) == "funkin.ui.mainmenu.MainMenuState") {
+			FlxG.mouse.visible = false;
+
+			FlxG.state.rightWatermarkText.text = "SPOOKY MIX v2.0.10";
+		}
+
+				if (PlayerSettings.player1.controls.ACCEPT && FlxG.state.menuItems.selectedIndex == 2) {
+					openingLink = true;
+
+					WindowUtil.openURL("https://creatorink.com/collections/pelo");
+
+					new FlxTimer().start(2, _ -> {
+						openingLink = false;
+					});
+				}
+
+				if (openingLink == true) {
+					FlxG.autoPause = false;
+				} else {
+					FlxG.autoPause = Preferences.autoPause;
+				}
+			
+	}
+}

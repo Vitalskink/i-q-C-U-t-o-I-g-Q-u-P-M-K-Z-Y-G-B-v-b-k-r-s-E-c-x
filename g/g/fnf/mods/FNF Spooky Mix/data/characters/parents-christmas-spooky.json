@@ -1,0 +1,121 @@
+{
+  "version": "1.0.0",
+  "name": "Mommy and Daddy (Festive, Spooky Mix)",
+  "assetPath": "shared:characters/parentsSpookyChristmas",
+  "healthIcon": {
+    "id": "parents"
+  },
+  "renderType": "animateatlas",
+  "offsets": [-30, 20],
+  "cameraOffsets": [0, 20],
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "parentsIdle",
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "idle-hold",
+      "prefix": "parentsIdle",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15],
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "dadLeft",
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "dadLeft",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15],
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "dadDown",
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "dadDown",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15],
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singUP",
+      "prefix": "dadUp",
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "dadUp",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15],
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "dadRight",
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "dadRight",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15],
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singLEFT-alt",
+      "prefix": "momLeft",
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singLEFT-alt-hold",
+      "prefix": "momLeft",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15],
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singDOWN-alt",
+      "prefix": "momDown",
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singDOWN-alt-hold",
+      "prefix": "momDown",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15],
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singUP-alt",
+      "prefix": "momUp",
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singUP-alt-hold",
+      "prefix": "momUp",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15],
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singRIGHT-alt",
+      "prefix": "momRight",
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singRIGHT-alt-hold",
+      "prefix": "momRight",
+      "looped": true,
+      "frameIndices": [12, 13, 14, 15],
+      "offsets": [-30, -20]
+    }
+  ]
+}

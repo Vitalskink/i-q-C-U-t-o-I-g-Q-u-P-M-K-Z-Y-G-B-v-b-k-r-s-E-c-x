@@ -1,0 +1,121 @@
+import StringTools;
+import haxe.Json;
+import flixel.FlxG;
+import flixel.text.FlxText;
+import funkin.modding.module.Module;
+import funkin.util.ReflectUtil;
+import funkin.save.Save;
+import funkin.play.PauseSubState;
+import funkin.play.PlayState;
+
+class SpookyPauseMenu extends Module {
+	var addedStuff:Bool = false;
+	var refreshedGame:Bool = false;
+
+	var metadataArtwork:FlxText;
+	var metadataCharter:FlxText;
+
+	var artwork:String;
+
+	public function new() {
+		super('SpookyPauseMenu');
+	}
+
+	override function onStateChangeEnd(event) {
+		super.onStateChangeEnd(event);
+		addedStuff = false;
+		artwork = null;
+		refreshedGame = false;
+	}
+
+	override function onSubStateCloseEnd(event) {
+		super.onSubStateCloseEnd(event);
+		addedStuff = false;
+		artwork = null;
+		refreshedGame = false;
+	}
+
+	override function onSubStateOpenEnd(event) {
+		if (ReflectUtil.getClassNameOf(FlxG.state.subState) == "funkin.play.PauseSubState" && refreshedGame == false) {
+			if (addedStuff == false) {
+				if (PlayState.instance.currentVariation != 'default'
+					&& Assets.exists("data/songs/" + PlayState.instance.currentSong.id + "/" + PlayState.instance.currentSong.id + "-metadata-" + PlayState.instance.currentVariation + ".json"))
+					artwork = Json.parse(Assets.getText("data/songs/" + PlayState.instance.currentSong.id + "/" + PlayState.instance.currentSong.id + "-metadata-" + PlayState.instance.currentVariation + ".json")).modArt;
+				else if (Assets.exists("data/songs/" + PlayState.instance.currentSong.id + "/" + PlayState.instance.currentSong.id + "-metadata.json"))
+					artwork = Json.parse(Assets.getText("data/songs/" + PlayState.instance.currentSong.id + "/" + PlayState.instance.currentSong.id + "-metadata.json")).modArt;
+
+				if (artwork != null) {
+					metadataArtwork = new FlxText(20, FlxG.state.subState.metadataArtist.y + 32, FlxG.width - 40, 'Artwork: Unknown');
+					metadataArtwork.setFormat(Paths.font('vcr.ttf'), 32, 0xFFFFFFFF, "right");
+					metadataArtwork.scrollFactor.set(0, 0);
+					FlxG.state.subState.metadata.add(metadataArtwork);
+
+					if (!FlxG.onMobile) {
+						metadataCharter = new FlxText(20, metadataArtwork.y + 32, FlxG.width - 40, 'Charter: Unknown');
+						metadataCharter.setFormat(Paths.font('vcr.ttf'), 32, 0xFFFFFFFF, "right");
+						metadataCharter.scrollFactor.set(0, 0);
+						FlxG.state.subState.metadata.add(metadataCharter);
+					}
+
+					metadataArtwork.text = 'Artwork: ' + artwork;
+
+					addedStuff = true;
+				}
+			}
+			if (addedStuff == true) {
+				if (!FlxG.onMobile)
+					metadataCharter.text = 'Charter: ' + PlayState.instance.currentChart.charter;
+
+				if ((PlayState.instance.currentSong.id == 'monster'
+					&& !Save.instance.hasBeatenSong('monster', null, 'spookymod')
+					&& PlayState.instance.camHUD.alpha == 0)
+					|| (PlayState.instance.currentSong.id == 'winter-horrorland'
+						&& !Save.instance.hasBeatenSong('winter-horrorland', null, 'spookymod')
+						&& PlayState.instance.camHUD.alpha == 0)) {
+					FlxG.state.subState.metadata.members[0].text = "???";
+				} else {
+					FlxG.state.subState.metadata.members[0].text = PlayState.instance.currentChart.songName;
+				}
+			}
+
+			if ((StringTools.startsWith(PlayState.instance.currentStage.getBoyfriend().characterId, 'spooky')
+				|| StringTools.startsWith(PlayState.instance.currentStage.getBoyfriend().characterId, 'skid')
+				|| StringTools.startsWith(PlayState.instance.currentStage.getBoyfriend().characterId, 'pump'))
+				&& refreshedGame == false) {
+				FlxG.state.subState.metadata.members[3].text = PlayState.instance.deathCounter + ' Game Overs';
+			}
+		}
+	}
+
+	override function onUpdate(event:UpdateScriptEvent) {
+		super.onUpdate(event);
+
+		if (FlxG.keys.justPressed.F5) {
+			refreshedGame = true;
+		}
+
+		if (ReflectUtil.getClassNameOf(FlxG.state.subState) == "funkin.play.PauseSubState" && refreshedGame == false) {
+			if (addedStuff == true) {
+				metadataArtwork.y = FlxG.state.subState.metadataArtist.y + 32;
+				metadataArtwork.alpha = FlxG.state.subState.metadata.members[0].alpha;
+				if (!FlxG.onMobile) {
+					FlxG.state.subState.metadataArtist.text = 'Composer: ' + PlayState.instance.currentChart.songArtist;
+
+					metadataCharter.y = metadataArtwork.y + 32;
+					metadataCharter.alpha = FlxG.state.subState.metadata.members[0].alpha;
+					FlxG.state.subState.metadataArtist.alpha = FlxG.state.subState.metadata.members[0].alpha;
+					FlxG.state.subState.metadata.members[2].y = metadataCharter.y + 32;
+				} else {
+					FlxG.state.subState.metadata.members[2].y = metadataArtwork.y + 32;
+
+					if (StringTools.startsWith(FlxG.state.subState.metadataArtist.text, "Artist"))
+						FlxG.state.subState.metadataArtist.text = 'Composer: ' + PlayState.instance.currentChart.songArtist;
+					if (StringTools.startsWith(FlxG.state.subState.metadataArtist.text, "Charter"))
+						FlxG.state.subState.metadataArtist.text = 'Charter: ' + PlayState.instance.currentChart.charter;
+				}
+				FlxG.state.subState.metadata.members[3].y = FlxG.state.subState.metadata.members[2].y + 32;
+				FlxG.state.subState.metadata.members[4].y = FlxG.state.subState.metadata.members[3].y + 32;
+			}
+		}
+	}
+}

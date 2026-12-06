@@ -1,0 +1,7 @@
+import spookymix.characters.SpookyPlayableCharacter;
+
+class SkidPlayableCharacter extends SpookyPlayableCharacter {
+	public function new() {
+		super('skid-playable');
+	}
+}

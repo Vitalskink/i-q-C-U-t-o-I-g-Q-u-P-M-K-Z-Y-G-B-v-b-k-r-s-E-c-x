@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "name": "Moloch (Stress)",
+  "assetPath": "shared:characters/moloch/molochStress",
+  "offsets": [50, 30],
+  "cameraOffsets": [25, 300],
+  "healthIcon": {
+    "id": "moloch"
+  },
+  "renderType": "animateatlas",
+  "singTime": 8.0,
+ "animations": [
+    {
+      "name": "idle",
+      "prefix": "molochIdle",
+      "offsets": [69, -150.5]
+    },
+    {
+      "name": "shoot1",
+      "prefix": "molochLowLeft",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "offsets": [69, -150.5]
+    },
+    {
+      "name": "shoot1-end",
+      "prefix": "molochLowLeft",
+      "frameIndices": [11, 12, 13, 14],
+      "offsets": [69, -150.5]
+    },
+    {
+      "name": "shoot2",
+      "prefix": "molochHighLeft",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "offsets": [69, -150.5]
+    },
+    {
+      "name": "shoot2-end",
+      "prefix": "molochHighLeft",
+      "frameIndices": [11, 12, 13, 14],
+      "offsets": [69, -150.5]
+    },
+    {
+      "name": "shoot3",
+      "prefix": "molochHighRight",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "offsets": [69, -150.5]
+    },
+    {
+      "name": "shoot3-end",
+      "prefix": "molochHighRight",
+      "frameIndices": [11, 12, 13, 14],
+      "offsets": [69, -150.5]
+    },
+    {
+      "name": "shoot4",
+      "prefix": "molochLowRight",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "offsets": [69, -150.5]
+    },
+    {
+      "name": "shoot4-end",
+      "prefix": "molochLowRight",
+      "frameIndices": [11, 12, 13, 14],
+      "offsets": [69, -150.5]
+    },
+    {
+      "name": "molochStressCutscene",
+      "prefix": "molochStressCutscene",
+      "offsets": [69, -150.5]
+    }
+  ]
+}

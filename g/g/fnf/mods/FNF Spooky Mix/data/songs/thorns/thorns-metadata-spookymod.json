@@ -1,0 +1,28 @@
+{
+  "version": "2.2.4",
+  "songName": "Thorns (Spooky Mix)",
+  "artist": "Y_F_MUS",
+  "charter": "MayeIsHere",
+  "timeFormat": "ms",
+  "divisions": 96,
+  "offsets": {"instrumental": 0},
+  "timeChanges": [{ "t": 0, "bpm": 190, "n": 4, "d": 4, "bt": [4, 4, 4, 4] }],
+  "looped": false,
+  "playData": {
+    "songVariations": [],
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "spooky-pixel","girlfriend": "moloch-pixel","opponent": "spirit-spooky",
+      "instrumental": "spookymod","playerVocals": ["spooky"],"opponentVocals": ["spirit"], "altInstrumentals": ["erect", ""]
+    },
+    "stage": "schoolEvilSpooky",
+    "noteStyle": "pixel",
+    "ratings": { "easy": 5, "normal": 6, "hard": 8 },
+    "album": "spookymix2",
+    "stickerPack": null
+  },
+  "previewStart": 0,
+  "previewEnd": 15000,
+  "generatedBy": "LeGooey (By Hand)",
+  "modArt": "Official_NO"
+}

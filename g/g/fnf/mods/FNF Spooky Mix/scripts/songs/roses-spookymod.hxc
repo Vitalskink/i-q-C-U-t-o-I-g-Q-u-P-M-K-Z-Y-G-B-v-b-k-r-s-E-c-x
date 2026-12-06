@@ -1,0 +1,108 @@
+import funkin.play.song.Song;
+import funkin.play.PlayState;
+import funkin.Preferences;
+import flixel.FlxSprite;
+import funkin.graphics.FunkinSprite;
+import flixel.FlxG;
+import funkin.play.PlayStatePlaylist;
+import funkin.audio.FunkinSound;
+import flixel.tweens.FlxTween;
+import funkin.save.Save;
+import flixel.tweens.FlxEase;
+import funkin.ui.options.PreferencesMenu;
+import Date;
+
+class RosesSpookymodSong extends Song {
+	var hasPlayedCutscene:Bool;
+
+	public function new() {
+		super('roses', {
+			variation: 'spookymod'
+		});
+	}
+
+	function onCreate(event:ScriptEvent):Void {
+		super.onCreate(event);
+		if (!FlxG.onMobile) {
+			PlayState.instance.discordRPCAlbum = "https://raw.githubusercontent.com/LeGooeyy/GooeyMixDiscordIcons/refs/heads/main/assets/album-covers/"
+				+ PlayState.instance.currentChart.album
+				+ ".png?raw=true";
+			PlayState.instance.discordRPCIcon = "https://raw.githubusercontent.com/LeGooeyy/GooeyMixDiscordIcons/refs/heads/main/assets/icons/"
+				+ PlayState.instance.currentChart.characters.opponent
+				+ ".png?raw=true?t="
+				+ Date.now().getTime();
+		}
+		hasPlayedCutscene = false;
+	}
+
+	override function onSongLoaded(event) {
+		super.onSongLoaded(event);
+		if (PlayState.instance.currentInstrumental != "spookymod" && PlayState.instance.currentInstrumental != "truespookymod") {
+			PlayState.instance.currentVariation = "spookymodalt";
+			PlayState.currentChart = PlayState.instance.currentSong.getDifficulty(PlayState.instance.currentDifficulty + "-spookymodalt", "spookymodalt");
+			PlayState.instance.vocals = PlayState.instance.currentChart.buildVocals("spookymodalt");
+			event.notes = PlayState.instance.currentChart.notes.copy();
+			event.events = PlayState.instance.currentChart.getEvents();
+		}
+		if (PlayState.instance.currentInstrumental == "spookymod" || PlayState.instance.currentInstrumental == "truespookymod") {
+			PlayState.instance.currentInstrumental = "truespookymod";
+		}
+	}
+
+	public override function listAltInstrumentalIds(difficultyId:String, variationId:String):Array<String> {
+		var targetDifficulty:Null<SongDifficulty> = getDifficulty(difficultyId, variationId);
+
+		if (Save.instance.hasBeatenSong(this.id, null, variationId))
+			return targetDifficulty?.characters?.altInstrumentals ?? [];
+		else
+			return [];
+	}
+
+	public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool {
+		return !Save.instance.hasBeatenSong(this.id, null, 'spookymod');
+	}
+
+	public override function onCountdownStart(event:CountdownScriptEvent):Void {
+		super.onCountdownStart(event);
+
+		// Skip the cutscene if we're playtesting in the Chart Editor.
+		if (PlayState.instance.isChartingMode && !hasPlayedCutscene)
+			hasPlayedCutscene = true;
+
+		if (!hasPlayedCutscene) {
+			trace('Pausing countdown to play cutscene.');
+
+			hasPlayedCutscene = true;
+
+			event.cancel(); // CANCEL THE COUNTDOWN!
+
+			// Play a SFX
+			FunkinSound.playOnce(Paths.sound('ANGRY_TEXT_BOX'), 1.0);
+
+			// ERIC: There's a known bug where, on the School stage, pausing the stage animations then trying
+			// to restart them causes the animations to freeze.
+			// TODO: Commenting out this line causes the animations to work but they play even during the dialogue, which is supposed to pause everything.
+			// PlayState.instance.currentStage.pause();
+
+			startDialogue();
+		}
+	}
+
+	function startDialogue() {
+		PlayState.instance.startConversation('roses-spooky');
+	}
+
+	/**
+	 * Don't replay the cutscene between restarts.
+	 */
+	function onSongRetry(event:ScriptEvent) {
+		super.onSongRetry(event);
+
+		hasPlayedCutscene = true;
+	}
+
+	public override function onDialogueEnd() {
+		// We may need to wait for the outro to play.
+		Countdown.performCountdown();
+	}
+}

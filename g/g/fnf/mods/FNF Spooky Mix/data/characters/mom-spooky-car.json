@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+"name": "Mommy Mearest (Spooky, Car)",
+  "assetPath": "shared:characters/momWitch",
+  "healthIcon": {
+    "id": "mom"
+  },
+  "singTime": 8.0,
+  "renderType": "animateatlas",
+"cameraOffsets": [120, 20],
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "momIdle",
+      "offsets": [-120, -100]
+    },
+    {
+      "name": "idle-hold",
+      "prefix": "momIdle",
+      "frameIndices": [8, 9 , 10, 11],
+      "looped": true,
+      "offsets": [-120, -100]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "momLeft",
+      "offsets": [-120, -100]
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "momLeft",
+      "frameIndices": [8, 9 , 10, 11],
+      "looped": true,
+      "offsets": [-120, -100]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "momDown",
+      "offsets": [-120, -100]
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "momDown",
+      "frameIndices": [8, 9 , 10, 11],
+      "looped": true,
+      "offsets": [-120, -100]
+    },
+    {
+      "name": "singUP",
+      "prefix": "momUp",
+      "offsets": [-120, -100]
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "momUp",
+      "frameIndices": [8, 9 , 10, 11],
+      "looped": true,
+      "offsets": [-120, -100]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "momRight",
+      "offsets": [-120, -100]
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "momRight",
+      "frameIndices": [8, 9 , 10, 11],
+      "looped": true,
+      "offsets": [-120, -100]
+    }
+  ]
+}

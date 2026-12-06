@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "name": "April Fools",
+  "artists": ["LeGooey, alewito"],
+  "albumArtAsset": "freeplay/albumRoll/fool",
+  "albumTitleAsset": "freeplay/albumRoll/fool-text",
+  "albumTitleOffsets": [-25, -5],
+  "albumOSTName": "UNOFFICIAL UST"
+}

@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "name": "Zico",
+  "assetPath": "shared:characters/zico",
+  "healthIcon": {
+    "id": "pico"
+  },
+  "cameraOffsets": [0, 20],
+  "singTime": 8.0,
+  "renderType": "animateatlas",
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "zicoIdle",
+      "offsets": [10, -70]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "zicoLeft",
+      "offsets": [10, -70]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "zicoDown",
+      "offsets": [10, -70]
+    },
+    {
+      "name": "singUP",
+      "prefix": "zicoUp",
+      "offsets": [10, -70]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "zicoRight",
+      "offsets": [10, -70]
+    }
+  ]
+}

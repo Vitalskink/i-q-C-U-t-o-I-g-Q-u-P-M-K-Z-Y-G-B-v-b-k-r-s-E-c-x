@@ -1,0 +1,7 @@
+import spookymix.characters.SpookyPixelCharacter;
+
+class SpookyPixelPurpleCharacter extends SpookyPixelCharacter {
+	public function new() {
+		super('spooky-pixel-purple');
+	}
+}
