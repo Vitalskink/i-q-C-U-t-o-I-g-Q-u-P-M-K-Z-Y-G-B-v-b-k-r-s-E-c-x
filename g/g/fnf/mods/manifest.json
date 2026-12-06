@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T15:00:21.237Z",
+  "generatedAt": "2026-12-06T15:20:15.601Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -23,9 +23,9 @@
       "apiVersion": "0.8.0",
       "modVersion": "2.0.10",
       "license": "Apache-2.0",
-      "beta": true,
+      "beta": false,
       "hasIcon": true,
-      "bytes": 549316100,
+      "bytes": 549316101,
       "files": 1000
     },
     {

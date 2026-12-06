@@ -405992,6 +405992,37 @@ if (typeof define === "function" && define.__amd) {
       }
     } catch (e) { console.warn("[mod fixes] Json/getTime shims: " + e); }
 
+    // HScript hands back prototype methods unbound when they are read as values (`var f = state.add; f(x)`),
+    // so the later call runs with `this == null` and dies inside the engine (e.g. FlxGroup.add reading
+    // `this.members`). Haxe binds method values to their receiver; do the same, and cache so identity is stable.
+    try {
+      var InterpEx = H["polymod.hscript._internal.PolymodInterpEx"];
+      if (InterpEx && InterpEx.prototype && !InterpEx.prototype.__gamsBoundGet) {
+        var origGet = InterpEx.prototype.get;
+        var boundMethods = new WeakMap();
+        InterpEx.prototype.get = function (o, f) {
+          var v = origGet.call(this, o, f);
+          if (typeof v === "function" && o != null && typeof o === "object") {
+            var own = false;
+            try { own = Object.prototype.hasOwnProperty.call(o, f); } catch (e) { own = true; }
+            if (!own) {
+              var byField = boundMethods.get(o);
+              if (!byField) { byField = new Map(); boundMethods.set(o, byField); }
+              var bound = byField.get(f);
+              if (!bound || bound.__gamsOrig !== v) {
+                bound = v.bind(o);
+                bound.__gamsOrig = v;
+                byField.set(f, bound);
+              }
+              return bound;
+            }
+          }
+          return v;
+        };
+        InterpEx.prototype.__gamsBoundGet = true;
+      }
+    } catch (e) { console.warn("[mod fixes] method binding: " + e); }
+
     function flush() { if (pending === 0) { var w = waiters; waiters = []; w.forEach(function (f) { try { f(); } catch (e) { console.warn(e); } }); } }
     function waitIdle(cb) { if (pending === 0) cb(); else { waiters.push(cb); setTimeout(function () { var i = waiters.indexOf(cb); if (i >= 0) { waiters.splice(i, 1); console.warn("[mod fixes] gave up waiting for mod images"); cb(); } }, 60000); } }
 

@@ -365,7 +365,7 @@
     },
     "FNF Spooky Mix": {
       "title": "FNF: SPOOKY MIX",
-      "bytes": 549316100,
+      "bytes": 549316101,
       "files": [
         {
           "path": "mods/FNF Spooky Mix/_merge/data/songs/2hot/2hot-metadata.json",
@@ -545,7 +545,7 @@
         },
         {
           "path": "mods/FNF Spooky Mix/_polymod_meta.json",
-          "size": 3083
+          "size": 3084
         },
         {
           "path": "mods/FNF Spooky Mix/CHANGELOG.md",
@@ -6800,6 +6800,6 @@
       ]
     }
   },
-  "contentHash": "b773b059a5cfe84266d1294a1275cdfce45e3d78",
-  "generatedAt": "2026-12-06T15:00:21.237Z"
+  "contentHash": "0e15898a9e016e5607ad02593bfbd4a7ad309c99",
+  "generatedAt": "2026-12-06T15:20:15.601Z"
 }
