@@ -11,7 +11,7 @@ import funkin.graphics.adobeanimate.FlxAtlasSprite;
 import funkin.modding.base.ScriptedFlxAtlasSprite;
 import funkin.play.character.CharacterType;
 
-class MainStagePicoStage extends funkin.play.stage.Stage
+class MainStagePicoStage extends Stage
 {
   function new()
   {

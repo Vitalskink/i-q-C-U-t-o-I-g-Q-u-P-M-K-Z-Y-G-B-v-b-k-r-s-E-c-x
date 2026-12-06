@@ -1,0 +1,207 @@
+import funkin.play.song.Song;
+import funkin.play.PlayState;
+import funkin.Preferences;
+import flixel.FlxSprite;
+import funkin.graphics.FunkinSprite;
+import flixel.FlxG;
+import funkin.save.Save;
+import funkin.play.PlayStatePlaylist;
+import funkin.audio.FunkinSound;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import funkin.ui.options.PreferencesMenu;
+import funkin.util.HapticUtil;
+import flixel.util.FlxTimer;
+import funkin.Conductor;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import funkin.util.FlxTweenUtil;
+import Date;
+
+class NervesSong extends Song
+{
+  var hasPlayedCutscene:Bool;
+
+  public function new()
+  {
+    super('nerves');
+  }
+
+  override public function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentVariation == 'default')
+    {
+      return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    }
+
+    return super.isSongNew(currentDifficulty, currentVariation);
+  }
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+    hasPlayedCutscene = false;
+    if (!FlxG.onMobile)
+    {
+      PlayState.instance.discordRPCAlbum = "https://raw.githubusercontent.com/LeGooeyy/GooeyMixDiscordIcons/refs/heads/main/assets/album-covers/"
+        + PlayState.instance.currentChart.album
+        + ".png?raw=true";
+      PlayState.instance.discordRPCIcon = "https://raw.githubusercontent.com/LeGooeyy/GooeyMixDiscordIcons/refs/heads/main/assets/icons/"
+        + PlayState.instance.currentChart.characters.opponent
+        + ".png?raw=true?t="
+        + Date.now().getTime();
+    }
+  }
+
+  override public function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+    if (!PlayState.instance.isChartingMode)
+    {
+      PlayState.instance.camHUD.alpha = 0;
+
+      // Skip the cutscene unless we are in Story Mode, or Pico Mix specifically.
+      if (!PlayStatePlaylist.isStoryMode) hasPlayedCutscene = true;
+
+      // Skip the cutscene if we're playtesting in the Chart Editor.
+      if (PlayState.instance.isChartingMode && !hasPlayedCutscene) hasPlayedCutscene = true;
+
+      if (!hasPlayedCutscene)
+      {
+        trace('Pausing countdown to play cutscene.');
+
+        hasPlayedCutscene = true;
+
+        event.cancel(); // CANCEL THE COUNTDOWN!
+
+        // Play a SFX
+        FunkinSound.playOnce(Paths.sound('nervesouch'), 1.0);
+        HapticUtil.vibrate(0.1, 0.5, 1, 1);
+        PlayState.instance.disableKeys = true;
+
+        new FlxTimer().start(1, _ -> {
+          startDialogue();
+        });
+      }
+    }
+  }
+
+  function startDialogue()
+  {
+    PlayState.instance.disableKeys = false;
+    PlayState.instance.startConversation('nerves');
+  }
+
+  /**
+   * Don't replay the cutscene between restarts.
+   */
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+    for (sprite in hudArray.concat([PlayState.instance?.camHUD]))
+    {
+      if (sprite != null) FlxTween.cancelTweensOf(sprite);
+    }
+
+    hasPlayedCutscene = true;
+    FlxTween.tween(PlayState.instance.camHUD, {alpha: 0}, 0.5, {ease: FlxEase.quadOut});
+  }
+
+  override public function onPause(event:PauseScriptEvent):Void
+  {
+    super.onPause(event);
+
+    for (sprite in hudArray.concat([PlayState.instance?.camHUD]))
+    {
+      if (sprite != null) FlxTweenUtil.pauseTweensOf(sprite);
+    }
+  }
+
+  override public function onResume(event:ScriptEvent):Void
+  {
+    super.onResume(event);
+    for (sprite in hudArray.concat([PlayState.instance?.camHUD]))
+    {
+      if (sprite != null) FlxTweenUtil.resumeTweensOf(sprite);
+    }
+  }
+
+  function onStepHit(event:SongTimeScriptEvent):Void
+  {
+    super.onStepHit(event);
+    if (event.step == 16)
+    {
+      for (i in hudArray)
+        i.visible = false;
+
+      for (i in 0...4)
+      {
+        playerStrumline?.getByIndex(i)?.visible = false;
+        opponentStrumline?.getByIndex(i)?.visible = false;
+      }
+
+      opponentStrumline?.getByIndex(0)?.visible = true;
+      opponentStrumline?.getByIndex(1)?.visible = true;
+      PlayState.instance?.camHUD.alpha = 1;
+    }
+    else if (event.step == 20)
+    {
+      opponentStrumline?.getByIndex(2)?.visible = true;
+      opponentStrumline?.getByIndex(3)?.visible = true;
+    }
+    else if (event.step == 24)
+    {
+      playerStrumline?.getByIndex(0)?.visible = true;
+      playerStrumline?.getByIndex(1)?.visible = true;
+    }
+    else if (event.step == 28)
+    {
+      playerStrumline?.getByIndex(2)?.visible = true;
+      playerStrumline?.getByIndex(3)?.visible = true;
+    }
+    else if (event.step == 32)
+    {
+      var duration:Float = 4 * (Conductor.instance.stepLengthMs / 1000);
+
+      for (sprite in hudArray)
+      {
+        sprite.visible = true;
+        sprite.alpha = 0;
+        FlxTween.tween(sprite, {alpha: 1}, duration, {ease: FlxEase.quadOut});
+      }
+    }
+  }
+
+  var playerStrumline(get, never):Strumline;
+  var opponentStrumline(get, never):Strumline;
+  var hudArray(get, never):Array<FlxSprite>;
+
+  function get_playerStrumline():Strumline
+  {
+    return PlayState.instance?.playerStrumline;
+  }
+
+  function get_opponentStrumline():Strumline
+  {
+    return PlayState.instance?.opponentStrumline;
+  }
+
+  function get_hudArray():Array<FlxSprite>
+  {
+    if (PlayState.instance == null) return [];
+
+    return [
+      PlayState.instance.healthBar,
+      PlayState.instance.healthBarBG,
+      PlayState.instance.iconP1,
+      PlayState.instance.iconP2,
+      PlayState.instance.scoreText
+    ];
+  }
+
+  function getStepTime(stepTime:Float):Float
+  {
+    var stepTimeMs:Float = Conductor.instance?.getStepTimeInMs(stepTime) ?? 0;
+    return stepTimeMs / Constants.MS_PER_SEC;
+  }
+}

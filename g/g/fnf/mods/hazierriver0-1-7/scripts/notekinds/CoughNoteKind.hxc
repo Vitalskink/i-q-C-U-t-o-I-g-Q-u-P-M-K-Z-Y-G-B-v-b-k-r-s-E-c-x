@@ -1,0 +1,33 @@
+package hayzer.notekinds.cough;
+
+import funkin.play.notes.notekind.NoteKind;
+import funkin.play.PlayState;
+
+class CoughNoteKind extends NoteKind
+{
+  public function new()
+  {
+    super('cough', 'Cough (Nerves)', null, [
+      {
+        name: 'anim',
+        description: 'Animation',
+        type: 'String'
+      }
+    ]);
+  }
+
+  override public function onNoteHit(event:HitNoteScriptEvent):Void
+  {
+    super.onNoteHit(event);
+    if (event.eventCanceled || event.note.noteData.getMustHitNote()) return;
+
+    final anim:String = event.note.getParam('anim') ?? 'cough';
+
+    var dad:BaseCharacter = PlayState.instance?.currentStage?.getDad();
+    dad?.playAnimation(anim, true);
+
+    event.note.hasBeenHit = true;
+    event.note.handledMiss = true;
+    event.cancel();
+  }
+}

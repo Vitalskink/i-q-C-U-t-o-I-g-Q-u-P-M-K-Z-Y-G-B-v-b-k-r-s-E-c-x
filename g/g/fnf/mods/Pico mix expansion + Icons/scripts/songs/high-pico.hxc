@@ -1,7 +1,7 @@
 import funkin.play.song.Song;
 import funkin.save.Save;
 
-class HighPicoMixSong extends funkin.play.song.Song
+class HighPicoMixSong extends Song
 {
   function new()
   {

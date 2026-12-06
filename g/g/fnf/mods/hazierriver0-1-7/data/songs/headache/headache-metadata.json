@@ -1,0 +1,38 @@
+{
+  "version": "2.2.4",
+  "songName": "Headache",
+  "artist": "DigitLuck",
+  "charter": "Arthren",
+  "offsets": {},
+  "playData": {
+    "songVariations": ["erect", "pico"],
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-garcello",
+      "girlfriend": "gf-garcello",
+      "opponent": "garcello",
+      "opponentVocals": ["garcello"],
+      "playerVocals": ["bf"],
+      "altInstrumentals": ["pico"]
+    },
+    "stage": "ashtonAlleyway",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 1,
+      "normal": 2,
+      "hard": 3
+    },
+    "stickerPack": "standard-hazier",
+    "album": "hazyvol1",
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.3",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 120,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

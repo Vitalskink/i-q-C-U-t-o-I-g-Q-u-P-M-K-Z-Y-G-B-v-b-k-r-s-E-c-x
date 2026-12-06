@@ -1,7 +1,7 @@
 import funkin.play.song.Song;
 import funkin.save.Save;
 
-class LitUpErectMixSong extends funkin.play.song.Song
+class LitUpErectMixSong extends Song
 {
   function new()
   {

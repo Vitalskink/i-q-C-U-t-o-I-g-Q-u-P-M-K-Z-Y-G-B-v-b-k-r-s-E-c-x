@@ -1,0 +1,38 @@
+{
+  "version": "2.2.4",
+  "songName": "Headache (Pico Mix)",
+  "artist": "DigitLuck (feat. SojaWooz)",
+  "charter": "Arthren + Idk's FNF Stuff",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "pico-garcello",
+      "girlfriend": "nene-garcello",
+      "opponent": "garcello",
+      "instrumental": "pico",
+      "opponentVocals": ["garcello"],
+      "playerVocals": ["pico"],
+      "altInstrumentals": [""]
+    },
+    "stage": "ashtonParkingLot",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 2,
+      "normal": 3,
+      "hard": 4
+    },
+    "stickerPack": "standard-hazier",
+    "album": "hazyvol1",
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.1",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 120,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

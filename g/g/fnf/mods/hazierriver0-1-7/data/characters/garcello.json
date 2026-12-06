@@ -1,0 +1,56 @@
+{
+  "danceEvery": 2,
+  "renderType": "animateatlas",
+  "scale": 1.1,
+  "cameraOffsets": [50, 0],
+  "offsets": [47, -3],
+  "name": "Garcello",
+  "assetPath": "shared:characters/garcello",
+  "animations": [
+    {
+      "prefix": "garcelloIdle",
+      "name": "idle"
+    },
+    {
+      "prefix": "garcelloLoopIdle",
+      "looped": true,
+      "name": "idle-hold"
+    },
+    {
+      "prefix": "garcelloLeft",
+      "name": "singLEFT"
+    },
+    {
+      "prefix": "garcelloRight",
+      "name": "singRIGHT"
+    },
+    {
+      "prefix": "garcelloDown",
+      "name": "singDOWN"
+    },
+    {
+      "prefix": "garcelloUp",
+      "name": "singUP"
+    },
+    {
+      "prefix": "garcelloLoopRight",
+      "looped": true,
+      "name": "singRIGHT-hold"
+    },
+    {
+      "prefix": "garcelloLoopDown",
+      "looped": true,
+      "name": "singDOWN-hold"
+    },
+    {
+      "prefix": "garcelloLoopUp",
+      "looped": true,
+      "name": "singUP-hold"
+    },
+    {
+      "prefix": "garcelloLoopLeft",
+      "looped": true,
+      "name": "singLEFT-hold"
+    }
+  ]
+}

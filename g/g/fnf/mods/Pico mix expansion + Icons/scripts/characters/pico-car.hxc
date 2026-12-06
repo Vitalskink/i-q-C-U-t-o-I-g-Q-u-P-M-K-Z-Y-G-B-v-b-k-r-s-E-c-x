@@ -18,7 +18,7 @@ import funkin.util.HapticUtil;
 import funkin.Preferences;
 import funkin.FunkinMemory;
 
-class PicoCarCharacter extends funkin.play.character.MultiSparrowCharacter
+class PicoCarCharacter extends MultiSparrowCharacter
 {
   function new()
   {

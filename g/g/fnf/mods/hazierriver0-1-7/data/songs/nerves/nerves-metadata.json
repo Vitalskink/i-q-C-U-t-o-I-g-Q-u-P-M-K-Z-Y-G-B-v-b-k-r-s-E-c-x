@@ -1,0 +1,38 @@
+{
+  "version": "2.2.4",
+  "songName": "Nerves",
+  "artist": "DigitLuck (feat. Cyber Tryzoid)",
+  "charter": "Arthren",
+  "offsets": {},
+  "playData": {
+    "songVariations": ["pico", "erect"],
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-garcello",
+      "girlfriend": "gf-garcello",
+      "opponent": "garcello-nerves",
+      "opponentVocals": ["garcello"],
+      "playerVocals": ["bf"],
+      "altInstrumentals": ["pico"]
+    },
+    "stage": "ashtonAlleyway",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 1,
+      "normal": 2,
+      "hard": 3
+    },
+    "stickerPack": "standard-hazier",
+    "album": "hazyvol1",
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.4",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 100,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

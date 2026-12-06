@@ -1,0 +1,38 @@
+{
+  "version": "2.2.4",
+  "songName": "Nerves (Pico Mix)",
+  "artist": "PlantGamer09 (feat. DigitLuck)",
+  "charter": "EEssential + Idk's FNF Stuff",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "pico-garcello-high",
+      "girlfriend": "nene-garcello",
+      "opponent": "garcello-nerves",
+      "instrumental": "pico",
+      "opponentVocals": ["garcello"],
+      "playerVocals": ["pico"],
+      "altInstrumentals": [""]
+    },
+    "stage": "ashtonParkingLot",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 3,
+      "normal": 4,
+      "hard": 5
+    },
+    "stickerPack": "standard-hazier",
+    "album": "hazyvol1",
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.4",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 100,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

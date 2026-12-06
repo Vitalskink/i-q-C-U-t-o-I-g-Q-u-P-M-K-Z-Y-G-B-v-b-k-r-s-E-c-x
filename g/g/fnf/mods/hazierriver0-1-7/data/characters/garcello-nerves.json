@@ -1,0 +1,118 @@
+{
+  "danceEvery": 2,
+  "renderType": "multianimateatlas",
+  "scale": 1.1,
+  "cameraOffsets": [50, 0],
+  "offsets": [47, -3],
+  "name": "Garcello (Nerves)",
+  "assetPath": "shared:characters/garcello",
+  "animations": [
+    {
+      "prefix": "nervesIdle",
+      "name": "idle"
+    },
+    {
+      "prefix": "nervesLeft",
+      "name": "singLEFT"
+    },
+    {
+      "prefix": "nervesRight",
+      "name": "singRIGHT"
+    },
+    {
+      "prefix": "nervesDown",
+      "name": "singDOWN"
+    },
+    {
+      "prefix": "nervesUp",
+      "name": "singUP"
+    },
+    {
+      "prefix": "nervesLoopRight",
+      "looped": true,
+      "name": "singRIGHT-hold"
+    },
+    {
+      "prefix": "nervesLoopDown",
+      "looped": true,
+      "name": "singDOWN-hold"
+    },
+    {
+      "prefix": "nervesLoopUp",
+      "looped": true,
+      "name": "singUP-hold"
+    },
+    {
+      "prefix": "nervesLoopIdle",
+      "looped": true,
+      "name": "idle-hold"
+    },
+    {
+      "prefix": "nervesLoopLeft",
+      "looped": true,
+      "name": "singLEFT-hold"
+    },
+    {
+      "prefix": "nervesCough",
+      "name": "cough"
+    },
+    {
+      "prefix": "nervesLoopCough",
+      "name": "cough-hold",
+      "looped": true
+    },
+    {
+      "prefix": "bigBoiCough",
+      "name": "hardCough",
+      "assetPath": "shared:characters/garcello-pico",
+      "offsets": [224, 68]
+    },
+    {
+      "prefix": "bigLoopCough",
+      "name": "hardCough-hold",
+      "looped": true,
+      "offsets": [224, 68],
+      "assetPath": "shared:characters/garcello-pico"
+    },
+    {
+      "prefix": "releaseCameEarly",
+      "name": "cigmiss",
+      "assetPath": "shared:characters/garcello-pico",
+      "offsets": [224, 68]
+    },
+    {
+      "prefix": "fuckingDead",
+      "name": "cigmiss-hold",
+      "assetPath": "shared:characters/garcello-pico",
+      "looped": true,
+      "offsets": [224, 68]
+    },
+    {
+      "prefix": "thatsNeat",
+      "name": "ciglight",
+      "assetPath": "shared:characters/garcello-pico",
+      "offsets": [224, 68]
+    },
+    {
+      "frameIndices": [0],
+      "prefix": "releaseCameEarly",
+      "name": "cig-intro",
+      "assetPath": "shared:characters/garcello-pico",
+      "looped": true,
+      "offsets": [224, 68]
+    },
+    {
+      "prefix": "weGottaStop",
+      "name": "outro",
+      "assetPath": "shared:characters/garcello-pico",
+      "offsets": [224, 68]
+    },
+    {
+      "prefix": "weGottaLoop",
+      "name": "outro-hold",
+      "assetPath": "shared:characters/garcello-pico",
+      "looped": true,
+      "offsets": [224, 68]
+    }
+  ]
+}

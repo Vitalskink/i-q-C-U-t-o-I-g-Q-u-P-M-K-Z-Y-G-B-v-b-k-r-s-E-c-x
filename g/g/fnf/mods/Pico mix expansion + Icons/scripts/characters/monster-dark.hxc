@@ -7,7 +7,7 @@ import funkin.data.character.CharacterDataParser;
 import funkin.play.character.CharacterType;
 import funkin.play.PlayState;
 
-class MonsterDarkCharacter extends funkin.play.character.SparrowCharacter
+class MonsterDarkCharacter extends SparrowCharacter
 {
   function new()
   {

@@ -10,7 +10,7 @@ import funkin.modding.base.ScriptedFlxSpriteGroup;
 import funkin.graphics.FunkinSprite;
 import funkin.audio.visualize.ABotVis;
 
-class NeneCarCharacter extends funkin.play.character.SparrowCharacter
+class NeneCarCharacter extends SparrowCharacter
 {
   function new()
   {
@@ -48,7 +48,7 @@ class NeneCarCharacter extends funkin.play.character.SparrowCharacter
       }
     });
 
-    abot = new ABotAtlasSprite(0, 0);
+    abot = ScriptedFunkinSprite.init('ABotAtlasSprite', 0, 0);
     abot.x = this.x;
     abot.y = this.y;
     abot.zIndex = this.zIndex - 1;
