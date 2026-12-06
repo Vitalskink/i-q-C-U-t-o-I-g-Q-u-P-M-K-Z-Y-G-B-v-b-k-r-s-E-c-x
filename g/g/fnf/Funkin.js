@@ -161344,7 +161344,7 @@ polymod_hscript__$internal_PolymodInterpEx.validateImports = function() {
 			continue;
 		}
 		var superClassPath = new polymod_hscript__$internal_Printer().typeToString(cls.extend);
-		if(!Object.prototype.hasOwnProperty.call(cls.imports.h,superClassPath)) {
+		if(!Object.prototype.hasOwnProperty.call(cls.imports.h,superClassPath) && !Object.prototype.hasOwnProperty.call(cls.imports.h,superClassPath.split(".").pop()) && polymod_hscript__$internal_PolymodInterpEx.findScriptClassDescriptor(superClassPath) == null && $hxClasses[superClassPath] == null && !Object.prototype.hasOwnProperty.call(polymod_hscript__$internal_PolymodScriptClass.get_scriptClassOverrides().h,superClassPath)) {
 			var _g2 = cls.extend;
 			if(_g2 != null) {
 				if(_g2._hx_index == 0) {
@@ -161359,7 +161359,10 @@ polymod_hscript__$internal_PolymodInterpEx.validateImports = function() {
 			var _g4 = cls.extend;
 			if(_g4 != null) {
 				if(_g4._hx_index == 0) {
-					cls.extend = polymod_hscript__$internal_CType.CTPath(cls.imports.h[superClassPath].fullPath.split("."),_g4.params);
+					var _rewriteSuperImport = cls.imports.h[superClassPath] != null ? cls.imports.h[superClassPath] : cls.imports.h[superClassPath.split(".").pop()];
+					if(_rewriteSuperImport != null) {
+						cls.extend = polymod_hscript__$internal_CType.CTPath(_rewriteSuperImport.fullPath.split("."),_g4.params);
+					}
 				}
 			}
 		}
@@ -163281,6 +163284,25 @@ var polymod_hscript__$internal_PolymodScriptClass = function(c,args) {
 		var clsName = _g1[_g1.length - 1];
 		if(polymod_hscript__$internal_PolymodInterpEx.findScriptClassDescriptor(clsPath) != null) {
 			targetClass = null;
+		} else if((function() {
+			// __POLYMOD_COMPAT_PATCH__ A scripted parent imported under its full path or short name has no native target.
+			if(c.imports != null && c.imports.h[clsName] != null && c.imports.h[clsName].fullPath != null && polymod_hscript__$internal_PolymodInterpEx.findScriptClassDescriptor(c.imports.h[clsName].fullPath) != null) {
+				return true;
+			}
+			if(c.importsToValidate != null && c.importsToValidate.h[clsName] != null && c.importsToValidate.h[clsName].fullPath != null && polymod_hscript__$internal_PolymodInterpEx.findScriptClassDescriptor(c.importsToValidate.h[clsName].fullPath) != null) {
+				return true;
+			}
+			var _allDesc = polymod_hscript__$internal_PolymodInterpEx._scriptClassDescriptors.h;
+			var _allKeys = Object.keys(_allDesc);
+			var _di = 0;
+			while(_di < _allKeys.length) {
+				if(_allDesc[_allKeys[_di++]].name == clsName) {
+					return true;
+				}
+			}
+			return false;
+		})()) {
+			targetClass = null;
 		} else {
 			var this1 = polymod_hscript__$internal_PolymodScriptClass.get_scriptClassOverrides();
 			if(Object.prototype.hasOwnProperty.call(this1.h,clsPath)) {
@@ -163470,6 +163492,7 @@ polymod_hscript__$internal_PolymodScriptClass.listScriptClassesExtendingClass = 
 	return polymod_hscript__$internal_PolymodScriptClass.listScriptClassesExtending(cls.__name__);
 };
 polymod_hscript__$internal_PolymodScriptClass.getSuperClasses = function(classDecl) {
+	// __POLYMOD_COMPAT_PATCH__ Resolve scripted superclasses by full name, import path, or short name.
 	if(classDecl.extend == null) {
 		return [];
 	}
@@ -163484,45 +163507,71 @@ polymod_hscript__$internal_PolymodScriptClass.getSuperClasses = function(classDe
 	} else {
 		baseSuperClsName = fullSuperClsName;
 	}
-	var classDescriptor = polymod_hscript__$internal_PolymodInterpEx.findScriptClassDescriptor(fullSuperClsName);
-	if(classDescriptor != null) {
-		return [fullSuperClsName].concat(polymod_hscript__$internal_PolymodScriptClass.getSuperClasses(classDescriptor));
-	} else {
-		if(fullSuperClsName.indexOf("<") != -1) {
-			fullSuperClsName = fullSuperClsName.split("<")[0];
-			baseSuperClsName = baseSuperClsName.split("<")[0];
-		}
-		var superCls = null;
-		if(Object.prototype.hasOwnProperty.call(classDecl.imports.h,baseSuperClsName)) {
-			var importedClass = classDecl.imports.h[baseSuperClsName];
-			if(importedClass != null && importedClass.cls == null) {
-				var clsName = classDecl.pkg != null ? "" + classDecl.pkg.join(".") + "." + classDecl.name : classDecl.name;
-				polymod_Polymod.error("script_parse_failed","Could not parse superclass \"" + classDecl.name + "\" of scripted class \"" + clsName + "\". The superclass may be blacklisted.","script_runtime");
-				return [];
-			} else if(importedClass != null) {
-				superCls = importedClass.cls;
-			}
-		}
-		if(superCls != null) {
-			var result = [];
-			while(superCls != null) {
-				if(((superCls) instanceof polymod_hscript__$internal_PolymodScriptClass)) {
-					result.push(superCls.fullyQualifiedName);
-				} else {
-					result.push(superCls.__name__);
-				}
-				if(((superCls) instanceof polymod_hscript__$internal_PolymodScriptClass)) {
-					superCls = superCls.superClass;
-				} else {
-					superCls = superCls.__super__;
-				}
-			}
-			return result;
-		} else {
-			polymod_Polymod.error("script_parse_failed","Could not parse superclass \"" + fullSuperClsName + "\" of scripted class \"" + (classDecl.pkg != null ? "" + classDecl.pkg.join(".") + "." + classDecl.name : classDecl.name) + "\". Did you forget to import it?","script_runtime");
-			return [];
+	if(fullSuperClsName.indexOf("<") != -1) {
+		fullSuperClsName = fullSuperClsName.split("<")[0];
+		baseSuperClsName = baseSuperClsName.split("<")[0];
+	}
+	var findScriptClassDescriptor = polymod_hscript__$internal_PolymodInterpEx.findScriptClassDescriptor;
+	var classDescriptor = findScriptClassDescriptor(fullSuperClsName);
+	if(classDescriptor == null && classDecl.imports != null) {
+		var importedSuper = classDecl.imports.h[baseSuperClsName];
+		if(importedSuper != null && importedSuper.fullPath != null) {
+			classDescriptor = findScriptClassDescriptor(importedSuper.fullPath);
 		}
 	}
+	if(classDescriptor == null && classDecl.importsToValidate != null) {
+		var importedSuper2 = classDecl.importsToValidate.h[baseSuperClsName];
+		if(importedSuper2 != null && importedSuper2.fullPath != null) {
+			classDescriptor = findScriptClassDescriptor(importedSuper2.fullPath);
+		}
+	}
+	if(classDescriptor == null) {
+		var allDescriptors = polymod_hscript__$internal_PolymodInterpEx._scriptClassDescriptors.h;
+		var allDescriptorKeys = Object.keys(allDescriptors);
+		var descriptorIndex = 0;
+		while(descriptorIndex < allDescriptorKeys.length) {
+			var candidate = allDescriptors[allDescriptorKeys[descriptorIndex++]];
+			if(candidate.name == baseSuperClsName) {
+				classDescriptor = candidate;
+				break;
+			}
+		}
+	}
+	if(classDescriptor != null) {
+		var superClassName = polymod_util_Util.getFullClassName(classDescriptor);
+		return [superClassName].concat(polymod_hscript__$internal_PolymodScriptClass.getSuperClasses(classDescriptor));
+	}
+	var superCls = null;
+	if(classDecl.imports != null && Object.prototype.hasOwnProperty.call(classDecl.imports.h,baseSuperClsName)) {
+		var importedSuper3 = classDecl.imports.h[baseSuperClsName];
+		if(importedSuper3 != null) {
+			superCls = importedSuper3.cls;
+		}
+	}
+	if(superCls == null) {
+		var directClass = $hxClasses[fullSuperClsName];
+		if(directClass != null) {
+			superCls = directClass;
+		}
+	}
+	if(superCls != null) {
+		var result = [];
+		while(superCls != null) {
+			if(((superCls) instanceof polymod_hscript__$internal_PolymodScriptClass)) {
+				result.push(superCls.fullyQualifiedName);
+			} else {
+				result.push(superCls.__name__);
+			}
+			if(((superCls) instanceof polymod_hscript__$internal_PolymodScriptClass)) {
+				superCls = superCls.superClass;
+			} else {
+				superCls = superCls.__super__;
+			}
+		}
+		return result;
+	}
+	polymod_Polymod.error("script_parse_failed","Could not parse superclass \"" + fullSuperClsName + "\" of scripted class \"" + (classDecl.pkg != null ? "" + classDecl.pkg.join(".") + "." + classDecl.name : classDecl.name) + "\". Did you forget to import it?","script_runtime");
+	return [];
 };
 polymod_hscript__$internal_PolymodScriptClass.callScriptClassStaticFunction = function(clsName,funcName,args) {
 	return polymod_hscript__$internal_PolymodScriptClass.scriptInterp.callScriptClassStaticFunction(clsName,funcName,args);
@@ -163623,13 +163672,42 @@ polymod_hscript__$internal_PolymodScriptClass.prototype = {
 		var fullExtendStringParts = fullExtendString.split(".");
 		var extendString = fullExtendStringParts[fullExtendStringParts.length - 1];
 		var classDescriptor = polymod_hscript__$internal_PolymodInterpEx.findScriptClassDescriptor(fullExtendString);
+		// __POLYMOD_COMPAT_PATCH__ Resolve scripted superclasses from the imported full path.
+		if(classDescriptor == null && this._c.imports != null) {
+			var importedSuper = this._c.imports.h[extendString];
+			if(importedSuper != null && importedSuper.fullPath != null) {
+				classDescriptor = polymod_hscript__$internal_PolymodInterpEx.findScriptClassDescriptor(importedSuper.fullPath);
+			}
+		}
+		if(classDescriptor == null && this._c.importsToValidate != null) {
+			var importedSuper2 = this._c.importsToValidate.h[extendString];
+			if(importedSuper2 != null && importedSuper2.fullPath != null) {
+				classDescriptor = polymod_hscript__$internal_PolymodInterpEx.findScriptClassDescriptor(importedSuper2.fullPath);
+			}
+		}
+		if(classDescriptor == null) {
+			var allDescriptors = polymod_hscript__$internal_PolymodInterpEx._scriptClassDescriptors.h;
+			var allDescriptorKeys = Object.keys(allDescriptors);
+			var descriptorIndex = 0;
+			while(descriptorIndex < allDescriptorKeys.length) {
+				var candidate = allDescriptors[allDescriptorKeys[descriptorIndex++]];
+				if(candidate.name == extendString) {
+					classDescriptor = candidate;
+					break;
+				}
+			}
+		}
 		if(classDescriptor != null) {
 			this.superClass = new polymod_hscript__$internal_PolymodScriptClass(classDescriptor,args);
 		} else {
+			var superClassOverrides = polymod_hscript__$internal_PolymodScriptClass.get_scriptClassOverrides();
+			var importedSuper3 = (this._c.imports != null ? this._c.imports.h[extendString] : null);
+			if(importedSuper3 == null && this._c.importsToValidate != null) {
+				importedSuper3 = this._c.importsToValidate.h[extendString];
+			}
 			var clsToCreate = null;
-			var this1 = polymod_hscript__$internal_PolymodScriptClass.get_scriptClassOverrides();
-			if(Object.prototype.hasOwnProperty.call(this1.h,fullExtendString)) {
-				clsToCreate = polymod_hscript__$internal_PolymodScriptClass.get_scriptClassOverrides().h[fullExtendString];
+			if(Object.prototype.hasOwnProperty.call(superClassOverrides.h,fullExtendString)) {
+				clsToCreate = superClassOverrides.h[fullExtendString];
 				if(clsToCreate == null) {
 					var _this = this._interp;
 					var tmp = _this.curExpr;
@@ -163642,21 +163720,20 @@ polymod_hscript__$internal_PolymodScriptClass.prototype = {
 					var tmp4 = tmp != null ? tmp.line : null;
 					throw haxe_Exception.thrown(new polymod_hscript__$internal_Error(polymod_hscript__$internal_ErrorDef.EClassUnresolvedSuperclass(fullExtendString,"WHY?"),tmp1 != null ? tmp1 : 0,tmp2 != null ? tmp2 : 0,tmp3 != null ? tmp3 : "unknown",tmp4 != null ? tmp4 : 0));
 				}
-			} else if(Object.prototype.hasOwnProperty.call(this._c.imports.h,extendString)) {
-				clsToCreate = this._c.imports.h[extendString].cls;
-				if(clsToCreate == null) {
-					var _this = this._interp;
-					var tmp = _this.curExpr;
-					var tmp1 = tmp != null ? tmp.pmin : null;
-					var tmp = _this.curExpr;
-					var tmp2 = tmp != null ? tmp.pmax : null;
-					var tmp = _this.curExpr;
-					var tmp3 = tmp != null ? tmp.origin : null;
-					var tmp = _this.curExpr;
-					var tmp4 = tmp != null ? tmp.line : null;
-					throw haxe_Exception.thrown(new polymod_hscript__$internal_Error(polymod_hscript__$internal_ErrorDef.EClassUnresolvedSuperclass(extendString,"target class blacklisted"),tmp1 != null ? tmp1 : 0,tmp2 != null ? tmp2 : 0,tmp3 != null ? tmp3 : "unknown",tmp4 != null ? tmp4 : 0));
+			} else if(importedSuper3 != null && importedSuper3.cls != null) {
+				clsToCreate = importedSuper3.cls;
+				// __POLYMOD_COMPAT_PATCH__ A short extends of a native class must use the scripted bridge.
+				var resolvedSuperName = (clsToCreate.__name__ != null ? clsToCreate.__name__ : clsToCreate.name);
+				if(resolvedSuperName != null && Object.prototype.hasOwnProperty.call(superClassOverrides.h,resolvedSuperName)) {
+					clsToCreate = superClassOverrides.h[resolvedSuperName];
 				}
-			} else {
+			} else if(Object.prototype.hasOwnProperty.call(superClassOverrides.h,extendString)) {
+				clsToCreate = superClassOverrides.h[extendString];
+			} else if($hxClasses[fullExtendString] != null) {
+				// __POLYMOD_COMPAT_PATCH__ Allow fully-qualified native superclasses without an import.
+				clsToCreate = $hxClasses[fullExtendString];
+			}
+			if(clsToCreate == null) {
 				var _this = this._interp;
 				var tmp = _this.curExpr;
 				var tmp1 = tmp != null ? tmp.pmin : null;
@@ -405874,6 +405951,46 @@ if (typeof define === "function" && define.__amd) {
   function install(H) {
     var PH = H["funkin.modding.PolymodHandler"], LML = H["polymod.backends.LimeModLibrary"];
     var pending = 0, waiters = [];
+    // This web build compiles with NO_FEATURE_DEBUG_MENU / NO_FEATURE_CHART_EDITOR, so mods that
+    // reference those feature-gated classes (e.g. `#if FEATURE_DEBUG_MENU import ... #end`) get the
+    // import stripped and then fail at runtime with "Invalid access to field". Make the short names
+    // resolve everywhere: the real class when it exists, otherwise an inert stub (instanceof == false).
+    try {
+      var Poly = H["polymod.Polymod"];
+      if (Poly && Poly.addDefaultImport) {
+        var debugMenu = H["funkin.ui.debug.DebugMenuSubState"];
+        if (debugMenu) Poly.addDefaultImport(debugMenu);
+        var chartEditor = H["funkin.ui.debug.charting.ChartEditorState"];
+        if (!chartEditor) {
+          chartEditor = function ChartEditorStateStub() {};
+          chartEditor.__name__ = "funkin.ui.debug.charting.ChartEditorState";
+        }
+        Poly.addDefaultImport(chartEditor);
+        if (Poly.addImportAlias) {
+          if (debugMenu) Poly.addImportAlias("funkin.ui.debug.DebugMenuSubState", debugMenu);
+          Poly.addImportAlias("funkin.ui.debug.charting.ChartEditorState", chartEditor);
+        }
+      }
+    } catch (e) { console.warn("[mod fixes] debug class aliases: " + e); }
+
+    // This web build tree-shakes haxe.Json, so scripts that `import haxe.Json;` (or call Date.now().getTime())
+    // die at runtime with "Invalid access to field Json" / "Invalid access to field getTime". Provide both.
+    // Alias-only (no default import) so `import haxe.Json;` never reports "already been imported".
+    try {
+      if (typeof Number !== "undefined" && Number.prototype && !Number.prototype.getTime) {
+        // Date.now() returns a plain number here; getTime() lets mod code treat it like a Date.
+        Number.prototype.getTime = function () { return this.valueOf(); };
+      }
+      var PolyJ = H["polymod.Polymod"];
+      if (PolyJ && PolyJ.addImportAlias) {
+        var JsonCompat = function Json() {};
+        JsonCompat.parse = function (text, reviver) { return JSON.parse(text, reviver); };
+        JsonCompat.stringify = function (value, replacer, space) { return JSON.stringify(value, replacer, space); };
+        JsonCompat.__name__ = "haxe.Json";
+        PolyJ.addImportAlias("haxe.Json", JsonCompat);
+        PolyJ.addImportAlias("Json", JsonCompat);
+      }
+    } catch (e) { console.warn("[mod fixes] Json/getTime shims: " + e); }
 
     function flush() { if (pending === 0) { var w = waiters; waiters = []; w.forEach(function (f) { try { f(); } catch (e) { console.warn(e); } }); } }
     function waitIdle(cb) { if (pending === 0) cb(); else { waiters.push(cb); setTimeout(function () { var i = waiters.indexOf(cb); if (i >= 0) { waiters.splice(i, 1); console.warn("[mod fixes] gave up waiting for mod images"); cb(); } }, 60000); } }

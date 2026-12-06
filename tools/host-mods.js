@@ -24,6 +24,10 @@ const MANIFEST_JSON = path.join(MODS_DIR, 'manifest.json');
 
 const MOD_SKIP = new Set(['__MACOSX', '.git', 'node_modules', '.DS_Store']);
 
+/* Mods that are still being tested keep the blue "Beta" badge even if their
+   metadata doesn't set "beta": true. Add or remove folder names here. */
+const BETA_OVERRIDES = new Set(['Vs Whitty']);
+
 function collect(dir, rel, out) {
   for (const name of fs.readdirSync(dir)) {
     if (MOD_SKIP.has(name)) continue;
@@ -87,7 +91,7 @@ for (const folder of folders) {
     apiVersion: String(meta.api_version || ''),
     modVersion: String(meta.mod_version || ''),
     license: String(meta.license || ''),
-    beta: meta.beta === true,
+    beta: meta.beta === true || BETA_OVERRIDES.has(folder),
     hasIcon: fs.existsSync(path.join(full, '_polymod_icon.png')),
     bytes,
     files: files.length

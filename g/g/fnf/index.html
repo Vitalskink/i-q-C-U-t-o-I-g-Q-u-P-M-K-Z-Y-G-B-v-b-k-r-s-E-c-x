@@ -90,7 +90,7 @@
 			var dosDate = (45 << 9) | (1 << 5) | 1;
 			var encoder = new TextEncoder();
 			var index = 0;
-			var BATCH = 4;
+			var BATCH = 16;
 
 			return new Promise(function (resolve, reject) {
 				function nextBatch() {
