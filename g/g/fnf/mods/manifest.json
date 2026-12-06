@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T03:54:52.049Z",
+  "generatedAt": "2026-12-06T15:00:21.237Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -16,8 +16,21 @@
       "files": 89
     },
     {
+      "folder": "FNF Spooky Mix",
+      "title": "FNF: SPOOKY MIX",
+      "author": "",
+      "description": "Unlocks the Spooky Kids as a playable character with all new remixes.",
+      "apiVersion": "0.8.0",
+      "modVersion": "2.0.10",
+      "license": "Apache-2.0",
+      "beta": true,
+      "hasIcon": true,
+      "bytes": 549316100,
+      "files": 1000
+    },
+    {
       "folder": "Pico mix expansion + Icons",
-      "title": "Pico mixes expansion",
+      "title": "Pico mixes expansiom",
       "author": "AnotherGamer",
       "description": "This mod adds the rest of the songs for pico and a little more ;)",
       "apiVersion": "0.8.2",
@@ -25,7 +38,7 @@
       "license": "",
       "beta": false,
       "hasIcon": true,
-      "bytes": 133987412,
+      "bytes": 133874477,
       "files": 145
     },
     {
@@ -51,7 +64,7 @@
       "license": "Apache-2.0",
       "beta": true,
       "hasIcon": true,
-      "bytes": 180746113,
+      "bytes": 180746096,
       "files": 241
     },
     {
@@ -64,8 +77,21 @@
       "license": "Apache-2.0",
       "beta": false,
       "hasIcon": true,
-      "bytes": 5576849,
+      "bytes": 5577017,
       "files": 14
+    },
+    {
+      "folder": "hazierriver0-1-7",
+      "title": "HAZIER RIVER",
+      "author": "DigitLuck",
+      "description": "A remake of the classic HAZY RIVER, for the fans, by the fans",
+      "apiVersion": "0.8.4",
+      "modVersion": "0.1.7",
+      "license": "CC BY 4.0,MIT",
+      "beta": false,
+      "hasIcon": true,
+      "bytes": 69650521,
+      "files": 170
     }
   ]
 }

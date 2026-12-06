@@ -363,9 +363,4015 @@
         }
       ]
     },
+    "FNF Spooky Mix": {
+      "title": "FNF: SPOOKY MIX",
+      "bytes": 549316100,
+      "files": [
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/2hot/2hot-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/blammed/blammed-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/blammed/blammed-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/blazin/blazin-metadata.json",
+          "size": 246
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/bopeebo/bopeebo-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/bopeebo/bopeebo-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/cocoa/cocoa-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/cocoa/cocoa-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/dadbattle/dadbattle-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/dadbattle/dadbattle-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/darnell/darnell-metadata-bf.json",
+          "size": 276
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/darnell/darnell-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/eggnog/eggnog-metadata-pico.json",
+          "size": 276
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/eggnog/eggnog-metadata.json",
+          "size": 246
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/fresh/fresh-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/fresh/fresh-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/guns/guns-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/guns/guns-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/high/high-metadata-erect.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/high/high-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/lit-up/lit-up-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/milf/milf-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/monster/monster-metadata.json",
+          "size": 611
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/philly-nice/philly-nice-metadata-pico.json",
+          "size": 276
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/philly-nice/philly-nice-metadata.json",
+          "size": 246
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/pico/pico-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/pico/pico-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/roses/roses-metadata.json",
+          "size": 611
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/satin-panties/satin-panties-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/senpai/senpai-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/senpai/senpai-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/south/south-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/south/south-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/spookeez/spookeez-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/spookeez/spookeez-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/stress/stress-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/stress/stress-metadata.json",
+          "size": 611
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/thorns/thorns-metadata-erect.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/thorns/thorns-metadata.json",
+          "size": 528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/tutorial/tutorial-metadata.json",
+          "size": 246
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/ugh/ugh-metadata-pico.json",
+          "size": 369
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/ugh/ugh-metadata.json",
+          "size": 611
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_merge/data/songs/winter-horrorland/winter-horrorland-metadata.json",
+          "size": 611
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_polymod_icon.png",
+          "size": 49104
+        },
+        {
+          "path": "mods/FNF Spooky Mix/_polymod_meta.json",
+          "size": 3083
+        },
+        {
+          "path": "mods/FNF Spooky Mix/CHANGELOG.md",
+          "size": 19868
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/dad-spooky.json",
+          "size": 1599
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/darnell-blazin-spooky.json",
+          "size": 1616
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/darnell-spooky.json",
+          "size": 665
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/moloch-car.json",
+          "size": 809
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/moloch-christmas.json",
+          "size": 809
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/moloch-dark.json",
+          "size": 846
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/moloch-pixel-purple.json",
+          "size": 596
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/moloch-pixel.json",
+          "size": 887
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/moloch-stress.json",
+          "size": 1773
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/moloch-tankmen.json",
+          "size": 526
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/moloch.json",
+          "size": 1166
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/mom-spooky-car.json",
+          "size": 1527
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/monster-christmas-spooky.json",
+          "size": 1699
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/monster-spooky.json",
+          "size": 1599
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/none.json",
+          "size": 258
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/ooga-booga.json",
+          "size": 856
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/parents-christmas-spooky.json",
+          "size": 2603
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/pico-spooky.json",
+          "size": 689
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/pump-opponent-dark.json",
+          "size": 838
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/pump-opponent.json",
+          "size": 826
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/pump-playable-dark.json",
+          "size": 1808
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/pump-playable.json",
+          "size": 1796
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/senpai-angry-spooky-purple.json",
+          "size": 785
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/senpai-angry-spooky.json",
+          "size": 770
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/senpai-spooky-purple.json",
+          "size": 750
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/senpai-spooky.json",
+          "size": 736
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/skid-opponent-dark.json",
+          "size": 837
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/skid-opponent.json",
+          "size": 825
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/skid-playable-dark.json",
+          "size": 1797
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/skid-playable.json",
+          "size": 1785
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/spirit-spooky.json",
+          "size": 839
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/spooky-blazin.json",
+          "size": 1952
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/spooky-christmas.json",
+          "size": 1735
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/spooky-nogreen.json",
+          "size": 2351
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/spooky-pixel-purple.json",
+          "size": 2162
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/spooky-pixel.json",
+          "size": 2147
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/spooky-playable.json",
+          "size": 2354
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/characters/tankman-spooky.json",
+          "size": 5381
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/boxes/roses-spooky.json",
+          "size": 1305
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/conversations/roses-spooky.json",
+          "size": 2868
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/conversations/senpai-spooky.json",
+          "size": 5730
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/conversations/thorns-spooky.json",
+          "size": 1970
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/moloch-pixel.json",
+          "size": 380
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/pump-pixel-think.json",
+          "size": 384
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/pump-pixel.json",
+          "size": 371
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/senpai-spooky-angry.json",
+          "size": 401
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/senpai-spooky-ladiesplease.json",
+          "size": 399
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/senpai-spooky-shocked.json",
+          "size": 403
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/senpai-spooky.json",
+          "size": 386
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/skid-pixel-errm.json",
+          "size": 382
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/skid-pixel.json",
+          "size": 371
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/skidandpump-pixel-cheer.json",
+          "size": 398
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/skidandpump-pixel-errm.json",
+          "size": 396
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/skidandpump-pixel.json",
+          "size": 385
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/dialogue/speakers/spirit-spooky.json",
+          "size": 388
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/introTextSpooky.txt",
+          "size": 2296
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/levels/fool.json",
+          "size": 1039
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/notestyles/blankCountdown.json",
+          "size": 5505
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/players/spookymod.json",
+          "size": 7243
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/2hot/2hot-chart-spookymod.json",
+          "size": 297462
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/2hot/2hot-metadata-spookymod.json",
+          "size": 912
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/blammed/blammed-chart-spookymod.json",
+          "size": 148449
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/blammed/blammed-metadata-spookymod.json",
+          "size": 932
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/blazin/blazin-chart-spookymod.json",
+          "size": 219480
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/blazin/blazin-metadata-spookymod.json",
+          "size": 867
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/blazin/subtitles/song-lyrics-spookymod.srt",
+          "size": 548
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/bopeebo/bopeebo-chart-spookymod.json",
+          "size": 62086
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/bopeebo/bopeebo-metadata-spookymod.json",
+          "size": 910
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/cocoa/cocoa-chart-spookymod.json",
+          "size": 157305
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/cocoa/cocoa-metadata-spookymod.json",
+          "size": 939
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/dadbattle/dadbattle-chart-spookymod.json",
+          "size": 120795
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/dadbattle/dadbattle-metadata-spookymod.json",
+          "size": 914
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/darnell/darnell-chart-spookymod.json",
+          "size": 357155
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/darnell/darnell-metadata-spookymod.json",
+          "size": 931
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/darnell/subtitles/song-lyrics-spookymod.srt",
+          "size": 281
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/eggnog/eggnog-chart-spookymod.json",
+          "size": 315528
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/eggnog/eggnog-metadata-spookymod.json",
+          "size": 936
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/fresh/fresh-chart-spookymod.json",
+          "size": 60576
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/fresh/fresh-metadata-spookymod.json",
+          "size": 902
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/guns/guns-chart-spookymod.json",
+          "size": 213794
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/guns/guns-metadata-spookymod.json",
+          "size": 929
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/high/high-chart-spookymod.json",
+          "size": 119688
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/high/high-metadata-spookymod.json",
+          "size": 919
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/lit-up/lit-up-chart-spookymod.json",
+          "size": 123649
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/lit-up/lit-up-metadata-spookymod.json",
+          "size": 930
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/milf/milf-chart-spookymod.json",
+          "size": 123868
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/milf/milf-metadata-spookymod.json",
+          "size": 939
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/monster/monster-chart-spookymod.json",
+          "size": 168219
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/monster/monster-chart-spookymodalt.json",
+          "size": 123658
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/monster/monster-metadata-spookymod.json",
+          "size": 1443
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/monster/monster-metadata-spookymodalt.json",
+          "size": 1443
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/monster/subtitles/song-lyrics-spookymod.srt",
+          "size": 2424
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/monster/subtitles/song-lyrics-spookymodalt.srt",
+          "size": 1722
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/ooga-boogey/ooga-boogey-chart.json",
+          "size": 180137
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/ooga-boogey/ooga-boogey-metadata.json",
+          "size": 910
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/philly-nice/philly-nice-chart-spookymod.json",
+          "size": 350552
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/philly-nice/philly-nice-metadata-spookymod.json",
+          "size": 888
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/pico/pico-chart-spookymod.json",
+          "size": 96188
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/pico/pico-metadata-spookymod.json",
+          "size": 922
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/roses/roses-chart-spookymod.json",
+          "size": 132112
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/roses/roses-chart-spookymodalt.json",
+          "size": 90152
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/roses/roses-metadata-spookymod.json",
+          "size": 914
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/roses/roses-metadata-spookymodalt.json",
+          "size": 918
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/satin-panties/satin-panties-chart-spookymod.json",
+          "size": 145740
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/satin-panties/satin-panties-metadata-spookymod.json",
+          "size": 915
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/senpai/senpai-chart-spookymod.json",
+          "size": 125503
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/senpai/senpai-metadata-spookymod.json",
+          "size": 908
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/south/south-chart-spookymod.json",
+          "size": 129842
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/south/south-metadata-spookymod.json",
+          "size": 906
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/spookeez/spookeez-chart-spookymod.json",
+          "size": 164010
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/spookeez/spookeez-metadata-spookymod.json",
+          "size": 910
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/stress/stress-chart-spookymod.json",
+          "size": 390323
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/stress/stress-chart-spookymodalt.json",
+          "size": 226063
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/stress/stress-metadata-spookymod.json",
+          "size": 1050
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/stress/stress-metadata-spookymodalt.json",
+          "size": 1050
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/stress/subtitles/song-lyrics-spookymod.srt",
+          "size": 2514
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/stress/subtitles/song-lyrics-spookymodalt.srt",
+          "size": 190
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/thorns/thorns-chart-spookymod.json",
+          "size": 178235
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/thorns/thorns-metadata-spookymod.json",
+          "size": 893
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/tutorial/tutorial-chart-spookymod.json",
+          "size": 126294
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/tutorial/tutorial-metadata-spookymod.json",
+          "size": 983
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/ugh/ugh-chart-spookymod.json",
+          "size": 154654
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/ugh/ugh-chart-spookymodalt.json",
+          "size": 154654
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/ugh/ugh-metadata-spookymod.json",
+          "size": 944
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/ugh/ugh-metadata-spookymodalt.json",
+          "size": 944
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/winter-horrorland/subtitles/song-lyrics-spookymod.srt",
+          "size": 3003
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/winter-horrorland/subtitles/song-lyrics-spookymodalt.srt",
+          "size": 3002
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/winter-horrorland/winter-horrorland-chart-spookymod.json",
+          "size": 178333
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/winter-horrorland/winter-horrorland-chart-spookymodalt.json",
+          "size": 130900
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/winter-horrorland/winter-horrorland-metadata-spookymod.json",
+          "size": 979
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/songs/winter-horrorland/winter-horrorland-metadata-spookymodalt.json",
+          "size": 979
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/blazinNeighborhood.json",
+          "size": 2500
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/limoRideSpooky.json",
+          "size": 11176
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/mainStageSpooky.json",
+          "size": 4154
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/mallEvilSpooky.json",
+          "size": 1563
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/mallXmasSpooky.json",
+          "size": 3293
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/oogasHouse.json",
+          "size": 3001
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/phillyStreetsSpooky.json",
+          "size": 5796
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/phillyTrainSpooky.json",
+          "size": 5189
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/schoolEvilSpooky.json",
+          "size": 1211
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/schoolSpooky.json",
+          "size": 4418
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/skidsAtticEvil.json",
+          "size": 787
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/skidsAtticTutorial.json",
+          "size": 809
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/skidsAtticWeek2.json",
+          "size": 1306
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stages/tankmanBattlefieldSpooky.json",
+          "size": 6739
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stickerpacks/bonus-attic.json",
+          "size": 563
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stickerpacks/bonus-oogabooga.json",
+          "size": 520
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stickerpacks/bonus-spookymonster.json",
+          "size": 541
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/stickerpacks/standard-spooky.json",
+          "size": 2094
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/ui/freeplay/albums/fool.json",
+          "size": 254
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/ui/freeplay/albums/spookymix1.json",
+          "size": 258
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/ui/freeplay/albums/spookymix2.json",
+          "size": 258
+        },
+        {
+          "path": "mods/FNF Spooky Mix/data/ui/freeplay/styles/spookymod.json",
+          "size": 332
+        },
+        {
+          "path": "mods/FNF Spooky Mix/icon.ico",
+          "size": 330087
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/girlfriendNametag.png",
+          "size": 2997
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/molochAnimInfo/In.txt",
+          "size": 155
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/molochAnimInfo/Out.txt",
+          "size": 94
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/molochChill/Animation.json",
+          "size": 41936
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/molochChill/spritemap1.json",
+          "size": 888
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/molochChill/spritemap1.png",
+          "size": 70959
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/molochNametag.png",
+          "size": 3409
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/neneNametag.png",
+          "size": 2431
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/spookymodChill/Animation.json",
+          "size": 102425
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/spookymodChill/spritemap1.json",
+          "size": 3532
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/spookymodChill/spritemap1.png",
+          "size": 136060
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/charSelect/spookymodNametag.png",
+          "size": 3806
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/digital_numbers_spooky.png",
+          "size": 425848
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/digital_numbers_spooky.xml",
+          "size": 21531
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/albumRoll/fool-text.png",
+          "size": 24468
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/albumRoll/fool-text.xml",
+          "size": 1039
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/albumRoll/fool.png",
+          "size": 78922
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/albumRoll/spookymix1-text.png",
+          "size": 12014
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/albumRoll/spookymix1-text.xml",
+          "size": 1285
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/albumRoll/spookymix1.png",
+          "size": 103544
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/albumRoll/spookymix2-text.png",
+          "size": 12038
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/albumRoll/spookymix2-text.xml",
+          "size": 1285
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/albumRoll/spookymix2.png",
+          "size": 79190
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/candyRow1 no naughty.png",
+          "size": 74954
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/candyRow1.png",
+          "size": 74715
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/candyRow2 no naughty.png",
+          "size": 74702
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/candyRow2.png",
+          "size": 74536
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/freeplayLines.png",
+          "size": 693
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/spooky-candy/Animation.json",
+          "size": 69552
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/spooky-candy/spritemap1.json",
+          "size": 876
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/spooky-candy/spritemap1.png",
+          "size": 37008
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/spookyConfirm/Animation.json",
+          "size": 7403
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/spookyConfirm/spritemap1.json",
+          "size": 1134
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/spookyConfirm/spritemap1.png",
+          "size": 227313
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/backingCards/spookymod/spookyGlow.png",
+          "size": 103998
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/freeplay-spooky/Animation.json",
+          "size": 256956
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/freeplay-spooky/spritemap1.json",
+          "size": 42013
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/freeplay-spooky/spritemap1.png",
+          "size": 5882217
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/freeplayBGdadSpooky.png",
+          "size": 252653
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/freeplayCapsule/capsule/freeplayCapsule_spooky.png",
+          "size": 137544
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/freeplayCapsule/capsule/freeplayCapsule_spooky.xml",
+          "size": 2679
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/freeplayCapsule/updated.png",
+          "size": 9920
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/freeplayCapsule/updated.xml",
+          "size": 6736
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/freeplaySelector/freeplaySelector_spooky.png",
+          "size": 3143
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/freeplaySelector/freeplaySelector_spooky.xml",
+          "size": 1439
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/darnell-spookypixel.xml",
+          "size": 912
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/molochpixel.png",
+          "size": 2011
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/molochpixel.xml",
+          "size": 959
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/ooga-boogapixel.png",
+          "size": 1741
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/ooga-boogapixel.xml",
+          "size": 873
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/parents-christmas-spookypixel.png",
+          "size": 2365
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/parents-christmas-spookypixel.xml",
+          "size": 1052
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/pump-opponent-darkpixel.png",
+          "size": 1167
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/pump-opponent-darkpixel.xml",
+          "size": 912
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/skid-opponent-darkpixel.png",
+          "size": 1167
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/skid-opponent-darkpixel.xml",
+          "size": 912
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/spookymodpixel.png",
+          "size": 1167
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/freeplay/icons/spookymodpixel.xml",
+          "size": 904
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-blank.png",
+          "size": 163
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-blazin-spooky-buddies.png",
+          "size": 15842
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-blazin1.png",
+          "size": 6171
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-blazin2.png",
+          "size": 5222
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-blazin3.png",
+          "size": 4154
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-blazin4.png",
+          "size": 3979
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-blazin5.png",
+          "size": 3062
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-blazin6.png",
+          "size": 1885
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-moloch.png",
+          "size": 5057
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-ooga-booga.png",
+          "size": 3354
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-spirit-spooky.png",
+          "size": 352
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-spooky-flipped-old.png",
+          "size": 4241
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-spooky-flipped.png",
+          "size": 6532
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-spooky-old.png",
+          "size": 3954
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-spooky-pixel.png",
+          "size": 490
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/icons/icon-tankman-spooky.png",
+          "size": 4201
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/pumpDanceTitle.png",
+          "size": 764068
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/pumpDanceTitle.xml",
+          "size": 4178
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/skidDanceTitle.png",
+          "size": 764068
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/skidDanceTitle.xml",
+          "size": 4178
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyLogo.png",
+          "size": 506830
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyLogo.xml",
+          "size": 2099
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyMix.png",
+          "size": 51686
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/booga/Animation.json",
+          "size": 178167
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/booga/spritemap1.json",
+          "size": 4149
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/booga/spritemap1.png",
+          "size": 1112615
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/ending/Animation.json",
+          "size": 193172
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/ending/spritemap1.json",
+          "size": 4059
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/ending/spritemap1.png",
+          "size": 1422066
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/pump1.png",
+          "size": 40429
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/pump2.png",
+          "size": 53183
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/skid1.png",
+          "size": 37994
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/skid2.png",
+          "size": 44131
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/spooky/Animation.json",
+          "size": 204915
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/spooky/spritemap1.json",
+          "size": 3658
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/cutscene/spooky/spritemap1.png",
+          "size": 396056
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/lamp/Animation.json",
+          "size": 84219
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/lamp/spritemap1.json",
+          "size": 262
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/lamp/spritemap1.png",
+          "size": 6166
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/lampLight/Animation.json",
+          "size": 58455
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/lampLight/spritemap1.json",
+          "size": 266
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/lampLight/spritemap1.png",
+          "size": 125624
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/lampLightBlend/Animation.json",
+          "size": 56734
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/lampLightBlend/spritemap1.json",
+          "size": 266
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/lampLightBlend/spritemap1.png",
+          "size": 131919
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/sideblur.png",
+          "size": 79753
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/topbotblur.png",
+          "size": 107554
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/oogasHouse/wallandstuff.png",
+          "size": 422682
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/week5/monster/evilBG.png",
+          "size": 927835
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/week5/monster/evilSnow.png",
+          "size": 11874
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/week5/monster/evilTree.png",
+          "size": 83883
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/week5/monster/lowerGlow.png",
+          "size": 448289
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/spookyStages/week5/monster/topGlow.png",
+          "size": 305675
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/storymenu/props/ooga-booga.png",
+          "size": 55919
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/storymenu/props/ooga-booga.xml",
+          "size": 2650
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/storymenu/props/spooky-player.png",
+          "size": 64988
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/storymenu/props/spooky-player.xml",
+          "size": 5745
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/storymenu/titles/fool.png",
+          "size": 3176
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/storymenu/titles/fool2.png",
+          "size": 4586
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/titleEnterSpooky_mobile.png",
+          "size": 1029935
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/titleEnterSpooky_mobile.xml",
+          "size": 8135
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/titleEnterSpooky.png",
+          "size": 914563
+        },
+        {
+          "path": "mods/FNF Spooky Mix/images/titleEnterSpooky.xml",
+          "size": 8135
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/dad-spooky.hxc",
+          "size": 639
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/moloch-dark.hxc",
+          "size": 1533
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/moloch-stress.hxc",
+          "size": 2046
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/parents-christmas-spooky.hxc",
+          "size": 597
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/pump-opponent-dark.hxc",
+          "size": 1967
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/pump-opponent.hxc",
+          "size": 644
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/pump-playable-dark.hxc",
+          "size": 3702
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/pump-playable.hxc",
+          "size": 172
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/skid-opponent-dark.hxc",
+          "size": 2016
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/skid-opponent.hxc",
+          "size": 721
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/skid-playable-dark.hxc",
+          "size": 3680
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/skid-playable.hxc",
+          "size": 172
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/spirit-spooky.hxc",
+          "size": 1728
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/spooky-blazin.hxc",
+          "size": 1693
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/spooky-christmas.hxc",
+          "size": 178
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/spooky-nogreen.hxc",
+          "size": 174
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/spooky-pixel-purple.hxc",
+          "size": 177
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/spooky-pixel.hxc",
+          "size": 2395
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/spooky-playable.hxc",
+          "size": 2731
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/characters/tankman-spooky.hxc",
+          "size": 1219
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/dialogue/boxes/roses-spooky.hxc",
+          "size": 1464
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/dialogue/conversations/senpai-spooky.hxc",
+          "size": 1427
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/dialogue/conversations/thorns-spooky.hxc",
+          "size": 718
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/AdjustStagePropAction.hxc",
+          "size": 1589
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/AdjustStagePropSongEvent.hxc",
+          "size": 660
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/blazinSpookyEventSongEvent.hxc",
+          "size": 650
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/changeIdlePrefix.hxc",
+          "size": 493
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/FadeInOutBlackScreen.hxc",
+          "size": 4955
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/FadeInOutSongEvent.hxc",
+          "size": 724
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/InCutsceneAction.hxc",
+          "size": 733
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/InCutsceneSongEvent.hxc",
+          "size": 555
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/LyricsObject.hxc",
+          "size": 12514
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/LyricsSongEvent.hxc",
+          "size": 2588
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/PicoGhosts.hxc",
+          "size": 472
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/PlaySoundAction.hxc",
+          "size": 512
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/PlaySoundSongEvent.hxc",
+          "size": 533
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/SongVolumeAction.hxc",
+          "size": 1454
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/SongVolumeSongEvent.hxc",
+          "size": 638
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/events/thornsSpookyEventSongEvent.hxc",
+          "size": 516
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/levels/fool.hxc",
+          "size": 1317
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/menu/AltInstsModCompatibility.hxc",
+          "size": 3280
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/menu/SpookyCharSelectScreen.hxc",
+          "size": 665
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/menu/SpookyCredits.hxc",
+          "size": 4197
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/menu/SpookyFreeplay.hxc",
+          "size": 2617
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/menu/SpookyMainMenu.hxc",
+          "size": 1139
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/menu/SpookyPauseMenu.hxc",
+          "size": 5235
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/menu/SpookyStoryModeMenu.hxc",
+          "size": 809
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/options/DefaultCharacterOption.hxc",
+          "size": 2430
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/options/SpookyMenuOption.hxc",
+          "size": 8151
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/options/SpookyOptionsHandler.hxc",
+          "size": 3792
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/players/backcards/backcard-spookymod.hxc",
+          "size": 6685
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/2hot-spookymod.hxc",
+          "size": 1780
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/blammed-spookymod.hxc",
+          "size": 1179
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/blazin-spookymod.hxc",
+          "size": 1345
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/bopeebo-spookymod.hxc",
+          "size": 1180
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/cocoa-spookymod.hxc",
+          "size": 1176
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/dadbattle-spookymod.hxc",
+          "size": 1182
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/darnell-spookymod.hxc",
+          "size": 1804
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/eggnog-spookymod.hxc",
+          "size": 822
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/fresh-spookymod.hxc",
+          "size": 1176
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/guns-spookymod.hxc",
+          "size": 1343
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/high-spookymod.hxc",
+          "size": 1782
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/lit-up-spookymod.hxc",
+          "size": 1776
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/milf-spookymod.hxc",
+          "size": 1766
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/monster-spookymod.hxc",
+          "size": 2407
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/ooga-boogey.hxc",
+          "size": 1261
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/philly-nice-spookymod.hxc",
+          "size": 1356
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/pico-spookymod.hxc",
+          "size": 1174
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/roses-spookymod.hxc",
+          "size": 3810
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/satin-panties-spookymod.hxc",
+          "size": 1360
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/senpai-spookymod.hxc",
+          "size": 3680
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/south-spookymod.hxc",
+          "size": 1176
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/spookeez-spookymod.hxc",
+          "size": 1182
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/stress-spookymod.hxc",
+          "size": 3948
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/thorns-spookymod.hxc",
+          "size": 5780
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/tutorial-spookymod.hxc",
+          "size": 826
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/ugh-spookymod.hxc",
+          "size": 1998
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/songs/winter-horrorland-spookymod.hxc",
+          "size": 2897
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/blazinNeighborhood.hxc",
+          "size": 18689
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/limoRideSpooky.hxc",
+          "size": 9055
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/mainStageSpooky.hxc",
+          "size": 2536
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/mallEvilSpooky.hxc",
+          "size": 1792
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/mallXmasSpooky.hxc",
+          "size": 2970
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/oogasHouse.hxc",
+          "size": 13849
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/phillyStreetsSpooky.hxc",
+          "size": 19830
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/phillyTrainSpooky.hxc",
+          "size": 7846
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/props/SpookyTankmanSprite.hxc",
+          "size": 3882
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/props/SpookyTankmanSpriteGroup.hxc",
+          "size": 3986
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/schoolEvilSpooky.hxc",
+          "size": 6987
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/schoolSpooky.hxc",
+          "size": 1550
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/skidsAtticEvil.hxc",
+          "size": 1652
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/skidsAtticTutorial.hxc",
+          "size": 2514
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/skidsAtticWeek2.hxc",
+          "size": 9246
+        },
+        {
+          "path": "mods/FNF Spooky Mix/scripts/stages/tankmanBattlefieldSpooky.hxc",
+          "size": 23058
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/blank.png",
+          "size": 120
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/blank.xml",
+          "size": 267
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/darnellSpooky_Blazin.png",
+          "size": 910288
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/darnellSpooky_Blazin.xml",
+          "size": 6885
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/frankenchud.png",
+          "size": 1703286
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/frankenchud.xml",
+          "size": 6013
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/moloch-pixel-purple.png",
+          "size": 12743
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/moloch-pixel-purple.xml",
+          "size": 4506
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/moloch-pixel.png",
+          "size": 12780
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/moloch-pixel.xml",
+          "size": 4506
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/moloch/Animation.json",
+          "size": 140500
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/moloch/spritemap1.json",
+          "size": 3305
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/moloch/spritemap1.png",
+          "size": 498872
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochChristmas/Animation.json",
+          "size": 67503
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochChristmas/spritemap1.json",
+          "size": 2342
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochChristmas/spritemap1.png",
+          "size": 325859
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochDark/Animation.json",
+          "size": 67731
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochDark/spritemap1.json",
+          "size": 2337
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochDark/spritemap1.png",
+          "size": 257641
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochPunkmen/Animation.json",
+          "size": 33743
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochPunkmen/spritemap1.json",
+          "size": 3446
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochPunkmen/spritemap1.png",
+          "size": 313437
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochStress/Animation.json",
+          "size": 238077
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochStress/spritemap1.json",
+          "size": 22578
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/moloch/molochStress/spritemap1.png",
+          "size": 3128967
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/momWitch/Animation.json",
+          "size": 38146
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/momWitch/spritemap1.json",
+          "size": 5561
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/momWitch/spritemap1.png",
+          "size": 387410
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/monsterSpooky/Animation.json",
+          "size": 43687
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/monsterSpooky/spritemap1.json",
+          "size": 8973
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/monsterSpooky/spritemap1.png",
+          "size": 859672
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/OogaBooga/Animation.json",
+          "size": 14711
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/OogaBooga/spritemap1.json",
+          "size": 2866
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/OogaBooga/spritemap1.png",
+          "size": 593255
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/parentsSpookyChristmas/Animation.json",
+          "size": 62586
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/parentsSpookyChristmas/spritemap1.json",
+          "size": 3827
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/parentsSpookyChristmas/spritemap1.png",
+          "size": 330958
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Pump_Opponent-dark.png",
+          "size": 321872
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Pump_Opponent-dark.xml",
+          "size": 12242
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Pump_Opponent.png",
+          "size": 382204
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Pump_Opponent.xml",
+          "size": 12237
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Pump_Playable_DEATH.png",
+          "size": 11635669
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Pump_Playable_DEATH.xml",
+          "size": 22396
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Pump_Playable-dark.png",
+          "size": 224987
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Pump_Playable-dark.xml",
+          "size": 21128
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Pump_Playable.png",
+          "size": 714460
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Pump_Playable.xml",
+          "size": 21123
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/punkman/Animation.json",
+          "size": 40252
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/punkman/spritemap1.json",
+          "size": 6906
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/punkman/spritemap1.png",
+          "size": 1225954
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/punkmanStress/Animation.json",
+          "size": 72379
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/punkmanStress/spritemap1.json",
+          "size": 14747
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/punkmanStress/spritemap1.png",
+          "size": 1571852
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/scarydaddy/Animation.json",
+          "size": 34052
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/scarydaddy/spritemap1.json",
+          "size": 5557
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/scarydaddy/spritemap1.png",
+          "size": 842939
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/senpaiCatboy-purple.png",
+          "size": 29885
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/senpaiCatboy-purple.xml",
+          "size": 20729
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/senpaiCatboy.png",
+          "size": 29671
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/senpaiCatboy.xml",
+          "size": 20729
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Skid_Opponent-dark.png",
+          "size": 121570
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Skid_Opponent-dark.xml",
+          "size": 12244
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Skid_Opponent.png",
+          "size": 201583
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Skid_Opponent.xml",
+          "size": 12239
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Skid_Playable_DEATH.png",
+          "size": 11641998
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Skid_Playable_DEATH.xml",
+          "size": 22400
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Skid_Playable-dark.png",
+          "size": 201587
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Skid_Playable-dark.xml",
+          "size": 20454
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Skid_Playable.png",
+          "size": 598345
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/Skid_Playable.xml",
+          "size": 20449
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/spirit-spooky.png",
+          "size": 87248
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/spirit-spooky.xml",
+          "size": 51539
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Blazin.png",
+          "size": 770972
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Blazin.xml",
+          "size": 12023
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Christmas_DEATH.png",
+          "size": 9609929
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Christmas_DEATH.xml",
+          "size": 21940
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Christmas.png",
+          "size": 2055891
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Christmas.xml",
+          "size": 9791
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Playable_DEATH.png",
+          "size": 9440660
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Playable_DEATH.xml",
+          "size": 21939
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Playable-nogreen.png",
+          "size": 2045288
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Playable-nogreen.xml",
+          "size": 24204
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Playable.png",
+          "size": 2046892
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids_Playable.xml",
+          "size": 24196
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids-pixel_DEATH.png",
+          "size": 42256
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids-pixel_DEATH.xml",
+          "size": 18864
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids-pixel-purple.png",
+          "size": 16053
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids-pixel-purple.xml",
+          "size": 17117
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids-pixel.png",
+          "size": 16312
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/SpookyKids-pixel.xml",
+          "size": 17117
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/zico/Animation.json",
+          "size": 19166
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/zico/spritemap1.json",
+          "size": 2621
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/characters/zico/spritemap1.png",
+          "size": 207344
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsEXCELLENT/excellentKevin/Animation.json",
+          "size": 114361
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsEXCELLENT/excellentKevin/spritemap1.json",
+          "size": 901
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsEXCELLENT/excellentKevin/spritemap1.png",
+          "size": 912405
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsEXCELLENT/excellentSpookys/Animation.json",
+          "size": 114756
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsEXCELLENT/excellentSpookys/spritemap1.json",
+          "size": 6915
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsEXCELLENT/excellentSpookys/spritemap1.png",
+          "size": 1465691
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGOOD/goodKevin/Animation.json",
+          "size": 124597
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGOOD/goodKevin/spritemap1.json",
+          "size": 2997
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGOOD/goodKevin/spritemap1.png",
+          "size": 87120
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGOOD/goodPump/Animation.json",
+          "size": 18344
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGOOD/goodPump/spritemap1.json",
+          "size": 1128
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGOOD/goodPump/spritemap1.png",
+          "size": 79791
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGOOD/goodSkid/Animation.json",
+          "size": 17554
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGOOD/goodSkid/spritemap1.json",
+          "size": 654
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGOOD/goodSkid/spritemap1.png",
+          "size": 82975
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatCandy/Animation.json",
+          "size": 37243
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatCandy/spritemap1.json",
+          "size": 711
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatCandy/spritemap1.png",
+          "size": 6010
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatKevin/Animation.json",
+          "size": 93240
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatKevin/spritemap1.json",
+          "size": 2923
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatKevin/spritemap1.png",
+          "size": 77735
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatMoloch/Animation.json",
+          "size": 76941
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatMoloch/spritemap1.json",
+          "size": 1276
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatMoloch/spritemap1.png",
+          "size": 59894
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatPump/Animation.json",
+          "size": 59815
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatPump/spritemap1.json",
+          "size": 1361
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatPump/spritemap1.png",
+          "size": 66243
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatSkid/Animation.json",
+          "size": 58670
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatSkid/spritemap1.json",
+          "size": 1205
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsGREAT/greatSkid/spritemap1.png",
+          "size": 62907
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsPERFECT/perfectCandy/Animation.json",
+          "size": 184091
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsPERFECT/perfectCandy/spritemap1.json",
+          "size": 413
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsPERFECT/perfectCandy/spritemap1.png",
+          "size": 3549
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsPERFECT/perfectCharacters/Animation.json",
+          "size": 689952
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsPERFECT/perfectCharacters/spritemap1.json",
+          "size": 7657
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsPERFECT/perfectCharacters/spritemap1.png",
+          "size": 440844
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsSHIT/lossBucket/Animation.json",
+          "size": 25959
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsSHIT/lossBucket/spritemap1.json",
+          "size": 892
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsSHIT/lossBucket/spritemap1.png",
+          "size": 66790
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsSHIT/lossPump/Animation.json",
+          "size": 101821
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsSHIT/lossPump/spritemap1.json",
+          "size": 1964
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsSHIT/lossPump/spritemap1.png",
+          "size": 33918
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsSHIT/lossSkid/Animation.json",
+          "size": 103085
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsSHIT/lossSkid/spritemap1.json",
+          "size": 2115
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/resultScreen/results-spooky/resultsSHIT/lossSkid/spritemap1.png",
+          "size": 35139
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/bobSticker1.png",
+          "size": 8439
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/bobSticker2.png",
+          "size": 10590
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/bobSticker3.png",
+          "size": 6022
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/eyesSticker1.png",
+          "size": 14472
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/eyesSticker2.png",
+          "size": 14639
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/eyesSticker3.png",
+          "size": 14007
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/frankSticker1.png",
+          "size": 8425
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/frankSticker2.png",
+          "size": 9082
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/frankSticker3.png",
+          "size": 10905
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/gregorSticker1.png",
+          "size": 7566
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/gregorSticker2.png",
+          "size": 8144
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/gregorSticker3.png",
+          "size": 7447
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/happyfellaSticker1.png",
+          "size": 6391
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/happyfellaSticker2.png",
+          "size": 8999
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/happyfellaSticker3.png",
+          "size": 9626
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/HatzgangSticker1.png",
+          "size": 10261
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/HatzgangSticker2.png",
+          "size": 10679
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/HatzgangSticker3.png",
+          "size": 8735
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/kevinSticker1.png",
+          "size": 8545
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/kevinSticker2.png",
+          "size": 9855
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/kevinSticker3.png",
+          "size": 8409
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/lilaSticker1.png",
+          "size": 9716
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/lilaSticker2.png",
+          "size": 10163
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/lilaSticker3.png",
+          "size": 9001
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/molochSticker1.png",
+          "size": 10882
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/molochSticker2.png",
+          "size": 9996
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/molochSticker3.png",
+          "size": 10469
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/molochSticker4.png",
+          "size": 13206
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/monsterSticker1.png",
+          "size": 6873
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/monsterSticker2.png",
+          "size": 6405
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/monsterSticker3.png",
+          "size": 6571
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/oogaboogaSticker1.png",
+          "size": 9582
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/oogaboogaSticker2.png",
+          "size": 11040
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/oogaboogaSticker3.png",
+          "size": 10047
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/spookySticker1.png",
+          "size": 9343
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/spookySticker2.png",
+          "size": 8514
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/spookySticker3.png",
+          "size": 9771
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/transitionSwag/stickers-set-spooky/spookySticker4.png",
+          "size": 9768
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/AdjustStageProp.png",
+          "size": 4591
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/AdjustStageProp.xml",
+          "size": 182
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/blazinSpookyEvent.png",
+          "size": 11261
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/blazinSpookyEvent.xml",
+          "size": 186
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/changeIdleSuffix.png",
+          "size": 30034
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/changeIdleSuffix.xml",
+          "size": 184
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/FadeInOut.png",
+          "size": 5498
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/FadeInOut.xml",
+          "size": 170
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/InCutscene.png",
+          "size": 5564
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/InCutscene.xml",
+          "size": 172
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/Lyrics.png",
+          "size": 664
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/Lyrics.xml",
+          "size": 164
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/PicoGhosts.png",
+          "size": 21893
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/PicoGhosts.xml",
+          "size": 172
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/playSound.png",
+          "size": 3841
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/playSound.xml",
+          "size": 170
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/ScrollSpeed.png",
+          "size": 7263
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/ScrollSpeed.xml",
+          "size": 174
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/SetCameraBop.png",
+          "size": 4155
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/SetCameraBop.xml",
+          "size": 176
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/SetCharacter.png",
+          "size": 10232
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/SetCharacter.xml",
+          "size": 176
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/SetHealthIcon.png",
+          "size": 8099
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/SetHealthIcon.xml",
+          "size": 178
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/SetStage.png",
+          "size": 13629
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/SetStage.xml",
+          "size": 168
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/songVolume.png",
+          "size": 3752
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/songVolume.xml",
+          "size": 172
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/thornsSpookyEvent.png",
+          "size": 520
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/thornsSpookyEvent.xml",
+          "size": 186
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/ZoomCamera.png",
+          "size": 4664
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/ZoomCamera.xml",
+          "size": 172
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/breakfast-pixel-spooky/breakfast-pixel-spooky-metadata.json",
+          "size": 265
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/breakfast-pixel-spooky/breakfast-pixel-spooky.ogg",
+          "size": 3306402
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/breakfast-spooky/breakfast-spooky-metadata.json",
+          "size": 249
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/breakfast-spooky/breakfast-spooky.ogg",
+          "size": 3995376
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/gameplay/gameover/gameOver-spooky-pixel.ogg",
+          "size": 2076278
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/gameplay/gameover/gameOver-spooky.ogg",
+          "size": 2075573
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/gameplay/gameover/gameOverEnd-spooky-pixel.ogg",
+          "size": 78277
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/gameplay/gameover/gameOverEnd-spooky.ogg",
+          "size": 4149
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/gameplay/gameover/gameOverEnd-spookymod.ogg",
+          "size": 117146
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsEXCELLENT-spooky/resultsEXCELLENT-spooky-intro.ogg",
+          "size": 5443925
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsEXCELLENT-spooky/resultsEXCELLENT-spooky-metadata.json",
+          "size": 274
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsEXCELLENT-spooky/resultsEXCELLENT-spooky.ogg",
+          "size": 5324293
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsNORMAL-spooky/resultsNORMAL-spooky-intro.ogg",
+          "size": 3354997
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsNORMAL-spooky/resultsNORMAL-spooky-metadata.json",
+          "size": 263
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsNORMAL-spooky/resultsNORMAL-spooky.ogg",
+          "size": 3290349
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsPERFECT-spooky/resultsPERFECT-spooky-intro.ogg",
+          "size": 5150824
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsPERFECT-spooky/resultsPERFECT-spooky-metadata.json",
+          "size": 279
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsPERFECT-spooky/resultsPERFECT-spooky.ogg",
+          "size": 5073217
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsSHIT-spooky/resultsSHIT-spooky-intro.ogg",
+          "size": 7956130
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsSHIT-spooky/resultsSHIT-spooky-metadata.json",
+          "size": 273
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/music/resultsSHIT-spooky/resultsSHIT-spooky.ogg",
+          "size": 7869078
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/sounds/gameplay/gameover/fnf_loss_sfx-spooky-pixel.ogg",
+          "size": 150863
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/sounds/gameplay/gameover/fnf_loss_sfx-spooky.ogg",
+          "size": 237152
+        },
+        {
+          "path": "mods/FNF Spooky Mix/shared/sounds/silent.ogg",
+          "size": 4144
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/2hot/Inst-spookymod.ogg",
+          "size": 3032422
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/2hot/Voices-darnell-spookymod.ogg",
+          "size": 2722814
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/2hot/Voices-spooky-spookymod.ogg",
+          "size": 2992011
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/blammed/Inst-spookymod.ogg",
+          "size": 2652631
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/blammed/Voices-pico-spookymod.ogg",
+          "size": 2200358
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/blammed/Voices-spooky-spookymod.ogg",
+          "size": 2346784
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/blazin/Inst-spookymod.ogg",
+          "size": 2981959
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/bopeebo/Inst-spookymod.ogg",
+          "size": 1974284
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/bopeebo/Voices-dad-spookymod.ogg",
+          "size": 1982506
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/bopeebo/Voices-spooky-spookymod.ogg",
+          "size": 1922391
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/cocoa/Inst-spookymod.ogg",
+          "size": 2803474
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/cocoa/Voices-parents-christmas-spookymod.ogg",
+          "size": 2466801
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/cocoa/Voices-spooky-spookymod.ogg",
+          "size": 2687509
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/dadbattle/Inst-spookymod.ogg",
+          "size": 2162415
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/dadbattle/Voices-dad-spookymod.ogg",
+          "size": 1487324
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/dadbattle/Voices-spooky-spookymod.ogg",
+          "size": 1772737
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/darnell/Inst-spookymod.ogg",
+          "size": 2334643
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/darnell/Inst-spookymodalt.ogg",
+          "size": 2858
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/darnell/Inst-truespookymod.ogg",
+          "size": 3698317
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/darnell/Voices-darnell-spookymod.ogg",
+          "size": 3344401
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/darnell/Voices-spooky-spookymod.ogg",
+          "size": 3402082
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/eggnog/Inst-spookymod.ogg",
+          "size": 3130550
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/eggnog/Voices-parents-christmas-spookymod.ogg",
+          "size": 3114833
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/eggnog/Voices-spooky-spookymod.ogg",
+          "size": 3114885
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/fresh/Inst-spookymod.ogg",
+          "size": 2052277
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/fresh/Voices-dad-spookymod.ogg",
+          "size": 2030815
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/fresh/Voices-spooky-spookymod.ogg",
+          "size": 1455494
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/guns/Inst-spookymod.ogg",
+          "size": 2974370
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/guns/Voices-spooky-spookymod.ogg",
+          "size": 2798208
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/guns/Voices-tankman-spookymod.ogg",
+          "size": 2523495
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/high/Inst-spookymod.ogg",
+          "size": 2496426
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/high/Voices-mom-spookymod.ogg",
+          "size": 2416033
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/high/Voices-spooky-spookymod.ogg",
+          "size": 2407496
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/lit-up/Inst-spookymod.ogg",
+          "size": 2796078
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/lit-up/Voices-darnell-spookymod.ogg",
+          "size": 2547494
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/lit-up/Voices-spooky-spookymod.ogg",
+          "size": 2719985
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/milf/Inst-spookymod.ogg",
+          "size": 3025034
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/milf/Voices-mom-spookymod.ogg",
+          "size": 2765828
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/milf/Voices-spooky-spookymod.ogg",
+          "size": 2968870
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/monster/Inst-spookymod.ogg",
+          "size": 4356074
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/monster/Inst-spookymodalt.ogg",
+          "size": 2858
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/monster/Inst-truespookymod.ogg",
+          "size": 4783026
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/monster/Voices-monster-spookymod.ogg",
+          "size": 4582759
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/monster/Voices-monster-spookymodalt.ogg",
+          "size": 4153393
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/monster/Voices-spooky-spookymod.ogg",
+          "size": 4750549
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/monster/Voices-spooky-spookymodalt.ogg",
+          "size": 4321325
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/ooga-boogey/Inst.ogg",
+          "size": 5498316
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/ooga-boogey/Voices-ooga-booga.ogg",
+          "size": 4471827
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/ooga-boogey/Voices-spooky.ogg",
+          "size": 4349056
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/philly-nice/Inst-spookymod.ogg",
+          "size": 6217480
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/philly-nice/Voices-both-spookymod.ogg",
+          "size": 6191822
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/pico/Inst-spookymod.ogg",
+          "size": 2063976
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/pico/Voices-pico-spookymod.ogg",
+          "size": 1278073
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/pico/Voices-spooky-spookymod.ogg",
+          "size": 1352718
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/roses/Inst-spookymod.ogg",
+          "size": 2334312
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/roses/Inst-spookymodalt.ogg",
+          "size": 2858
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/roses/Inst-truespookymod.ogg",
+          "size": 5719503
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/roses/Voices-senpai-spookymod.ogg",
+          "size": 4736196
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/roses/Voices-senpai-spookymodalt.ogg",
+          "size": 2314227
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/roses/Voices-spooky-spookymod.ogg",
+          "size": 5377376
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/roses/Voices-spooky-spookymodalt.ogg",
+          "size": 2149956
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/satin-panties/Inst-spookymod.ogg",
+          "size": 2331433
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/satin-panties/Voices-mom-spookymod.ogg",
+          "size": 2133959
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/satin-panties/Voices-spooky-spookymod.ogg",
+          "size": 2215148
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/senpai/Inst-spookymod.ogg",
+          "size": 5498295
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/senpai/Voices-senpai-spookymod.ogg",
+          "size": 5497983
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/senpai/Voices-spooky-spookymod.ogg",
+          "size": 5497784
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/south/Inst-spookymod.ogg",
+          "size": 2123382
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/south/Voices-pump-spookymod.ogg",
+          "size": 2122687
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/south/Voices-skid-spookymod.ogg",
+          "size": 2122642
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/spookeez/Inst-spookymod.ogg",
+          "size": 5724632
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/spookeez/Voices-pump-spookymod.ogg",
+          "size": 5395673
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/spookeez/Voices-skid-spookymod.ogg",
+          "size": 5655395
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/stress/Inst-spookymod.ogg",
+          "size": 8221147
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/stress/Inst-spookymodalt.ogg",
+          "size": 2858
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/stress/Inst-truespookymod.ogg",
+          "size": 12314751
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/stress/Voices-spooky-spookymod.ogg",
+          "size": 7966281
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/stress/Voices-spooky-spookymodalt.ogg",
+          "size": 2945442
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/stress/Voices-tankman-spookymod.ogg",
+          "size": 8175925
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/stress/Voices-tankman-spookymodalt.ogg",
+          "size": 2895231
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/thorns/Inst-cut.ogg",
+          "size": 6127930
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/thorns/Inst-spookymod-cut.ogg",
+          "size": 6465345
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/thorns/Inst-spookymod.ogg",
+          "size": 5254016
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/thorns/Voices-spirit-spookymod.ogg",
+          "size": 4428987
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/thorns/Voices-spooky-spookymod.ogg",
+          "size": 4355952
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/tutorial/Inst-spookymod.ogg",
+          "size": 3160121
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/tutorial/Voices-moloch-spookymod.ogg",
+          "size": 2740672
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/tutorial/Voices-spooky-spookymod.ogg",
+          "size": 2643533
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/ugh/Inst-spookymod.ogg",
+          "size": 2087186
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/ugh/Inst-spookymodalt.ogg",
+          "size": 2858
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/ugh/Inst-truespookymod.ogg",
+          "size": 2087981
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/ugh/Voices-spooky-spookymod.ogg",
+          "size": 2011127
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/ugh/Voices-spooky-spookymodalt.ogg",
+          "size": 1978698
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/ugh/Voices-tankman-spookymod.ogg",
+          "size": 1424771
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/ugh/Voices-tankman-spookymodalt.ogg",
+          "size": 1429141
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/winter-horrorland/Inst-spookymod.ogg",
+          "size": 3199071
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/winter-horrorland/Inst-spookymodalt.ogg",
+          "size": 2858
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/winter-horrorland/Inst-truespookymod.ogg",
+          "size": 3493034
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/winter-horrorland/Voices-monster-spookymod.ogg",
+          "size": 3491549
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/winter-horrorland/Voices-monster-spookymodalt.ogg",
+          "size": 3198592
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/winter-horrorland/Voices-spooky-spookymod.ogg",
+          "size": 3503524
+        },
+        {
+          "path": "mods/FNF Spooky Mix/songs/winter-horrorland/Voices-spooky-spookymodalt.ogg",
+          "size": 3210371
+        },
+        {
+          "path": "mods/FNF Spooky Mix/sounds/cutscene/ooga-boogey/oogaboogeyending.ogg",
+          "size": 252405
+        },
+        {
+          "path": "mods/FNF Spooky Mix/sounds/cutscene/ooga-boogey/oogaboogeyending2.ogg",
+          "size": 292925
+        },
+        {
+          "path": "mods/FNF Spooky Mix/sounds/cutscene/ooga-boogey/oogaboogeyintro.ogg",
+          "size": 967594
+        },
+        {
+          "path": "mods/FNF Spooky Mix/sounds/cutscene/ooga-boogey/yougotspooked.ogg",
+          "size": 313726
+        },
+        {
+          "path": "mods/FNF Spooky Mix/sounds/cutscene/stress/360noScope.ogg",
+          "size": 94864
+        },
+        {
+          "path": "mods/FNF Spooky Mix/sounds/cutscene/stress/cutsceneSongSpook.ogg",
+          "size": 561908
+        },
+        {
+          "path": "mods/FNF Spooky Mix/sounds/cutscene/stress/molochIsPISSED.ogg",
+          "size": 157047
+        },
+        {
+          "path": "mods/FNF Spooky Mix/sounds/cutscene/stress/spookyCock.ogg",
+          "size": 11808
+        },
+        {
+          "path": "mods/FNF Spooky Mix/sounds/cutscene/stress/stressSpookyCutscene.ogg",
+          "size": 931443
+        },
+        {
+          "path": "mods/FNF Spooky Mix/sounds/cutscene/stress/weirdAppearsSound.ogg",
+          "size": 595258
+        },
+        {
+          "path": "mods/FNF Spooky Mix/tutorial/images/spooky/glow.png",
+          "size": 157531
+        },
+        {
+          "path": "mods/FNF Spooky Mix/tutorial/images/spooky/tutorialAttic.png",
+          "size": 905934
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/backDark.png",
+          "size": 1655
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/bg.png",
+          "size": 153566
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/brightLightSmall.png",
+          "size": 59658
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/crowd.png",
+          "size": 418589
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/crowd.xml",
+          "size": 1380
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/lightAbove.png",
+          "size": 34735
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/lightgreen.png",
+          "size": 12908
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/lightred.png",
+          "size": 11060
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/lights.png",
+          "size": 149153
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/lightsWeird.png",
+          "size": 150632
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/mainDarkLight.png",
+          "size": 23195
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/orangeLight.png",
+          "size": 11731
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/server.png",
+          "size": 68051
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week1/images/spooky/sideDarkLight.png",
+          "size": 58378
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week2/images/spooky/bgDark.png",
+          "size": 650261
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week2/images/spooky/bgDarkGlow.png",
+          "size": 37306
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week2/images/spooky/bgLight.png",
+          "size": 765612
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week2/images/spooky/bgLightGlow.png",
+          "size": 75514
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week2/images/spooky/bgRed.png",
+          "size": 873219
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week2/images/spooky/bgRedGlow.png",
+          "size": 230449
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week2/images/spooky/weird.png",
+          "size": 6342
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/backFarHills.png",
+          "size": 18006
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/backHills.png",
+          "size": 132183
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/bottomLight.png",
+          "size": 267154
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/bottomSmokeAdd.png",
+          "size": 468776
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/clouds.png",
+          "size": 5800
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/danceDanceDanceGhost.png",
+          "size": 7146203
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/danceDanceDanceGhost.xml",
+          "size": 9775
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/frontGraves.png",
+          "size": 374602
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/ground.png",
+          "size": 188701
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/limoDrive/Animation.json",
+          "size": 22071
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/limoDrive/spritemap1.json",
+          "size": 264
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/limoDrive/spritemap1.png",
+          "size": 411418
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/limoWeird/Animation.json",
+          "size": 190666
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/limoWeird/spritemap1.json",
+          "size": 1053
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/limoWeird/spritemap1.png",
+          "size": 704056
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/mansion.png",
+          "size": 9856
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/mansionWindow.png",
+          "size": 4446
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/moonlight.png",
+          "size": 70326
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/road.png",
+          "size": 9433
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/sky.png",
+          "size": 83935
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/topGradient.png",
+          "size": 8727
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week3/images/philly/spooky/weird.png",
+          "size": 2913
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/bgLimo.png",
+          "size": 596191
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/bgLimo.xml",
+          "size": 739
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/BGtreeWeird.png",
+          "size": 64156
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/henchmen.png",
+          "size": 451743
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/henchmen.xml",
+          "size": 9111
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/limoDrive.png",
+          "size": 3119737
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/limoDrive.xml",
+          "size": 1960
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/limoDriveExtender.png",
+          "size": 1131
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/limoSky.png",
+          "size": 1620321
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/moonLight.png",
+          "size": 718713
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/week4spookyBushes.png",
+          "size": 133633
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/week4spookyBushes.xml",
+          "size": 518
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/week4spookyTrees.png",
+          "size": 707511
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week4/images/limo/spooky/week4spookyTrees.xml",
+          "size": 647
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/bottomBopSpooky.png",
+          "size": 1378520
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/bottomBopSpooky.xml",
+          "size": 799
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/christmasGlow.png",
+          "size": 58425
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/GuysIswearThatTheColorIsSlightlyDifferentForThis.png",
+          "size": 4929
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/mokey.png",
+          "size": 448150
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/mokey.xml",
+          "size": 681
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/OurpleEscalator.png",
+          "size": 153615
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/OurpleTree.png",
+          "size": 77927
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/santa.png",
+          "size": 613022
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/santa.xml",
+          "size": 975
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/SpookyChristmasBG.png",
+          "size": 713271
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/upperBopSpooky.png",
+          "size": 644143
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/upperBopSpooky.xml",
+          "size": 646
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week5/images/christmas/spooky/white.png",
+          "size": 54385
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/pixelUI/dialogueBox-spooky.png",
+          "size": 12142
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/pixelUI/dialogueBox-spooky.xml",
+          "size": 5367
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-moloch.png",
+          "size": 2927
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-moloch.xml",
+          "size": 1455
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-pump-think.png",
+          "size": 2474
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-pump-think.xml",
+          "size": 1429
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-pump.png",
+          "size": 2402
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-pump.xml",
+          "size": 1429
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-senpaiSpooky-angry.png",
+          "size": 2757
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-senpaiSpooky-angry.xml",
+          "size": 1439
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-senpaiSpooky-ladiesplease.png",
+          "size": 3054
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-senpaiSpooky-ladiesplease.xml",
+          "size": 1429
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-senpaiSpooky-shocked.png",
+          "size": 3456
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-senpaiSpooky-shocked.xml",
+          "size": 1429
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-senpaiSpooky.png",
+          "size": 2813
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-senpaiSpooky.xml",
+          "size": 1429
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-skid-errm.png",
+          "size": 2215
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-skid-errm.xml",
+          "size": 1429
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-skid.png",
+          "size": 2187
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-skid.xml",
+          "size": 1429
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-skidandpump-cheer.png",
+          "size": 3220
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-skidandpump-cheer.xml",
+          "size": 1455
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-skidandpump-errm.png",
+          "size": 2655
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-skidandpump-errm.xml",
+          "size": 1429
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-skidandpump.png",
+          "size": 2320
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/portrait-skidandpump.xml",
+          "size": 1429
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/senpaiSpookyCrazy.png",
+          "size": 6550
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/senpaiSpookyCrazy.xml",
+          "size": 19947
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spiritSpookyFaceForward.png",
+          "size": 1246
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spiritSpookyFaceForward.xml",
+          "size": 271
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/bgFreaks.png",
+          "size": 26608
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/bgFreaks.xml",
+          "size": 5223
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/evil/evilSchool.png",
+          "size": 4908
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/evil/evilSchoolBG.png",
+          "size": 8435
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/evil/evilSky.png",
+          "size": 26555
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/evil/evilStreet.png",
+          "size": 3043
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/evil/evilStreetWeird.png",
+          "size": 3087
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/evil/evilTrees.png",
+          "size": 1765
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/weebBackTrees.png",
+          "size": 1111
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/weebPumpkins.png",
+          "size": 1067
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/weebSchool.png",
+          "size": 2612
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/weebSky.png",
+          "size": 2040
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/weebStreet.png",
+          "size": 3243
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/weebTreesBack.png",
+          "size": 1715
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week6/images/weeb/spooky/weirdPumpkins.png",
+          "size": 1143
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/bottomLighting.png",
+          "size": 3553
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/deadmen/tankmanKilled1.png",
+          "size": 648889
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/deadmen/tankmanKilled1.xml",
+          "size": 4860
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/deadmen/tankmanKilled2.png",
+          "size": 614505
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/deadmen/tankmanKilled2.xml",
+          "size": 4872
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/deadmen/tankmanKilled3.png",
+          "size": 765624
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/deadmen/tankmanKilled3.xml",
+          "size": 5175
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/moon.png",
+          "size": 1493
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/redMist.png",
+          "size": 955997
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/scarecrow/Animation.json",
+          "size": 141220
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/scarecrow/spritemap1.json",
+          "size": 5253
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/scarecrow/spritemap1.png",
+          "size": 14356
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/smokeLeft.png",
+          "size": 2297674
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/smokeLeft.xml",
+          "size": 7371
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/smokeRight.png",
+          "size": 3555990
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/smokeRight.xml",
+          "size": 7420
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/stressed.png",
+          "size": 18420
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tank1.png",
+          "size": 93324
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tank1.xml",
+          "size": 2276
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tank2.png",
+          "size": 120550
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tank2.xml",
+          "size": 2177
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tank3.png",
+          "size": 125718
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tank3.xml",
+          "size": 2271
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tank4.png",
+          "size": 194830
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tank4.xml",
+          "size": 2223
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tank5.png",
+          "size": 144915
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tank5.xml",
+          "size": 2237
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tankBuildings.png",
+          "size": 13451
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tankClouds.png",
+          "size": 4764
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tankGround.png",
+          "size": 237352
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tankGroundWeird.png",
+          "size": 236615
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tankMountains.png",
+          "size": 86330
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tankRolling.png",
+          "size": 267556
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tankRolling.xml",
+          "size": 2280
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tankRuins.png",
+          "size": 615956
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tankSky.png",
+          "size": 36091
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tankWatchtower.png",
+          "size": 1247067
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/tankWatchtower.xml",
+          "size": 20033
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/topFog.png",
+          "size": 138274
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/weirdGlow.png",
+          "size": 305809
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/windmill/Animation.json",
+          "size": 111454
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/windmill/spritemap1.json",
+          "size": 340
+        },
+        {
+          "path": "mods/FNF Spooky Mix/week7/images/spooky/windmill/spritemap1.png",
+          "size": 5832
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houseOverlay.png",
+          "size": 347073
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/0.png",
+          "size": 434434
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/0.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/1.png",
+          "size": 736232
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/1.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/10.png",
+          "size": 126613
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/10.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/11.png",
+          "size": 261794
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/11.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/12.png",
+          "size": 222083
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/12.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/13.png",
+          "size": 251611
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/13.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/14.png",
+          "size": 249788
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/14.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/15.png",
+          "size": 497289
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/15.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/16.png",
+          "size": 292775
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/16.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/17.png",
+          "size": 1143461
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/17.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/18.png",
+          "size": 404158
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/18.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/19.png",
+          "size": 337254
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/19.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/2.png",
+          "size": 213991
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/2.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/20.png",
+          "size": 955203
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/20.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/21.png",
+          "size": 199479
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/21.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/3.png",
+          "size": 198934
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/3.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/4.png",
+          "size": 169784
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/4.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/5.png",
+          "size": 330243
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/5.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/6.png",
+          "size": 265656
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/6.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/7.png",
+          "size": 300945
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/7.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/8.png",
+          "size": 420754
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/8.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/9.png",
+          "size": 709418
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/9.xml",
+          "size": 353
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/houses/People.txt",
+          "size": 316
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/Pre-BlazinCutscene.png",
+          "size": 178300
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkers/darnellWalking.png",
+          "size": 130598
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkers/darnellWalking.xml",
+          "size": 1830
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkers/pumpWalking.png",
+          "size": 103150
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkers/pumpWalking.xml",
+          "size": 3413
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkers/skidWalking.png",
+          "size": 67654
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkers/skidWalking.xml",
+          "size": 3429
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkingBG/grassGround.png",
+          "size": 29300
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkingBG/graves1.png",
+          "size": 489628
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkingBG/graves2.png",
+          "size": 492635
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkingBG/lowTaper.png",
+          "size": 2562
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkingBG/skyBG.png",
+          "size": 132031
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkingBG/strumBG.png",
+          "size": 1701
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/blazin/spooky/walkingBG/treeshouses.png",
+          "size": 562979
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/darnellGlow.png",
+          "size": 231978
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/darnellGlow.xml",
+          "size": 2658
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/fog.png",
+          "size": 1377740
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/greyGradient.png",
+          "size": 35190
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/molochCandleGlow.png",
+          "size": 43386
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/molochCandleGlow.xml",
+          "size": 986
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillyCars.png",
+          "size": 142554
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillyCars.xml",
+          "size": 489
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillyConstruction.png",
+          "size": 159899
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillyForeground.png",
+          "size": 717115
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillyForegroundCity.png",
+          "size": 104068
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillyHighway.png",
+          "size": 132882
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillyHighwayLights.png",
+          "size": 63717
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillySkybox.png",
+          "size": 314
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillySkyline.png",
+          "size": 305251
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillySmog.png",
+          "size": 1379531
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillyTraffic_lightmap.png",
+          "size": 19167
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillyTraffic.png",
+          "size": 382394
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/images/phillyStreets/spooky/phillyTraffic.xml",
+          "size": 10806
+        },
+        {
+          "path": "mods/FNF Spooky Mix/weekend1/music/spooky/blazin/dillydally.ogg",
+          "size": 538258
+        }
+      ]
+    },
     "Pico mix expansion + Icons": {
-      "title": "Pico mixes expansion",
-      "bytes": 133987412,
+      "title": "Pico mixes expansiom",
+      "bytes": 133874477,
       "files": [
         {
           "path": "mods/Pico mix expansion + Icons/_merge/data/songs/high/high-metadata.json",
@@ -397,7 +4403,7 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/_merge/data/songs/tutorial/tutorial-metadata.json",
-          "size": 78
+          "size": 76
         },
         {
           "path": "mods/Pico mix expansion + Icons/_merge/data/songs/winter-horrorland/winter-horrorland-metadata.json",
@@ -413,11 +4419,11 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/CREDITS.txt",
-          "size": 840
+          "size": 813
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/characters/bf-pixel-opp.json",
-          "size": 2001
+          "size": 1872
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/characters/monster-dark.json",
@@ -429,15 +4435,15 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/characters/nene-car.json",
-          "size": 1956
+          "size": 1822
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/characters/nene-opp.json",
-          "size": 2418
+          "size": 2256
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/characters/pico-car.json",
-          "size": 6062
+          "size": 5663
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/dialogue/conversations/thorns-pico.json",
@@ -445,7 +4451,7 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/levels/test.json",
-          "size": 1090
+          "size": 1042
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/levels/twoHot.json",
@@ -453,39 +4459,39 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/players/pico.json",
-          "size": 3580
+          "size": 3579
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/2hot-erect/2hot-erect-chart.json",
-          "size": 263649
+          "size": 249183
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/2hot-erect/2hot-erect-metadata.json",
-          "size": 1126
+          "size": 1070
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/altutorial/altutorial-chart.json",
-          "size": 38887
+          "size": 36761
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/altutorial/altutorial-metadata.json",
-          "size": 1112
+          "size": 1055
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/high/high-chart-pico.json",
-          "size": 116150
+          "size": 105586
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/high/high-metadata-pico.json",
-          "size": 1115
+          "size": 1058
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/lit-up/lit-up-chart-erect.json",
-          "size": 267121
+          "size": 252321
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/lit-up/lit-up-metadata-erect.json",
-          "size": 1191
+          "size": 1131
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/lit-up/lit-up-metadata.json",
@@ -493,91 +4499,91 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/milf/milf-chart-pico.json",
-          "size": 119297
+          "size": 112568
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/milf/milf-metadata-pico.json",
-          "size": 1092
+          "size": 1036
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/milf/milf-metadata.json",
-          "size": 696
+          "size": 695
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/monster/monster-chart-pico.json",
-          "size": 83622
+          "size": 79026
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/monster/monster-metadata-pico.json",
-          "size": 1205
+          "size": 1144
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/monster/monster-metadata.json",
-          "size": 1066
+          "size": 1065
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/satin-panties/satin-panties-chart-pico.json",
-          "size": 80593
+          "size": 76017
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/satin-panties/satin-panties-metadata-pico.json",
-          "size": 1124
+          "size": 1067
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/spaghetti/subtitles/song-lyrics.srt",
-          "size": 7609
+          "size": 7395
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/test/test-chart-pico.json",
-          "size": 255591
+          "size": 240379
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/test/test-chart.json",
-          "size": 184179
+          "size": 173800
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/test/test-metadata-pico.json",
-          "size": 1213
+          "size": 1152
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/test/test-metadata.json",
-          "size": 1229
+          "size": 1166
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/thorns/thorns-chart-pico.json",
-          "size": 256145
+          "size": 241973
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/thorns/thorns-metadata-pico.json",
-          "size": 1193
+          "size": 1132
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/tutorial/tutorial-chart-pico.json",
-          "size": 66560
+          "size": 61786
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/tutorial/tutorial-metadata-pico.json",
-          "size": 1212
+          "size": 1151
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/tutorial/tutorial-metadata.json",
-          "size": 657
+          "size": 656
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/winter-horrorland/subtitles/song-lyrics-pico.srt",
-          "size": 2255
+          "size": 2119
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/winter-horrorland/winter-horrorland-chart-pico.json",
-          "size": 110176
+          "size": 102439
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/winter-horrorland/winter-horrorland-metadata-pico.json",
-          "size": 826
+          "size": 798
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/songs/winter-horrorland/winter-horrorland-metadata.json",
-          "size": 724
+          "size": 723
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/stages/limoRideErect.json",
@@ -589,11 +4595,11 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/stages/placeholder.json",
-          "size": 1045
+          "size": 997
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/stages/schoolEvilPico.json",
-          "size": 1817
+          "size": 1740
         },
         {
           "path": "mods/Pico mix expansion + Icons/data/stickerpacks/tutorial-pico-bonus.json",
@@ -629,7 +4635,7 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/images/freeplay/icons/bf-pixel-opppixel.xml",
-          "size": 909
+          "size": 898
         },
         {
           "path": "mods/Pico mix expansion + Icons/images/freeplay/icons/nenepixel.png",
@@ -637,7 +4643,7 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/images/freeplay/icons/nenepixel.xml",
-          "size": 864
+          "size": 855
         },
         {
           "path": "mods/Pico mix expansion + Icons/images/icons/icon-bf-christmas.png",
@@ -729,67 +4735,67 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/characters/monster-dark.hxc",
-          "size": 1891
+          "size": 1869
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/characters/nene-car.hxc",
-          "size": 10727
+          "size": 10730
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/characters/nene-opp.hxc",
-          "size": 10694
+          "size": 10735
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/characters/pico-car.hxc",
-          "size": 14185
+          "size": 14163
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/2hot-erect.hxc",
-          "size": 361
+          "size": 344
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/high-pico.hxc",
-          "size": 444
+          "size": 427
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/lit-up-erect.hxc",
-          "size": 450
+          "size": 433
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/milf-pico.hxc",
-          "size": 444
+          "size": 427
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/monster-pico.hxc",
-          "size": 450
+          "size": 433
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/satin-panties-pico.hxc",
-          "size": 461
-        },
-        {
-          "path": "mods/Pico mix expansion + Icons/scripts/songs/test-pico.hxc",
           "size": 444
         },
         {
+          "path": "mods/Pico mix expansion + Icons/scripts/songs/test-pico.hxc",
+          "size": 427
+        },
+        {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/thorns-pico.hxc",
-          "size": 5387
+          "size": 5370
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/tutorial-pico.hxc",
-          "size": 452
+          "size": 435
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/songs/winter-horrorland-pico.hxc",
-          "size": 470
+          "size": 453
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/stages/mainStagePico.hxc",
-          "size": 2489
+          "size": 2471
         },
         {
           "path": "mods/Pico mix expansion + Icons/scripts/stages/schoolEvilPico.hxc",
-          "size": 1760
+          "size": 1681
         },
         {
           "path": "mods/Pico mix expansion + Icons/shared/images/characters/Monster_Assets.png",
@@ -813,7 +4819,7 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/shared/images/characters/Nene_car.xml",
-          "size": 10916
+          "size": 10833
         },
         {
           "path": "mods/Pico mix expansion + Icons/shared/images/characters/neneOpp.png",
@@ -821,7 +4827,7 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/shared/images/characters/neneOpp.xml",
-          "size": 22418
+          "size": 22246
         },
         {
           "path": "mods/Pico mix expansion + Icons/shared/images/characters/Pico_BurpsChristmas.png",
@@ -837,7 +4843,7 @@
         },
         {
           "path": "mods/Pico mix expansion + Icons/shared/images/characters/Pico_car.xml",
-          "size": 28772
+          "size": 28569
         },
         {
           "path": "mods/Pico mix expansion + Icons/songs/2hot-erect/Inst-erect.ogg",
@@ -1077,7 +5083,7 @@
     },
     "Vs Whitty": {
       "title": "vs. Whitty - V-Slice Port",
-      "bytes": 180746113,
+      "bytes": 180746096,
       "files": [
         {
           "path": "mods/Vs Whitty/_polymod_icon.png",
@@ -1085,7 +5091,7 @@
         },
         {
           "path": "mods/Vs Whitty/_polymod_meta.json",
-          "size": 1100
+          "size": 1083
         },
         {
           "path": "mods/Vs Whitty/data/characters/dpz_whitty_gf.json",
@@ -2047,7 +6053,7 @@
     },
     "Week 7 Nightmare Mode": {
       "title": "Week 7 Nightmare Mode",
-      "bytes": 5576849,
+      "bytes": 5577017,
       "files": [
         {
           "path": "mods/Week 7 Nightmare Mode/_polymod_icon.png",
@@ -2067,7 +6073,7 @@
         },
         {
           "path": "mods/Week 7 Nightmare Mode/data/songs/gun/gun-metadata.json",
-          "size": 1063
+          "size": 1147
         },
         {
           "path": "mods/Week 7 Nightmare Mode/data/songs/stres/stres-chart.json",
@@ -2075,7 +6081,7 @@
         },
         {
           "path": "mods/Week 7 Nightmare Mode/data/songs/stres/stres-metadata.json",
-          "size": 1070
+          "size": 1154
         },
         {
           "path": "mods/Week 7 Nightmare Mode/scripts/Camera.hxc",
@@ -2106,8 +6112,694 @@
           "size": 1613600
         }
       ]
+    },
+    "hazierriver0-1-7": {
+      "title": "HAZIER RIVER",
+      "bytes": 69650521,
+      "files": [
+        {
+          "path": "mods/hazierriver0-1-7/_merge/data/players/bf.json",
+          "size": 145
+        },
+        {
+          "path": "mods/hazierriver0-1-7/_merge/data/players/pico.json",
+          "size": 148
+        },
+        {
+          "path": "mods/hazierriver0-1-7/_polymod_icon.png",
+          "size": 19235
+        },
+        {
+          "path": "mods/hazierriver0-1-7/_polymod_meta.json",
+          "size": 243
+        },
+        {
+          "path": "mods/hazierriver0-1-7/CHANGELOG.md",
+          "size": 2438
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/characters/bf-garcello-trail.json",
+          "size": 657
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/characters/bf-garcello.json",
+          "size": 1606
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/characters/garcello-nerves.json",
+          "size": 2552
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/characters/garcello.json",
+          "size": 1053
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/characters/gf-garcello.json",
+          "size": 952
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/characters/nene-garcello.json",
+          "size": 1464
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/characters/pico-garcello-high.json",
+          "size": 2074
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/characters/pico-garcello.json",
+          "size": 1542
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/dialogue/boxes/garcello.json",
+          "size": 636
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/dialogue/conversations/headache-pico.json",
+          "size": 3140
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/dialogue/conversations/headache.json",
+          "size": 2743
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/dialogue/conversations/nerves-pico.json",
+          "size": 4627
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/dialogue/conversations/nerves.json",
+          "size": 3649
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/dialogue/speakers/bf.json",
+          "size": 604
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/dialogue/speakers/garcello.json",
+          "size": 1592
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/dialogue/speakers/gf.json",
+          "size": 396
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/dialogue/speakers/nene.json",
+          "size": 394
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/dialogue/speakers/pico.json",
+          "size": 1276
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/levels/weekg.json",
+          "size": 1297
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/headache/headache-chart-erect.json",
+          "size": 94472
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/headache/headache-chart-pico.json",
+          "size": 102733
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/headache/headache-chart.json",
+          "size": 73934
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/headache/headache-metadata-erect.json",
+          "size": 816
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/headache/headache-metadata-pico.json",
+          "size": 866
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/headache/headache-metadata.json",
+          "size": 827
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/nerves/nerves-chart-erect.json",
+          "size": 99651
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/nerves/nerves-chart-pico.json",
+          "size": 121856
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/nerves/nerves-chart.json",
+          "size": 100724
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/nerves/nerves-metadata-erect.json",
+          "size": 815
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/nerves/nerves-metadata-pico.json",
+          "size": 883
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/nerves/nerves-metadata.json",
+          "size": 854
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/songs/nerves/subtitles/song-lyrics-pico.srt",
+          "size": 151
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/stages/ashtonAlleyway.json",
+          "size": 2601
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/stages/ashtonParkingLot.json",
+          "size": 2399
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/stickerpacks/standard-hazier.json",
+          "size": 666
+        },
+        {
+          "path": "mods/hazierriver0-1-7/data/ui/freeplay/albums/hazyvol1.json",
+          "size": 278
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/bfdialouge.png",
+          "size": 361914
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/bfdialouge.xml",
+          "size": 776
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/characters/bf-gar-trail.png",
+          "size": 37324
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/characters/bf-gar-trail.xml",
+          "size": 16996
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/freeplay/albumRoll/hazyvol1-text.png",
+          "size": 11730
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/freeplay/albumRoll/hazyvol1-text.xml",
+          "size": 860
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/freeplay/albumRoll/hazyvol1.png",
+          "size": 101930
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/freeplay/icons/garcello-nervespixel.png",
+          "size": 1536
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/freeplay/icons/garcello-nervespixel.xml",
+          "size": 687
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/freeplay/icons/garcellopixel.png",
+          "size": 1196
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/freeplay/icons/garcellopixel.xml",
+          "size": 560
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/gameplay/garvignette.png",
+          "size": 65693
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/garcellobox.png",
+          "size": 16931
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/garcellobox.xml",
+          "size": 2766
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/gardialouge.png",
+          "size": 1405624
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/gardialouge.xml",
+          "size": 2036
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/gfdialouge.png",
+          "size": 142341
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/gfdialouge.xml",
+          "size": 508
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/icons/icon-garcello-nerves.png",
+          "size": 8287
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/icons/icon-garcello.png",
+          "size": 6278
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/nenedialouge.png",
+          "size": 163661
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/nenedialouge.xml",
+          "size": 503
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/picodialouge.png",
+          "size": 858463
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/picodialouge.xml",
+          "size": 1617
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/storymenu/props/garcello.png",
+          "size": 79411
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/storymenu/props/garcello.xml",
+          "size": 2548
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/storymenu/titles/weekg.png",
+          "size": 5582
+        },
+        {
+          "path": "mods/hazierriver0-1-7/images/very important.gif",
+          "size": 278185
+        },
+        {
+          "path": "mods/hazierriver0-1-7/music/headachedialouge.ogg",
+          "size": 1699202
+        },
+        {
+          "path": "mods/hazierriver0-1-7/music/nervesdialouge.ogg",
+          "size": 2462477
+        },
+        {
+          "path": "mods/hazierriver0-1-7/README.md",
+          "size": 700
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/characters/nene-garcello.hxc",
+          "size": 1522
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/characters/pico-garcello-high.hxc",
+          "size": 2223
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/characters/pico-garcello.hxc",
+          "size": 1738
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/events/CharacterSingTrail.hxc",
+          "size": 4530
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/events/GarcelloVignette.hxc",
+          "size": 2743
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/modules/initAndWatermark.hxc",
+          "size": 2708
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/modules/worldCombos.hxc",
+          "size": 1842
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/notekinds/CoughNoteKind.hxc",
+          "size": 775
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/notekinds/OhShitNoteKind.hxc",
+          "size": 199
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/notekinds/ShitNoteKind.hxc",
+          "size": 190
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/songs/headache-erect.hxc",
+          "size": 1118
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/songs/headache-pico.hxc",
+          "size": 4083
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/songs/headache.hxc",
+          "size": 5178
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/songs/nerves-erect.hxc",
+          "size": 1121
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/songs/nerves-pico.hxc",
+          "size": 7910
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/songs/nerves.hxc",
+          "size": 5651
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/stages/ashtonAlleyway.hxc",
+          "size": 1516
+        },
+        {
+          "path": "mods/hazierriver0-1-7/scripts/stages/ashtonParkingLot.hxc",
+          "size": 854
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonAlleyway/bench n road.png",
+          "size": 85831
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonAlleyway/bg buildings.png",
+          "size": 395394
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonAlleyway/bgstars.png",
+          "size": 83593
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonAlleyway/blue ambient shader.png",
+          "size": 249256
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonAlleyway/dayburn buildings.png",
+          "size": 81049
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonAlleyway/foreground.png",
+          "size": 5500647
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonAlleyway/hill asf.png",
+          "size": 71093
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonAlleyway/lamp lightsADD.png",
+          "size": 345213
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonAlleyway/lampost.png",
+          "size": 107346
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonAlleyway/mediocre cinema.png",
+          "size": 219793
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonAlleyway/vingette i think.png",
+          "size": 360316
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonParkingLot/backbuildings.png",
+          "size": 75170
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonParkingLot/buildings.png",
+          "size": 202341
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonParkingLot/colorseperatorthing.png",
+          "size": 37606
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonParkingLot/lamplights.png",
+          "size": 57069
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonParkingLot/lightinglamps.png",
+          "size": 172768
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonParkingLot/roadnfence.png",
+          "size": 230860
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonParkingLot/skyshit.png",
+          "size": 109442
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonParkingLot/truck1.png",
+          "size": 84180
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonParkingLot/truck2.png",
+          "size": 83638
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/AshtonParkingLot/vingettepart2.png",
+          "size": 379834
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/abot/gar/abotSystem/Animation.json",
+          "size": 56857
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/abot/gar/abotSystem/spritemap1.json",
+          "size": 3275
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/abot/gar/abotSystem/spritemap1.png",
+          "size": 102804
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/bf-gar/Animation.json",
+          "size": 75221
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/bf-gar/spritemap1.json",
+          "size": 7537
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/bf-gar/spritemap1.png",
+          "size": 357163
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/garcello-pico/Animation.json",
+          "size": 178312
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/garcello-pico/spritemap1.json",
+          "size": 26014
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/garcello-pico/spritemap1.png",
+          "size": 288645
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/garcello/Animation.json",
+          "size": 417545
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/garcello/spritemap1.json",
+          "size": 37841
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/garcello/spritemap1.png",
+          "size": 443523
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/gf-gar/Animation.json",
+          "size": 67518
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/gf-gar/spritemap1.json",
+          "size": 4303
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/gf-gar/spritemap1.png",
+          "size": 85791
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/nene-gar/Animation.json",
+          "size": 253071
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/nene-gar/spritemap1.json",
+          "size": 16192
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/nene-gar/spritemap1.png",
+          "size": 211614
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/pico-gar/Animation.json",
+          "size": 109041
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/pico-gar/spritemap1.json",
+          "size": 10604
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/pico-gar/spritemap1.png",
+          "size": 500343
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/pico-garhigh/Animation.json",
+          "size": 326000
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/pico-garhigh/spritemap1.json",
+          "size": 35761
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/characters/pico-garhigh/spritemap1.png",
+          "size": 941602
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/transitionSwag/standard-hazier/annieSticker1.png",
+          "size": 6448
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/transitionSwag/standard-hazier/annieSticker2.png",
+          "size": 6993
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/transitionSwag/standard-hazier/annieSticker3.png",
+          "size": 6905
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/transitionSwag/standard-hazier/garSticker1.png",
+          "size": 7037
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/transitionSwag/standard-hazier/garSticker2.png",
+          "size": 6758
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/transitionSwag/standard-hazier/garSticker3.png",
+          "size": 7109
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/transitionSwag/standard-hazier/miscSticker1.png",
+          "size": 5116
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/transitionSwag/standard-hazier/miscSticker2.png",
+          "size": 2782
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/transitionSwag/standard-hazier/miscSticker3.png",
+          "size": 2019
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/transitionSwag/standard-hazier/miscSticker4.png",
+          "size": 6687
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/images/transitionSwag/standard-hazier/miscSticker5.png",
+          "size": 7714
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/sounds/burp.ogg",
+          "size": 18049
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/sounds/ciglight.ogg",
+          "size": 22574
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/sounds/lightmiss.ogg",
+          "size": 131390
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/sounds/nervesouch.ogg",
+          "size": 36756
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/sounds/pixelText.ogg",
+          "size": 4567
+        },
+        {
+          "path": "mods/hazierriver0-1-7/shared/sounds/spin and puff.ogg",
+          "size": 58617
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/headache/Inst-erect.ogg",
+          "size": 2576852
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/headache/Inst-pico.ogg",
+          "size": 2595343
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/headache/Inst.ogg",
+          "size": 2625661
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/headache/Voices-bf-erect.ogg",
+          "size": 2554219
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/headache/Voices-bf.ogg",
+          "size": 2561054
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/headache/Voices-garcello-erect.ogg",
+          "size": 1950568
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/headache/Voices-garcello-pico.ogg",
+          "size": 2532247
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/headache/Voices-garcello.ogg",
+          "size": 2559901
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/headache/Voices-pico-pico.ogg",
+          "size": 2563424
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/nerves/Inst-erect.ogg",
+          "size": 2741884
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/nerves/Inst-pico.ogg",
+          "size": 2816091
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/nerves/Inst.ogg",
+          "size": 2741986
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/nerves/Voices-bf-erect.ogg",
+          "size": 2734310
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/nerves/Voices-bf.ogg",
+          "size": 2724925
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/nerves/Voices-garcello-erect.ogg",
+          "size": 2739559
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/nerves/Voices-garcello-pico.ogg",
+          "size": 2863162
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/nerves/Voices-garcello.ogg",
+          "size": 2713308
+        },
+        {
+          "path": "mods/hazierriver0-1-7/songs/nerves/Voices-pico-pico.ogg",
+          "size": 2786278
+        }
+      ]
     }
   },
-  "contentHash": "85b2794ccb024d1d824e6b6e839c6814cecb5f2a",
-  "generatedAt": "2026-12-05T03:54:52.049Z"
+  "contentHash": "b773b059a5cfe84266d1294a1275cdfce45e3d78",
+  "generatedAt": "2026-12-06T15:00:21.237Z"
 }
