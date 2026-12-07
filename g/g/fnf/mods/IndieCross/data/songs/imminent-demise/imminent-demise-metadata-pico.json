@@ -1,0 +1,38 @@
+{
+  "version": "2.2.2",
+  "songName": "Imminent-Demise (Pico Mix)",
+  "artist": "Saru & CDMusic",
+  "looped": false,
+  "offsets": {},
+  "playData": {
+    "songVariations": [],
+    "difficulties": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "characters": {
+      "player": "picoIndieCross",
+      "opponent": "bendy",
+      "instrumental": "pico"
+    },
+    "stage": "factory",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 4,
+      "normal": 4,
+      "hard": 5
+    },
+    "album": "indiecrosspico",
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+  "generatedBy": "FelixBand's Legacy Chart Converter",
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "bpm": 200
+    }
+  ]
+}

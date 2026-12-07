@@ -162460,7 +162460,7 @@ polymod_hscript__$internal_PolymodInterpEx.prototype = $extend(polymod_hscript__
 		}
 		if((f == "init" || f == "scriptInit") && o._isHScriptedClass) {
 			return Reflect.makeVarArgs(function(args) {
-				return o.scriptInit(args[0],args.slice(1));
+				return o.scriptInit.apply(o,args);
 			});
 		}
 		var oCls = polymod_util_Util.getTypeNameOf(o);
@@ -406307,22 +406307,21 @@ if (typeof define === "function" && define.__amd) {
     //    lime.utils.Assets.getAsset() takes the "exists, but only asynchronously" branch. This build turns on
     //    Log.throwErrors, so that branch THROWS and pops a dialog - that is the crash Baldi's mod hits on
     //    shared/sounds/3.mp3 (the mod actually ships 3.ogg). Return the mod's audio buffer directly; the normal
-    //    path hands out a buffer here too.
+    //    path hands out a buffer here too. Handles both "library:id" and bare "id" lookups (bare ids use the
+    //    default library, which is where runtime `Paths.sound(...)` calls land).
     if (A.getAsset) {
       var oAssetsGetAsset = A.getAsset;
       A.getAsset = function (id, type, useCache) {
         if ((type === "SOUND" || type === "MUSIC") && typeof id === "string") {
           var c = id.indexOf(":");
-          if (c > 0) {
-            try {
-              var lib = A.getLibrary(id.substring(0, c)), naked = id.substring(c + 1);
-              if (lib && typeof lib.exists === "function" && typeof lib.isLocal === "function" &&
-                  typeof lib.getAsset === "function" && lib.exists(naked, type) && !lib.isLocal(naked, type)) {
-                var buf = typeof lib.getAudioBuffer === "function" ? lib.getAudioBuffer(naked) : lib.getAsset(naked, type);
-                if (buf) return buf;
-              }
-            } catch (e) { console.warn("[mod fixes] audio fallback: " + e); }
-          }
+          try {
+            var lib = A.getLibrary(c > 0 ? id.substring(0, c) : ""), naked = c > 0 ? id.substring(c + 1) : id;
+            if (lib && typeof lib.exists === "function" && typeof lib.isLocal === "function" &&
+                typeof lib.getAsset === "function" && lib.exists(naked, type) && !lib.isLocal(naked, type)) {
+              var buf = typeof lib.getAudioBuffer === "function" ? lib.getAudioBuffer(naked) : lib.getAsset(naked, type);
+              if (buf) return buf;
+            }
+          } catch (e) { console.warn("[mod fixes] audio fallback: " + e); }
         }
         return oAssetsGetAsset.apply(this, arguments);
       };

@@ -1,0 +1,48 @@
+{
+  "version": "2.2.4",
+  "songName": "Snake-Eyes (Pico Mix)",
+  "artist": " YT @MikeGeno",
+  "offsets": {},
+  "playData": {
+    "difficulties": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "characters": {
+      "player": "picoIndieCross",
+      "girlfriend": "bf-ic",
+      "opponent": "cuphead",
+      "opponentVocals": [
+        "cuphead"
+      ],
+      "playerVocals": [
+        "picoIndieCross"
+      ],
+      "instrumental": "pico"
+    },
+    "stage": "field",
+    "noteStyle": "cup",
+    "ratings": {
+      "easy": 6,
+      "normal": 7,
+      "hard": 7
+    },
+    "album": "indiecrosspico",
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.4",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 221,
+      "bt": [
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}

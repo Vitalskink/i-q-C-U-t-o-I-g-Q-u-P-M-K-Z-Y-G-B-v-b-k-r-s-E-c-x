@@ -1,0 +1,444 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.input.gamepad.FlxGamepad;
+import flixel.sound.FlxSound;
+import flixel.text.FlxText;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import lime.app.Application;
+import lime.media.openal.AL;
+import openfl.system.System;
+import funkin.play.PlayState;
+import funkin.audio.FunkinSound;
+import funkin.ui.freeplay.FreeplayState;
+import funkin.ui.MusicBeatSubState;
+import funkin.ui.story.StoryMenuState;
+import funkin.Paths;
+import funkin.Conductor;
+import funkin.modding.module.Module;
+import funkin.modding.base.ScriptedMusicBeatSubState;
+import flixel.group.FlxTypedSpriteGroup;
+import funkin.play.PlayStatePlaylist;
+import funkin.PlayerSettings;
+import funkin.ui.transition.stickers.StickerSubState;
+import funkin.util.TouchUtil;
+import funkin.util.SwipeUtil;
+import funkin.ui.FullScreenScaleMode;
+
+/**
+ * @author BrightFyre
+ */
+class GameOverCuphead extends MusicBeatSubState
+{
+	var bgImage:FlxSprite;
+	var bfRunning:FlxSprite;
+
+	var optionShit:Array<String> = ['retry', 'menu'];
+
+	var menuItems:FlxTypedGroup<FlxSprite>;
+	var menuArray:Array<FlxSprite> = [];
+
+	var curSelected:Int = 0;
+
+	var percentDone:Float = 0;
+
+	var runPos:Array<Dynamic> = [[0, 145], [370, 75]];
+
+	// imagine making a mod moddable
+	var dialogue:Array<String> = [
+		"I've fought monsters 10 times your size!",
+		"I'm surprised that you had the balls to fight me!",
+		"It was too easy to defeat you!",
+		"Time your dodges better, geese"
+	];
+
+	var quip:String = '';
+
+	var goalPos:Array<Float> = [];
+
+	var text:FlxText;
+
+	var deadMusic:FlxSound;
+
+	var time:Float = 0;
+	var totalTime:Float = 0;
+
+	public function new()
+	{
+		super();
+
+		time = Conductor.instance.songPosition;
+		totalTime = FlxG.sound.music.length;
+
+		trace('curtime is: ' + time + ' totaltime is: ' + totalTime);
+
+		deadMusic = new FlxSound().loadEmbedded(Paths.inst(PlayState.instance.currentChart.songName.toLowerCase()), true, true);
+		deadMusic.fadeOut(2, 0.4);
+		deadMusic.play(false, Conductor.instance.songPosition);
+		deadMusic.ID = 9000;
+		FlxG.sound.list.add(deadMusic);
+
+		FlxTween.num(songSpeed, 0.5, 2, {}, function(v:Float)
+		{
+			songSpeed = v;
+		});
+
+		if(!FlxG.onMobile)
+		FlxG.mouse.visible = true;
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('knockout') == 0)
+		{
+			dialogue = ["You had your run, but now you're done!"];
+		}
+		else if (PlayState.instance.currentChart.stage == 'devilHall')
+		{
+			dialogue = ["Anyone who opposes me will be destroyed!"];
+		}
+
+		// fuck off -- dialogue = CoolUtil.coolTextFile(Paths.txt('cupGameovers/normal'));
+
+		var rando:Int = 0;
+
+		// REMINDER: CHANGE THIS WHEN ADDING NEW DIALOGUE
+		rando = FlxG.random.int(0, dialogue.length - 1); // dialogue.length can return a 3 so thats why its null sometimes
+		quip = dialogue[rando];
+		trace(quip);
+
+		percentDone = (time / totalTime) * 1.07;
+
+		// brightfyre made me use the pithagorean theorem to do an fnf mod let that sink in
+		// sperez misspelled pythagorean theorem let that sink in
+		// brightfyre misdpelled srperez wrong let that sink in
+		// polybiusproxy misspelled misspelled let that sink in
+		// brightfyre stealed my code without me and tweeted it bragging let that sink in
+		// also brightfyre missed the word "wrong" let that sink in
+		// brightfyre didnt replyed so i won the argument heeheh
+		// let that sink in
+
+		var goalAngle:Float = 10 * (Math.PI / 180);
+		var mathStuff:Array<Float> = [runPos[1][0] - runPos[0][0], runPos[1][1] - runPos[0][1]];
+		var goalDis:Float = Math.sqrt(Math.pow(mathStuff[0], 2) + Math.pow(mathStuff[1], 2));
+
+		goalPos = [
+			runPos[0][0] + (Math.cos(goalAngle) * goalDis * percentDone),
+			runPos[0][1] - (Math.sin(goalAngle) * goalDis * percentDone)
+		];
+
+		FlxG.sound.play(Paths.sound('cup/death'));
+
+		PlayState.instance.currentStage.getBoyfriend().alpha = 0;
+		var bfGhost:FlxSprite = new FlxSprite(PlayState.instance.currentStage.getBoyfriend().x, PlayState.instance.currentStage.getBoyfriend().y);
+		bfGhost.frames = Paths.getSparrowAtlas('cup/BF_Ghost');
+		bfGhost.animation.addByPrefix('ded lol', 'thrtr instance 1', 24, true);
+		bfGhost.animation.play('ded lol', true);
+		add(bfGhost);
+		bfGhost.cameras = [PlayState.instance.camGame];
+
+		FlxTween.tween(bfGhost, {y: PlayState.instance.currentStage.getBoyfriend().y - 1500}, 4.25);
+
+		var bg:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF000000);
+		bg.setGraphicSize(Std.int(bg.width * 3));
+		bg.updateHitbox();
+		bg.screenCenter();
+		bg.alpha = 0.6;
+		bg.scrollFactor.set();
+		add(bg);
+
+		var death:FlxSprite = new FlxSprite().loadGraphic(Paths.image('cup/death'));
+		death.updateHitbox();
+		death.screenCenter();
+		death.scrollFactor.set();
+		death.antialiasing = true;
+		// death.cameras = [PlayState.instance.camHUD];
+		add(death);
+
+		bgImage = new FlxSprite().loadGraphic(Paths.image('cup/cuphead_death'));
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('knockout') == 0)
+			bgImage.loadGraphic(Paths.image('cup/cuphead_death2'));
+		else if (PlayState.instance.currentChart.stage == 'devilHall')
+			bgImage.loadGraphic(Paths.image('cup/devil_death'));
+		bgImage.setGraphicSize(Std.int(bgImage.width * 1.2));
+		bgImage.updateHitbox();
+		bgImage.screenCenter();
+		bgImage.antialiasing = true;
+		bgImage.scrollFactor.set();
+		bgImage.angle = -55;
+		bgImage.alpha = 0;
+		// bgImage.cameras = [PlayState.instance.camHUD];
+		add(bgImage);
+
+		bfRunning = new FlxSprite();
+		bfRunning.frames = Paths.getSparrowAtlas('cup/NewCupheadrunAnim');
+		bfRunning.animation.addByPrefix('ohlawdherunnin', 'Run_cycle_gif', 24, true);
+		bfRunning.animation.play('ohlawdherunnin', true);
+		bfRunning.setGraphicSize(Std.int(bfRunning.width * 0.7));
+		bfRunning.updateHitbox();
+		bfRunning.x = runPos[0][0] * FullScreenScaleMode.wideScale.x;
+		bfRunning.y = runPos[0][1] * FullScreenScaleMode.wideScale.y;
+		bfRunning.antialiasing = true;
+		bfRunning.scrollFactor.set();
+		bfRunning.angle = -10;
+		bfRunning.alpha = 0;
+		// bfRunning.cameras = [PlayState.instance.camHUD];
+		add(bfRunning);
+
+		menuItems = new FlxTypedSpriteGroup();
+		add(menuItems);
+
+		// calculated by holding 5 on the menu, I'm not a maniac
+		var itmPos:Array<Dynamic> = [[618, 503], [560, 577]];
+
+		for (i in 0...optionShit.length)
+		{
+			var menuItem:FlxSprite = new FlxSprite(0, 0);
+			menuItem.frames = Paths.getSparrowAtlas('cup/buttons');
+			menuItem.animation.addByPrefix('idle', optionShit[i] + " basic", 24);
+			menuItem.animation.addByPrefix('selected', optionShit[i] + " white", 24);
+			menuItem.animation.play('idle', true);
+			menuItem.scrollFactor.set();
+			menuItem.antialiasing = true;
+			menuItem.screenCenter();
+			menuItem.x = itmPos[i][0] * FullScreenScaleMode.wideScale.x;
+			menuItem.y = itmPos[i][1] * FullScreenScaleMode.wideScale.y;
+			menuItem.angle = -10;
+			menuItem.alpha = 0;
+			// menuItem.cameras = [PlayState.instance.camHUD];
+			menuItems.add(menuItem);
+			menuArray.push(menuItem);
+		}
+
+		text = new FlxText(0, 0, 500, '"' + quip + '"'); // cuphead style
+		text.setFormat(Paths.font("memphis.otf"), 20, 0xFF3F444D, 'center'); // brightfyre is dumb when using custom fonts lmao
+		text.angle = -10;
+		text.updateHitbox();
+		text.screenCenter();
+		text.y -= 25 * FullScreenScaleMode.wideScale.y;
+		text.scrollFactor.set();
+		text.alpha = 0;
+		// text.cameras = [PlayState.instance.camHUD];
+		add(text);
+
+		changeItem(3);
+
+		new FlxTimer().start(1, function(tmr:FlxTimer)
+		{
+			FlxTween.tween(death, {alpha: 0}, 0.7);
+
+			new FlxTimer().start(0.7, function(tmr:FlxTimer)
+			{
+				canAccept = true;
+				FlxTween.tween(bgImage, {angle: -10}, 0.7, {ease: FlxEase.cubeOut});
+				FlxTween.tween(bgImage, {alpha: 1}, 0.7);
+
+				new FlxTimer().start(0.5, function(tmr:FlxTimer)
+				{
+					for (i in 0...menuArray.length)
+					{
+						FlxTween.tween(menuArray[i], {alpha: 1}, 0.7, {ease: FlxEase.cubeOut});
+					}
+
+					FlxTween.tween(text, {alpha: 1}, 0.7);
+
+					FlxTween.tween(bfRunning, {alpha: 1}, 0.2);
+					// FlxTween.tween(text, {alpha: 1}, 0.2);
+
+					FlxTween.tween(bfRunning, {x: goalPos[0] * FullScreenScaleMode.wideScale.x, y: goalPos[1] * FullScreenScaleMode.wideScale.y}, 2, {ease: FlxEase.cubeOut});
+				});
+			});
+		});
+	}
+
+	var songSpeed:Float = 1;
+
+	var canAccept:Bool = false;
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+
+		deadMusic.pitch = songSpeed;
+
+		if (!isEnding)
+		{
+			var controls = PlayerSettings.player1.controls;
+			if (controls.ACCEPT_P)
+			{
+				endBullshit(curSelected);
+			}
+
+			if (FlxG.mouse.justPressed)
+			{
+				if (FlxG.mouse.overlaps(menuItems.members[curSelected], PlayState.instance.camCutscene))
+				{
+					endBullshit(curSelected);
+				}
+			}
+
+			if (FlxG.onMobile && TouchUtil.justPressed)
+			{
+				if (TouchUtil.overlaps(menuItems.members[curSelected], PlayState.instance.camCutscene))
+				{
+					endBullshit(curSelected);
+				}
+			}
+
+			if (FlxG.keys.justPressed.UP || SwipeUtil.justSwipedUp)
+			{
+				changeItem(curSelected - 1);
+			}
+
+			if (FlxG.keys.justPressed.DOWN || SwipeUtil.justSwipedDown)
+			{
+				changeItem(curSelected + 1);
+			}
+
+			if (FlxG.mouse.justMoved)
+			{
+				for (i in 0...menuItems.members.length)
+				{
+					if (i != curSelected)
+					{
+						if (FlxG.mouse.overlaps(menuItems.members[i], PlayState.instance.camCutscene))
+						{
+							changeItem(i);
+						}
+					}
+				}
+			}
+
+			if (FlxG.onMobile && TouchUtil.justMoved)
+			{
+				for (i in 0...menuItems.members.length)
+				{
+					if (i != curSelected)
+					{
+						if (TouchUtil.overlaps(menuItems.members[i], PlayState.instance.camCutscene))
+						{
+							changeItem(i);
+						}
+					}
+				}
+			}
+
+			var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
+
+			if (gamepad != null)
+			{
+				if (gamepad.justPressed.DPAD_UP)
+				{
+					changeItem(curSelected - 1);
+				}
+				if (gamepad.justPressed.DPAD_DOWN)
+				{
+					changeItem(curSelected + 1);
+				}
+			}
+		}
+
+		// this was the code used to get the options offsets, might be cool to leave it as an easter egg
+		var spr = menuArray[curSelected];
+		if (FlxG.keys.pressed.FIVE)
+		{
+			spr.x = FlxG.mouse.x;
+			spr.y = FlxG.mouse.y;
+		}
+		if (FlxG.keys.justPressed.FOUR)
+		{
+			trace(spr.x + ',' + spr.y);
+		}
+	}
+
+	var isEnding:Bool = false;
+
+	function endBullshit(type:Int):Void
+	{
+		if (canAccept)
+		{
+			if (!isEnding)
+			{
+				isEnding = true;
+
+				if(!FlxG.onMobile)
+				FlxG.mouse.visible = false;
+
+				switch (type)
+				{
+					case 0:
+						FlxG.sound.play(Paths.sound('cup/select'));
+						deadMusic.fadeOut(0.3);
+						PlayState.instance.camCutscene.fade(0xFF000000, 0.3, false, function()
+						{
+						PlayState.instance.camCutscene.zoom = 1;
+						PlayState.instance.needsReset = true;
+
+						// Snap reset the camera which may have changed because of the player character data.
+						resetCameraZoom();
+
+						// Close the substate.
+						close();
+						PlayState.instance.camCutscene.fade(0xFF000000, 0.000001, true);
+						PlayState.instance.camHUD.alpha = 1;
+
+						PlayState.instance.cancelScrollSpeedTweens();
+						PlayState.instance.currentStage.getBoyfriend().alpha = 1;
+						});
+					case 1:
+						FlxG.sound.music.stop();
+
+						//Application.current.window.title = Main.appTitle;
+
+						FlxG.sound.play(Paths.sound('cup/select'));
+
+						deadMusic.fadeOut(0.3);
+
+						PlayState.instance.camCutscene.fade(0xFF000000, 0.3, false, function()
+						{
+						PlayState.instance.camCutscene.zoom = 1;
+						var targetState = (PlayStatePlaylist.isStoryMode) ? (sticker) -> new StoryMenuState(sticker) : (sticker) -> FreeplayState.build(null, sticker);
+						openSubState(new StickerSubState({targetState: targetState, stickerPack: 'standard-bf'}));
+
+						if (PlayStatePlaylist.isStoryMode)
+						{
+						PlayStatePlaylist.reset();
+						}
+						});
+				}
+			}
+		}
+	}
+
+	function changeItem(huh:Int = 0)
+	{
+		if (huh != 3)
+		{
+			FlxG.sound.play(Paths.sound('cup/select'));
+		}
+
+		curSelected = huh;
+
+		if (curSelected > 1)
+			curSelected = 0;
+		if (curSelected < 0)
+			curSelected = 1;
+
+		for (i in 0...menuArray.length)
+		{
+			var spr = menuArray[i];
+			spr.animation.play('idle', true);
+
+			if (i == curSelected)
+			{
+				spr.animation.play('selected', true);
+			}
+
+			spr.updateHitbox();
+		}
+	}
+
+  public function resetCameraZoom():Void
+  {
+    // Apply camera zoom level from stage data.
+    FlxG.camera.zoom = PlayState.instance.currentStage.camZoom;
+  }
+}

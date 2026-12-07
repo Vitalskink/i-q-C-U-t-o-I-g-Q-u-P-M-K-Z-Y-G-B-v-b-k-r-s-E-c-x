@@ -1,0 +1,536 @@
+import funkin.play.PlayState;
+import funkin.modding.module.Module;
+import funkin.util.Constants;
+import funkin.play.event.SongEvent;
+import funkin.modding.events.ScriptEvent;
+import funkin.play.cutscene.VideoCutscene;
+import flixel.FlxG;
+import funkin.Paths;
+import funkin.ui.title.TitleState;
+import funkin.modding.base.ScriptedMusicBeatState;
+import funkin.ui.MusicBeatState;
+import flixel.util.FlxSave;
+import funkin.modding.base.ScriptedMusicBeatSubState;
+import funkin.ui.MusicBeatSubState;
+import Main;
+import Std;
+import flixel.FlxSprite;
+import funkin.play.PauseSubState;
+import flixel.FlxSubState;
+import flixel.addons.transition.FlxTransitionableState;
+import funkin.modding.base.ScriptedMusicBeatState;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import flixel.tweens.FlxEase;
+import flixel.math.FlxMath;
+import funkin.util.ReflectUtil;
+
+class IndieCrossChartEditor extends Module {
+	public function new(){
+		super('IndieCrossChartEditor');
+	}
+
+	var cupheadBool = false;
+	var cuphead:FlxSprite;
+
+	var sansBool = false;
+	var sans:FlxSprite;
+
+	var bendyBool = false;
+	var bendy:FlxSprite;
+
+	var jumpscareStatic:FlxSprite;
+
+	override function onCreate(event):Void
+	{
+		super.onCreate(event);
+	}
+
+var state2;
+
+	function onSongLoaded(event)
+	{
+		super.onSongLoaded(event);
+
+		if (PlayState.instance.currentChart.songName.toLowerCase() == 'devils-gambit')
+		cupheadBool = true;
+		else
+		cupheadBool = false;
+
+		if (PlayState.instance.currentChart.songName.toLowerCase() == 'bad-time')
+		sansBool = true;
+		else
+		sansBool = false;
+
+		if (PlayState.instance.currentChart.songName.toLowerCase() == 'despair')
+		bendyBool = true;
+		else
+		bendyBool = false;
+	}
+
+  override function onStateChangeEnd(event)
+  {
+    super.onStateChangeEnd(event);
+
+    state2 = event.targetState;
+
+    addedObjects = false;
+  }
+
+	override function onUpdate(event:UpdateScriptEvent)
+	{
+		super.onUpdate(event);
+
+    var stateClassName = ReflectUtil.getClassNameOf(state2);
+    if(stateClassName == 'funkin.ui.debug.charting.ChartEditorState')
+    {
+      if (!addedObjects)
+      {
+        addedObjects = true;
+
+		if (cupheadBool || sansBool || bendyBool)
+		{
+		jumpscareStatic = new FlxSprite(0, 0);
+		jumpscareStatic.frames = Paths.getSparrowAtlas('bonusSongs/static', 'shared');
+		jumpscareStatic.animation.addByPrefix('static', 'static', 24, true);
+		jumpscareStatic.antialiasing = true;
+		jumpscareStatic.updateHitbox();
+		jumpscareStatic.scrollFactor.set();
+		jumpscareStatic.alpha = 1.0;
+		jumpscareStatic.setGraphicSize(Std.int(jumpscareStatic.width * 1.3));
+		jumpscareStatic.screenCenter();
+		jumpscareStatic.visible = false;
+		}
+
+		if (cupheadBool)
+		{
+		cuphead = new FlxSprite(-900, -800);
+		cuphead.frames = Paths.getSparrowAtlas('bonusSongs/NightmareJumpscares01', 'shared');
+		cuphead.animation.addByPrefix('play', 'CupScare instance 1', 24, false);
+		cuphead.antialiasing = true;
+		cuphead.updateHitbox();
+		cuphead.scrollFactor.set();
+		cuphead.alpha = 0;
+		state2.add(cuphead);
+		}
+
+		if (sansBool)
+		{
+		sans = new FlxSprite(-210, -630);
+		sans.frames = Paths.getSparrowAtlas('bonusSongs/NightmareJumpscares02', 'shared');
+		sans.animation.addByPrefix('play', 'Wussup Bitch instance 1', 24, false);
+		sans.antialiasing = true;
+		sans.updateHitbox();
+		sans.scrollFactor.set();
+		sans.alpha = 0;
+		state2.add(sans);
+		}
+
+		if (bendyBool)
+		{
+		bendy = new FlxSprite(-410, -980);
+		bendy.frames = Paths.getSparrowAtlas('bonusSongs/NightmareJumpscares03', 'shared');
+		bendy.animation.addByPrefix('play', 'Emmi instance 1', 24, false);
+		bendy.antialiasing = true;
+		bendy.updateHitbox();
+		bendy.scrollFactor.set();
+		bendy.alpha = 0;
+		state2.add(bendy);
+		}
+
+		if(cupheadBool || sansBool || bendyBool)
+		state2.add(jumpscareStatic);
+      }
+
+		if (FlxG.mouse.justPressed || FlxG.keys.justPressed.ANY)
+		{
+				if(cuphead != null)
+				{
+				if (cupheadBool && cuphead.alpha == 0)
+				{
+					cuphead.alpha = 1;
+					cuphead.animation.play('play');
+					jumpscareStatic.animation.play('static');
+					FlxG.sound.play(Paths.sound('Lights_Turn_On'));
+					FlxG.sound.play(Paths.sound('scare_cuphead', 'shared'));
+	
+					FlxTransitionableState.skipNextTransIn = true;
+					FlxTransitionableState.skipNextTransOut = true;
+	
+					new FlxTimer().start(0.91, function(tmr:FlxTimer)
+					{
+						jumpscareStatic.visible = true;
+						FlxTween.color(jumpscareStatic, 1.85, 0xFFFFFFFF, 0xFF000000, {ease: FlxEase.quadOut});
+						cuphead.alpha = 0.0;
+					});
+	
+					new FlxTimer().start(3, function(tmr:FlxTimer)
+					{
+						var state2 = ScriptedMusicBeatState.init('JumpscareState');
+						state2.scriptSet('allowRetry',false);
+						FlxG.switchState(state2);
+						//cupheadBool = false;
+					});
+				}
+				}
+
+				if(sans != null)
+				{
+				if (sansBool && sans.alpha == 0)
+				{
+					sans.alpha = 1;
+					sans.animation.play('play');
+					jumpscareStatic.animation.play('static');
+					FlxG.sound.play(Paths.sound('Lights_Turn_On'));
+					FlxG.sound.play(Paths.sound('scare_sans', 'shared'));
+	
+					FlxTransitionableState.skipNextTransIn = true;
+					FlxTransitionableState.skipNextTransOut = true;
+	
+					new FlxTimer().start(0.875, function(tmr:FlxTimer)
+					{
+						jumpscareStatic.visible = true;
+						FlxTween.color(jumpscareStatic, 1.85, 0xFFFFFFFF, 0xFF000000, {ease: FlxEase.quadOut});
+						sans.alpha = 0.0;
+					});
+	
+					new FlxTimer().start(3, function(tmr:FlxTimer)
+					{
+						var state2 = ScriptedMusicBeatState.init('JumpscareState');
+						state2.scriptSet('allowRetry',false);
+						FlxG.switchState(state2);
+						//sansBool = false;
+					});
+				}
+				}
+
+				if(bendy != null)
+				{
+				if (bendyBool && bendy.alpha == 0)
+				{
+					bendy.alpha = 1;
+					bendy.animation.play('play');
+					jumpscareStatic.animation.play('static');
+					FlxG.sound.play(Paths.sound('Lights_Turn_On'));
+					FlxG.sound.play(Paths.sound('scare_bendy', 'shared'));
+	
+					FlxTransitionableState.skipNextTransIn = true;
+					FlxTransitionableState.skipNextTransOut = true;
+	
+					new FlxTimer().start(0.66, function(tmr:FlxTimer)
+					{
+						jumpscareStatic.visible = true;
+						FlxTween.color(jumpscareStatic, 1.85, 0xFFFFFFFF, 0xFF000000, {ease: FlxEase.quadOut});
+						bendy.alpha = 0.0;
+					});
+	
+					new FlxTimer().start(3, function(tmr:FlxTimer)
+					{
+						var state2 = ScriptedMusicBeatState.init('JumpscareState');
+						state2.scriptSet('allowRetry',false);
+						FlxG.switchState(state2);
+						//bendyBool = false;
+					});
+				}
+				}
+		}
+
+		if (sans != null && sans.alpha == 1 || bendy != null && bendy.alpha == 1 || cuphead != null && cuphead.alpha == 1) // cam shake and zoom if jumpscare is active
+		{
+			FlxG.camera.zoom = FlxMath.lerp(FlxG.camera.zoom, 1.35, 0.08);
+			FlxG.camera.shake(0.010, 0.015);
+		}
+
+		if (FlxG.state.healthIconDad != null)
+		{
+					if(FlxG.state.currentOpponentChar == 'cuphead')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('NewIcons'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('NewIcons');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'C-Normal instance 1', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'angrycuphead')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('NewIcons'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('NewIcons');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'C-Pissed instance 1', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'devilFull')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('NewDevilIcon'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('NewDevilIcon');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'Dev instance 1', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'cupheadNightmare')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('NewIcons'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('NewIcons');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'C-Nightmare instance 1', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'sans')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('UI_assets'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('UI_assets');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'sans normal', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'sanswinter')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('UI_assets'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('UI_assets');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'sans normal', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'sansScared')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('UI_assets'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('UI_assets');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'sans scared normal', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'papyrus')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('Pee'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('Pee');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'Hehe boii instance 1', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'sansNightmare')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('UISansIcon_assets'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('UISansIcon_assets');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'normal', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'bendy')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('NewIcons'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('NewIcons');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'Bendo instance 1', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'bendyChase')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('NewIcons'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('NewIcons');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'Bendo instance 1', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'sammy')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('SammyIcon'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('SammyIcon');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'black dude instance 1', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'bendyDA')
+					{
+					if(FlxG.state.healthIconDad.frameWidth != 128)
+					{
+					FlxG.state.healthIconDad.loadGraphic(Paths.image('BendyIcon'));
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'bendyNightmare')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('UI_assets'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('UI_assets');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'nightmare bendy normal', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'gose')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('hiddenContent/goose_icons'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('hiddenContent/goose_icons');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'gose', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentOpponentChar == 'saness')
+					{
+					if(FlxG.state.healthIconDad.frames != Paths.getSparrowAtlas('hiddenContent/FuckBoi'))
+					{
+					FlxG.state.healthIconDad.frames = Paths.getSparrowAtlas('hiddenContent/FuckBoi');
+					FlxG.state.healthIconDad.animation.addByPrefix('idle', 'hehe funne sans instance 1', 24, true);
+					FlxG.state.healthIconDad.animation.play('idle');
+					}
+					}
+		}
+		if (FlxG.state.healthIconBF != null)
+		{
+					if(FlxG.state.currentPlayerChar == 'cuphead')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('NewIcons'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('NewIcons');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'C-Normal instance 1', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'angrycuphead')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('NewIcons'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('NewIcons');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'C-Pissed instance 1', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'devilFull')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('NewDevilIcon'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('NewDevilIcon');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'Dev instance 1', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'cupheadNightmare')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('NewIcons'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('NewIcons');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'C-Nightmare instance 1', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'sans')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('UI_assets'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('UI_assets');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'sans normal', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'sanswinter')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('UI_assets'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('UI_assets');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'sans normal', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'sansScared')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('UI_assets'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('UI_assets');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'sans scared normal', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'papyrus')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('Pee'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('Pee');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'Hehe boii instance 1', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'sansNightmare')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('UISansIcon_assets'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('UISansIcon_assets');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'normal', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'bendy')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('NewIcons'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('NewIcons');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'Bendo instance 1', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'bendyChase')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('NewIcons'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('NewIcons');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'Bendo instance 1', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'sammy')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('SammyIcon'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('SammyIcon');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'black dude instance 1', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'bendyDA')
+					{
+					if(FlxG.state.healthIconBF.frameWidth != 128)
+					{
+					FlxG.state.healthIconBF.loadGraphic(Paths.image('BendyIcon'));
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'bendyNightmare')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('UI_assets'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('UI_assets');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'nightmare bendy normal', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'gose')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('hiddenContent/goose_icons'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('hiddenContent/goose_icons');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'gose', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+					if(FlxG.state.currentPlayerChar == 'saness')
+					{
+					if(FlxG.state.healthIconBF.frames != Paths.getSparrowAtlas('hiddenContent/FuckBoi'))
+					{
+					FlxG.state.healthIconBF.frames = Paths.getSparrowAtlas('hiddenContent/FuckBoi');
+					FlxG.state.healthIconBF.animation.addByPrefix('idle', 'hehe funne sans instance 1', 24, true);
+					FlxG.state.healthIconBF.animation.play('idle');
+					}
+					}
+		}
+    }
+	}
+}

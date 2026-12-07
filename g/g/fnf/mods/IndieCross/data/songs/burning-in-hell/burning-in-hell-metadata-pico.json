@@ -1,0 +1,38 @@
+{
+ "version": "2.2.4",
+ "songName": "Burning-In-Hell (Pico Mix)",
+ "artist": "TheInnuendo & Saster",
+ "offsets": { },
+ "playData": {
+  "difficulties": [
+   "hard"
+  ],
+  "characters": {
+   "player": "picoIndieCross",
+   "opponent": "sansScared",
+   "instrumental": "pico",
+   "opponentVocals": [
+    "sansScared"
+   ],
+   "playerVocals": [
+    "picoIndieCross"
+   ]
+  },
+  "stage": "hall",
+  "noteStyle": "sans",
+  "ratings": {
+   "hard": 6
+  },
+  "album": "indiecrosspico",
+  "previewEnd": 0
+ },
+ "generatedBy": "Friday Night Funkin' - v0.8.4",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 170,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+
+  "backdrop": {
+    "type": "solid",
+    "color": "0x00000000"
+  },
+
+  "music": {
+    "asset": ""
+  },
+
+  "outro": {
+    "type": "none"
+  },
+
+  "dialogue": [
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "normal",
+
+      "text": ["hmm"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "normal",
+
+      "text": ["that expression..."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "gay",
+
+      "text": ["that's the expression of someone who's died five times in a row."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "wink",
+
+      "text": ["that's one for each finger"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "eyesclosed",
+
+      "text": ["but soon..."]
+    }
+  ]
+}

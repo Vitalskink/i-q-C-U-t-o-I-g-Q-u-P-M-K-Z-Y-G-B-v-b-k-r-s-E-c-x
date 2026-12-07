@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T15:20:15.601Z",
+  "generatedAt": "2026-12-07T12:57:25.149Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -27,6 +27,19 @@
       "hasIcon": true,
       "bytes": 549316101,
       "files": 1000
+    },
+    {
+      "folder": "IndieCross",
+      "title": "Indie Cross",
+      "author": "jarekboho",
+      "description": "Indie Cross V-Slice Port",
+      "apiVersion": "0.8.0",
+      "modVersion": "1.5.0",
+      "license": "CC BY 4.0,MIT",
+      "beta": true,
+      "hasIcon": true,
+      "bytes": 1373153366,
+      "files": 1224
     },
     {
       "folder": "Pico mix expansion + Icons",
@@ -62,7 +75,7 @@
       "apiVersion": "0.8.6",
       "modVersion": "6.1.0",
       "license": "Apache-2.0",
-      "beta": false,
+      "beta": true,
       "hasIcon": true,
       "bytes": 180746096,
       "files": 241

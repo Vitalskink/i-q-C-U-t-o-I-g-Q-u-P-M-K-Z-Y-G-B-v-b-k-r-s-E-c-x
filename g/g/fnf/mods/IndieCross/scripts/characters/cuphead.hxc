@@ -1,0 +1,95 @@
+import funkin.play.character.SparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.Paths;
+
+class CupheadCharacter extends SparrowCharacter {
+	function new() {
+		super('cuphead');
+	}
+
+	public override function initHealthIcon(isOpponent:Bool):Void
+	{
+	super.initHealthIcon(isOpponent);
+	if(this.characterType == CharacterType.DAD)
+	{
+	PlayState.instance.iconP2.frames = Paths.getSparrowAtlas('NewIcons');
+	
+	PlayState.instance.iconP2.animation.addByPrefix('idle', 'C-Normal instance 1', 24, true);
+	PlayState.instance.iconP2.animation.addByPrefix('losing', 'C-lose instance 1', 24, true);
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+	PlayState.instance.iconP1.frames = Paths.getSparrowAtlas('NewIcons');
+	
+	PlayState.instance.iconP1.animation.addByPrefix('idle', 'C-Normal instance 1', 24, true);
+	PlayState.instance.iconP1.animation.addByPrefix('losing', 'C-lose instance 1', 24, true);
+	}
+	}
+
+	function onCountdownStart(event:CountdownScriptEvent):Void
+	{
+	if(this.characterType == CharacterType.DAD)
+	{
+	PlayState.instance.iconP2.frames = Paths.getSparrowAtlas('NewIcons');
+	
+	PlayState.instance.iconP2.animation.addByPrefix('idle', 'C-Normal instance 1', 24, true);
+	PlayState.instance.iconP2.animation.addByPrefix('losing', 'C-lose instance 1', 24, true);
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+	PlayState.instance.iconP1.frames = Paths.getSparrowAtlas('NewIcons');
+	
+	PlayState.instance.iconP1.animation.addByPrefix('idle', 'C-Normal instance 1', 24, true);
+	PlayState.instance.iconP1.animation.addByPrefix('losing', 'C-lose instance 1', 24, true);
+	}
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+	if(this.characterType == CharacterType.DAD)
+	{
+		if(PlayState.instance.iconP2.getCurrentAnimation() == 'idle')
+		{
+		PlayState.instance.iconP2.offset.x = 0 + 30;
+		PlayState.instance.iconP2.offset.y = 0 - 5;
+		}
+		if(PlayState.instance.iconP2.getCurrentAnimation() == 'losing')
+		{
+		PlayState.instance.iconP2.offset.x = 0 + 30;
+		PlayState.instance.iconP2.offset.y = 0 - 5;
+		}
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+		if(PlayState.instance.iconP1.getCurrentAnimation() == 'idle')
+		{
+		PlayState.instance.iconP1.offset.x = 0 - 30;
+		PlayState.instance.iconP1.offset.y = 0 - 5;
+		}
+		if(PlayState.instance.iconP1.getCurrentAnimation() == 'losing')
+		{
+		PlayState.instance.iconP1.offset.x = 0 - 30;
+		PlayState.instance.iconP1.offset.y = 0 - 5;
+		}
+	}
+
+		this.offset.x = 0;
+		this.offset.y = 0;
+	}
+
+	function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false) {
+		if(!this.canPlayOtherAnims && name == 'singLEFT') return;
+		if(!this.canPlayOtherAnims && name == 'singDOWN') return;
+		if(!this.canPlayOtherAnims && name == 'singUP') return;
+		if(!this.canPlayOtherAnims && name == 'singRIGHT') return;
+		super.playAnimation(name, restart, ignoreOther);
+	}
+
+	public override function updateHitbox():Void {
+		return;
+		super.updateHitbox();
+	}
+}

@@ -1,0 +1,90 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.PlayState;
+import funkin.play.GameOverSubState;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import funkin.data.dialogue.ConversationRegistry;
+import funkin.modding.events.ScriptEvent;
+import funkin.modding.events.ScriptEventDispatcher;
+import funkin.PlayerSettings;
+import funkin.util.TouchUtil;
+import funkin.save.Save;
+
+class BfWinterCharacter extends MultiSparrowCharacter {
+	function new() {
+		super('bfwinter');
+	}
+
+	public override function updateHitbox():Void {
+		return;
+		super.updateHitbox();
+	}
+
+  function onUpdate(event)
+  {
+    super.onUpdate(event);
+
+      if(PlayState.instance == null) return;
+      if(PlayState.instance.currentConversation == null) return;
+      var controls = PlayerSettings.player1.controls;
+
+      var pauseButtonCheck = false;
+      if(FlxG.onMobile)
+      pauseButtonCheck = TouchUtil.overlapsComplex(PlayState.instance.pauseButton);
+
+      if (!FlxG.onMobile && controls.CUTSCENE_ADVANCE || FlxG.onMobile && !pauseButtonCheck && TouchUtil.justPressed)
+      {
+        PlayState.instance.currentConversation.advanceConversation();
+      }
+  }
+
+  function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false)
+  {
+    if (name == "firstDeath")
+    {
+    if(PlayState.instance != null && PlayState.instance.currentChart.songName.toLowerCase() == 'bonedoggle')
+    {
+    if(!Save.instance.modOptions["givenCode"])
+    {
+    var black = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF000000);
+    black.scrollFactor.set(0,0);
+    black.cameras = [PlayState.instance.camCutscene];
+    black.zIndex = 1000;
+    GameOverSubState.instance.add(black);
+
+    PlayState.instance.currentConversation = ConversationRegistry.instance.fetchEntry('bonedoggle');
+    if (PlayState.instance.currentConversation == null) return;
+    if (!PlayState.instance.currentConversation.alive) PlayState.instance.currentConversation.revive();
+
+    PlayState.instance.currentConversation.completeCallback = onConversationComplete;
+    PlayState.instance.currentConversation.cameras = [PlayState.instance.camCutscene];
+    PlayState.instance.currentConversation.zIndex = 1000;
+    GameOverSubState.instance.add(PlayState.instance.currentConversation);
+    GameOverSubState.instance.refresh();
+
+    var event:ScriptEvent = new ScriptEvent('CREATE', false);
+    ScriptEventDispatcher.callEvent(PlayState.instance.currentConversation, event);
+    GameOverSubState.instance.mustNotExit = true;
+    GameOverSubState.blueBallSuffix = null;
+    GameOverSubState.musicSuffix = null;
+    }
+    }
+    }
+
+    super.playAnimation(name, restart, ignoreOther);
+  }
+
+  function onConversationComplete():Void
+  {
+    if (PlayState.instance.currentConversation != null)
+    {
+      PlayState.instance.currentConversation.kill();
+      GameOverSubState.instance.remove(PlayState.instance.currentConversation);
+      PlayState.instance.currentConversation = null;
+      GameOverSubState.instance.mustNotExit = false;
+      GameOverSubState.instance.confirmDeath();
+      Save.instance.modOptions["givenCode"] = true;
+      Save.instance.flush();
+    }
+  }
+}

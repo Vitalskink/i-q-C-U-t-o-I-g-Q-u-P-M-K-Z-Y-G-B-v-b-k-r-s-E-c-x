@@ -1,0 +1,116 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.math.FlxBasePoint;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.util.FlxTimer;
+import funkin.Conductor;
+import funkin.graphics.adobeanimate.FlxAtlasSprite;
+import funkin.graphics.FunkinSprite;
+import funkin.modding.base.ScriptedFlxAtlasSprite;
+import funkin.Paths;
+import funkin.data.song.SongRegistry;
+import funkin.play.GameOverSubState;
+import funkin.play.PlayState;
+import funkin.play.song.Song;
+import funkin.play.stage.StageProp;
+import funkin.save.Save;
+import funkin.audio.FunkinSound;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+import funkin.play.PlayStatePlaylist;
+import funkin.modding.module.ModuleHandler;
+import flixel.math.FlxPoint;
+
+class DevilsGambitSong extends Song {
+  var hasPlayedCutscene:Bool;
+	public function new() {
+		super('devils-gambit');
+
+    hasPlayedCutscene = false;
+	}
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    hasPlayedCutscene = false;
+  }
+
+	function onCountdownStart(event:CountdownScriptEvent)
+	{
+		super.onCountdownStart(event);
+
+		PlayState.instance.currentStage.getDad().idleSuffix = '';
+
+		if(hasPlayedCutscene)
+		{
+		FlxTween.tween(PlayState.instance.camHUD, {alpha: 1}, 2, {ease: FlxEase.quadInOut});
+		return;
+		}
+
+		hasPlayedCutscene = true;
+		event.cancelEvent();
+
+				var play = ModuleHandler.getModule('IndieCrossPlay');
+				play.scriptCall('brightSetup',[]);
+				PlayState.instance.camHUD.alpha = 0.00001;
+				PlayState.instance.isInCutscene = true;
+
+				FlxG.sound.play(Paths.sound('Lights_Turn_On'));
+				PlayState.instance.currentCameraZoom += 0.3;
+
+				new FlxTimer().start(0.8, function(tmr:FlxTimer)
+				{
+					FlxTween.tween(PlayState.instance, {currentCameraZoom: PlayState.instance.currentStage.camZoom}, 2.5, {
+						ease: FlxEase.quadInOut,
+						onComplete: function(twn:FlxTween)
+						{
+							PlayState.instance.startCountdown();
+							PlayState.instance.currentCameraZoom = PlayState.instance.currentStage.camZoom;
+						}
+					});
+				});
+
+							var play = ModuleHandler.getModule('IndieCrossPlay');
+							var camPos:FlxPoint;
+							camPos = new FlxPoint(play.scriptGet('bfPos')[0], play.scriptGet('bfPos')[1]);
+
+							camPos.x -= 400;
+							camPos.y -= 1000;
+							PlayState.instance.cameraFollowPoint.setPosition(camPos.x, camPos.y);
+							PlayState.instance.resetCamera(false, false);
+	}
+
+	function onBeatHit(event:SongTimeScriptEvent)
+	{
+		super.onBeatHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+if(PlayState.instance.isSongEnd) return;
+
+		if (event.beat % 48 == 0 && event.beat != 0)
+		{
+			if (PlayState.instance.currentStage.getDad().animation.curAnim.name != 'attack1')
+			{
+				var play = ModuleHandler.getModule('IndieCrossPlay');
+				play.scriptCall('dodgeAttackEvent',['cuphead', 'hadoken']);
+			}
+		}
+	}
+
+	function onGameOver(event:ScriptEvent):Void
+	{
+	hasPlayedCutscene = false;
+	}
+
+	function onSongRetry(event:ScriptEvent)
+	{
+	super.onSongRetry(event);
+	var camPos:FlxPoint;
+	var play = ModuleHandler.getModule('IndieCrossPlay');
+	camPos = new FlxPoint(play.scriptGet('dadPos')[0], play.scriptGet('dadPos')[1]);
+	PlayState.instance.cameraFollowPoint.setPosition(camPos.x, camPos.y);
+	PlayState.instance.resetCamera(false, false);
+	}
+}

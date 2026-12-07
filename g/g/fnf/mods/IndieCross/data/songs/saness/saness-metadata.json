@@ -1,0 +1,38 @@
+{
+ "version": "2.2.4",
+ "songName": "Saness",
+ "artist": "CrystalSlime",
+ "offsets": { },
+ "playData": {
+  "difficulties": [
+   "hard"
+  ],
+  "characters": {
+   "player": "bfswag",
+   "opponent": "saness",
+   "opponentVocals": [
+    "saness"
+   ],
+   "playerVocals": [
+    "bfswag"
+   ]
+  },
+  "stage": "theVoid",
+  "noteStyle": "funkin",
+  "ratings": {
+   "normal": 64,
+   "hard": 0
+  },
+  "album": "indiecross",
+  "previewEnd": 0
+ },
+ "generatedBy": "Friday Night Funkin' - v0.8.4",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 250,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

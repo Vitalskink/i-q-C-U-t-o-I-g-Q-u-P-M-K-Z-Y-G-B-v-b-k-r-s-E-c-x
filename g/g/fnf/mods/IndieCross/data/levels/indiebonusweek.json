@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "name": "Indie Bonus",
+  "titleAsset": "storymenu/titles/week1",
+  "visible": false,
+  "props": [],
+  "background": "#F9CF51",
+  "songs": ["gose", "gose-classic", "saness"]
+}

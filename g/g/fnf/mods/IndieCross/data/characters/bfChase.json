@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+  "name": "Boyfriend (Chase)",
+  "renderType": "multisparrow",
+  "assetPath": "characters/NM_run_BF",
+  "healthIcon": {
+    "id": "bf"
+  },
+  "death": {
+  },
+  "flipX": true,
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Run_cycle instance 1",
+      "offsets": [-5, 0],
+      "looped": true
+    },
+    {
+      "name": "idle2",
+      "prefix": "Run_When Bendy is Close instance 1",
+      "offsets": [0, 0],
+      "looped": true
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up instance 1",
+      "offsets": [1, -2],
+      "looped": true
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Leftt instance 1",
+      "offsets": [5, -6],
+      "looped": true
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Rightt instance 1",
+      "offsets": [-10, -10],
+      "looped": true
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down instance 1",
+      "offsets": [10, 0],
+      "looped": true
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "Up Miss instance 1",
+      "offsets": [-11, -19]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "Left Miss instance 1",
+      "offsets": [-11, -19]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "Right Miss instance 1",
+      "offsets": [-11, -19]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "Down Miss instance 1",
+      "offsets": [-11, -19]
+    },
+    {
+      "name": "firstDeath",
+      "prefix": "BF dies",
+      "assetPath": "characters/BOYFRIEND",
+      "offsets": [11, 4]
+    },
+    {
+      "name": "deathLoop",
+      "prefix": "BF Dead Loop",
+      "assetPath": "characters/BOYFRIEND",
+      "looped": true,
+      "offsets": [11, -2]
+    },
+    {
+      "name": "deathConfirm",
+      "prefix": "BF Dead confirm",
+      "assetPath": "characters/BOYFRIEND",
+      "offsets": [11, 61]
+    }
+  ],
+    "scale": 1.4
+}

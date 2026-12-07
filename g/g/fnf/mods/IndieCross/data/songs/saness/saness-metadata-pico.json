@@ -1,0 +1,33 @@
+{
+    "version": "2.2.2",
+    "songName": "Saness",
+    "artist": "CrystalSlime",
+    "looped": false,
+    "offsets": {},
+    "playData": {
+        "songVariations": [],
+        "difficulties": [
+            "normal"
+        ],
+        "characters": {
+            "player": "bfswag",
+            "opponent": "saness"
+        },
+        "stage": "theVoid",
+        "noteStyle": "funkin",
+        "ratings": {
+            "normal": 64
+        },
+        "album": "indiecross",
+        "previewStart": 0,
+        "previewEnd": 0
+    },
+    "generatedBy": "FelixBand's Legacy Chart Converter",
+    "timeFormat": "ms",
+    "timeChanges": [
+        {
+            "t": 0,
+            "bpm": 250
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="NOTE_bones.png">
+	<!-- Created with Adobe Animate version 21.0.0.35450 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="downB alone0000" x="183" y="211" width="163" height="183" frameX="6" frameY="0" frameWidth="163" frameHeight="183"/>
+	<SubTexture name="downBFLIP alone0000" x="183" y="211" width="163" height="183" frameX="6" frameY="-25" frameWidth="163" frameHeight="183"/>
+	<SubTexture name="downO alone0000" x="10" y="216" width="157" height="164" frameX="0" frameY="0" frameWidth="157" frameHeight="164"/>
+	<SubTexture name="downOFLIP alone0000" x="10" y="216" width="157" height="164" frameX="0" frameY="-10" frameWidth="157" frameHeight="164"/>
+	<SubTexture name="leftB alone0000" x="10" y="10" width="163" height="196" frameX="0" frameY="0" frameWidth="163" frameHeight="196"/>
+	<SubTexture name="leftBFLIP alone0000" x="10" y="10" width="163" height="196" frameX="0" frameY="-35" frameWidth="163" frameHeight="196"/>
+	<SubTexture name="leftO alone0000" x="356" y="185" width="151" height="157" frameX="0" frameY="0" frameWidth="151" frameHeight="157"/>
+	<SubTexture name="rightB alone0000" x="183" y="10" width="159" height="191" frameX="5" frameY="-5" frameWidth="159" frameHeight="191"/>
+	<SubTexture name="rightBFLIP alone0000" x="183" y="10" width="159" height="191" frameX="5" frameY="-30" frameWidth="159" frameHeight="191"/>
+	<SubTexture name="rightO alone0000" x="356" y="352" width="151" height="157" frameX="0" frameY="0" frameWidth="151" frameHeight="157"/>
+	<SubTexture name="upB alone0000" x="352" y="10" width="158" height="165" frameX="0" frameY="0" frameWidth="158" frameHeight="165"/>
+	<SubTexture name="upBFLIP alone0000" x="352" y="10" width="158" height="165" frameX="0" frameY="-10" frameWidth="158" frameHeight="165"/>
+	<SubTexture name="upO alone0000" x="10" y="390" width="157" height="164" frameX="0" frameY="0" frameWidth="157" frameHeight="164"/>
+	<SubTexture name="upOFLIP alone0000" x="10" y="390" width="157" height="164" frameX="0" frameY="-10" frameWidth="157" frameHeight="164"/>
+</TextureAtlas>

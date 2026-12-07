@@ -1,0 +1,442 @@
+{
+    "version": "1.0.0",
+     "offsets": [
+		-70,
+	    30
+	],
+    "cameraOffsets": [
+		-310,
+		-90
+	],
+    "name": "Pico Chara",
+    "assetPath": "characters/Pico_FNF_Chara",
+    "singTime": 4,
+    "isPixel": false,
+    "scale": 1,
+    "healthIcon": {
+        "id": "pico",
+        "isPixel": false,
+        "flipX": false,
+        "scale": 1
+    },
+    "animations": [
+        {
+            "name": "singUP",
+            "prefix": "pico Up note0",
+            "offsets": [
+                10,
+                20
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singDOWN",
+            "prefix": "Pico Down Note0",
+            "offsets": [
+                114,
+                -87
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singDOWNmiss",
+            "prefix": "Pico Down Note MISS",
+            "offsets": [
+                95,
+                -48
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singUPmiss",
+            "prefix": "pico Up note miss",
+            "offsets": [
+                19,
+                53
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singRIGHT",
+            "prefix": "Pico Note Right0",
+            "offsets": [
+                -53,
+                1
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singLEFT",
+            "prefix": "Pico NOTE LEFT0",
+            "offsets": [
+                82,
+                -15
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singRIGHTmiss",
+            "prefix": "Pico Note Right Miss",
+            "offsets": [
+                -47,
+                44
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singLEFTmiss",
+            "prefix": "Pico NOTE LEFT miss",
+            "offsets": [
+                81,
+                21
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "idle",
+            "prefix": "Pico Idle Dance0",
+            "offsets": [
+                93,
+                -3
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "shoot",
+            "prefix": "shoot1",
+            "offsets": [
+                608,
+                229
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "cock",
+            "prefix": "reload0",
+            "offsets": [
+                -7,
+                -22
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "2shoot",
+            "prefix": "reload000",
+            "offsets": [
+                -20,
+                -12
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "hey",
+            "prefix": "hey!!",
+            "offsets": [
+                32,
+                2
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "burp",
+            "prefix": "burp fuck",
+            "offsets": [
+                34,
+                -3
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "huh",
+            "prefix": "huh",
+            "offsets": [
+                -3,
+                -4
+            ],
+            "frameRate": 18,
+            "frameIndices": []
+        },
+        {
+            "name": "burp1",
+            "prefix": "burp big pico",
+            "offsets": [
+                33,
+                -4
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "burp2",
+            "prefix": "burp small plus talk pico",
+            "offsets": [
+                34,
+                -4
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "attack",
+            "prefix": "shoot1",
+            "offsets": [
+                590,
+                247
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "Return",
+            "prefix": "shoot and return0",
+            "offsets": [
+                252,
+                227
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "reload",
+            "prefix": "Pico Reload0",
+            "offsets": [
+                0,
+                0
+            ],
+            "frameRate": 24,
+            "frameIndices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                12,
+                13,
+                14,
+                12,
+                13,
+                14,
+                12,
+                13,
+                14,
+                12,
+                13,
+                14,
+                12,
+                13,
+                14,
+                12,
+                13,
+                14,
+                12,
+                13,
+                14,
+                12,
+                13,
+                14
+            ]
+        },
+        {
+            "name": "singUP-shit",
+            "prefix": "pico Up note shit",
+            "offsets": [
+                11,
+                16
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singDOWN-shit",
+            "prefix": "Pico Down Note shit",
+            "offsets": [
+                114,
+                -87
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singLEFT-shit",
+            "prefix": "Pico NOTE LEFT shit",
+            "offsets": [
+                82,
+                -15
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singRIGHT-shit",
+            "prefix": "Pico Note Right shit",
+            "offsets": [
+                -53,
+                1
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "pissed",
+            "prefix": "Pico Gets Pissed0",
+            "offsets": [
+                56,
+                -4
+            ],
+            "frameRate": 24,
+            "frameIndices": [
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62
+            ]
+        },
+        {
+            "name": "pissed-loop",
+            "prefix": "Pico Gets Pissed0",
+            "offsets": [
+                56,
+                -4
+            ],
+            "frameRate": 24,
+            "frameIndices": [
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62
+            ]
+        },
+        {
+            "name": "singUP-beat",
+            "prefix": "Pico Beatbox Up",
+            "offsets": [
+                16,
+                21
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singDOWN-beat",
+            "prefix": "Pico Beatbox Down",
+            "offsets": [
+                109,
+                -86
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singRIGHT-beat",
+            "prefix": "Pico Beatbox Right",
+            "offsets": [
+                -54,
+                1
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "singLEFT-beat",
+            "prefix": "Pico Beatbox Left",
+            "offsets": [
+                86,
+                -14
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        },
+        {
+            "name": "hey-alt",
+            "prefix": "Pico YEAH cheer0",
+            "offsets": [
+                56,
+                18
+            ],
+            "frameRate": 24,
+            "frameIndices": []
+        }
+    ],
+    "flipX": true
+}

@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "name": "Sammy",
+  "titleAsset": "storymenu/titles/week3",
+  "visible": false,
+  "props": [
+  ],
+  "background": "#F9CF51",
+  "songs": ["ritual"]
+}

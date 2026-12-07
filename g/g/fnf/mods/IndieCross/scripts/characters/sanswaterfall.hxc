@@ -1,0 +1,12 @@
+import funkin.play.character.SparrowCharacter;
+
+class SansWaterfallCharacter extends SparrowCharacter {
+	function new() {
+		super('sanswaterfall');
+	}
+
+	public override function updateHitbox():Void {
+		return;
+		super.updateHitbox();
+	}
+}

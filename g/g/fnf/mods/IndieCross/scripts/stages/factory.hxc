@@ -1,0 +1,1946 @@
+import flixel.FlxG;
+import funkin.Paths;
+import flixel.math.FlxBasePoint;
+import funkin.audio.FunkinSound;
+import funkin.play.PlayState;
+import funkin.play.stage.Stage;
+import funkin.play.character.CharacterType;
+import flixel.FlxSprite;
+import funkin.graphics.FunkinSprite;
+import openfl.Lib;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import flixel.math.FlxPoint;
+import funkin.Preferences;
+import funkin.modding.module.ScriptedModule;
+import funkin.play.Countdown;
+import flixel.ui.FlxBar;
+import flixel.ui.FlxBarFillDirection;
+import funkin.modding.module.ModuleHandler;
+import funkin.data.stage.StageRegistry;
+import funkin.graphics.video.FunkinVideoSprite;
+import flixel.group.FlxTypedSpriteGroup;
+import flixel.addons.display.FlxBackdrop;
+import flixel.math.FlxMath;
+import funkin.Conductor;
+import funkin.play.character.CharacterDataParser;
+import funkin.play.character.CharacterType;
+import funkin.mobile.input.ControlsHandler;
+import funkin.ui.FullScreenScaleMode;
+import funkin.util.FlxTweenUtil;
+import funkin.save.Save;
+
+class FactoryStage extends Stage
+{
+	function new()
+	{
+		super('factory');
+	}
+
+	var ogposes = [];
+
+	var hasBendyTitleIntro:Bool = false;
+
+	var bendyIntroOverlay:FlxSprite;
+
+	var light:FlxSprite;
+
+	var speaker:FlxSprite;
+	var postDemise:FlxSprite;
+	var pillar:FlxSprite;
+
+	var bendo:FlxSprite;
+
+	var stickmanGuy:FlxSprite;
+
+	public var bendyForeground:FlxSprite;
+
+	var blackStickmanThereInBG:FlxSprite;
+
+	var machineCurtainLeft:FlxSprite;
+	var machineCurtainRight:FlxSprite;
+	var freakyMachineVideoSpr:FlxSprite;
+	var freakyMachineVideo:FunkinVideoSprite;
+
+	var cutouts:Array<FlxSprite>;
+
+	var sammyAxe:FlxSprite;
+
+	var piper:FlxSprite;
+	var fisher:FlxSprite;
+
+	var inkscroll:FlxTypedGroup<FlxSprite>;
+
+	var inkStormRain:FlxSprite;
+	var blackOverlay:FlxSprite;
+
+	var transitionLayer:FlxTypedGroup<FlxSprite>;
+	var stairsGrp:FlxTypedGroup<FlxSprite>;
+	var stairsBG:FlxBackdrop;
+	var stairs:FlxSprite;
+	var stairsChainL:FlxBackdrop;
+	var stairsChainR:FlxBackdrop;
+	var stairsGradient:FlxSprite;
+	var nmStairs:Bool = false;
+
+	var backbg:FlxTypedGroup<FlxSprite>;
+	var frontbg:FlxTypedGroup<FlxSprite>;
+
+	var infiniteResize:Float = 2.3;
+
+	var inBlackout:Bool = false;
+
+	var overrideNMZoom:Bool = false;
+
+	var forcesize = false;
+
+	var iskinky = false;
+
+	var transition:FlxSprite;
+
+	var emitt:FlxTypedGroup<FlxEmitter>;
+
+	var bgs:Array<FlxSprite>;
+
+	var darkHallway:FlxSprite;
+
+	var bridged = false;
+
+	var bendy:FlxSprite;
+	var jumpscareStatic:FlxSprite;
+
+	var bendyboysfg:FlxSprite;
+
+	var despairBG:FlxSprite;
+	var fire:FlxSprite;
+
+	var black:FlxSprite;
+
+	var healthBarBGOverlay:FlxSprite;
+
+	override function onCreate(event:ScriptEvent):Void
+	{
+		super.onCreate(event);
+
+	healthBarBGOverlay = null;
+
+	ogposes = [];
+
+	hasBendyTitleIntro = false;
+
+	bendyIntroOverlay = null;
+
+	light = null;
+
+	speaker = null;
+	postDemise = null;
+	pillar = null;
+
+	bendo = null;
+
+	stickmanGuy = null;
+
+	bendyForeground = null;
+
+	blackStickmanThereInBG = null;
+
+	machineCurtainLeft = null;
+	machineCurtainRight = null;
+	freakyMachineVideoSpr = null;
+	freakyMachineVideo = null;
+
+	cutouts = null;
+
+	sammyAxe = null;
+
+	piper = null;
+	fisher = null;
+
+	inkscroll = null;
+
+	inkStormRain = null;
+	blackOverlay = null;
+
+	transitionLayer = null;
+	stairsGrp = null;
+	stairsBG = null;
+	stairs = null;
+	stairsChainL = null;
+	stairsChainR = null;
+	stairsGradient = null;
+	nmStairs = false;
+
+	backbg = null;
+	frontbg = null;
+
+	infiniteResize = 2.3;
+
+	inBlackout = false;
+
+	overrideNMZoom = false;
+
+	forcesize = false;
+
+	iskinky = false;
+
+	transition = null;
+
+	emitt = null;
+
+	bgs = null;
+
+	darkHallway = null;
+
+	bridged = false;
+
+	bendy = null;
+	jumpscareStatic = null;
+
+	bendyboysfg = null;
+
+	despairBG = null;
+	fire = null;
+
+	jumpscareTimerAmt = 20000;
+
+	randomPick = 0;
+	randomCutout = 0;
+	oldRando = 0;
+
+	jumpscareTimerMin = 60;
+	jumpscareTimerMax = 100;
+
+	black = null;
+
+				PlayState.instance.healthBarBG.loadGraphic(Paths.image('healthBar'));
+				PlayState.instance.healthBarBG.setGraphicSize(620, 28);
+
+		PlayState.instance.healthBar.barWidth = Std.int(PlayState.instance.healthBarBG.width - 8);
+		PlayState.instance.healthBar.barHeight = Std.int(PlayState.instance.healthBarBG.height + 8);
+
+		PlayState.instance.healthBar.updateFilledBar();
+
+				healthBarBGOverlay = new FlxSprite(0, FlxG.height * 0.77);
+				healthBarBGOverlay.loadGraphic(Paths.image('healthbar/bendyhealthbar'));
+				PlayState.instance.add(healthBarBGOverlay);
+				healthBarBGOverlay.zIndex = 801;
+				healthBarBGOverlay.updateHitbox();
+
+				var downscroll = Preferences.downscroll;
+				if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+				downscroll = true;
+
+				if (downscroll)
+					healthBarBGOverlay.y = -27;
+
+				healthBarBGOverlay.screenCenter(0x01);
+				healthBarBGOverlay.scrollFactor.set(0, 0);
+
+					healthBarBGOverlay.cameras = [PlayState.instance.camHUD];
+
+					PlayState.instance.healthBar.y -= 18;
+					if (downscroll)
+					PlayState.instance.healthBar.y = 50;
+
+					if (downscroll)
+					PlayState.instance.healthBarBG.y = 50;
+
+					PlayState.instance.healthBarBG.alpha = 0.0;
+
+					if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('nightmare-run') == 0)
+					{
+						this._data.cameraZoom = 0.45;
+
+						bgs = [];
+						// Might take a bit longer to load but hey, no black boxes yay
+						// also initializing them as characters right away to prevent a weird small freezing when the frame change happens
+						// flixel sucks ass
+
+						for (i in 0...5)
+						{
+							var bg:FlxSprite = new FlxSprite();
+							var imgName:String = '';
+							var animName:String = '';
+							switch (i)
+							{
+								case 0:
+									imgName = 'Fuck_the_hallway';
+									animName = 'Loop01 instance 1';
+								case 1:
+									imgName = 'Fuck_the_hallway';
+									animName = 'Loop02 instance 1';
+								case 2:
+									imgName = 'Fuck_the_hallway';
+									animName = 'Loop03 instance 1';
+								case 3:
+									imgName = 'Fuck_the_hallway';
+									animName = 'Loop04 instance 1';
+								case 4:
+									imgName = 'Fuck_the_hallway';
+									animName = 'Loop05 instance 1';
+							}
+
+							bg.frames = Paths.getSparrowAtlas('bendy/run/' + imgName);
+							bg.animation.addByPrefix('bruh', animName, 75, false);
+							bg.animation.play('bruh');
+							bg.setGraphicSize(Std.int(bg.width * 3));
+							bg.updateHitbox();
+							bg.x = (1280 - bg.width) / 2;
+							bg.y = (720 - bg.height) / 2;
+							bg.scrollFactor.set(0.8, 0.8);
+							// bg.x -= 100;
+							bg.y -= 50;
+							bg.antialiasing = true;
+							bg.graphic.persist = true;
+							bg.graphic.destroyOnNoUse = false;
+							bg.alpha = 0.0001;
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(bg);
+							bg.zIndex = 99;
+
+							bgs.push(bg);
+						}
+
+						randomPick = FlxG.random.int(0, bgs.length - 1);
+						oldRando = randomPick;
+
+						darkHallway = new FlxSprite();
+						darkHallway.frames = Paths.getSparrowAtlas('bendy/run/Fuck_the_hallway');
+						darkHallway.animation.addByPrefix('bruh', 'Tunnel instance 1', 75, false);
+						darkHallway.setGraphicSize(Std.int(darkHallway.width * infiniteResize));
+						darkHallway.updateHitbox();
+						darkHallway.x = (1280 - darkHallway.width) / 2;
+						darkHallway.y = (720 - darkHallway.height) / 2;
+						darkHallway.x -= 200;
+						darkHallway.scrollFactor.set(0.8, 0.8);
+						darkHallway.antialiasing = true;
+						darkHallway.alpha = 0.0001;
+						if(!Save.instance.modOptions["nobackground"])
+						PlayState.instance.currentStage.add(darkHallway);
+						darkHallway.zIndex = 99;
+						PlayState.instance.currentStage.refresh();
+
+						bgs[randomPick].alpha = 1;
+						bgs[randomPick].animation.play('bruh', true);
+
+						darkHallway.animation.play('bruh', true);
+
+							transition = new FlxSprite();
+							transition.frames = Paths.getSparrowAtlas('bendy/dark/Trans');
+							transition.animation.addByPrefix('bruh', 'beb instance 1', 24, false);
+							transition.setGraphicSize(Std.int(transition.width * infiniteResize));
+							transition.updateHitbox();
+							transition.screenCenter();
+							transition.scrollFactor.set(0.8, 0.8);
+							transition.antialiasing = true;
+							transition.alpha = 0.0001;
+							transition.animation.play('bruh', true);
+							transition.cameras = [PlayState.instance.camHUD];
+							transition.zIndex = 301;
+
+							// i dont like how i implmented the stair stuff, feel free to make it better
+							stairsBG = new FlxBackdrop(Paths.image('bendy/stairs/scrollingBG'), 0, 1, false, true);
+							stairsBG.x = (1280 - stairsBG.width) / 2;
+							stairsBG.y = (720 - stairsBG.height) / 2;
+							stairsBG.alpha = 0.0001;
+							stairsBG.velocity.set(0, 180);
+							stairsBG.zIndex = 99;
+
+							stairs = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/stairs/stairs'));
+							stairs.updateHitbox();
+							stairs.x = (1280 - stairs.width) / 2;
+							stairs.y = (720 - stairs.height) / 2;
+							stairs.alpha = 0.0001;
+							stairs.antialiasing = true;
+							stairs.y -= 720;
+							stairs.zIndex = 301;
+
+							stairsGradient = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/stairs/gradient'));
+							stairsGradient.updateHitbox();
+							stairsGradient.x = (1280 - stairsGradient.width) / 2;
+							stairsGradient.y = (720 - stairsGradient.height) / 2;
+							stairsGradient.y -= 1;
+							//stairsGradient.blend = 11;
+							stairsGradient.zIndex = 301;
+
+							stairsGrp = new FlxTypedSpriteGroup();
+							PlayState.instance.currentStage.add(stairsGrp);
+							stairsGrp.zIndex = 99;
+
+							transitionLayer = new FlxTypedSpriteGroup();
+							PlayState.instance.currentStage.add(transitionLayer);
+							// transitionLayer.add(lights);
+							transitionLayer.add(transition);
+							transitionLayer.zIndex = 301;
+
+							//kink machine
+
+							black = new FlxSprite().makeGraphic(FlxG.width * 10, FlxG.height * 10, 0xFF000000);
+							black.screenCenter();
+							black.scrollFactor.set(0, 0);
+							black.zIndex = 99;
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(black);
+							black.alpha = 0.00001;
+
+							backbg = new FlxTypedSpriteGroup();
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(backbg);
+							backbg.zIndex = 99;
+
+							frontbg = new FlxTypedSpriteGroup();
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(frontbg);
+							frontbg.zIndex = 301;
+
+							var strings = ['0','4','3','2','6_BLEND_MODE_ADD'];
+
+							for (killme in 0...5)
+							{
+								var bg:FlxSprite = new FlxSprite();
+								bg.loadGraphic(Paths.image('bendy/gay/C_0' + strings[killme]));
+								if (killme == 4)
+								bg.blend = 0;
+								bg.zIndex = 99;
+								backbg.add(bg);
+							}
+
+							for (i in 0...3)
+							{
+								var bg:FlxSprite = new FlxSprite();
+								bg.loadGraphic(Paths.image('bendy/gay/C_01'));
+								bg.x += i * bg.width;
+								bg.zIndex = 301;
+								frontbg.add(bg);
+							}
+
+							var bg:FlxSprite = new FlxSprite();
+							bg.loadGraphic(Paths.image('bendy/gay/C_05'));
+							frontbg.add(bg);
+							bg.zIndex = 301;
+
+							var bg:FlxSprite = new FlxSprite();
+							bg.loadGraphic(Paths.image('bendy/gay/C_07'));
+							frontbg.add(bg);
+							bg.zIndex = 301;
+
+							for (i in frontbg)
+							{
+								i.scrollFactor.set(0, 0);
+								i.alpha = 0;
+								i.setGraphicSize(Std.int(1280*1.815));
+								i.x = (1280 - i.width) / 2;
+								i.y = (720 - i.height) / 2;
+								i.antialiasing = true;
+							}
+
+							frontbg.members[4].setGraphicSize(Std.int(FlxG.width*1.815));
+							frontbg.members[4].x = (FlxG.width - frontbg.members[4].width) / 2;
+							frontbg.members[4].y = (FlxG.height - frontbg.members[4].height) / 2;
+
+							for (i in 0...3)
+							{
+								frontbg.members[i].x += i * 1280*1.815;
+							}
+
+							for (i in backbg)
+							{
+								i.scrollFactor.set(0, 0);
+								i.alpha = 0;
+								i.setGraphicSize(Std.int(1280*1.815));
+								i.x = (1280 - i.width) / 2;
+								i.y = (720 - i.height) / 2;
+								i.antialiasing = true;
+							}
+
+							backbg.members[0].setGraphicSize(Std.int(FlxG.width*1.815));
+							backbg.members[0].x = (FlxG.width - backbg.members[0].width) / 2;
+							backbg.members[0].y = (FlxG.height - backbg.members[0].height) / 2;
+
+							for (i in 1...5)
+							{
+								backbg.members[i].x += 300;
+							}
+
+						PlayState.instance.currentStage.refresh();
+					}
+					else
+					{
+							if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+							{
+							this._data.cameraZoom = 0.65;
+
+							if(despairBG != null) return;
+							despairBG = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/inky depths'));
+							despairBG.setGraphicSize(Std.int(despairBG.width * 2));
+							despairBG.updateHitbox();
+							despairBG.x = (1280 - despairBG.width) / 2;
+							despairBG.y = (720 - despairBG.height) / 2;
+							despairBG.antialiasing = true;
+							despairBG.scrollFactor.set(0.6, 0.6);
+							despairBG.x -= 220;
+							despairBG.y += 200;
+							despairBG.alpha = 0.0001;
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(despairBG);
+							despairBG.zIndex = 99;
+
+							fire = new FlxSprite(0, 0);
+							fire.frames = Paths.getSparrowAtlas('bendy/Fyre');
+							fire.animation.addByPrefix('fire', 'Penis instance 1', 24, true);
+							fire.setGraphicSize(Std.int(fire.width * 2.3));
+							fire.updateHitbox();
+							fire.x = (1280 - fire.width) / 2;
+							fire.y = (720 - fire.height) / 2;
+							fire.y = 760;
+							fire.antialiasing = true;
+							fire.scrollFactor.set(0.8, 0.8);
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(fire);
+							fire.zIndex = 99;
+
+							var bg2:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/nightmareBendy_foreground'));
+							bg2.setGraphicSize(Std.int(despairBG.width * 1.4));
+							bg2.updateHitbox();
+							bg2.x = (1280 - bg2.width) / 2;
+							bg2.y = (720 - bg2.height) / 2;
+							bg2.y += 450;
+							bg2.antialiasing = true;
+							bg2.scrollFactor.set(0.91, 0.91);
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(bg2);
+							bg2.zIndex = 99;
+
+							bendy = new FlxSprite(-410, -980);
+							bendy.frames = Paths.getSparrowAtlas('bonusSongs/NightmareJumpscares03', 'shared');
+							bendy.animation.addByPrefix('play', 'Emmi instance 1', 24, false);
+							bendy.antialiasing = true;
+							bendy.setGraphicSize(FlxG.width);
+							bendy.updateHitbox();
+							bendy.screenCenter();
+							bendy.scrollFactor.set();
+							bendy.cameras = [PlayState.instance.camCutscene];
+							bendy.alpha = 0.0001;
+							PlayState.instance.add(bendy);
+
+							jumpscareStatic = new FlxSprite(0, 0);
+							jumpscareStatic.frames = Paths.getSparrowAtlas('bonusSongs/static', 'shared');
+							jumpscareStatic.animation.addByPrefix('static', 'static', 24, true);
+							jumpscareStatic.antialiasing = true;
+							jumpscareStatic.updateHitbox();
+							jumpscareStatic.scrollFactor.set();
+							jumpscareStatic.setGraphicSize(Std.int(FlxG.width * 1.1));
+							jumpscareStatic.screenCenter();
+							jumpscareStatic.cameras = [PlayState.instance.camCutscene];
+							jumpscareStatic.alpha = 0.0001;
+							PlayState.instance.add(jumpscareStatic);
+
+							PlayState.instance.currentStage.refresh();
+							}
+							else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('ritual') == 0)
+							{
+								this._data.cameraZoom = 0.375;
+
+								var bg:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/SammyS'));
+								bg.updateHitbox();
+								bg.x = (1280 - bg.width) / 2;
+								bg.y = (720 - bg.height) / 2;
+								// bg.y -= 200;
+								bg.antialiasing = true;
+								bg.scrollFactor.set(0.8, 0.8);
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(bg);
+								bg.zIndex = 99;
+
+								//bfBendoCustomExpression = 'A';
+
+								// saruky song (imminent demise has all 3 bf expressions)
+								// 2nd song only has angry pose
+								// sammy song has normal smiling bf
+
+								sammyAxe = new FlxSprite();
+								sammyAxe.frames = Paths.getSparrowAtlas('characters/SammyRemastered', 'shared');
+								sammyAxe.animation.addByPrefix('throw', 'Axe attack instance 1', 24, false);
+								sammyAxe.alpha = 0.00001;
+								sammyAxe.antialiasing = true;
+								sammyAxe.updateHitbox();
+								sammyAxe.scale.set(1.75, 1.75);
+								sammyAxe.scrollFactor.set(0.8, 0.8);
+								PlayState.instance.currentStage.add(sammyAxe);
+								sammyAxe.alpha = 0.00001;
+								sammyAxe.zIndex = 301;
+
+								var candle = new FlxSprite(345, 1300);
+								candle.frames = Paths.getSparrowAtlas('bendy/Candles');
+								candle.animation.addByPrefix('candles', 'Candless instance 1', 24, true);
+								candle.updateHitbox();
+								candle.antialiasing = true;
+								candle.setGraphicSize(Std.int(candle.width * 3));
+								candle.scrollFactor.set(0.95, 0.95);
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(candle);
+								candle.zIndex = 301;
+								candle.animation.play('candles', true);
+
+								var candleLight = new FlxSprite(100, 1050);
+								candleLight.frames = Paths.getSparrowAtlas('bendy/Candles');
+								candleLight.animation.addByPrefix('lights', 'Lights instance 1', 24, true);
+								candleLight.updateHitbox();
+								candleLight.antialiasing = true;
+								candleLight.setGraphicSize(Std.int(candleLight.width * 3));
+								candleLight.scrollFactor.set(0.95, 0.95);
+								candleLight.blend = 0;
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(candleLight);
+								candleLight.zIndex = 301;
+								candleLight.animation.play('lights', true);
+
+								PlayState.instance.currentStage.refresh();
+							}
+							else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('imminent-demise') == 0)
+							{
+								this._data.cameraZoom = 0.55;
+
+								var bg:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/first/BG01'));
+								bg.updateHitbox();
+								bg.x = (1280 - bg.width) / 2;
+								bg.y = (720 - bg.height) / 2;
+								bg.antialiasing = true;
+								bg.scrollFactor.set(0.9, 0.9);
+								bg.x -= 300;
+								if(FullScreenScaleMode.wideScale.x > 1)
+								bg.scale.x *= FullScreenScaleMode.wideScale.x;
+								if(FullScreenScaleMode.wideScale.y > 1)
+								bg.scale.y *= FullScreenScaleMode.wideScale.y;
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(bg);
+								bg.zIndex = 99;
+
+								speaker = new FlxSprite(0, 0);
+								speaker.frames = Paths.getSparrowAtlas('bendy/first/MusicBox');
+								speaker.animation.addByPrefix('bump', 'Music box thingy instance 1', 24, false);
+								speaker.updateHitbox();
+								speaker.x = (1280 - speaker.width) / 2;
+								speaker.y = (720 - speaker.height) / 2;
+								speaker.x -= 400;
+								speaker.y += 80;
+								speaker.antialiasing = true;
+								speaker.scrollFactor.set(0.95, 0.95);
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(speaker);
+								speaker.zIndex = 99;
+
+								bendo = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/first/Boi'));
+								bendo.updateHitbox();
+								bendo.x = (1280 - bendo.width) / 2;
+								bendo.y = (720 - bendo.height) / 2;
+								bendo.antialiasing = true;
+								bendo.scrollFactor.set(1, 1);
+								bendo.x -= 875;
+								bendo.y += 50;
+								PlayState.instance.currentStage.add(bendo);
+								bendo.zIndex = 99;
+
+								postDemise = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/postdemise'));
+								postDemise.updateHitbox();
+								postDemise.x = (1280 - postDemise.width) / 2;
+								postDemise.y = (720 - postDemise.height) / 2;
+								postDemise.antialiasing = true;
+								postDemise.scrollFactor.set(1, 1);
+								postDemise.alpha = 0.0001;
+								postDemise.setGraphicSize(Std.int(postDemise.width * 1));
+								postDemise.x = -1280;
+								postDemise.y = -845;
+								if(FullScreenScaleMode.wideScale.x > 1)
+								postDemise.scale.x *= FullScreenScaleMode.wideScale.x;
+								if(FullScreenScaleMode.wideScale.y > 1)
+								postDemise.scale.y *= FullScreenScaleMode.wideScale.y;
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(postDemise);
+								postDemise.zIndex = 99;
+
+							light = new FlxSprite(0, 0);
+							light.frames = Paths.getSparrowAtlas('bendy/first/Light(Add-Blend)');
+							light.animation.addByPrefix('flash', 'fezt instance 1', 24, true);
+							if (Preferences.flashingLights)
+							light.animation.play('flash', true);
+							light.updateHitbox();
+							light.x = (1280 - light.width) / 2;
+							light.y = (720 - light.height) / 2;
+							light.antialiasing = true;
+							light.scrollFactor.set(0.9, 0.9);
+							light.x += 700;
+							light.y += 50;
+							light.blend = 0;
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(light);
+							light.zIndex = 301;
+
+							pillar = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/first/Pillar'));
+							pillar.updateHitbox();
+							pillar.x = (1280 - pillar.width) / 2;
+							pillar.y = (720 - pillar.height) / 2;
+							pillar.antialiasing = true;
+							pillar.scrollFactor.set(1.2, 1.2);
+							pillar.x += 650;
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(pillar);
+							pillar.zIndex = 301;
+
+								PlayState.instance.currentStage.refresh();
+							}
+							else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('freaky-machine') == 0)
+							{
+								this._data.cameraZoom = 0.85;
+
+								var bg:FlxSprite = new FlxSprite(-500, 50).loadGraphic(Paths.image('bonusSongs/dabg', "shared"));
+								bg.setGraphicSize(Std.int(bg.width * 1.6));
+								bg.updateHitbox();
+								bg.antialiasing = true;
+								bg.scrollFactor.set(1, 1);
+								bg.active = false;
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(bg);
+								bg.zIndex = 99;
+
+								freakyMachineVideoSpr = new FlxSprite().makeGraphic(1280, 720, 0xFFFFFFFF);
+								freakyMachineVideoSpr.width = 1280 / 4;
+								freakyMachineVideoSpr.height = 720 / 4;
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(freakyMachineVideoSpr);
+								freakyMachineVideoSpr.zIndex = 99;
+								freakyMachineVideoSpr.x = (1280 - freakyMachineVideoSpr.width) / 2;
+								freakyMachineVideoSpr.y = (720 - freakyMachineVideoSpr.height) / 2;
+								freakyMachineVideoSpr.x -= 600;
+								freakyMachineVideoSpr.y -= 250;
+								freakyMachineVideoSpr.blend = 0;
+								freakyMachineVideoSpr.alpha = 0.0001;
+
+								freakyMachineVideo = new FunkinVideoSprite(0, 0);
+								var videoName:String = 'bendy/bgscenephotosensitive';
+								if (Preferences.flashingLights)
+								{
+									videoName = 'bendy/bgscene';
+								}
+								if (freakyMachineVideo.load(Paths.videos(videoName)))
+								{
+								freakyMachineVideo.play();
+								}
+								freakyMachineVideo.bitmap.onEndReached.add(finishVideo);
+
+								machineCurtainLeft = new FlxSprite(-403, -50).loadGraphic(Paths.image('bonusSongs/Curtain1', "shared"));
+								machineCurtainLeft.setGraphicSize(Std.int(machineCurtainLeft.width * 1.6));
+								if(FullScreenScaleMode.wideScale.x > 1)
+								machineCurtainLeft.scale.x *= FullScreenScaleMode.wideScale.x;
+								if(FullScreenScaleMode.wideScale.y > 1)
+								machineCurtainLeft.scale.y *= FullScreenScaleMode.wideScale.y;
+								machineCurtainLeft.updateHitbox();
+								machineCurtainLeft.antialiasing = true;
+								// machineCurtainLeft.scrollFactor.set(0.95, 0.95);
+								machineCurtainLeft.active = false;
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(machineCurtainLeft);
+								machineCurtainLeft.zIndex = 99;
+
+								machineCurtainRight = new FlxSprite(1900, -50).loadGraphic(Paths.image('bonusSongs/Curtain2', "shared"));
+								machineCurtainRight.setGraphicSize(Std.int(machineCurtainRight.width * 1.6));
+								if(FullScreenScaleMode.wideScale.x > 1)
+								machineCurtainRight.scale.x *= FullScreenScaleMode.wideScale.x;
+								if(FullScreenScaleMode.wideScale.y > 1)
+								machineCurtainRight.scale.y *= FullScreenScaleMode.wideScale.y;
+								machineCurtainRight.updateHitbox();
+								machineCurtainRight.x -= machineCurtainRight.width;
+								machineCurtainRight.antialiasing = true;
+								// machineCurtainRight.scrollFactor.set(0.95, 0.95);
+								machineCurtainRight.active = false;
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(machineCurtainRight);
+								machineCurtainRight.zIndex = 99;
+
+								PlayState.instance.currentStage.refresh();
+							}
+							else
+							{
+								this._data.cameraZoom = 0.50;
+
+								var farbg:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/BACKBACKgROUND'));
+								farbg.updateHitbox();
+								farbg.x = (1280 - farbg.width) / 2;
+								farbg.y = (720 - farbg.height) / 2;
+								farbg.x -= 200;
+								farbg.y -= 160;
+								farbg.antialiasing = true;
+								farbg.scrollFactor.set(0.8, 0.8);
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(farbg);
+								farbg.zIndex = 99;
+
+								if (PlayState.instance.currentChart.songName.toLowerCase().indexOf("last-reel") == 0)
+								{
+									stickmanGuy = new FlxSprite(-350, 190);
+
+									stickmanGuy.frames = Paths.getSparrowAtlas("bendy/third/JzBoy");
+
+									stickmanGuy.setGraphicSize(Std.int(stickmanGuy.width * 0.9));
+									stickmanGuy.animation.addByPrefix('run', 'Jack Copper Walk by instance 1', 24, false);
+									stickmanGuy.alpha = 0.00001;
+
+									if(!Save.instance.modOptions["nobackground"])
+									PlayState.instance.currentStage.add(stickmanGuy);
+									stickmanGuy.zIndex = 99;
+								}
+
+								var bg:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/BackgroundwhereDEEZNUTSfitINYOmOUTH'));
+								bg.updateHitbox();
+								bg.x = (1280 - bg.width) / 2;
+								bg.y = (720 - bg.height) / 2;
+								if(FullScreenScaleMode.wideScale.x > 1)
+								bg.scale.x *= FullScreenScaleMode.wideScale.x;
+								if(FullScreenScaleMode.wideScale.y > 1)
+								bg.scale.y *= FullScreenScaleMode.wideScale.y;
+								bg.antialiasing = true;
+								bg.scrollFactor.set(0.91, 0.91);
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(bg);
+								bg.zIndex = 99;
+
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf("terrible-sin") == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf("last-reel") == 0)
+								{
+									blackStickmanThereInBG = new FlxSprite(225, 180);
+
+									blackStickmanThereInBG.frames = Paths.getSparrowAtlas("bendy/third/SammyBg");
+
+									blackStickmanThereInBG.setGraphicSize(Std.int(blackStickmanThereInBG.width * 1.1));
+									blackStickmanThereInBG.animation.addByPrefix('sam', 'Sam instance', 24, false);
+
+									if(!Save.instance.modOptions["nobackground"])
+									PlayState.instance.currentStage.add(blackStickmanThereInBG);
+									blackStickmanThereInBG.zIndex = 99;
+								}
+
+								var mg:FlxSprite = new FlxSprite(-600, -200).loadGraphic(Paths.image('bendy/MidGrounUTS'));
+								// mg.setGraphicSize(Std.int(mg.width * 0.7));
+								mg.updateHitbox();
+								mg.x = (1280 - mg.width) / 2;
+								mg.y = (720 - mg.height) / 2;
+								mg.antialiasing = true;
+								mg.scrollFactor.set(0.95, 0.95);
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(mg);
+								mg.zIndex = 99;
+
+								var chain:FlxSprite = new FlxSprite(-600, -200).loadGraphic(Paths.image('bendy/ChainUTS'));
+								// kindafg.setGraphicSize(Std.int(kindafg.width * 0.7));
+								chain.updateHitbox();
+								chain.x = (1280 - chain.width) / 2;
+								chain.y = (720 - chain.height) / 2;
+								chain.x -= 1500;
+								chain.y -= 700;
+								chain.antialiasing = true;
+								// fg.scrollFactor.set(1.3, 1.3);
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(chain);
+								chain.zIndex = 99;
+
+								bendyForeground = new FlxSprite(-600, -700).loadGraphic(Paths.image('bendy/NUTS'));
+								// kindafg.setGraphicSize(Std.int(kindafg.width * 0.7));
+								bendyForeground.updateHitbox();
+								bendyForeground.x = (1280 - bendyForeground.width) / 2;
+								bendyForeground.y = (720 - bendyForeground.height) / 2;
+								bendyForeground.y -= 900;
+								bendyForeground.antialiasing = true;
+								// fg.scrollFactor.set(1.3, 1.3);
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(bendyForeground);
+								bendyForeground.zIndex = 99;
+
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('terrible-sin') == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0)
+						{
+							var fg = new FlxSprite(-600, -150).loadGraphic(Paths.image('bendy/ForegroundEEZNUTS'));
+							fg.updateHitbox();
+							fg.x = (1280 - fg.width) / 2;
+							fg.y = (720 - fg.height) / 2;
+							fg.x += 1000;
+							fg.antialiasing = true;
+							fg.scrollFactor.set(1.1, 1.1);
+								if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(fg);
+							fg.zIndex = 500;
+
+							if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0)
+							{
+								bendyboysfg = new FlxSprite(-1450, 655);
+								bendyboysfg.frames = Paths.getSparrowAtlas('bendy/third/Butchergang_Bg');
+								bendyboysfg.animation.addByPrefix('dance', 'Symbol 1 instance 1', 24, false);
+								bendyboysfg.setGraphicSize(Std.int(bendyboysfg.width * 3));
+								bendyboysfg.updateHitbox();
+								bendyboysfg.antialiasing = true;
+								bendyboysfg.scrollFactor.set(0.95, 0.95);
+								if(!Save.instance.modOptions["nobackground"])
+								PlayState.instance.currentStage.add(bendyboysfg);
+								bendyboysfg.zIndex = 500;
+							}
+						}
+
+								PlayState.instance.currentStage.refresh();
+
+								// load asset
+							}
+					}
+
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+						{
+							inkStormRain = new FlxSprite();
+							inkStormRain.frames = Paths.getSparrowAtlas('bendy/third/InkRain');
+							inkStormRain.animation.addByPrefix('play', 'erteyd instance 1', 30, true);
+							inkStormRain.antialiasing = true;
+							inkStormRain.setGraphicSize(FlxG.width);
+							inkStormRain.updateHitbox();
+							inkStormRain.screenCenter();
+							inkStormRain.cameras = [PlayState.instance.camHUD];
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.add(inkStormRain);
+							inkStormRain.alpha = 0.0001;
+
+							inkscroll = new FlxTypedSpriteGroup();
+							if(!Save.instance.modOptions["nobackground"])
+							PlayState.instance.currentStage.add(inkscroll);
+							inkscroll.cameras = [PlayState.instance.camHUD];
+
+							for (i in 0...3)
+							{
+								var ink:FlxSprite;
+								ink = new FlxSprite().loadGraphic(Paths.image('bendy/third/Ink_shit'));
+								ink.antialiasing = true;
+								ink.alpha = 0.0001;
+								ink.cameras = [PlayState.instance.camHUD];
+								ink.setGraphicSize(FlxG.width);
+								ink.updateHitbox();
+								ink.x += i * 762;
+								//ink.blend = 11;
+								inkscroll.add(ink);
+							}
+
+							blackOverlay = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF000000);
+							blackOverlay.updateHitbox();
+							blackOverlay.screenCenter();
+							blackOverlay.scrollFactor.set();
+							blackOverlay.cameras = [PlayState.instance.camHUD];
+							PlayState.instance.add(blackOverlay);
+							blackOverlay.alpha = 0.0001;
+						}
+
+						cutouts = [];
+
+						for (i in 0...4)
+						{
+							var cutout:FlxSprite = new FlxSprite();
+							var imgName:String = 'BendyCutouts';
+							var animName:String = '';
+							switch (i)
+							{
+								case 0:
+									animName = '01 instance 1';
+								case 1:
+									animName = '02 instance 1';
+								case 2:
+									animName = '03 instance 1';
+								case 3:
+									animName = '04 instance 1';
+							}
+
+							cutout.frames = Paths.getSparrowAtlas('bendy/Cutouts/' + imgName);
+							cutout.animation.addByPrefix('bruh', animName, 24, false);
+							cutout.setGraphicSize(Std.int(FlxG.width*1/2));
+							cutout.updateHitbox();
+							cutout.scrollFactor.set(0, 0);
+							cutout.antialiasing = true;
+							cutout.graphic.persist = true;
+							cutout.graphic.destroyOnNoUse = false;
+							cutout.alpha = 0.0001;
+							cutout.cameras = [PlayState.instance.camHUD];
+							PlayState.instance.add(cutout);
+
+							switch (i)
+							{
+								case 0:
+									cutout.x = 655 * FullScreenScaleMode.wideScale.x; 
+									cutout.y = 197 * FullScreenScaleMode.wideScale.y;
+								case 1:
+									cutout.x = 41 * FullScreenScaleMode.wideScale.x; 
+									cutout.y = -159 * FullScreenScaleMode.wideScale.y;
+								case 2:
+									cutout.x = 159 * FullScreenScaleMode.wideScale.x; 
+									cutout.y = -131 * FullScreenScaleMode.wideScale.y;
+								case 3:
+									cutout.x = -19 * FullScreenScaleMode.wideScale.x; 
+									cutout.y = -378 * FullScreenScaleMode.wideScale.y;
+							}
+
+							cutouts.push(cutout);
+						}
+
+						if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0)
+						{
+							piper = new FlxSprite();
+							piper.frames = Paths.getSparrowAtlas('bendy/jumpscares/PiperJumpscare');
+							piper.animation.addByPrefix('bruh', 'Fuck uuuu instance 1', 24, false);
+							piper.updateHitbox();
+							piper.screenCenter();
+							piper.scrollFactor.set(0, 0);
+							piper.antialiasing = true;
+							piper.graphic.persist = true;
+							piper.graphic.destroyOnNoUse = false;
+							piper.alpha = 0.0001;
+							piper.cameras = [PlayState.instance.camHUD];
+							PlayState.instance.add(piper);
+							piper.zIndex = 9997;
+
+							fisher = new FlxSprite(-1280);
+							fisher.frames = Paths.getSparrowAtlas('bendy/jumpscares/DontmindmeImmajustwalkby');
+							fisher.animation.addByPrefix('bruh', 'WalkinFhis instance 1', 24, true);
+							fisher.updateHitbox();
+							fisher.screenCenter(0x10);
+							fisher.scrollFactor.set(0, 0);
+							fisher.antialiasing = true;
+							fisher.graphic.persist = true;
+							fisher.graphic.destroyOnNoUse = false;
+							fisher.alpha = 0.0001;
+							fisher.cameras = [PlayState.instance.camHUD];
+							PlayState.instance.add(fisher);
+							fisher.zIndex = 9997;
+
+							PlayState.instance.refresh();
+						}
+	}
+
+	function onSongLoaded(event:SongLoadScriptEvent):Void
+	{
+		super.onSongLoaded(event);
+
+							var play = ModuleHandler.getModule('IndieCrossPlay');
+
+							if(inBlackout || bridged)
+							{
+							PlayState.instance.currentStage.remove(PlayState.instance.currentStage.getBoyfriend());
+							var newboyfriend = CharacterDataParser.fetchCharacter('bfChase');
+							if (newboyfriend != null) {
+							newboyfriend.set_characterType(CharacterType.BF);
+							newboyfriend.initHealthIcon(false);
+							PlayState.instance.currentStage.addCharacter(newboyfriend, CharacterType.BF);
+							}
+							PlayState.instance.currentStage.getBoyfriend().x = ogposes[0];
+							PlayState.instance.currentStage.getBoyfriend().y = ogposes[1];
+
+							PlayState.instance.currentStage.remove(PlayState.instance.currentStage.getDad());
+							var newdad = CharacterDataParser.fetchCharacter('bendyChase');
+							if (newdad != null) {
+							newdad.set_characterType(CharacterType.DAD);
+							//newdad.initHealthIcon(true);
+							PlayState.instance.currentStage.addCharacter(newdad, CharacterType.DAD);
+							}
+							PlayState.instance.currentStage.getDad().x = ogposes[2];
+							PlayState.instance.currentStage.getDad().y = ogposes[3];
+							PlayState.instance.iconP2.frames = Paths.getSparrowAtlas('NewIcons');
+							PlayState.instance.iconP2.animation.addByPrefix('idle', 'Bendo instance 1', 24, true);
+							PlayState.instance.iconP2.animation.addByPrefix('losing', 'Bendo instance 1', 24, true);
+
+							play.scriptCall('layerChars',[]);
+							}
+
+		getDad().x = 100 + getDad().globalOffsets[0];
+		getDad().y = 100 + getDad().globalOffsets[1];
+		if(GfExists())
+		{
+		getGirlfriend().x = 100 + getGirlfriend().globalOffsets[0];
+		getGirlfriend().y = 100 + getGirlfriend().globalOffsets[1];
+		}
+		getBoyfriend().x = 770 + getBoyfriend().globalOffsets[0];
+		getBoyfriend().y = 450 + getBoyfriend().globalOffsets[1];
+
+		switch (getDad().characterId)
+		{
+			case 'saness':
+				getDad().y += 215;
+				getDad().x -= 120;
+			case 'cuphead':
+				getDad().y += 300;
+			case 'cupheadNightmare':
+				getDad().y += 300;
+			case 'angrycuphead':
+				getDad().y += 390;
+				getDad().x += 40;
+			case 'bendy':
+				getDad().y -= -25;
+				getDad().x -= 325;
+			case 'bendyChase':
+				getDad().x -= 500;
+				getDad().y += 200;
+			case 'sans':
+				getDad().setPosition(-310.6, 245);
+				if (getDad().characterId == 'sansNightmare')
+				{
+					getDad().setPosition(-350, -130);
+				}
+				else if (getDad().characterId == 'papyrus')
+				{
+					getDad().y -= 60;
+					getBoyfriend().y -= 35;
+				}
+			case 'sansScared':
+				getDad().setPosition(-310.6, 245);
+				if (getDad().characterId == 'sansNightmare')
+				{
+					getDad().setPosition(-350, -130);
+				}
+				else if (getDad().characterId == 'papyrus')
+				{
+					getDad().y -= 60;
+					getBoyfriend().y -= 35;
+				}
+			case 'sansNightmare':
+				getDad().setPosition(-310.6, 245);
+				if (getDad().characterId == 'sansNightmare')
+				{
+					getDad().setPosition(-350, -130);
+				}
+				else if (getDad().characterId == 'papyrus')
+				{
+					getDad().y -= 60;
+					getBoyfriend().y -= 35;
+				}
+			case 'papyrus':
+				getDad().setPosition(-310.6, 245);
+				if (getDad().characterId == 'sansNightmare')
+				{
+					getDad().setPosition(-350, -130);
+				}
+				else if (getDad().characterId == 'papyrus')
+				{
+					getDad().y -= 60;
+					getBoyfriend().y -= 35;
+				}
+			case 'sanswinter':
+				getDad().setPosition(-310.6, 245);
+				if (getDad().characterId == 'sansNightmare')
+				{
+					getDad().setPosition(-350, -130);
+				}
+				else if (getDad().characterId == 'papyrus')
+				{
+					getDad().y -= 60;
+					getBoyfriend().y -= 35;
+				}
+			case 'bendyDA':
+				getDad().y += 225;
+				getBoyfriend().y += 40;
+			case 'devilFull':
+				getBoyfriend().y += 325;
+				getBoyfriend().x += 400;
+				getDad().x -= 400;
+				getDad().y -= 100;
+				getBoyfriend().setGraphicSize(Std.int(1280 * 0.3));
+		}
+
+		if(GfExists())
+		{
+		switch (getGirlfriend().characterId)
+		{
+			case 'sanswinter':
+				getGirlfriend().setPosition(-50.6, 305);
+				getGirlfriend().x -= 300;
+				getDad().x += 250;
+		}
+		}
+
+		if(PlayState.instance.currentChart.songName.toLowerCase().indexOf('freaky-machine') != 0)
+		{
+				getBoyfriend().x += 300;
+				getBoyfriend().y += 200;
+				getDad().x -= 200;
+				getDad().y += 30;
+				ogposes = [getBoyfriend().x,getBoyfriend().y,getDad().x,getDad().y];
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+				{
+					trace('despair');
+					getBoyfriend().x += 300;
+					getBoyfriend().y += 100;
+					getDad().x -= 300;
+					getDad().y -= 140;
+					getBoyfriend().scrollFactor.set(0.91, 0.91);
+					getDad().scrollFactor.set(0.91, 0.91);
+				}
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('ritual') == 0)
+				{
+					getDad().scrollFactor.set(0.8, 0.8);
+					getBoyfriend().scrollFactor.set(0.8, 0.8);
+					getBoyfriend().y += 20;
+				}
+				else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('imminent-demise') == 0)
+				{
+					getBoyfriend().setPosition(760, 450);
+					getDad().x -= 220;
+					getDad().y -= 200;
+					getDad().alpha = 0.0001;
+				}
+				else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0)
+				{
+					getBoyfriend().x -= 350;
+					getBoyfriend().y += 40;
+					trace('boyfriend x: ' + getBoyfriend().x);
+					trace('boyfriend y: ' + getBoyfriend().y);
+				}
+				else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('freaky-machine') == 0)
+				{
+					getBoyfriend().y += 30;
+				}
+				else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('terrible-sin') == 0)
+				{
+					getBoyfriend().x = 935;
+					getBoyfriend().y = 720;
+					trace('boyfriend x: ' + getBoyfriend().x);
+					trace('boyfriend y: ' + getBoyfriend().y);
+				}
+		}
+
+		if(PlayState.instance.currentChart.songName.toLowerCase().indexOf('freaky-machine') == 0)
+		{
+				getBoyfriend().x += 150;
+				getBoyfriend().y += 180;
+				getDad().x += 150;
+				getDad().y += 180;
+		}
+
+		switch (PlayState.instance.currentChart.songName.toLowerCase().split(' (pico mix)')[0])
+		{
+			case 'imminent-demise':
+				hasBendyTitleIntro = true;
+			case 'terrible-sin':
+				hasBendyTitleIntro = true;
+			case 'last-reel':
+				hasBendyTitleIntro = true;
+			case 'nightmare-run':
+				hasBendyTitleIntro = true;
+			case 'freaky-machine':
+				hasBendyTitleIntro = true;
+			case 'ritual':
+				hasBendyTitleIntro = true;
+			case 'despair':
+				hasBendyTitleIntro = true;
+			default:
+				hasBendyTitleIntro = false;
+		}
+
+						if(despairBG != null)
+						{
+						despairBG.alpha = 0.0001;
+						FlxTween.cancelTweensOf(despairBG);
+						}
+						if(fire != null)
+						{
+						fire.y = 760;
+						FlxTween.cancelTweensOf(fire);
+						}
+
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+						{
+							inkStormRain.cameras = [PlayState.instance.camHUD];
+							inkStormRain.alpha = 0.0001;
+
+							inkscroll.cameras = [PlayState.instance.camHUD];
+
+							for (i in inkscroll)
+							{
+								i.alpha = 0.0001;
+								i.cameras = [PlayState.instance.camHUD];
+							}
+
+							blackOverlay.cameras = [PlayState.instance.camHUD];
+							blackOverlay.alpha = 0.0001;
+						}
+
+						if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('nightmare-run') == 0)
+						{
+							transition.alpha = 0.0001;
+							transition.cameras = [PlayState.instance.camHUD];
+
+							var play = ModuleHandler.getModule('IndieCrossPlay');
+							play.scriptCall('layerChars',[]);
+						}
+
+						for (cutout in cutouts)
+						{
+							cutout.alpha = 0.0001;
+							cutout.cameras = [PlayState.instance.camHUD];
+						}
+
+						if (bendyboysfg != null)
+						{
+							bendyboysfg.y = 655;
+							bendyboysfg.alpha = 1;
+						}
+
+						if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+						{
+							bendy.cameras = [PlayState.instance.camCutscene];
+							bendy.alpha = 0.0001;
+
+							jumpscareStatic.cameras = [PlayState.instance.camCutscene];
+							jumpscareStatic.alpha = 0.0001;
+						}
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('nightmare-run') == 0)
+		{
+			cycleScroll();
+		}
+
+		if(PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+		{
+		if (inkscroll != null)
+		{
+			for (i in inkscroll)
+			{
+				i.x += 350 * event.elapsed;
+				if (i.x >= 1280)
+					i.x = -i.width;
+			}
+		}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('nightmare-run') == 0 && iskinky) 
+		{
+			var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+			boyfriend.idleSuffix = '';
+			backbg.members[1].x -= 35 * event.elapsed;
+			backbg.members[4].x -= 35 * event.elapsed;
+			backbg.members[3].x -= 30 * event.elapsed;
+			backbg.members[2].x -= 30 * event.elapsed;
+			var play = ModuleHandler.getModule('IndieCrossPlay');
+			var bfPos = play.scriptGet('bfPos');
+			var dadPos = play.scriptGet('dadPos');
+			var midx = (bfPos[0] + dadPos[0]) / 2;
+			var midy = (bfPos[1] + dadPos[1]) / 2;
+			bfPos[0] = midx;
+			dadPos[0] = midx;
+			bfPos[1] = midy;
+			dadPos[1] = midy;
+		}
+
+		if (forcesize)
+		{
+			var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+			var dad = PlayState.instance.currentStage.getDad();
+			boyfriend.scale.set(0.75, 0.75);
+			dad.scale.set(0.75 + 0.25, 0.75 + 0.25);
+		}
+
+		if (frontbg != null)
+		{
+			for (i in 0...2)
+				{
+					frontbg.members[i].x -= 1450 * event.elapsed;
+					if (frontbg.members[i].x <= -1280*1.815)
+						frontbg.members[i].x = 1280*1.815 - 200;
+				}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('nightmare-run') == 0 && !nmStairs && !iskinky)
+		{
+			var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+			var dad = PlayState.instance.currentStage.getDad();
+			if (!forcesize)
+			{
+				boyfriend.x = FlxMath.lerp(boyfriend.x, 1040 + (PlayState.instance.health * 100), 0.07);
+				dad.x = FlxMath.lerp(dad.x, -400 + (PlayState.instance.health * -300), 0.07);
+			}
+			
+			// defaultBrightVal = -0.20 + (health * 0.05); hmm???
+			var play = ModuleHandler.getModule('IndieCrossPlay');
+			play.scriptSet('canCameraMove', true);
+
+			if (PlayState.instance.health > 1)
+				boyfriend.idleSuffix = '';
+			else
+				boyfriend.idleSuffix = '2';
+
+			if (!overrideNMZoom)
+			{
+			if (PlayState.instance.health < 0.99)
+			{
+				PlayState.instance.currentCameraZoom = 0.85 + (PlayState.instance.health * -0.35);
+				var bfPos = play.scriptGet('bfPos');
+if(!PlayState.instance.isSongEnd)
+play.scriptSet('camMovement',FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: bfPos[0] + 100, y: bfPos[1] + 25}, play.scriptGet('camLerp'), {ease: FlxEase.quintOut})); // bad
+			}
+			else if (PlayState.instance.health >= 1.00 && FlxG.state.conductorInUse.currentStep >= 1)
+				PlayState.instance.currentCameraZoom = 0.55;
+			}
+		}
+		else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('nightmare-run') == 0 && nmStairs)
+		{
+			var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+			var dad = PlayState.instance.currentStage.getDad();
+			PlayState.instance.currentCameraZoom = 1;
+			var play = ModuleHandler.getModule('IndieCrossPlay');
+			if(!PlayState.instance.isSongEnd)
+			play.scriptSet('camMovement',FlxTween.tween(PlayState.instance.cameraFollowPoint, {x: 500, y: 500}, play.scriptGet('camLerp'), {ease: FlxEase.quintOut}));
+			play.scriptSet('canCameraMove', false);
+
+			if (PlayState.instance.health > 1)
+				boyfriend.idleSuffix = '';
+			else
+				boyfriend.idleSuffix = '2';
+		}
+		else if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('nightmare-run') == 0 && bridged)
+		{
+			PlayState.instance.currentCameraZoom = 0.55;
+			var play = ModuleHandler.getModule('IndieCrossPlay');
+			play.scriptSet('canCameraMove', false);
+			PlayState.instance.cameraFollowPoint.setPosition(392.75, 455);
+			PlayState.instance.resetCamera(false, false);
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('freaky-machine') == 0)
+		{
+		if(PlayState.instance.isGamePaused) return;
+		if(freakyMachineVideoSpr != null && freakyMachineVideo != null)
+		freakyMachineVideoSpr.loadGraphic(freakyMachineVideo.bitmap.bitmapData);
+		}
+	}
+
+	function onCountdownStart(event:CountdownScriptEvent):Void
+	{
+		super.onCountdownStart(event);
+
+		jumpscareTimerAmt = 20000;
+
+		randomPick = 0;
+		randomCutout = 0;
+		oldRando = 0;
+
+		jumpscareTimerMin = 60;
+		jumpscareTimerMax = 100;
+
+		if(machineCurtainLeft != null)
+		{
+		FlxTween.cancelTweensOf(machineCurtainLeft);
+		machineCurtainLeft.x = -403;
+		}
+
+		if(machineCurtainRight != null)
+		{
+		FlxTween.cancelTweensOf(machineCurtainRight);
+		machineCurtainRight.x = 1900;
+		machineCurtainRight.x -= machineCurtainRight.width;
+		}
+
+		if(piper != null)
+		piper.alpha = 0.0001;
+
+		if(fisher != null)
+		fisher.alpha = 0.0001;
+
+		var play = ModuleHandler.getModule('IndieCrossPlay');
+
+		if(PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0 || PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+		{
+		if (inkscroll != null)
+		{
+			for (i in inkscroll)
+			{
+				i.alpha = 0.0001;
+			}
+		}
+		}
+
+		if (hasBendyTitleIntro)
+		{
+		if(bendyIntroOverlay != null)
+		{
+		PlayState.instance.remove(bendyIntroOverlay);
+		bendyIntroOverlay = null;
+		}
+		if(bendyIntroOverlay == null)
+		{
+			bendyIntroOverlay = new FlxSprite().makeGraphic(FlxG.width * 2, FlxG.height * 2, 0xFF000000);
+			bendyIntroOverlay.updateHitbox();
+			bendyIntroOverlay.screenCenter();
+			bendyIntroOverlay.scrollFactor.set();
+			bendyIntroOverlay.cameras = [PlayState.instance.camHUD];
+			bendyIntroOverlay.zIndex = 1002;
+			PlayState.instance.add(bendyIntroOverlay);
+		}
+		}
+
+		if(bendyIntroOverlay != null)
+		bendyIntroOverlay.alpha = 1;
+
+					if (hasBendyTitleIntro)
+					{
+						PlayState.instance.mayPauseGame = false;
+
+						var songTitle:FlxSprite = new FlxSprite();
+
+						switch (PlayState.instance.currentChart.songName.toLowerCase().split(' (pico mix)')[0])
+						{
+							case 'imminent-demise':
+								songTitle.loadGraphic(Paths.image('bendy/introductionsong1'));
+
+							case 'terrible-sin':
+								songTitle.loadGraphic(Paths.image('bendy/introductionsong2'));
+
+							case 'last-reel':
+								songTitle.loadGraphic(Paths.image('bendy/introductionsong3'));
+
+							case 'nightmare-run':
+								songTitle.loadGraphic(Paths.image('bendy/introductionsong4'));
+
+							case 'ritual':
+								songTitle.loadGraphic(Paths.image('bendy/introductionbonus2'));
+
+							case 'freaky-machine':
+								songTitle.loadGraphic(Paths.image('bendy/introductionbonus'));
+
+							case 'despair':
+								songTitle.loadGraphic(Paths.image('bendy/introductiondespair'));
+						}
+
+						songTitle.scrollFactor.set();
+						songTitle.updateHitbox();
+						songTitle.screenCenter();
+						songTitle.cameras = [PlayState.instance.camHUD];
+						songTitle.scale.x = 0.75;
+						songTitle.scale.y = songTitle.scale.x;
+						songTitle.antialiasing = true;
+						songTitle.alpha = 0.0;
+						songTitle.zIndex = 1003;
+						PlayState.instance.add(songTitle);
+
+						new FlxTimer().start(0.25, function(tmr:FlxTimer)
+						{
+							FlxG.sound.play(Paths.sound('bendy/whoosh'));
+						});
+						FlxTween.tween(songTitle, {alpha: 1}, 1, {ease: FlxEase.quadOut});
+						FlxTween.tween(songTitle.scale, {x: 1.1, y: 1.1}, 6);
+
+						new FlxTimer().start(1, function(tmr:FlxTimer)
+						{
+							var duration:Float = 0.8;
+							if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('freaky-machine') == 0)
+							{
+								duration = 8; // It should look better now :D
+							}
+							FlxTween.tween(bendyIntroOverlay, {alpha: 0}, duration, {ease: FlxEase.quadIn});
+						});
+
+						new FlxTimer().start(3, function(tmr:FlxTimer)
+						{
+							FlxTween.tween(songTitle, {alpha: 0}, 2.0, {ease: FlxEase.quadOut});
+							if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('ritual') != 0)
+							{
+								PlayState.instance.mayPauseGame = true;
+							}
+						});
+
+					event.cancelEvent();
+					PlayState.instance.isInCountdown = true;
+					Conductor.instance.update(PlayState.instance.startTimestamp + Conductor.instance.beatLengthMs * -5);
+					PlayState.instance.isInCutscene = false;
+					}
+	}
+
+	function onSongStart(event:ScriptEvent):Void
+	{
+		super.onSongStart(event);
+
+		if(sammyAxe != null)
+		{
+							var dad = PlayState.instance.currentStage.getDad();
+							sammyAxe.x = dad.getMidpoint().x + 200;
+							sammyAxe.y = dad.getMidpoint().y - 120;
+		}
+	}
+
+	function onStepHit(event:SongTimeScriptEvent)
+	{
+		super.onStepHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('freaky-machine') == 0)
+		{
+						if(event.step == 704)
+						{
+						FlxTween.tween(machineCurtainLeft, {x: machineCurtainLeft.x - 900}, 0.8, {ease: FlxEase.quadOut});
+						FlxTween.tween(machineCurtainRight, {x: machineCurtainRight.x + 900}, 0.8, {ease: FlxEase.quadOut});
+						}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0)
+		{
+						if (PlayState.instance.currentDifficulty != 'easy') // iirc it plays the old version of last reel on normal and above so
+						{
+						if(event.step == 1664)
+						{
+							FlxTween.tween(bendyboysfg, {x: bendyboysfg.x, y: bendyboysfg.y + 300, alpha: 0.0}, 1.5, {ease: FlxEase.quadOut});
+						}
+						}
+						else
+						{
+						}
+		}
+
+		if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('despair') == 0)
+		{
+						if(event.step == 1296)
+						{
+						FlxTween.tween(despairBG, {alpha: 1}, 1, {ease: FlxEase.expoOut});
+						}
+
+						if(event.step == 1856)
+						{
+						FlxTween.tween(despairBG, {alpha: 0}, 2, {ease: FlxEase.quartInOut});
+						}
+						if(event.step == 2064)
+						{
+						FlxTween.tween(despairBG, {alpha: 1}, 2, {ease: FlxEase.expoOut});
+						}
+						if(event.step == 3216)
+						{
+						FlxTween.tween(fire, {y: -227}, 7.68, {ease: FlxEase.sineOut});
+						}
+						if(event.step == 3984)
+						{
+						new FlxTimer().start(0.66, function(tmr:FlxTimer)
+						{
+							FlxTween.color(jumpscareStatic, 1.85, 0xFFFFFFFF, 0xFF000000, {ease: FlxEase.quadOut});
+						});
+						}
+		}
+	}
+
+	function onBeatHit(event:SongTimeScriptEvent)
+	{
+		super.onBeatHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+			if (cutouts.length != 0)
+			{
+				if (jumpscareTimerAmt == 0)
+				{
+					triggerJumpscare();
+				}
+				else
+				{
+					jumpscareTimerAmt -= 1;
+				}
+			}
+
+		switch (PlayState.instance.currentChart.songName.toLowerCase().split(' (pico mix)')[0])
+		{
+			case 'terrible-sin':
+				if (blackStickmanThereInBG != null && blackStickmanThereInBG.animation != null)
+				{
+					blackStickmanThereInBG.animation.play("sam");
+				}
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0 && PlayState.instance.currentDifficulty != 'easy')
+				{
+					if (bendyboysfg != null)
+					{
+						bendyboysfg.animation.play('dance', true);
+					}
+				}
+			case 'last-reel':
+				if (blackStickmanThereInBG != null && blackStickmanThereInBG.animation != null)
+				{
+					blackStickmanThereInBG.animation.play("sam");
+				}
+				if (PlayState.instance.currentChart.songName.toLowerCase().indexOf('last-reel') == 0 && PlayState.instance.currentDifficulty != 'easy')
+				{
+					if (bendyboysfg != null)
+					{
+						bendyboysfg.animation.play('dance', true);
+					}
+				}
+			case 'imminent-demise':
+				if (speaker != null && speaker.animation != null && event.beat % 2 == 0)
+				{
+					speaker.animation.play('bump', true);
+				}
+		}
+	}
+
+	var jumpingBendyTimer1:FlxTimer;
+	var jumpingBendyTimer2:FlxTimer;
+	var jumpingBendyTimer3:FlxTimer;
+	var jumpingBendyTimer4:FlxTimer;
+	var jumpscareTimerAmt:Int = 20000;
+
+	var randomPick:Int;
+	var randomCutout:Int;
+	var oldRando:Int;
+
+	var jumpscareTimerMin:Int = 60;
+	var jumpscareTimerMax:Int = 100;
+
+	function triggerJumpscare(testing:Bool = false,aaa:Int = 0)
+	{
+		if (!testing)
+		{
+			FlxG.sound.play(Paths.sound('bendy/cutout'));
+			randomCutout = FlxG.random.int(0, cutouts.length - 1);
+	
+			for (i in 0...cutouts.length)
+			{
+				if (i == randomCutout)
+				{
+					//trace('cur selected ' + i);
+					cutouts[i].alpha = 1;
+					cutouts[i].animation.play('bruh', true);
+	
+					cutouts[i].animation.finishCallback = function(name)
+					{
+						cutouts[i].alpha = 0.0001;
+					}
+				}
+				else
+				{
+					cutouts[i].alpha = 0.0001;
+				}
+			}
+	
+			jumpscareTimerAmt = FlxG.random.int(jumpscareTimerMin, jumpscareTimerMax);
+		}
+		else
+		{
+			cutouts[aaa].alpha = 1;
+			cutouts[aaa].animation.play('bruh', true);
+
+			cutouts[aaa].animation.finishCallback = function(name)
+			{
+				cutouts[aaa].alpha = 0.0001;
+			}
+
+			new FlxTimer().start(0.000001, function(tmr:FlxTimer)
+			{
+				if (cutouts[aaa].alpha == 1)
+				{
+					FlxG.mouse.visible = true;
+					cutouts[aaa].x = FlxG.mouse.x - 250;
+					cutouts[aaa].y = FlxG.mouse.y - 250;
+					//if(FlxG.keys.justPressed.SPACE)
+						//trace(cutouts[aaa].x + ' ' + cutouts[aaa].y);
+				}
+			},0);
+		}
+	}
+
+	function onSongEnd(event:ScriptEvent)
+	{
+		super.onSongEnd(event);
+	}
+
+	function onGameOver(event:ScriptEvent):Void
+	{
+			if (stairsGrp != null)
+			{
+				for (member in stairsGrp)
+				{
+					if(member != null)
+					FlxTween.cancelTweensOf(member);
+				}
+			}
+	}
+
+	function inkStorm()
+	{
+		inkStormRain.animation.play('play', true);
+		for (inkscroll in inkscroll)
+		FlxTween.tween(inkscroll, {alpha: 0.6}, 1, {ease: FlxEase.cubeInOut});
+		FlxTween.tween(inkStormRain, {alpha: 1}, 1, {ease: FlxEase.cubeInOut});
+		FlxTween.tween(blackOverlay, {alpha: 0.33}, 1, {ease: FlxEase.cubeInOut});
+
+		var play = ModuleHandler.getModule('IndieCrossPlay');
+		play.scriptSet('butchersActive', false);
+
+		if (play.scriptGet('currentStriker') != null)
+		{
+			if (play.scriptGet('strikerTween') != null)
+				play.scriptGet('strikerTween').cancel();
+			play.scriptGet('currentStriker').scriptCall('die',[]);
+		}
+		if (play.scriptGet('currentPiper') != null)
+		{
+			if (play.scriptGet('piperTween') != null)
+				play.scriptGet('piperTween').cancel();
+			play.scriptGet('currentPiper').scriptCall('die',[]);
+		}
+	}
+
+	function inkStormFade()
+	{
+		for (inkscroll in inkscroll)
+		FlxTween.tween(inkscroll, {alpha: 0}, 1, {ease: FlxEase.cubeInOut});
+		FlxTween.tween(inkStormRain, {alpha: 0}, 1, {ease: FlxEase.cubeInOut});
+		FlxTween.tween(blackOverlay, {alpha: 0}, 1, {ease: FlxEase.cubeInOut});
+	}
+
+	function layerCharsnmStairs()
+	{
+			var dad = PlayState.instance.currentStage.getDad();
+			var boyfriend = PlayState.instance.currentStage.getBoyfriend();
+			stairsBG = new FlxBackdrop(Paths.image('bendy/stairs/scrollingBG'), 0x10);
+			stairsBG.x = (1280 - stairsBG.width) / 2;
+			stairsBG.y = (720 - stairsBG.height) / 2;
+			stairsBG.velocity.set(0, 240);
+
+			stairsChainL = new FlxBackdrop(Paths.image('bendy/stairs/chainleft'), 0x10);
+			stairsChainL.x = (1280 - stairsChainL.width) / 2;
+			stairsChainL.y = (720 - stairsChainL.height) / 2;
+			stairsChainL.x -= 500;
+			stairsChainL.velocity.set(0, 1000);
+
+			stairsChainR = new FlxBackdrop(Paths.image('bendy/stairs/chainright'), 0x10);
+			stairsChainR.x = (1280 - stairsChainR.width) / 2;
+			stairsChainR.y = (720 - stairsChainR.height) / 2;
+			stairsChainR.x += 520;
+			stairsChainR.velocity.set(0, 1510);
+
+			PlayState.instance.currentStage.remove(boyfriend);
+			PlayState.instance.currentStage.remove(dad);
+			if(!Save.instance.modOptions["nobackground"])
+			stairsGrp.add(stairsBG);
+			stairsGrp.add(boyfriend);
+			stairsGrp.add(dad);
+			boyfriend.scale.set(0.6, 0.6);
+			dad.scale.set(0.85, 0.85);
+
+			stairs = new FlxSprite(0, 0).loadGraphic(Paths.image('bendy/stairs/stairs'));
+			stairs.setGraphicSize(Std.int(stairs.width * FullScreenScaleMode.wideScale.x), Std.int(stairs.height * FullScreenScaleMode.wideScale.y));
+			stairs.updateHitbox();
+			stairs.x = (1280 - stairs.width) / 2;
+			stairs.y = (720 - stairs.height) / 2;
+			stairs.alpha = 1.0;
+			stairs.antialiasing = true;
+			stairs.y -= 920;
+			if(!Save.instance.modOptions["nobackground"])
+			stairsGrp.add(stairs);
+			FlxTween.tween(stairs, {y: 1120}, 2.3, {type: 2});
+			if(!Save.instance.modOptions["nobackground"])
+			{
+			stairsGrp.add(stairsChainL);
+			stairsGrp.add(stairsChainR);
+			stairsGrp.add(stairsGradient);
+			}
+	}
+
+	function cycleScroll()
+	{
+		if (bgs != null && !nmStairs)
+		{
+			if (inBlackout)
+			{
+				if (darkHallway != null)
+				{
+					if (darkHallway.animation.curAnim != null)
+					{
+						if (darkHallway.animation.curAnim.finished)
+						{
+							darkHallway.animation.play('bruh', true);
+						}
+					}
+				}
+			}
+			else
+			{
+				if (bgs[randomPick].animation.curAnim.finished)
+				{
+					randomPick = FlxG.random.int(0, bgs.length - 1);
+						if ((randomPick == oldRando) && randomPick != 0)
+						{
+							if (randomPick + 1 != bgs.length)
+							{
+								randomPick += 1;
+							}
+							else
+							{
+								randomPick -= 1;
+							}
+						}
+						oldRando = randomPick;
+
+					for (i in 0...bgs.length)
+					{
+						if (i == randomPick)
+						{
+							bgs[i].alpha = 1;
+							bgs[i].animation.play('bruh', true);
+						}
+						else
+						{
+							bgs[i].alpha = 0.0001;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	function finishVideo()
+	{
+								freakyMachineVideo = new FunkinVideoSprite(0, 0);
+								var videoName:String = 'bendy/bgscenephotosensitive';
+								if (Preferences.flashingLights)
+								{
+									videoName = 'bendy/bgscene';
+								}
+								if (freakyMachineVideo.load(Paths.videos(videoName)))
+								{
+								freakyMachineVideo.play();
+								}
+								freakyMachineVideo.bitmap.onEndReached.add(finishVideo);
+	}
+
+	function onPause(event:PauseScriptEvent):Void
+	{
+				if(freakyMachineVideo != null)
+				freakyMachineVideo.pause();
+				if(stairs != null)
+				{
+					FlxTweenUtil.pauseTweensOf(stairs);
+					FlxTweenUtil.pauseTweensOf(PlayState.instance.currentStage.getDad());
+					FlxTweenUtil.pauseTweensOf(PlayState.instance.currentStage.getBoyfriend());
+				}
+	}
+
+	function onResume(event:PauseScriptEvent):Void
+	{
+				if(freakyMachineVideo != null)
+				freakyMachineVideo.resume();
+				if(stairs != null)
+				{
+					FlxTweenUtil.resumeTweensOf(stairs);
+					FlxTweenUtil.resumeTweensOf(PlayState.instance.currentStage.getDad());
+					FlxTweenUtil.resumeTweensOf(PlayState.instance.currentStage.getBoyfriend());
+				}
+	}
+
+	function BfExists() {
+		PlayState.instance.currentStage.getBoyfriend() != null;
+	}
+
+	function DadExists() {
+		PlayState.instance.currentStage.getDad() != null;
+	}
+
+	function GfExists() {
+		PlayState.instance.currentStage.getGirlfriend() != null;
+	}
+}

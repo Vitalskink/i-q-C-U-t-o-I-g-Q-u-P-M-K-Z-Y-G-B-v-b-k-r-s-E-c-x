@@ -1,0 +1,42 @@
+{
+  "version": "2.2.2",
+  "songName": "Terrible-Sin",
+  "artist": "CDMusic & Rozebud",
+  "looped": false,
+  "offsets": {},
+  "playData": {
+    "songVariations": [
+      "pico"
+    ],
+    "difficulties": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "characters": {
+      "player": "bfwhoareyou",
+      "opponent": "bendy",
+      "altInstrumentals": [
+        "pico"
+      ]
+    },
+    "stage": "factory",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 5,
+      "normal": 6,
+      "hard": 6
+    },
+    "album": "indiecross",
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+  "generatedBy": "FelixBand's Legacy Chart Converter",
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "bpm": 220
+    }
+  ]
+}

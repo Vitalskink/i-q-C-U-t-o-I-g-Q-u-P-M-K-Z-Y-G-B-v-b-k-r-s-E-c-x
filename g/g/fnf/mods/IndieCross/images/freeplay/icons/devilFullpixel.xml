@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="devilFullpixel.png">
+<SubTexture name="idle0000" x="38" y="0" width="38" height="38" frameX="-7" frameY="-6" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0000" x="0" y="44" width="38" height="19" frameX="-7" frameY="-25" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0001" x="0" y="0" width="38" height="44" frameX="-12" frameY="0" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0002" x="76" y="0" width="38" height="38" frameX="-12" frameY="-6" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm-hold0000" x="76" y="0" width="38" height="38" frameX="-12" frameY="-6" frameWidth="50" frameHeight="50" />
+</TextureAtlas>

@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+
+  "backdrop": {
+    "type": "solid",
+    "color": "0x00000000"
+  },
+
+  "music": {
+    "asset": ""
+  },
+
+  "outro": {
+    "type": "none"
+  },
+
+  "dialogue": [
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "normal",
+
+      "text": ["hmm"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "normal",
+
+      "text": ["that expression..."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "gay",
+
+      "text": ["that's the expression of someone who's died quice in a row."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "gay",
+
+      "text": ["quice?"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "gay",
+
+      "text": ["frice?"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "noeyes",
+
+      "text": ["welp, won't need to use it again anyways"]
+    }
+  ]
+}

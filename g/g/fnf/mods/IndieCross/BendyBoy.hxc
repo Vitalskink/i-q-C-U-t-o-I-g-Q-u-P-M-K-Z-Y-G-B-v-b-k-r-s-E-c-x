@@ -1,0 +1,157 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import funkin.Paths;
+import funkin.play.PlayState;
+
+class BendyBoy extends FlxSprite
+{
+	public var type:String;
+	public var attacking:Bool = false;
+	public var swinging:Bool = false;
+
+	public var hp:Int = 2;
+
+	var walk = [0, 0];
+	var idle = [0, 0];
+	var hit2 = [0, 0];
+	var ded = [0, 0];
+	var preAttack2 = [0, 0];
+	var attack2 = [0, 0];
+
+	public function new(x:Float, y:Float, type2:String, despair:Bool)
+	{
+		super(x - 50, y - 50);
+		type = type2;
+
+		offset.set(0, 0);
+
+		var suffix:String = "";
+
+		if (despair || PlayState.instance.currentChart.songName.toLowerCase().indexOf("despair") == 0)
+		{
+			suffix = "Despair";
+		}
+
+		switch (type)
+		{
+			case "piper":
+				frames = Paths.getSparrowAtlas("bendy/third/Piper" + suffix);
+				animation.addByPrefix("walk", "pip walk instance 1", 24, true);
+				animation.addByPrefix("idle", "Piperr instance 1", 24, true);
+				animation.addByPrefix("hit", "Piper gets Hit instance 1", 24, false);
+				animation.addByPrefix("ded", "Piper ded instance 1", 24, false);
+				animation.addByPrefix("preAttack", "PipAttack instance 1", 24, false);
+				animation.addByPrefix("attack", "PeepAttack instance 1", 24, false);
+
+				addOffset("walk", 0, 0);
+				addOffset("idle", -110, -10);
+				addOffset("hit", -30, 140);
+				addOffset("ded", -50, 140);
+				addOffset("preAttack", -40, 30);
+				addOffset("attack", 220, 200);
+			case "striker":
+				frames = Paths.getSparrowAtlas("bendy/third/Striker" + suffix);
+				animation.addByPrefix("walk", "Str walk instance 1", 24, true);
+				animation.addByPrefix("idle", "strrr instance 1", 24, true);
+				animation.addByPrefix("hit", "Sticker  instance 1", 24, false);
+				animation.addByPrefix("ded", "I ded instance 1", 24, false);
+				animation.addByPrefix("preAttack", "PunchAttack_container instance 1", 24, false);
+				animation.addByPrefix("attack", "regeg instance 1", 24, false);
+
+				addOffset("walk", 0, 0);
+				addOffset("idle", -20, -10);
+				addOffset("hit", 110, 70);
+				addOffset("ded", 210, 70);
+				addOffset("preAttack", 0, 0);
+				addOffset("attack", -22, -4);
+		}
+
+		if (suffix == "Despair")
+		{
+			scrollFactor.set(0.91, 0.91);
+			setZoom(1.3 * 1.7);
+		}
+		else
+		{
+			setZoom(1.1 * 1.7);
+		}
+
+		antialiasing = true;
+
+		playAnim("walk");
+	}
+
+	public var daZoom:Float = 1;
+
+	public function die()
+	{
+		trace(type + " died");
+		FlxG.sound.play(Paths.sound('bendy/butcherSounds/Ded'), 1);
+		hp = 0;
+		playAnim("ded", true);
+		attacking = false;
+	}
+
+	public function hit()
+	{
+		var randomsound:String = 'butcherSounds/Hurt0' + FlxG.random.int(1, 2);
+		trace(randomsound);
+		FlxG.sound.play(Paths.sound('bendy/' + randomsound), 1);
+		playAnim("hit", true);
+	}
+
+	public function attack()
+	{
+		var randomsound:String = 'butcherSounds/Attack0' + FlxG.random.int(1, 4);
+		trace(randomsound);
+		FlxG.sound.play(Paths.sound('bendy/' + randomsound), 1);
+		playAnim("attack", true);
+	}
+
+	public function preAttack()
+	{
+		swinging = true;
+		playAnim("preAttack", true);
+	}
+
+	public function setZoom(?toChange:Float = 1):Void
+	{
+		daZoom = toChange;
+		scale.set(toChange, toChange);
+	}
+
+	public function playAnim(AnimName:String, Force:Bool = false, Reversed:Bool = false, Frame:Int = 0):Void
+	{
+		animation.play(AnimName, Force, Reversed, Frame);
+
+		offset.set(0, 0);
+		if(AnimName == 'walk')
+		offset.set(walk[0] * daZoom, walk[1] * daZoom);
+		if(AnimName == 'idle')
+		offset.set(idle[0] * daZoom, idle[1] * daZoom);
+		if(AnimName == 'hit')
+		offset.set(hit2[0] * daZoom, hit2[1] * daZoom);
+		if(AnimName == 'ded')
+		offset.set(ded[0] * daZoom, ded[1] * daZoom);
+		if(AnimName == 'preAttack')
+		offset.set(preAttack2[0] * daZoom, preAttack2[1] * daZoom);
+		if(AnimName == 'attack')
+		offset.set(attack2[0] * daZoom, attack2[1] * daZoom);
+	}
+
+	public function addOffset(name:String, offsetx:Float = 0, offsety:Float = 0)
+	{
+	if(name == 'walk')
+	walk = [offsetx/1.7, offsety/1.7];
+	if(name == 'idle')
+	idle = [offsetx/1.7, offsety/1.7];
+	if(name == 'hit')
+	hit2 = [offsetx/1.7, offsety/1.7];
+	if(name == 'ded')
+	ded = [offsetx/1.7, offsety/1.7];
+	if(name == 'preAttack')
+	preAttack2 = [offsetx/1.7, offsety/1.7];
+	if(name == 'attack')
+	attack2 = [offsetx/1.7, offsety/1.7];
+	}
+}

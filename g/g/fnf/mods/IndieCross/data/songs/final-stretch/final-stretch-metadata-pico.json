@@ -1,0 +1,38 @@
+{
+  "version": "2.2.2",
+  "songName": "Final-Stretch",
+  "artist": "Saru",
+  "looped": false,
+  "offsets": {},
+  "playData": {
+    "songVariations": [
+      "pico"
+    ],
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "bfSans",
+      "opponent": "sans",
+      "altInstrumentals": [
+        "pico"
+      ]
+    },
+    "stage": "hall",
+    "noteStyle": "sans",
+    "ratings": {
+      "hard": 7
+    },
+    "album": "indiecross",
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+  "generatedBy": "FelixBand's Legacy Chart Converter",
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "bpm": 175
+    }
+  ]
+}

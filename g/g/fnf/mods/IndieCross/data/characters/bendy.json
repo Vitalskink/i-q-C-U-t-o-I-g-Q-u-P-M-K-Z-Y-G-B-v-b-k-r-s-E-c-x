@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "name": "Bendy",
+  "assetPath": "characters/Bendy_remastered",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Bendy Idle instance 1",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up instance 1",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "offsets": [130, 101]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "B-Right instance 1",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      "offsets": [68, -16]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "bendydown instance 1",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      "offsets": [69, -33]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left instance 1",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      "offsets": [242, 12]
+    },
+    {
+      "name": "roar",
+      "prefix": "Scream instance 1",
+      "offsets": [60, 6]
+    }
+  ],
+    "scale": 2.4
+}

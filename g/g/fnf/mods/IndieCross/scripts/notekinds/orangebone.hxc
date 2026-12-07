@@ -1,0 +1,52 @@
+import flixel.FlxG;
+import funkin.Paths;
+import funkin.play.notes.notekind.NoteKind;
+import funkin.Preferences;
+import funkin.mobile.input.ControlsHandler;
+
+class OrangeBone extends NoteKind
+{
+	public function new(noteKind:String, description:String = "", ?noteStyleId:String, ?params:Array<NoteKindParam>)
+	{
+		super("orangebone", "Orange Bone", "orangebone", []);
+	}
+
+	function onNoteIncoming(event)
+	{
+		super.onNoteIncoming(event);
+		var downscroll = Preferences.downscroll;
+		if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+		downscroll = true;
+
+		event.note.frames = Paths.getSparrowAtlas('notes/NOTE_bones');
+
+		if(!downscroll) {
+			event.note.animation.addByPrefix('blueScroll', 'downO alone');
+			event.note.animation.addByPrefix('greenScroll', 'upO alone');
+		} else {
+			event.note.animation.addByPrefix('greenScroll', 'downOFLIP alone');
+			event.note.animation.addByPrefix('blueScroll', 'upOFLIP alone');
+		}
+
+		event.note.animation.addByPrefix('redScroll', 'rightO alone');
+		event.note.animation.addByPrefix('purpleScroll', 'leftO alone');
+
+		if(downscroll)
+			event.note.flipY = true;
+
+		var penis:String;
+
+		if(event.note.noteData.data % 4 == 0)
+			penis = "purpleScroll";
+		if(event.note.noteData.data % 4 == 1)
+			penis = "blueScroll";
+		if(event.note.noteData.data % 4 == 2)
+			penis = "greenScroll";
+		if(event.note.noteData.data % 4 == 3)
+			penis = "redScroll";
+
+		event.note.animation.play(penis);
+
+		event.note.updateHitbox();
+	}
+}

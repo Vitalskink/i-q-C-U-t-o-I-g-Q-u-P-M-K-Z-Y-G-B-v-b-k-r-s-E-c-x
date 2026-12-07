@@ -1,0 +1,24 @@
+import funkin.play.character.MultiSparrowCharacter;
+
+class BfNightmareCupCharacter extends MultiSparrowCharacter {
+	function new() {
+		super('bfnightmareCup');
+	}
+
+	function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false) {
+		if(!this.canPlayOtherAnims && name == 'singLEFT') return;
+		if(!this.canPlayOtherAnims && name == 'singDOWN') return;
+		if(!this.canPlayOtherAnims && name == 'singUP') return;
+		if(!this.canPlayOtherAnims && name == 'singRIGHT') return;
+		if(!this.canPlayOtherAnims && name == 'singLEFTmiss') return;
+		if(!this.canPlayOtherAnims && name == 'singDOWNmiss') return;
+		if(!this.canPlayOtherAnims && name == 'singUPmiss') return;
+		if(!this.canPlayOtherAnims && name == 'singRIGHTmiss') return;
+		super.playAnimation(name, restart, ignoreOther);
+	}
+
+	public override function updateHitbox():Void {
+		return;
+		super.updateHitbox();
+	}
+}

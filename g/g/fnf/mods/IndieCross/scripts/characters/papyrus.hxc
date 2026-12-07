@@ -1,0 +1,194 @@
+import funkin.play.character.SparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.Paths;
+
+class PapyrusCharacter extends SparrowCharacter {
+	function new() {
+		super('papyrus');
+	}
+
+	public override function initHealthIcon(isOpponent:Bool):Void
+	{
+	super.initHealthIcon(isOpponent);
+	if(this.characterType == CharacterType.DAD)
+	{
+	if(PlayState.instance != null && PlayState.instance.currentChart.songName.toLowerCase() == 'bonedoggle')
+	{
+	PlayState.instance.iconP2.frames = Paths.getSparrowAtlas('UTbros');
+	
+	PlayState.instance.iconP2.animation.addByPrefix('idle', 'Bros instance 1', 24, true);
+	PlayState.instance.iconP2.animation.addByPrefix('losing', "Fuck sans we're losing instance 1", 24, true);
+	}
+	else
+	{
+	PlayState.instance.iconP2.frames = Paths.getSparrowAtlas('Pee');
+	
+	PlayState.instance.iconP2.animation.addByPrefix('idle', 'Hehe boii instance 1', 24, true);
+	PlayState.instance.iconP2.animation.addByPrefix('losing', 'oh shit instance 1', 24, true);
+	}
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+	if(PlayState.instance != null && PlayState.instance.currentChart.songName.toLowerCase() == 'bonedoggle')
+	{
+	PlayState.instance.iconP1.frames = Paths.getSparrowAtlas('UTbros');
+	
+	PlayState.instance.iconP1.animation.addByPrefix('idle', 'Bros instance 1', 24, true);
+	PlayState.instance.iconP1.animation.addByPrefix('losing', "Fuck sans we're losing instance 1", 24, true);
+	}
+	else
+	{
+	PlayState.instance.iconP1.frames = Paths.getSparrowAtlas('Pee');
+	
+	PlayState.instance.iconP1.animation.addByPrefix('idle', 'Hehe boii instance 1', 24, true);
+	PlayState.instance.iconP1.animation.addByPrefix('losing', 'oh shit instance 1', 24, true);
+	}
+	}
+	}
+
+	function onCountdownStart(event:CountdownScriptEvent):Void
+	{
+	if(this.characterType == CharacterType.DAD)
+	{
+	if(PlayState.instance.currentChart.songName.toLowerCase() == 'bonedoggle')
+	{
+	PlayState.instance.iconP2.frames = Paths.getSparrowAtlas('UTbros');
+	
+	PlayState.instance.iconP2.animation.addByPrefix('idle', 'Bros instance 1', 24, true);
+	PlayState.instance.iconP2.animation.addByPrefix('losing', "Fuck sans we're losing instance 1", 24, true);
+	}
+	else
+	{
+	PlayState.instance.iconP2.frames = Paths.getSparrowAtlas('Pee');
+	
+	PlayState.instance.iconP2.animation.addByPrefix('idle', 'Hehe boii instance 1', 24, true);
+	PlayState.instance.iconP2.animation.addByPrefix('losing', 'oh shit instance 1', 24, true);
+	}
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+	if(PlayState.instance.currentChart.songName.toLowerCase() == 'bonedoggle')
+	{
+	PlayState.instance.iconP1.frames = Paths.getSparrowAtlas('UTbros');
+	
+	PlayState.instance.iconP1.animation.addByPrefix('idle', 'Bros instance 1', 24, true);
+	PlayState.instance.iconP1.animation.addByPrefix('losing', "Fuck sans we're losing instance 1", 24, true);
+	}
+	else
+	{
+	PlayState.instance.iconP1.frames = Paths.getSparrowAtlas('Pee');
+	
+	PlayState.instance.iconP1.animation.addByPrefix('idle', 'Hehe boii instance 1', 24, true);
+	PlayState.instance.iconP1.animation.addByPrefix('losing', 'oh shit instance 1', 24, true);
+	}
+	}
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+	if(this.characterType == CharacterType.DAD)
+	{
+		if(PlayState.instance != null && PlayState.instance.currentChart.songName.toLowerCase() == 'bonedoggle')
+		{
+		if(PlayState.instance.iconP2.getCurrentAnimation() == 'idle')
+		{
+		PlayState.instance.iconP2.offset.x = 0 + 20;
+		PlayState.instance.iconP2.offset.y = 0;
+		}
+		if(PlayState.instance.iconP2.getCurrentAnimation() == 'losing')
+		{
+		PlayState.instance.iconP2.offset.x = 0 + 20;
+		PlayState.instance.iconP2.offset.y = 0;
+		}
+		}
+		else
+		{
+		if(PlayState.instance.iconP2.getCurrentAnimation() == 'idle')
+		{
+		PlayState.instance.iconP2.offset.x = 0 + 20;
+		PlayState.instance.iconP2.offset.y = 0;
+		}
+		if(PlayState.instance.iconP2.getCurrentAnimation() == 'losing')
+		{
+		PlayState.instance.iconP2.offset.x = 0 + 20;
+		PlayState.instance.iconP2.offset.y = 0;
+		}
+		}
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+		if(PlayState.instance != null && PlayState.instance.currentChart.songName.toLowerCase() == 'bonedoggle')
+		{
+		if(PlayState.instance.iconP1.getCurrentAnimation() == 'idle')
+		{
+		PlayState.instance.iconP1.offset.x = 0 + 20;
+		PlayState.instance.iconP1.offset.y = 0;
+		}
+		if(PlayState.instance.iconP1.getCurrentAnimation() == 'losing')
+		{
+		PlayState.instance.iconP1.offset.x = 0 + 20;
+		PlayState.instance.iconP1.offset.y = 0;
+		}
+		}
+		else
+		{
+		if(PlayState.instance.iconP1.getCurrentAnimation() == 'idle')
+		{
+		PlayState.instance.iconP1.offset.x = 0 - 20;
+		PlayState.instance.iconP1.offset.y = 0;
+		}
+		if(PlayState.instance.iconP2.getCurrentAnimation() == 'losing')
+		{
+		PlayState.instance.iconP1.offset.x = 0 - 20;
+		PlayState.instance.iconP1.offset.y = 0;
+		}
+		}
+	}
+
+		this.offset.x = 0;
+		this.offset.y = 0;
+	}
+
+	function onNoteHit(event:HitNoteScriptEvent)
+	{
+		if(this.characterType == CharacterType.DAD)
+		{
+		if (!event.note.noteData.getMustHitNote()) {
+			// Override the hit note animation.
+			switch(event.note.kind) {
+				case "player3":
+				default:
+					super.onNoteHit(event);
+			}
+		}
+		}
+		if(this.characterType == CharacterType.BF)
+		{
+		if (event.note.noteData.getMustHitNote()) {
+			// Override the hit note animation.
+			switch(event.note.kind) {
+				case "player3":
+				default:
+					super.onNoteHit(event);
+			}
+		}
+		}
+	}
+
+	function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false) {
+		if(!this.canPlayOtherAnims && name == 'singLEFT') return;
+		if(!this.canPlayOtherAnims && name == 'singDOWN') return;
+		if(!this.canPlayOtherAnims && name == 'singUP') return;
+		if(!this.canPlayOtherAnims && name == 'singRIGHT') return;
+		this.canPlayOtherAnims = true;
+		super.playAnimation(name, restart, ignoreOther);
+	}
+
+	public override function updateHitbox():Void {
+		return;
+		super.updateHitbox();
+	}
+}

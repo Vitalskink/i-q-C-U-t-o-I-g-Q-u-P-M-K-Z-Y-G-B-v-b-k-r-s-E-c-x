@@ -1,0 +1,40 @@
+import funkin.play.character.SparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.Paths;
+
+class SansBattleCharacter extends SparrowCharacter {
+	function new() {
+		super('sansbattle');
+	}
+
+	private var danced:Bool = false;
+
+	override function dance(force:Bool) {
+		super.dance(force);
+
+	if (!force)
+	{
+	// Prevent dancing while a singing animation is playing.
+	if (isSinging()) return;
+	}
+
+	danced = !danced;
+
+	if (danced)
+	{
+	if(this.animation != null)
+	playAnimation('idleRight');
+	}
+	else
+	{
+	if(this.animation != null)
+	playAnimation('idleLeft');
+	}
+	}
+
+	public override function updateHitbox():Void {
+		return;
+		super.updateHitbox();
+	}
+}
