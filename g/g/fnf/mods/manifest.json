@@ -62,7 +62,7 @@
       "apiVersion": "0.8.6",
       "modVersion": "6.1.0",
       "license": "Apache-2.0",
-      "beta": true,
+      "beta": false,
       "hasIcon": true,
       "bytes": 180746096,
       "files": 241
