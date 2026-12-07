@@ -255544,7 +255544,54 @@ funkin_util_FileUtil.writeFileReference = function(path,data,callback) {
 	});
 	file.save(data,path);
 };
+/*
+ * [mod fixes] Web builds cannot touch the real filesystem, but every loaded mod
+ * lives in the in-memory Polymod zip filesystem. Resolve FileUtil paths against
+ * it so mods that enumerate or read their own files (companion lists, data
+ * folders, etc.) work on the web instead of throwing.
+ */
+funkin_util_FileUtil.__modFileSystem = function() {
+	try {
+		return polymod_Polymod.assetLibrary == null ? null : polymod_Polymod.assetLibrary.fileSystem;
+	} catch (_) {
+		return null;
+	}
+};
+funkin_util_FileUtil.__resolveModPath = function(path) {
+	if (path == null) return null;
+	var fs = funkin_util_FileUtil.__modFileSystem();
+	if (fs == null) return null;
+	try {
+		if (fs.exists(path)) return path;
+	} catch (_) {}
+	try {
+		var dirs = polymod_Polymod.getLoadedModDirs();
+		var i = 0;
+		while (i < dirs.length) {
+			var candidate = polymod_util_Util.pathJoin(dirs[i], path);
+			try {
+				if (fs.exists(candidate)) return candidate;
+			} catch (_) {}
+			i++;
+		}
+	} catch (_) {}
+	return null;
+};
 funkin_util_FileUtil.readJSONFromPath = function(path) {
+	var fs = funkin_util_FileUtil.__modFileSystem();
+	var resolved = funkin_util_FileUtil.__resolveModPath(path);
+	var text = null;
+	if (fs != null && resolved != null) {
+		try {
+			if (!fs.isDirectory(resolved)) text = fs.getFileContent(resolved);
+		} catch (_) {}
+	}
+	if (text == null) {
+		try {
+			text = openfl_utils_Assets.getText(path);
+		} catch (_) {}
+	}
+	if (text != null) return haxe_format_JsonParser.parse(text);
 	throw haxe_Exception.thrown("Direct file reading by path is not supported on this platform.");
 };
 funkin_util_FileUtil.writeStringToPath = function(path,data,mode) {
@@ -255572,13 +255619,36 @@ funkin_util_FileUtil.getFileSize = function(path) {
 	throw haxe_Exception.thrown("File size calculation is not supported on this platform.");
 };
 funkin_util_FileUtil.pathExists = function(path) {
+	try {
+		if (funkin_util_FileUtil.fileExists(path)) return true;
+	} catch (_) {}
+	try {
+		if (funkin_util_FileUtil.directoryExists(path)) return true;
+	} catch (_) {}
 	return false;
 };
 funkin_util_FileUtil.fileExists = function(path) {
-	throw haxe_Exception.thrown("Filesystem check is not supported on this platform.");
+	var fs = funkin_util_FileUtil.__modFileSystem();
+	var resolved = funkin_util_FileUtil.__resolveModPath(path);
+	if (fs != null && resolved != null) {
+		try {
+			if (!fs.isDirectory(resolved)) return true;
+		} catch (_) {}
+	}
+	try {
+		if (openfl_utils_Assets.exists(path)) return true;
+	} catch (_) {}
+	return false;
 };
 funkin_util_FileUtil.directoryExists = function(path) {
-	throw haxe_Exception.thrown("Filesystem check is not supported on this platform.");
+	var fs = funkin_util_FileUtil.__modFileSystem();
+	var resolved = funkin_util_FileUtil.__resolveModPath(path);
+	if (fs != null && resolved != null) {
+		try {
+			if (fs.isDirectory(resolved)) return true;
+		} catch (_) {}
+	}
+	return false;
 };
 funkin_util_FileUtil.createDirIfNotExists = function(dir) {
 	if(!funkin_util_FileUtil.directoryExists(dir)) {
@@ -255586,6 +255656,13 @@ funkin_util_FileUtil.createDirIfNotExists = function(dir) {
 	}
 };
 funkin_util_FileUtil.readDir = function(path) {
+	var fs = funkin_util_FileUtil.__modFileSystem();
+	var resolved = funkin_util_FileUtil.__resolveModPath(path);
+	if (fs != null && resolved != null) {
+		try {
+			if (fs.isDirectory(resolved)) return fs.readDirectory(resolved);
+		} catch (_) {}
+	}
 	throw haxe_Exception.thrown("Directory reading is not supported on this platform.");
 };
 funkin_util_FileUtil.moveDir = function(path,destination,ignore,strict) {
@@ -406022,6 +406099,88 @@ if (typeof define === "function" && define.__amd) {
         InterpEx.prototype.__gamsBoundGet = true;
       }
     } catch (e) { console.warn("[mod fixes] method binding: " + e); }
+
+    // HScript cannot evaluate fully-qualified type paths (`funkin.util.FileUtil.fileExists(...)`):
+    // the leading segment is treated as a variable and resolving it throws. Walk package
+    // segments lazily so `pkg.Class.staticField` behaves like real Haxe.
+    try {
+      var PkgInterpEx = H["polymod.hscript._internal.PolymodInterpEx"];
+      if (PkgInterpEx && PkgInterpEx.prototype && !PkgInterpEx.prototype.__gamsPkgAccess) {
+        var PKG_KEY = "__gamsPackagePrefix";
+        var isPackagePrefix = function (prefix) {
+          var needle = prefix + ".";
+          for (var k in H) { if (k.lastIndexOf(needle, 0) === 0) return true; }
+          return false;
+        };
+        var classForPath = function (full) {
+          try {
+            var StaticRef = H["polymod.hscript._internal.PolymodStaticClassReference"];
+            if (StaticRef && StaticRef.tryBuild) {
+              var built = StaticRef.tryBuild(full);
+              if (built != null) return built;
+            }
+          } catch (e) {}
+          return H[full] != null ? H[full] : null;
+        };
+        var pkgOrigResolve = PkgInterpEx.prototype.resolve;
+        PkgInterpEx.prototype.resolve = function (id) {
+          var value = null, resolveError = null;
+          try { value = pkgOrigResolve.call(this, id); } catch (e) { resolveError = e; }
+          if (value != null) return value;
+          if (typeof id === "string" && id.indexOf(".") < 0 && isPackagePrefix(id)) {
+            var proxy = {}; proxy[PKG_KEY] = id; return proxy;
+          }
+          if (resolveError) {
+            // `resolve` dereferences the current class declaration; on the shared
+            // interpreter there is none, so scripted class names throw. Still
+            // allow them to resolve.
+            try {
+              var ScriptRef = H["polymod.hscript._internal.PolymodStaticClassReference"];
+              if (ScriptRef && ScriptRef.tryBuild) {
+                var scriptBuilt = ScriptRef.tryBuild(id);
+                if (scriptBuilt != null) return scriptBuilt;
+              }
+            } catch (e2) {}
+            throw resolveError;
+          }
+          return value;
+        };
+        var pkgOrigGet = PkgInterpEx.prototype.get;
+        PkgInterpEx.prototype.get = function (o, f) {
+          if (o != null && typeof o === "object" && typeof o[PKG_KEY] === "string") {
+            var full = o[PKG_KEY] + "." + f;
+            var cls = classForPath(full);
+            if (cls != null) return cls;
+            if (isPackagePrefix(full)) { var proxy = {}; proxy[PKG_KEY] = full; return proxy; }
+          }
+          return pkgOrigGet.call(this, o, f);
+        };
+        PkgInterpEx.prototype.__gamsPkgAccess = true;
+      }
+    } catch (e) { console.warn("[mod fixes] package access: " + e); }
+
+    // Scripted-class static field initializers (e.g. `static var json = loadJson("bf")`)
+    // are evaluated on the shared interpreter, which has no class declaration, so
+    // same-class statics cannot resolve and reading the field throws. Evaluate the
+    // initializer in the declaring class's context instead.
+    try {
+      var StaticInterpEx = H["polymod.hscript._internal.PolymodInterpEx"];
+      if (StaticInterpEx && StaticInterpEx.prototype && !StaticInterpEx.prototype.__gamsStaticFieldInit) {
+        var staticOrigGetField = StaticInterpEx.prototype.getScriptClassStaticField;
+        StaticInterpEx.prototype.getScriptClassStaticField = function (clsName, fieldName) {
+          var previousDecl = this._classDeclOverride;
+          var decl = null;
+          try { decl = StaticInterpEx._scriptClassDescriptors.h[clsName]; } catch (e) {}
+          if (decl != null) this._classDeclOverride = decl;
+          try {
+            return staticOrigGetField.call(this, clsName, fieldName);
+          } finally {
+            this._classDeclOverride = previousDecl;
+          }
+        };
+        StaticInterpEx.prototype.__gamsStaticFieldInit = true;
+      }
+    } catch (e) { console.warn("[mod fixes] static field init: " + e); }
 
     function flush() { if (pending === 0) { var w = waiters; waiters = []; w.forEach(function (f) { try { f(); } catch (e) { console.warn(e); } }); } }
     function waitIdle(cb) { if (pending === 0) cb(); else { waiters.push(cb); setTimeout(function () { var i = waiters.indexOf(cb); if (i >= 0) { waiters.splice(i, 1); console.warn("[mod fixes] gave up waiting for mod images"); cb(); } }, 60000); } }
