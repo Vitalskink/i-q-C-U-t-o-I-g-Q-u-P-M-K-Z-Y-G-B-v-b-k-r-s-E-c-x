@@ -1,0 +1,187 @@
+{
+	"renderType": "multisparrow",
+	"offsets": [17, 14],
+	"applyStageMatrix": false,
+	"startingAnimation": "idle",
+	"death": {
+		"cameraOffsets": [-73, 42]
+	},
+	"assetPath": "characters/BOYFRIEND",
+	"healthIcon": {
+		"offsets": [0, 0],
+		"isPixel": false,
+		"scale": 1,
+		"flipX": false,
+		"id": "bf"
+	},
+	"version": "1.0.0",
+	"danceEvery": 1,
+	"scale": 1,
+	"name": "Boyfriend (Tricky)",
+	"flipX": true,
+	"cameraOffsets": [-18, 36],
+	"singTime": 8,
+	"isPixel": false,
+	"atlasSettings": {
+		"swfMode": true,
+		"applyStageMatrix": false,
+		"useRenderTexture": false,
+		"filterQuality": 1,
+		"cacheOnLoad": false
+	},
+	"animations": [
+		{
+			"offsets": [0, 0],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "BF idle dance",
+			"name": "idle",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		},
+		{
+			"offsets": [6, -6],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "BF NOTE LEFT0",
+			"name": "singLEFT",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		},
+		{
+			"offsets": [-15, -50],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "BF NOTE DOWN0",
+			"name": "singDOWN",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		},
+		{
+			"offsets": [-42, 29],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "BF NOTE UP0",
+			"name": "singUP",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		},
+		{
+			"offsets": [-42, -7],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "BF NOTE RIGHT0",
+			"name": "singRIGHT",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		},
+		{
+			"offsets": [6, 17],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "BF NOTE LEFT MISS",
+			"name": "singLEFTmiss",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		},
+		{
+			"offsets": [-16, -24],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "BF NOTE DOWN MISS",
+			"name": "singDOWNmiss",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		},
+		{
+			"offsets": [-36, 25],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "BF NOTE UP MISS",
+			"name": "singUPmiss",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		},
+		{
+			"offsets": [-39, 19],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "BF NOTE RIGHT MISS",
+			"name": "singRIGHTmiss",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		},
+		{
+			"offsets": [2, 6],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "BF HEY!!",
+			"name": "hey",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		},
+		{
+			"offsets": [2, 4],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "BF HEY!!",
+			"name": "cheer",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		},
+		{
+			"offsets": [264, 0],
+			"prefix": "BF diess",
+			"name": "firstDeath",
+			"looped": false,
+			"animType": "framelabel",
+			"flipX": false,
+			"flipY": false,
+			"frameRate": 24,
+			"assetPath": "characters/signDeath"
+		},
+		{
+			"offsets": [0, 0],
+			"prefix": "BF Dead Loops",
+			"looped": true,
+			"name": "deathLoop",
+			"animType": "framelabel",
+			"flipX": false,
+			"flipY": false,
+			"frameRate": 24,
+			"assetPath": "characters/signDeath"
+		},
+		{
+			"offsets": [0, 47],
+			"prefix": "BF Dead confirms",
+			"name": "deathConfirm",
+			"looped": false,
+			"animType": "framelabel",
+			"flipX": false,
+			"flipY": false,
+			"frameRate": 24,
+			"assetPath": "characters/signDeath"
+		},
+		{
+			"offsets": [0, 0],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "Scared",
+			"name": "scared",
+			"looped": false,
+			"flipX": false,
+			"animType": "framelabel"
+		}
+	]
+}

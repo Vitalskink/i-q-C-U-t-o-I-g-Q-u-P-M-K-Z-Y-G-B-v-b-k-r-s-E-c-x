@@ -1,0 +1,28 @@
+import funkin.FunkinMemory;
+import funkin.Paths;
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.GameOverSubState;
+
+class BFTrickyCharacter extends MultiSparrowCharacter
+{
+	function new()
+	{
+		super("bftricky");
+	}
+
+	function onCreate(event:ScriptEvent)
+	{
+		super.onCreate(event);
+
+		//FunkinMemory.cacheTexture(Paths.image("characters/signDeath", "shared"));
+
+		GameOverSubState.musicSuffix = "Trickster";
+		GameOverSubState.blueBallSuffix = "-sign";
+	}
+
+	function onNoteMiss(event:NoteScriptEvent)
+	{
+		if (event.note.noteData.kind != "trickyhell" && event.note.noteData.kind != "trickydeath")
+			super.onNoteMiss(event);
+	}
+}

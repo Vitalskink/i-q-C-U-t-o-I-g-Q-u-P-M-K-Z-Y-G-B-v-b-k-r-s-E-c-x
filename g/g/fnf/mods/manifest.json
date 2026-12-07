@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T12:57:25.149Z",
+  "generatedAt": "2026-12-07T13:10:54.094Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -66,6 +66,19 @@
       "hasIcon": true,
       "bytes": 3330480,
       "files": 30
+    },
+    {
+      "folder": "Vs Tricky",
+      "title": "Vs Tricky",
+      "author": "",
+      "description": "Vs Tricky FNF port",
+      "apiVersion": "0.8.0",
+      "modVersion": "1.0.0",
+      "license": "Apache-2.0",
+      "beta": false,
+      "hasIcon": true,
+      "bytes": 155058781,
+      "files": 176
     },
     {
       "folder": "Vs Whitty",

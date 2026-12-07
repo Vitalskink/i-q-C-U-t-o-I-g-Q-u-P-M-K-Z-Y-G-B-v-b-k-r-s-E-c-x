@@ -1,0 +1,197 @@
+import flixel.FlxG;
+import flixel.math.FlxMath;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import funkin.audio.FunkinSound;
+import funkin.graphics.FunkinSprite;
+import funkin.Paths;
+import funkin.play.PlayState;
+import funkin.Preferences;
+import funkin.modding.module.Module;
+
+import funkin.FunkinMemory;
+
+class ExpurgationGremlin extends Module
+{
+	static var mustStop:Bool = false;
+	static var persist:Bool = false;
+
+	static var currentGremlin:FunkinSprite = null;
+
+	static var totalDamageTaken:Int = 0.0;
+
+	var tween1:FlxTween = null;
+	var tween2:FlxTween = null;
+
+	function new()
+	{
+		super("tricky.ExpurgationGremlin", 1, {state: PlayState});
+	}
+
+	function appear(hpPercent:Int, duration:Int, persistbool:Bool):Void
+	{
+		persist = persistbool;
+
+		if (PlayState.instance.health < 1.5 && !persist)
+			return;
+
+		totalDamageTaken = 0;
+
+		mustStop = false;
+
+		tween1 = null;
+		tween2 = null;
+
+		var gramlan:FunkinSprite = FunkinSprite.createSparrow(0, 0, "mechanics/HP GREMLIN");
+		gramlan.setGraphicSize(Std.int(gramlan.width * 0.76));
+		gramlan.cameras = [PlayState.instance.camHUD];
+		gramlan.zIndex = 1500;
+
+		gramlan.x = PlayState.instance.iconP1.x;
+		gramlan.y = PlayState.instance.healthBarBG.y - 325;
+
+		gramlan.animation.addByIndices("come", "HP Gremlin ANIMATION", [0, 1], "", 24, false);
+		gramlan.animation.addByIndices("grab", "HP Gremlin ANIMATION", [2, 3, 4, 5, 6, 7, 8, 9, 10 ,11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], "", 24, false);
+		gramlan.animation.addByIndices("hold", "HP Gremlin ANIMATION", [25, 26, 27, 28],"",24);
+		gramlan.animation.addByIndices("release", "HP Gremlin ANIMATION", [29, 30, 31, 32, 33], "", 24, false);
+
+		gramlan.antialiasing = true;
+		PlayState.instance.add(gramlan);
+
+		currentGremlin = gramlan;
+
+		if (PlayState.instance.playerStrumline.isDownscroll)
+		{
+			gramlan.flipY = true;
+			gramlan.y -= 150;
+		}
+
+		var startHealth = PlayState.instance.health;
+		var toHealth = (hpPercent / 100) * startHealth; // simple math, convert it to a percentage then get the percentage of the health
+
+		var perct = toHealth / 2 * 100;
+
+		FunkinSound.playOnce(Paths.sound("expurgation/GremlinWoosh"));
+
+		gramlan.animation.play("come");
+		new FlxTimer().start(0.14, function(tmr:FlxTimer) {
+			gramlan.animation.play("grab");
+			tween1 = FlxTween.tween(gramlan, {x: PlayState.instance.iconP1.x - 140}, 1,
+			{
+				ease: FlxEase.elasticIn,
+				onComplete: function(tween1:FlxTween)
+				{
+					tween1 = null;
+					gramlan.animation.play("hold");
+					tween2 = FlxTween.tween(
+						gramlan,
+						{
+							x: (PlayState.instance.healthBar.x + (PlayState.instance.healthBar.width * (FlxMath.remapToRange(perct, 0, 100, 100, 0) * 0.01) - 26)) - 75
+						},
+						duration,
+						{
+							onUpdate: function(tween2:FlxTween)
+							{
+								// now as i made mustStop static i think persist works even when using an event. yippee!
+								if (mustStop && !persist)
+								{
+									tween2 = null;
+									gramlan.animation.play("release");
+									gramlan.animation.finishCallback = function(pog:String)
+									{
+										PlayState.instance.remove(gramlan);
+									}
+								}
+								else
+								{
+									var pp = FlxMath.lerp(startHealth, toHealth, tween2.percent);
+									if (pp <= 0)
+										pp = 0.1;
+									PlayState.instance.health = pp;
+								}
+							},
+							onComplete: function(tween2:FlxTween)
+							{
+								tween2 = null;
+								gramlan.animation.play("release");
+								// i only implemented it in 0.1.1 LOL im so stupid. anyways now you cant miss on expurgation ending
+								if (persist && totalDamageTaken >= 700)
+									PlayState.instance.health = PlayState.instance.health - (totalDamageTaken / 1000);
+
+								gramlan.animation.finishCallback = function(pog:String)
+								{
+									PlayState.instance.remove(gramlan);
+								}
+							}
+						}
+					);
+				}
+			});
+		});
+	}
+
+	function disappear():Void
+	{
+		if (currentGremlin != null)
+			mustStop = true;
+	}
+
+	function forcedDisappear():Void
+	{
+		if (currentGremlin != null) {
+			mustStop = true;
+			persist = false;
+			totalDamageTaken = 0;
+		}
+	}
+
+	function onResume(e)
+	{
+		super.onResume(e);
+
+		FlxTween.globalManager.forEach((tween:FlxTween) -> tween.active = true);
+	}
+
+	function onPause(e)
+	{
+		super.onPause(e);
+
+		FlxTween.globalManager.forEach((tween:FlxTween) -> tween.active = false);
+	}
+
+	function onSongRetry(event:ScriptEvent)
+	{
+		super.onSongRetry(event);
+
+		forcedDisappear();
+	}
+
+	function onNoteHit(event:HitNoteScriptEvent)
+	{
+    	super.onNoteHit(event);
+
+		switch (event.judgement)
+		{
+			case "bad":
+				totalDamageTaken = totalDamageTaken + 60;
+			case "shit":
+				// idk why shit rating adds more than miss. anyways its what kade did not me
+				totalDamageTaken = totalDamageTaken + 200;
+		}
+
+		if (event.judgement == "bad" || event.judgement == "shit")
+			disappear();
+	}
+
+	function onNoteMiss(event:NoteScriptEvent)
+	{
+    	super.onNoteMiss(event);
+
+		if (event.note.noteData.kind != "trickydeath" && event.note.noteData.kind != "trickyhell")
+		{
+			totalDamageTaken = totalDamageTaken + 75;
+			disappear();
+		}
+	}
+}

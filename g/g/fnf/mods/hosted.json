@@ -9983,6 +9983,716 @@
         }
       ]
     },
+    "Vs Tricky": {
+      "title": "Vs Tricky",
+      "bytes": 155058781,
+      "files": [
+        {
+          "path": "mods/Vs Tricky/_polymod_icon.png",
+          "size": 1190625
+        },
+        {
+          "path": "mods/Vs Tricky/_polymod_meta.json",
+          "size": 547
+        },
+        {
+          "path": "mods/Vs Tricky/data/characters/bfhell.json",
+          "size": 1391
+        },
+        {
+          "path": "mods/Vs Tricky/data/characters/bftricky.json",
+          "size": 3629
+        },
+        {
+          "path": "mods/Vs Tricky/data/characters/exTricky.json",
+          "size": 1226
+        },
+        {
+          "path": "mods/Vs Tricky/data/characters/gfhell.json",
+          "size": 753
+        },
+        {
+          "path": "mods/Vs Tricky/data/characters/gftied.json",
+          "size": 497
+        },
+        {
+          "path": "mods/Vs Tricky/data/characters/signDeath.json",
+          "size": 359
+        },
+        {
+          "path": "mods/Vs Tricky/data/characters/tricky.json",
+          "size": 1265
+        },
+        {
+          "path": "mods/Vs Tricky/data/characters/trickyH.json",
+          "size": 850
+        },
+        {
+          "path": "mods/Vs Tricky/data/characters/trickyMask.json",
+          "size": 1077
+        },
+        {
+          "path": "mods/Vs Tricky/data/levels/clown.json",
+          "size": 1266
+        },
+        {
+          "path": "mods/Vs Tricky/data/levels/expurgation.json",
+          "size": 1011
+        },
+        {
+          "path": "mods/Vs Tricky/data/notestyles/deathnotes.json",
+          "size": 4944
+        },
+        {
+          "path": "mods/Vs Tricky/data/notestyles/hellnotes.json",
+          "size": 4912
+        },
+        {
+          "path": "mods/Vs Tricky/data/songs/expurgation/expurgation-chart.json",
+          "size": 164662
+        },
+        {
+          "path": "mods/Vs Tricky/data/songs/expurgation/expurgation-metadata.json",
+          "size": 1128
+        },
+        {
+          "path": "mods/Vs Tricky/data/songs/hellclown/hellclown-chart.json",
+          "size": 642013
+        },
+        {
+          "path": "mods/Vs Tricky/data/songs/hellclown/hellclown-metadata.json",
+          "size": 1072
+        },
+        {
+          "path": "mods/Vs Tricky/data/songs/improbable-outset/improbable-outset-chart.json",
+          "size": 141789
+        },
+        {
+          "path": "mods/Vs Tricky/data/songs/improbable-outset/improbable-outset-metadata.json",
+          "size": 1075
+        },
+        {
+          "path": "mods/Vs Tricky/data/songs/madness/madness-chart.json",
+          "size": 271041
+        },
+        {
+          "path": "mods/Vs Tricky/data/songs/madness/madness-metadata.json",
+          "size": 1062
+        },
+        {
+          "path": "mods/Vs Tricky/data/stages/auditorHell.json",
+          "size": 2182
+        },
+        {
+          "path": "mods/Vs Tricky/data/stages/nevada.json",
+          "size": 1517
+        },
+        {
+          "path": "mods/Vs Tricky/data/stages/nevadaM.json",
+          "size": 1168
+        },
+        {
+          "path": "mods/Vs Tricky/data/stages/nevadaSpook.json",
+          "size": 1725
+        },
+        {
+          "path": "mods/Vs Tricky/data/stickerpacks/tricky.json",
+          "size": 185
+        },
+        {
+          "path": "mods/Vs Tricky/data/ui/freeplay/albums/trickyvol.json",
+          "size": 184
+        },
+        {
+          "path": "mods/Vs Tricky/fonts/impact.ttf",
+          "size": 136076
+        },
+        {
+          "path": "mods/Vs Tricky/images/freeplay/albumRoll/trickyvol-text.png",
+          "size": 11081
+        },
+        {
+          "path": "mods/Vs Tricky/images/freeplay/albumRoll/trickyvol-text.xml",
+          "size": 1765
+        },
+        {
+          "path": "mods/Vs Tricky/images/freeplay/albumRoll/trickyvol.png",
+          "size": 89468
+        },
+        {
+          "path": "mods/Vs Tricky/images/freeplay/icons/exTrickypixel.png",
+          "size": 438
+        },
+        {
+          "path": "mods/Vs Tricky/images/freeplay/icons/trickyHpixel.png",
+          "size": 460
+        },
+        {
+          "path": "mods/Vs Tricky/images/freeplay/icons/trickyMaskpixel.png",
+          "size": 449
+        },
+        {
+          "path": "mods/Vs Tricky/images/freeplay/icons/trickypixel.png",
+          "size": 441
+        },
+        {
+          "path": "mods/Vs Tricky/images/icons/icon-exTricky.png",
+          "size": 27886
+        },
+        {
+          "path": "mods/Vs Tricky/images/icons/icon-tricky.png",
+          "size": 30469
+        },
+        {
+          "path": "mods/Vs Tricky/images/icons/icon-trickyH.png",
+          "size": 31416
+        },
+        {
+          "path": "mods/Vs Tricky/images/icons/icon-trickyMask.png",
+          "size": 24796
+        },
+        {
+          "path": "mods/Vs Tricky/images/storymenu/props/clown.png",
+          "size": 153451
+        },
+        {
+          "path": "mods/Vs Tricky/images/storymenu/props/clown.xml",
+          "size": 3520
+        },
+        {
+          "path": "mods/Vs Tricky/images/storymenu/titles/clown.png",
+          "size": 6906
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/characters/bfhell.hxc",
+          "size": 647
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/characters/bftricky.hxc",
+          "size": 653
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/characters/exTricky.hxc",
+          "size": 1953
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/characters/trickyH.hxc",
+          "size": 525
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/events/ExpurgationGremlinEvent.hxc",
+          "size": 1041
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/events/ExpurgationSignEvent.hxc",
+          "size": 867
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/levels/expurgation.hxc",
+          "size": 203
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/modules/ExpurgationGremlin.hxc",
+          "size": 5137
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/modules/ExpurgationSign.hxc",
+          "size": 2286
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/modules/StaticTextHandler.hxc",
+          "size": 5769
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/modules/StoryConfirmMouth.hxc",
+          "size": 3124
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/modules/TrickyVocalVolumeSetter.hxc",
+          "size": 508
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/notekinds/deathnotes.hxc",
+          "size": 967
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/notekinds/hellNote.hxc",
+          "size": 2282
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/notestyles/hellnotes.hxc",
+          "size": 1511
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/songs/expurgation.hxc",
+          "size": 5149
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/songs/hellclown.hxc",
+          "size": 3868
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/songs/improbable-outset.hxc",
+          "size": 11701
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/songs/madness.hxc",
+          "size": 9454
+        },
+        {
+          "path": "mods/Vs Tricky/scripts/stages/auditorHell.hxc",
+          "size": 1878
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/default/hue.png",
+          "size": 4448
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/default/hue.txt",
+          "size": 96
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/default/island_but_dumb.png",
+          "size": 338596
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/default/island_but_rocks_float.png",
+          "size": 588862
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/default/red.png",
+          "size": 29439
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/bg.png",
+          "size": 43967
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/Clone.png",
+          "size": 1333740
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/Clone.xml",
+          "size": 10293
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/cover.png",
+          "size": 20943
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/daBackground.png",
+          "size": 192220
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/Energywall.png",
+          "size": 50212
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/EXENTER.png",
+          "size": 2389252
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/EXENTER.xml",
+          "size": 5262
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/FloorSpikes.png",
+          "size": 126513
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/FloorSpikes.xml",
+          "size": 1058
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/lolz.png",
+          "size": 105925
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/Spawnhole_Ground_BACK.png",
+          "size": 2694
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/expurgation/Spawnhole_Ground_COVER.png",
+          "size": 11410
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/hellclwn/Hank.png",
+          "size": 1065042
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/hellclwn/Hank.xml",
+          "size": 7794
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/hellclwn/island_but_red.png",
+          "size": 1043348
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/SHADOWS.png",
+          "size": 1596134
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/bgs/TrickyStatic.png",
+          "size": 139794
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/BF_3rd_phase.png",
+          "size": 3846459
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/BF_3rd_phase.xml",
+          "size": 42111
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/EX Tricky GF.png",
+          "size": 392226
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/EX Tricky GF.xml",
+          "size": 2918
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/EXTRICKY.png",
+          "size": 5144007
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/EXTRICKY.xml",
+          "size": 9857
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/gf_phase_3.png",
+          "size": 2523830
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/gf_phase_3.xml",
+          "size": 23645
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/signDeath.png",
+          "size": 1799718
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/signDeath.xml",
+          "size": 15729
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/tricky.png",
+          "size": 5897033
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/tricky.xml",
+          "size": 22849
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/Tricky/Down.png",
+          "size": 3330265
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/Tricky/Down.xml",
+          "size": 990
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/Tricky/Idle.png",
+          "size": 9799277
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/Tricky/Idle.xml",
+          "size": 3427
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/Tricky/Left.png",
+          "size": 3084687
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/Tricky/Left.xml",
+          "size": 989
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/Tricky/Right.png",
+          "size": 2832389
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/Tricky/Right.xml",
+          "size": 995
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/Tricky/Up.png",
+          "size": 2530945
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/Tricky/Up.xml",
+          "size": 974
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/TrickyMask.png",
+          "size": 2485281
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/characters/TrickyMask.xml",
+          "size": 20445
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/cutscenes/intro.png",
+          "size": 1171280
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/cutscenes/intro.xml",
+          "size": 33886
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/cutscenes/somewhere.png",
+          "size": 323133
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/cutscenes/somewhere.xml",
+          "size": 6782
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/cutscenes/trickman.png",
+          "size": 1513500
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/cutscenes/trickman.xml",
+          "size": 67269
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/Jaws.png",
+          "size": 6074822
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/Jaws.xml",
+          "size": 4618
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/mechanics/HP GREMLIN.png",
+          "size": 976519
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/mechanics/HP GREMLIN.xml",
+          "size": 5225
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/mechanics/Sign_Post_Mechanic.png",
+          "size": 1895528
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/mechanics/Sign_Post_Mechanic.xml",
+          "size": 67540
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/notes/NOTE_death.png",
+          "size": 299495
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/notes/NOTE_death.xml",
+          "size": 6232
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/notes/NOTE_fire.png",
+          "size": 687652
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/notes/NOTE_fire.xml",
+          "size": 6818
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/notes/SmokeSplash.png",
+          "size": 34930
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/notes/SmokeSplash.xml",
+          "size": 1709
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/stickers/fsed.png",
+          "size": 21386
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/stickers/hank.png",
+          "size": 27019
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/stickers/idiotic.png",
+          "size": 31109
+        },
+        {
+          "path": "mods/Vs Tricky/shared/images/stickers/trololo.png",
+          "size": 28332
+        },
+        {
+          "path": "mods/Vs Tricky/shared/music/gameplay/gameover/gameOverEndTrickster.ogg",
+          "size": 80497
+        },
+        {
+          "path": "mods/Vs Tricky/shared/music/gameplay/gameover/gameOverTrickster.ogg",
+          "size": 691692
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/BF_Deathsound.ogg",
+          "size": 18824
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/burnSound.ogg",
+          "size": 32482
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/clink.ogg",
+          "size": 22151
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/cloth.ogg",
+          "size": 13732
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/complete.ogg",
+          "size": 19065
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/confirm.ogg",
+          "size": 9964
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/Death-noise.ogg",
+          "size": 18578
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/death.ogg",
+          "size": 51475
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/dontListenToThis.ogg",
+          "size": 95040
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/energy shot.ogg",
+          "size": 55123
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/expurgation/Auditor Hell Spikewall.ogg",
+          "size": 32797
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/expurgation/GremlinWoosh.ogg",
+          "size": 13925
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/expurgation/TrickyGlitch.ogg",
+          "size": 49590
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/expurgation/Trickyspawn.ogg",
+          "size": 18230
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/firepillar.ogg",
+          "size": 71357
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/gameplay/gameover/fnf_loss_sfx-sign.ogg",
+          "size": 183683
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/gameplay/gameover/fnf_loss_sfx.ogg",
+          "size": 74157
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/ground.ogg",
+          "size": 13796
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/honkers.ogg",
+          "size": 686225
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/Hover.ogg",
+          "size": 6776
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/Menu-Start.ogg",
+          "size": 22972
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/Meow.ogg",
+          "size": 23572
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/Micdrop.ogg",
+          "size": 42852
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/Screenchange confirm.ogg",
+          "size": 7745
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/signFall.ogg",
+          "size": 10914
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/sound_clown_roar.ogg",
+          "size": 46378
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/staticSound.ogg",
+          "size": 8079
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/swipe.ogg",
+          "size": 18404
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/trickyIsTriggered.ogg",
+          "size": 65055
+        },
+        {
+          "path": "mods/Vs Tricky/shared/sounds/wind.ogg",
+          "size": 214438
+        },
+        {
+          "path": "mods/Vs Tricky/songs/expurgation/Inst.ogg",
+          "size": 3514754
+        },
+        {
+          "path": "mods/Vs Tricky/songs/expurgation/Voices-bftricky.ogg",
+          "size": 3819381
+        },
+        {
+          "path": "mods/Vs Tricky/songs/hellclown/Inst.ogg",
+          "size": 12922537
+        },
+        {
+          "path": "mods/Vs Tricky/songs/hellclown/Voices-bfhell.ogg",
+          "size": 9595654
+        },
+        {
+          "path": "mods/Vs Tricky/songs/improbable-outset/Inst.ogg",
+          "size": 5377177
+        },
+        {
+          "path": "mods/Vs Tricky/songs/improbable-outset/Voices-bftricky.ogg",
+          "size": 3995173
+        },
+        {
+          "path": "mods/Vs Tricky/songs/madness/Inst.ogg",
+          "size": 8136972
+        },
+        {
+          "path": "mods/Vs Tricky/songs/madness/Voices-bftricky.ogg",
+          "size": 5336379
+        },
+        {
+          "path": "mods/Vs Tricky/videos/videos/HankFuckingShootsTricky.mp4",
+          "size": 2818466
+        },
+        {
+          "path": "mods/Vs Tricky/videos/videos/HELLCLOWN_ENGADGED.mp4",
+          "size": 6100148
+        },
+        {
+          "path": "mods/Vs Tricky/videos/videos/TricksterMan.mp4",
+          "size": 21496400
+        }
+      ]
+    },
     "Vs Whitty": {
       "title": "vs. Whitty - V-Slice Port",
       "bytes": 180746096,
@@ -11702,6 +12412,6 @@
       ]
     }
   },
-  "contentHash": "c6adad5a08bb19ab9a0ff4df597b7c72cfc671fa",
-  "generatedAt": "2026-12-07T12:57:25.149Z"
+  "contentHash": "c3fe36f3cdbce4a0982e75e285e648650af57cc2",
+  "generatedAt": "2026-12-07T13:10:54.094Z"
 }
