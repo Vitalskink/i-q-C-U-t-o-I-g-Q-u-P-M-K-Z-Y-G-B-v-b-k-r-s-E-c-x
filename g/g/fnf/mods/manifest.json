@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T13:10:54.094Z",
+  "generatedAt": "2026-12-08T01:47:24.348Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -29,6 +29,19 @@
       "files": 1000
     },
     {
+      "folder": "Family Friendly",
+      "title": "FRIDAY NIGHT FAMILY FRIENDLY",
+      "author": "bearlake3dboy",
+      "description": "Removes some bad stuff!",
+      "apiVersion": "0.8.4",
+      "modVersion": "1.0.0",
+      "license": "CC BY 4.0,MIT",
+      "beta": false,
+      "hasIcon": true,
+      "bytes": 9613832,
+      "files": 34
+    },
+    {
       "folder": "IndieCross",
       "title": "Indie Cross",
       "author": "jarekboho",
@@ -36,9 +49,9 @@
       "apiVersion": "0.8.0",
       "modVersion": "1.5.0",
       "license": "CC BY 4.0,MIT",
-      "beta": true,
+      "beta": false,
       "hasIcon": true,
-      "bytes": 1373153366,
+      "bytes": 1373153341,
       "files": 1224
     },
     {

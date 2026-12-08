@@ -4369,9 +4369,151 @@
         }
       ]
     },
+    "Family Friendly": {
+      "title": "FRIDAY NIGHT FAMILY FRIENDLY",
+      "bytes": 9613832,
+      "files": [
+        {
+          "path": "mods/Family Friendly/_polymod_icon.png",
+          "size": 146728
+        },
+        {
+          "path": "mods/Family Friendly/_polymod_meta.json",
+          "size": 219
+        },
+        {
+          "path": "mods/Family Friendly/data/songs/milf/milf-chart.json",
+          "size": 58285
+        },
+        {
+          "path": "mods/Family Friendly/data/songs/milf/milf-metadata.json",
+          "size": 675
+        },
+        {
+          "path": "mods/Family Friendly/data/songs/satin-panties/satin-panties-chart-erect.json",
+          "size": 105630
+        },
+        {
+          "path": "mods/Family Friendly/data/songs/satin-panties/satin-panties-chart.json",
+          "size": 47339
+        },
+        {
+          "path": "mods/Family Friendly/data/songs/satin-panties/satin-panties-metadata-erect.json",
+          "size": 691
+        },
+        {
+          "path": "mods/Family Friendly/data/songs/satin-panties/satin-panties-metadata.json",
+          "size": 703
+        },
+        {
+          "path": "mods/Family Friendly/images/charSelect/picoChill/spritemap1.png",
+          "size": 208171
+        },
+        {
+          "path": "mods/Family Friendly/images/ui/popup/funkin/shit.png",
+          "size": 28341
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/bf-death/Animation.json",
+          "size": 38488
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/bf-death/spritemap1.json",
+          "size": 7153
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/bf-death/spritemap1.png",
+          "size": 358922
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/dad/Animation.json",
+          "size": 14747
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/dad/spritemap1.json",
+          "size": 1298
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/dad/spritemap1.png",
+          "size": 248694
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/parents-christmas/Animation.json",
+          "size": 110436
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/parents-christmas/spritemap1.json",
+          "size": 4471
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/parents-christmas/spritemap1.png",
+          "size": 529273
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/basic-animations/Animation.json",
+          "size": 15060
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/basic-animations/spritemap1.json",
+          "size": 1764
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/basic-animations/spritemap1.png",
+          "size": 156314
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/death/Animation.json",
+          "size": 71933
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/death/spritemap1.json",
+          "size": 21317
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/death/spritemap1.png",
+          "size": 1222251
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/explosion-death/Animation.json",
+          "size": 73873
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/explosion-death/spritemap1.json",
+          "size": 14783
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/explosion-death/spritemap1.png",
+          "size": 2807176
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/playable-animations/Animation.json",
+          "size": 85314
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/playable-animations/spritemap1.json",
+          "size": 9361
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/characters/pico/playable-animations/spritemap1.png",
+          "size": 1474198
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/resultScreen/resultsEXCELLENT/Animation.json",
+          "size": 697932
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/resultScreen/resultsEXCELLENT/spritemap1.json",
+          "size": 6328
+        },
+        {
+          "path": "mods/Family Friendly/shared/images/resultScreen/resultsEXCELLENT/spritemap1.png",
+          "size": 1045964
+        }
+      ]
+    },
     "IndieCross": {
       "title": "Indie Cross",
-      "bytes": 1373153366,
+      "bytes": 1373153341,
       "files": [
         {
           "path": "mods/IndieCross/_merge/data/players/pico.json",
@@ -4383,7 +4525,7 @@
         },
         {
           "path": "mods/IndieCross/_polymod_meta.json",
-          "size": 224
+          "size": 199
         },
         {
           "path": "mods/IndieCross/AchieveIcon.hxc",
@@ -12412,6 +12554,6 @@
       ]
     }
   },
-  "contentHash": "c3fe36f3cdbce4a0982e75e285e648650af57cc2",
-  "generatedAt": "2026-12-07T13:10:54.094Z"
+  "contentHash": "bbc8736016dd177ccc6d64a062a9163901180422",
+  "generatedAt": "2026-12-08T01:47:24.348Z"
 }
