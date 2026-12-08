@@ -406326,6 +406326,43 @@ if (typeof define === "function" && define.__amd) {
         return oAssetsGetAsset.apply(this, arguments);
       };
     }
+    // 4b) Howler's stop() throws "cannot call stop without calling start first" when a sound that was loaded from
+    //     bytes finishes naturally and the mod then pauses it (e.g. IndieCross's countdown narrator on game over).
+    //     Howler cleans the buffer source right after emitting "end", but the mod's handler calls stop() from inside
+    //     that event, before the cleanup - and an already-ended source rejects stop(). Treat that as already stopped.
+    try {
+      var HowlCls = globalThis.Howl;
+      if (HowlCls && HowlCls.prototype && typeof HowlCls.prototype.stop === "function" && !HowlCls.prototype.__gamsSafeStop) {
+        var oHowlStop = HowlCls.prototype.stop;
+        HowlCls.prototype.stop = function () {
+          try { return oHowlStop.apply(this, arguments); }
+          catch (e) {
+            if (e && (e.name === "InvalidStateError" || /stop without calling start/i.test(String(e.message || e)))) return this;
+            throw e;
+          }
+        };
+        HowlCls.prototype.__gamsSafeStop = true;
+      }
+    } catch (e) { console.warn("[mod fixes] howler stop guard: " + e); }
+    // 4c) A sound loaded from mod bytes reports length 0 until its Howl decodes. FlxSound caches that 0 as _length /
+    //     endTime when it is created, so its natural-completion handler bails and never releases the channel. Refresh
+    //     the length once the audio is actually available, then run the normal completion logic.
+    try {
+      var FlxSound = H["flixel.sound.FlxSound"];
+      if (FlxSound && FlxSound.prototype && FlxSound.prototype.stopped && !FlxSound.prototype.__gamsLengthFix) {
+        var oStopped = FlxSound.prototype.stopped;
+        FlxSound.prototype.stopped = function (_) {
+          if (this._length <= 0 && this._sound && typeof this._sound.get_length === "function") {
+            try {
+              var len = this._sound.get_length();
+              if (len > 0) { this._length = len; if (!this.endTime || this.endTime <= 0) this.endTime = len; }
+            } catch (e) {}
+          }
+          return oStopped.call(this, _);
+        };
+        FlxSound.prototype.__gamsLengthFix = true;
+      }
+    } catch (e) { console.warn("[mod fixes] FlxSound length refresh: " + e); }
     // 5) Never let the engine pop a native dialog. It blocks the game, and when the game runs inside the Gams
     //    wrapper the dialog title shows the site address. Log it and show a thin strip inside the page instead.
     try {
