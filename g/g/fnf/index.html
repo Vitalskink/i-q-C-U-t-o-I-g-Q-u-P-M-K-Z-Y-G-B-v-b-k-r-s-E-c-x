@@ -68,12 +68,17 @@
 		/* Big media does not need to live inside the in-memory zip. The engine
 		   gets a proxy entry for these and streams them from their normal URL
 		   when (and only when) they are actually needed. */
-		var LAZY_EXT = /\.(png|jpe?g|gif|webp|astc|ogg|mp3|wav|flac|mp4|webm|mov)$/i;
+		var LAZY_IMAGE = /\.(png|jpe?g|gif|webp|astc|mp4|webm|mov)$/i;
+		var LAZY_AUDIO = /\.(ogg|mp3|wav|flac)$/i;
 		function isLazyFile(file) {
 			if (!file || !file.path) return false;
 			/* Mod icons are read synchronously while the mod list is scanned. */
 			if (/(^|\/)_polymod_icon\.[a-z0-9]+$/i.test(file.path)) return false;
-			return (file.size || 0) > 262144 && LAZY_EXT.test(file.path);
+			var size = file.size || 0;
+			if (LAZY_IMAGE.test(file.path)) return size > 262144;
+			/* Keep short SFX and voices in memory (WebAudio) for panning and low latency. */
+			if (LAZY_AUDIO.test(file.path)) return size > 1048576;
+			return false;
 		}
 
 		/* ---- stored zip writer (same layout the mod server produced) ---- */
