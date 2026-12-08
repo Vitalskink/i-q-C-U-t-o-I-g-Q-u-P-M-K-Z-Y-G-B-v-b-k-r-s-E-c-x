@@ -65,6 +65,17 @@
 			return String(rel).replace(/^mods\//, '');
 		}
 
+		/* Big media does not need to live inside the in-memory zip. The engine
+		   gets a proxy entry for these and streams them from their normal URL
+		   when (and only when) they are actually needed. */
+		var LAZY_EXT = /\.(png|jpe?g|gif|webp|astc|ogg|mp3|wav|flac|mp4|webm|mov)$/i;
+		function isLazyFile(file) {
+			if (!file || !file.path) return false;
+			/* Mod icons are read synchronously while the mod list is scanned. */
+			if (/(^|\/)_polymod_icon\.[a-z0-9]+$/i.test(file.path)) return false;
+			return (file.size || 0) > 262144 && LAZY_EXT.test(file.path);
+		}
+
 		/* ---- stored zip writer (same layout the mod server produced) ---- */
 		var CRC_TABLE = (function () {
 			var table = new Uint32Array(256);
@@ -98,6 +109,7 @@
 					var batch = files.slice(index, index + BATCH);
 					index += BATCH;
 					Promise.all(batch.map(function (file) {
+						if (file.data) return Promise.resolve(file.data);
 						return fetch(fileUrl(file.path), { cache: 'no-cache' })
 							.then(function (res) {
 								if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + file.path);
@@ -187,7 +199,20 @@
 					}
 				});
 				if (!files.length) { zipCache[key] = null; return null; }
-				return buildZip(files).then(function (blob) {
+				var lazy = [], packed = [];
+				files.forEach(function (file) {
+					(isLazyFile(file) ? lazy : packed).push(file);
+				});
+				if (lazy.length) {
+					var manifest = { version: 2, files: lazy.map(function (file) {
+						return { path: file.path, size: file.size || 0 };
+					}) };
+					packed.push({
+						path: '__gams_lazy__.json',
+						data: new TextEncoder().encode(JSON.stringify(manifest))
+					});
+				}
+				return buildZip(packed).then(function (blob) {
 					var url = URL.createObjectURL(blob);
 					zipCache[key] = url;
 					return url;

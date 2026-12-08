@@ -136217,6 +136217,7 @@ funkin_modding_WebModLoader.parseModsZip = function(zipBytes) {
 	if(funkin_modding_WebModLoader.modFileSystem == null) {
 		funkin_modding_WebModLoader.modFileSystem = new polymod_fs_MemoryZipFileSystem({ modRoot : "mods"});
 	}
+	funkin_modding_WebModLoader.installLazyFileSystem(funkin_modding_WebModLoader.modFileSystem);
 	var reader = new haxe_zip_Reader(new haxe_io_BytesInput(zipBytes));
 	var entries;
 	try {
@@ -136229,11 +136230,21 @@ funkin_modding_WebModLoader.parseModsZip = function(zipBytes) {
 	}
 	funkin_modding_WebModLoader.loadedModIds = [];
 	var modFiles_h = Object.create(null);
+	var lazyFiles = null;
 	var _g_head = entries.h;
 	while(_g_head != null) {
 		var val = _g_head.item;
 		_g_head = _g_head.next;
 		if(val.fileName == "" || val.fileName.charAt(val.fileName.length - 1) == "/") {
+			continue;
+		}
+		if(val.fileName == "__gams_lazy__.json") {
+			try {
+				var lazyManifest = JSON.parse(val.data.toString());
+				lazyFiles = lazyManifest != null ? lazyManifest.files : null;
+			} catch( _g ) {
+				haxe_Log.trace("WebModLoader: Failed to parse lazy file manifest: " + Std.string(haxe_Exception.caught(_g).unwrap()),{ fileName : "source/funkin/modding/WebModLoader.hx", lineNumber : 116, className : "funkin.modding.WebModLoader", methodName : "parseModsZip"});
+			}
 			continue;
 		}
 		var parts = val.fileName.split("/");
@@ -136291,12 +136302,90 @@ funkin_modding_WebModLoader.parseModsZip = function(zipBytes) {
 		++modCount;
 		haxe_Log.trace("WebModLoader: Loaded mod: " + modId,{ fileName : "source/funkin/modding/WebModLoader.hx", lineNumber : 180, className : "funkin.modding.WebModLoader", methodName : "parseModsZip"});
 	}
+	if(lazyFiles != null) {
+		var lazyFs = funkin_modding_WebModLoader.modFileSystem;
+		lazyFs.__gamsLazy = Object.create(null);
+		var lazyIndex = 0;
+		var lazyRegistered = 0;
+		while(lazyIndex < lazyFiles.length) {
+			var lazyFile = lazyFiles[lazyIndex++];
+			var lazyPath = lazyFile != null ? lazyFile.path : null;
+			if(lazyPath == null || lazyPath == "") {
+				continue;
+			}
+			lazyFs.files.h[lazyPath] = { __gamsLazy : true, size : (lazyFile.size | 0)};
+			lazyFs.__gamsLazy[lazyPath] = true;
+			var lazyDirs = polymod_util_Util.listAllParentDirs(haxe_io_Path.directory(lazyPath));
+			HxOverrides.remove(lazyDirs,lazyPath);
+			lazyFs.directories = lazyFs.directories.concat(lazyDirs);
+			lazyFs.directories = polymod_util_Util.filterUnique_String(lazyFs.directories);
+			++lazyRegistered;
+		}
+		haxe_Log.trace("WebModLoader: Registered " + lazyRegistered + " lazy mod file(s).",{ fileName : "source/funkin/modding/WebModLoader.hx", lineNumber : 197, className : "funkin.modding.WebModLoader", methodName : "parseModsZip"});
+	}
 	haxe_Log.trace("WebModLoader: Loaded " + modCount + " mod(s) from mods.zip.",{ fileName : "source/funkin/modding/WebModLoader.hx", lineNumber : 183, className : "funkin.modding.WebModLoader", methodName : "parseModsZip"});
+};
+funkin_modding_WebModLoader.modUrl = function(path) {
+	try {
+		var encoded = String(path).split("/").map(encodeURIComponent).join("/");
+		return new URL(encoded,document.baseURI).href;
+	} catch( _g ) {
+		return path;
+	}
+};
+funkin_modding_WebModLoader.isLazyFile = function(path) {
+	var fs = funkin_modding_WebModLoader.modFileSystem;
+	return fs != null && fs.__gamsLazy != null && fs.__gamsLazy[path] === true;
+};
+funkin_modding_WebModLoader.fetchLazyBytes = function(path) {
+	var request = new XMLHttpRequest();
+	request.open("GET",funkin_modding_WebModLoader.modUrl(path),false);
+	request.overrideMimeType("text/plain; charset=x-user-defined");
+	request.send(null);
+	if(request.status != 200) {
+		throw new Error("HTTP " + request.status + " for " + path);
+	}
+	var text = request.responseText;
+	var length = text.length;
+	var bytes = new haxe_io_Bytes(new ArrayBuffer(length));
+	var buffer = bytes.b;
+	var i = 0;
+	while(i < length) {
+		buffer[i] = text.charCodeAt(i) & 0xFF;
+		i++;
+	}
+	return bytes;
+};
+funkin_modding_WebModLoader.streamAudioFile = function(path) {
+	var audioBuffer = new lime_media_AudioBuffer();
+	var extension = haxe_io_Path.extension(path).toLowerCase();
+	var format = extension == "mp3" ? [ "mp3" ] : extension == "wav" ? [ "wav" ] : extension == "flac" ? [ "flac" ] : extension == "ogg" ? [ "ogg" ] : null;
+	var options = { src : [ funkin_modding_WebModLoader.modUrl(path) ], html5 : true, preload : true};
+	if(format != null) {
+		options.format = format;
+	}
+	audioBuffer.__srcHowl = new globalThis.Howl(options);
+	return audioBuffer;
+};
+funkin_modding_WebModLoader.installLazyFileSystem = function(fs) {
+	if(fs == null || fs.__gamsLazyGet) {
+		return;
+	}
+	fs.__gamsLazyGet = true;
+	var originalGetFileBytes = fs.getFileBytes;
+	fs.getFileBytes = function(path) {
+		var value = this.files.h[path];
+		if(value != null && value.__gamsLazy === true) {
+			return funkin_modding_WebModLoader.fetchLazyBytes(path);
+		}
+		return originalGetFileBytes.call(this,path);
+	};
 };
 funkin_modding_WebModLoader.getModFileSystem = function() {
 	if(funkin_modding_WebModLoader.modFileSystem == null) {
 		funkin_modding_WebModLoader.modFileSystem = new polymod_fs_MemoryZipFileSystem({ modRoot : "mods"});
 	}
+	funkin_modding_WebModLoader.installLazyFileSystem(funkin_modding_WebModLoader.modFileSystem);
 	return funkin_modding_WebModLoader.modFileSystem;
 };
 funkin_modding_WebModLoader.getLoadedModIds = function() {
@@ -406042,7 +406131,7 @@ if (typeof define === "function" && define.__amd) {
   }, 2);
 
   function install(H) {
-    var PH = H["funkin.modding.PolymodHandler"], LML = H["polymod.backends.LimeModLibrary"];
+    var PH = H["funkin.modding.PolymodHandler"], LML = H["polymod.backends.LimeModLibrary"], WML = H["funkin.modding.WebModLoader"];
     var pending = 0, waiters = [];
     // This web build compiles with NO_FEATURE_DEBUG_MENU / NO_FEATURE_CHART_EDITOR, so mods that
     // reference those feature-gated classes (e.g. `#if FEATURE_DEBUG_MENU import ... #end`) get the
@@ -406238,11 +406327,37 @@ if (typeof define === "function" && define.__amd) {
       } catch (e) {}
       return null;
     }
-    var P = LML.prototype, oExists = P.exists, oGetAudio = P.getAudioBuffer, oLoadAudio = P.loadAudioBuffer;
+    var P = LML.prototype, oExists = P.exists, oGetAudio = P.getAudioBuffer, oLoadAudio = P.loadAudioBuffer, oLoadImage = P.loadImage;
     P.exists = function (id, type) { return oExists.call(this, altId(this, id) || id, type); };
-    P.getAudioBuffer = function (id) { return oGetAudio.call(this, altId(this, id) || id); };
+    // Lazy mod files: files too large to keep in the in-memory zip are streamed from their normal
+    // URL when they are first requested. Scripts, charts and other data stay in memory because the
+    // engine reads those synchronously; images and long audio do not need to be bytes at all.
+    function lazyAudio(id) {
+      if (!WML || !WML.isLazyFile) return null;
+      try {
+        var naked = id.substring(id.indexOf(":") + 1);
+        if (this.p.check(naked)) {
+          var path = this.p.file(naked);
+          if (WML.isLazyFile(path)) return WML.streamAudioFile(path);
+        }
+      } catch (e) {}
+      return null;
+    }
+    P.getAudioBuffer = function (id) {
+      var a = altId(this, id) || id, lazy = lazyAudio.call(this, a);
+      if (lazy) return lazy;
+      return oGetAudio.call(this, a);
+    };
     P.loadAudioBuffer = function (id) {
-      var a = altId(this, id) || id, naked = a.substring(a.indexOf(":") + 1);
+      var a = altId(this, id) || id, naked = a.substring(a.indexOf(":") + 1), lazy = lazyAudio.call(this, a);
+      if (lazy) {
+        var lazyHowl = lazy.__srcHowl;
+        if (!lazyHowl || lazyHowl.state() === "loaded") return H["lime.app.Future"].withValue(lazy);
+        var lazyPr = new H["lime.app.Promise"]();
+        lazyHowl.once("load", function () { lazyPr.complete(lazy); });
+        lazyHowl.once("loaderror", function (id, msg) { lazyPr.error(msg); });
+        return lazyPr.future;
+      }
       try {
         if (this.p.check(naked)) {
           var buf = oGetAudio.call(this, a);
@@ -406257,6 +406372,25 @@ if (typeof define === "function" && define.__amd) {
         }
       } catch (e) {}
       return oLoadAudio.call(this, a);
+    };
+    P.loadImage = function (id) {
+      var self = this;
+      if (!WML || !WML.isLazyFile) return oLoadImage.apply(this, arguments);
+      try {
+        var naked = id.substring(id.indexOf(":") + 1);
+        if (this.p.check(naked)) {
+          var path = this.p.file(naked);
+          if (WML.isLazyFile(path)) {
+            if (Object.prototype.hasOwnProperty.call(this.imageCache.h, path)) {
+              return H["lime.app.Future"].withValue(this.imageCache.h[path]);
+            }
+            var fut = H["lime.graphics.Image"].loadFromFile(WML.modUrl(path));
+            fut.onComplete(function (image) { if (image != null) self.imageCache.h[path] = image; });
+            return fut;
+          }
+        }
+      } catch (e) {}
+      return oLoadImage.apply(this, arguments);
     };
     // 2a) Big mod audio (full instrumentals, vocals, previews) normally decodes into PCM through WebAudio, which costs
     //     hundreds of MB per song (a 27 MB OGG becomes ~300 MB of RAM) and is what crashes low-memory devices such as
