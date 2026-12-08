@@ -406242,12 +406242,89 @@ if (typeof define === "function" && define.__amd) {
       } catch (e) {}
       return oLoadAudio.call(this, a);
     };
+    // 2a) Big mod audio (full instrumentals, vocals, previews) normally decodes into PCM through WebAudio, which costs
+    //     hundreds of MB per song (a 27 MB OGG becomes ~300 MB of RAM) and is what crashes low-memory devices such as
+    //     Chromebooks. Anything over a few MB is streamed from a Blob URL through an HTML5 audio element instead: the
+    //     browser keeps only a small decode buffer, so tracks no longer pile up in memory. Short SFX keep the low-latency
+    //     WebAudio path so their rate/panning still work.
+    try {
+      var AB = H["lime.media.AudioBuffer"];
+      if (AB && AB.fromBytes && !AB.__gamsStreamBig) {
+        var oABFromBytes = AB.fromBytes;
+        AB.fromBytes = function (bytes) {
+          if (!bytes || !bytes.b || bytes.length <= 3 * 1024 * 1024 || !globalThis.Howl || !globalThis.Blob || !globalThis.URL) {
+            return oABFromBytes.call(this, bytes);
+          }
+          try {
+            var codec = AB.__getCodec ? AB.__getCodec(bytes) : "audio/ogg";
+            var fmt = codec === "audio/ogg" ? "ogg" : codec === "audio/wav" ? "wav" : codec === "audio/flac" ? "flac" : "mp3";
+            var blobUrl = globalThis.URL.createObjectURL(new globalThis.Blob([bytes.b], { type: codec }));
+            var ab = new AB();
+            // A blob: URL has no file extension, so tell Howler the format explicitly or it refuses to load it.
+            ab.__srcHowl = new globalThis.Howl({ src: [blobUrl], html5: true, preload: true, format: [fmt] });
+            ab.__gamsBlobUrl = blobUrl;
+            return ab;
+          } catch (e) {
+            console.warn("[mod fixes] audio stream: " + e);
+            return oABFromBytes.call(this, bytes);
+          }
+        };
+        AB.__gamsStreamBig = true;
+      }
+      if (AB && AB.prototype && AB.prototype.unload && !AB.prototype.__gamsBlobUnload) {
+        var oABUnload = AB.prototype.unload;
+        AB.prototype.unload = function () {
+          try { if (this.__gamsBlobUrl) { globalThis.URL.revokeObjectURL(this.__gamsBlobUrl); this.__gamsBlobUrl = null; } } catch (e) {}
+          return oABUnload.apply(this, arguments);
+        };
+        AB.prototype.__gamsBlobUnload = true;
+      }
+    } catch (e) { console.warn("[mod fixes] audio stream setup: " + e); }
+    // 2a-2) A preview plays a sub-range of a streamed track. The range is expressed as a Howler sprite so only those
+    //       seconds are played and the sound length is the preview length. AudioSource reports absolute file time, so
+    //       translate it back to preview-relative time (otherwise FlxSound sees the track as already finished).
+    try {
+      var AS = H["lime._internal.backend.html5.HTML5AudioSource"];
+      if (AS && AS.prototype && AS.prototype.getCurrentTime && !AS.prototype.__gamsSpriteTime) {
+        var oGetCurrentTime = AS.prototype.getCurrentTime, oSetCurrentTime = AS.prototype.setCurrentTime;
+        AS.prototype.getCurrentTime = function () {
+          var t = oGetCurrentTime.call(this);
+          var b = this.parent && this.parent.buffer;
+          if (t > 0 && b && b.__gamsSpriteStartMs) { t -= b.__gamsSpriteStartMs; if (t < 0) t = 0; }
+          return t;
+        };
+        AS.prototype.setCurrentTime = function (v) {
+          var b = this.parent && this.parent.buffer;
+          var off = b && b.__gamsSpriteStartMs ? b.__gamsSpriteStartMs : 0;
+          return oSetCurrentTime.call(this, (v || 0) + off);
+        };
+        AS.prototype.__gamsSpriteTime = true;
+      }
+    } catch (e) { console.warn("[mod fixes] preview time: " + e); }
+    // 2a-3) A Sound's length normally comes from the whole streamed file. When a preview sprite is active, the
+    //       meaningful length is the sprite's, so FlxSound's timers and end time cover only the preview.
+    try {
+      var Snd = H["openfl.media.Sound"];
+      if (Snd && Snd.prototype && Snd.prototype.get_length && !Snd.prototype.__gamsSpriteLen) {
+        var oGetSoundLength = Snd.prototype.get_length;
+        Snd.prototype.get_length = function () {
+          var b = this.__buffer;
+          if (b && b.__srcHowl && b.__srcHowlerDefaultSprite && b.__srcHowl._sprite) {
+            var sp = b.__srcHowl._sprite[b.__srcHowlerDefaultSprite];
+            if (sp) return sp[1] | 0;
+          }
+          return oGetSoundLength.call(this);
+        };
+        Snd.prototype.__gamsSpriteLen = true;
+      }
+    } catch (e) { console.warn("[mod fixes] preview length: " + e); }
     // 2b) Freeplay song previews fetch a byte range of the audio straight from the server (FlxPartialSound). Mod audio lives in
-    //     memory, so serve it from there (the whole file; the preview then starts from the beginning of the song).
+    //     memory, so serve it from there. Wait for the metadata before handing the sound over: the caller schedules the
+    //     preview timers from the sound length, and a length of 0 makes it advance instantly in a decode loop.
     var FPS = H["funkin.util.flixel.sound.FlxPartialSound"];
     if (FPS && FPS.partialLoadFromFile) {
       var origPartial = FPS.partialLoadFromFile;
-      FPS.partialLoadFromFile = function (path) {
+      FPS.partialLoadFromFile = function (path, rangeStart, rangeEnd) {
         try {
           var al = H["polymod.Polymod"].assetLibrary, dl = H["lime.utils.Assets"].libraries.h["default"];
           if (al && dl && typeof path === "string") {
@@ -406255,7 +406332,35 @@ if (typeof define === "function" && define.__amd) {
             var modId = al.check(path) ? path : (alt && al.check(alt) ? alt : null);
             if (modId) {
               var buf = dl.getAudioBuffer(modId);
-              if (buf) { var pr = new H["lime.app.Promise"](); pr.complete(H["openfl.media.Sound"].fromAudioBuffer(buf)); return pr; }
+              if (buf && buf.__srcHowl) {
+                var howl = buf.__srcHowl;
+                var snd = H["openfl.media.Sound"].fromAudioBuffer(buf);
+                var pr = new H["lime.app.Promise"]();
+                var cancelled = false, done = false;
+                var oPrError = pr.error;
+                pr.error = function (e) { cancelled = true; return oPrError.call(pr, e); };
+                var finish = function () {
+                  if (done) return;
+                  done = true;
+                  if (cancelled) return;
+                  try {
+                    var dur = howl.duration();
+                    var rs = rangeStart == null ? 0 : rangeStart, re = rangeEnd == null ? 1 : rangeEnd;
+                    if (dur > 0 && re > rs) {
+                      buf.__gamsSpriteStartMs = rs * dur * 1000;
+                      howl._sprite["__gamsPreview"] = [buf.__gamsSpriteStartMs, (re - rs) * dur * 1000];
+                      buf.__srcHowlerDefaultSprite = "__gamsPreview";
+                    }
+                  } catch (e) {}
+                  pr.complete(snd);
+                };
+                if (howl.state() === "loaded") setTimeout(finish, 0);
+                else {
+                  howl.once("load", finish);
+                  howl.once("loaderror", function () { if (!done) { done = true; if (!cancelled) oPrError.call(pr, "partial audio load error"); } });
+                }
+                return pr;
+              }
             }
           }
         } catch (e) { console.warn("[mod fixes] partial audio: " + e); }
