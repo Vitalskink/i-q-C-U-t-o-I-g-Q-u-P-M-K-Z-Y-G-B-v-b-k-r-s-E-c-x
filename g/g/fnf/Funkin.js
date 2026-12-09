@@ -136217,7 +136217,6 @@ funkin_modding_WebModLoader.parseModsZip = function(zipBytes) {
 	if(funkin_modding_WebModLoader.modFileSystem == null) {
 		funkin_modding_WebModLoader.modFileSystem = new polymod_fs_MemoryZipFileSystem({ modRoot : "mods"});
 	}
-	funkin_modding_WebModLoader.installLazyFileSystem(funkin_modding_WebModLoader.modFileSystem);
 	var reader = new haxe_zip_Reader(new haxe_io_BytesInput(zipBytes));
 	var entries;
 	try {
@@ -136230,21 +136229,11 @@ funkin_modding_WebModLoader.parseModsZip = function(zipBytes) {
 	}
 	funkin_modding_WebModLoader.loadedModIds = [];
 	var modFiles_h = Object.create(null);
-	var lazyFiles = null;
 	var _g_head = entries.h;
 	while(_g_head != null) {
 		var val = _g_head.item;
 		_g_head = _g_head.next;
 		if(val.fileName == "" || val.fileName.charAt(val.fileName.length - 1) == "/") {
-			continue;
-		}
-		if(val.fileName == "__gams_lazy__.json") {
-			try {
-				var lazyManifest = JSON.parse(val.data.toString());
-				lazyFiles = lazyManifest != null ? lazyManifest.files : null;
-			} catch( _g ) {
-				haxe_Log.trace("WebModLoader: Failed to parse lazy file manifest: " + Std.string(haxe_Exception.caught(_g).unwrap()),{ fileName : "source/funkin/modding/WebModLoader.hx", lineNumber : 116, className : "funkin.modding.WebModLoader", methodName : "parseModsZip"});
-			}
 			continue;
 		}
 		var parts = val.fileName.split("/");
@@ -136302,90 +136291,12 @@ funkin_modding_WebModLoader.parseModsZip = function(zipBytes) {
 		++modCount;
 		haxe_Log.trace("WebModLoader: Loaded mod: " + modId,{ fileName : "source/funkin/modding/WebModLoader.hx", lineNumber : 180, className : "funkin.modding.WebModLoader", methodName : "parseModsZip"});
 	}
-	if(lazyFiles != null) {
-		var lazyFs = funkin_modding_WebModLoader.modFileSystem;
-		lazyFs.__gamsLazy = Object.create(null);
-		var lazyIndex = 0;
-		var lazyRegistered = 0;
-		while(lazyIndex < lazyFiles.length) {
-			var lazyFile = lazyFiles[lazyIndex++];
-			var lazyPath = lazyFile != null ? lazyFile.path : null;
-			if(lazyPath == null || lazyPath == "") {
-				continue;
-			}
-			lazyFs.files.h[lazyPath] = { __gamsLazy : true, size : (lazyFile.size | 0)};
-			lazyFs.__gamsLazy[lazyPath] = true;
-			var lazyDirs = polymod_util_Util.listAllParentDirs(haxe_io_Path.directory(lazyPath));
-			HxOverrides.remove(lazyDirs,lazyPath);
-			lazyFs.directories = lazyFs.directories.concat(lazyDirs);
-			lazyFs.directories = polymod_util_Util.filterUnique_String(lazyFs.directories);
-			++lazyRegistered;
-		}
-		haxe_Log.trace("WebModLoader: Registered " + lazyRegistered + " lazy mod file(s).",{ fileName : "source/funkin/modding/WebModLoader.hx", lineNumber : 197, className : "funkin.modding.WebModLoader", methodName : "parseModsZip"});
-	}
 	haxe_Log.trace("WebModLoader: Loaded " + modCount + " mod(s) from mods.zip.",{ fileName : "source/funkin/modding/WebModLoader.hx", lineNumber : 183, className : "funkin.modding.WebModLoader", methodName : "parseModsZip"});
-};
-funkin_modding_WebModLoader.modUrl = function(path) {
-	try {
-		var encoded = String(path).split("/").map(encodeURIComponent).join("/");
-		return new URL(encoded,document.baseURI).href;
-	} catch( _g ) {
-		return path;
-	}
-};
-funkin_modding_WebModLoader.isLazyFile = function(path) {
-	var fs = funkin_modding_WebModLoader.modFileSystem;
-	return fs != null && fs.__gamsLazy != null && fs.__gamsLazy[path] === true;
-};
-funkin_modding_WebModLoader.fetchLazyBytes = function(path) {
-	var request = new XMLHttpRequest();
-	request.open("GET",funkin_modding_WebModLoader.modUrl(path),false);
-	request.overrideMimeType("text/plain; charset=x-user-defined");
-	request.send(null);
-	if(request.status != 200) {
-		throw new Error("HTTP " + request.status + " for " + path);
-	}
-	var text = request.responseText;
-	var length = text.length;
-	var bytes = new haxe_io_Bytes(new ArrayBuffer(length));
-	var buffer = bytes.b;
-	var i = 0;
-	while(i < length) {
-		buffer[i] = text.charCodeAt(i) & 0xFF;
-		i++;
-	}
-	return bytes;
-};
-funkin_modding_WebModLoader.streamAudioFile = function(path) {
-	var audioBuffer = new lime_media_AudioBuffer();
-	var extension = haxe_io_Path.extension(path).toLowerCase();
-	var format = extension == "mp3" ? [ "mp3" ] : extension == "wav" ? [ "wav" ] : extension == "flac" ? [ "flac" ] : extension == "ogg" ? [ "ogg" ] : null;
-	var options = { src : [ funkin_modding_WebModLoader.modUrl(path) ], html5 : true, preload : true};
-	if(format != null) {
-		options.format = format;
-	}
-	audioBuffer.__srcHowl = new globalThis.Howl(options);
-	return audioBuffer;
-};
-funkin_modding_WebModLoader.installLazyFileSystem = function(fs) {
-	if(fs == null || fs.__gamsLazyGet) {
-		return;
-	}
-	fs.__gamsLazyGet = true;
-	var originalGetFileBytes = fs.getFileBytes;
-	fs.getFileBytes = function(path) {
-		var value = this.files.h[path];
-		if(value != null && value.__gamsLazy === true) {
-			return funkin_modding_WebModLoader.fetchLazyBytes(path);
-		}
-		return originalGetFileBytes.call(this,path);
-	};
 };
 funkin_modding_WebModLoader.getModFileSystem = function() {
 	if(funkin_modding_WebModLoader.modFileSystem == null) {
 		funkin_modding_WebModLoader.modFileSystem = new polymod_fs_MemoryZipFileSystem({ modRoot : "mods"});
 	}
-	funkin_modding_WebModLoader.installLazyFileSystem(funkin_modding_WebModLoader.modFileSystem);
 	return funkin_modding_WebModLoader.modFileSystem;
 };
 funkin_modding_WebModLoader.getLoadedModIds = function() {
@@ -162549,7 +162460,7 @@ polymod_hscript__$internal_PolymodInterpEx.prototype = $extend(polymod_hscript__
 		}
 		if((f == "init" || f == "scriptInit") && o._isHScriptedClass) {
 			return Reflect.makeVarArgs(function(args) {
-				return o.scriptInit.apply(o,args);
+				return o.scriptInit(args[0],args.slice(1));
 			});
 		}
 		var oCls = polymod_util_Util.getTypeNameOf(o);
@@ -254466,7 +254377,6 @@ funkin_ui_transition_preload_FunkinPreloader.prototype = $extend(flixel_system_F
 	,completeTime: null
 	,touchHereToPlay: null
 	,touchHereSprite: null
-	,tapHintText: null
 	,progressBarPieces: null
 	,progressLeftText: null
 	,progressRightText: null
@@ -254567,15 +254477,6 @@ funkin_ui_transition_preload_FunkinPreloader.prototype = $extend(flixel_system_F
 		this.touchHereSprite.set_buttonMode(false);
 		this.touchHereSprite.addChild(this.touchHereToPlay);
 		this.addChild(this.touchHereSprite);
-		this.tapHintText = this.makeText(0,0,"CLICK OR TAP TO PLAY",funkin_util_Constants.COLOR_PRELOADER_BAR);
-		var tapHintFormat = new openfl_text_TextFormat("DS-Digital",56,funkin_util_Constants.COLOR_PRELOADER_BAR,true);
-		tapHintFormat.align = 0;
-		this.tapHintText.set_defaultTextFormat(tapHintFormat);
-		this.tapHintText.set_multiline(true);
-		this.tapHintText.set_wordWrap(true);
-		this.tapHintText.set_y((this._height - this.tapHintText.get_textHeight()) / 2);
-		this.tapHintText.set_alpha(0.0);
-		this.addChild(this.tapHintText);
 	}
 	,makeText: function(txtX,txtY,txt,color) {
 		var text = new openfl_text_TextField();
@@ -254828,9 +254729,6 @@ funkin_ui_transition_preload_FunkinPreloader.prototype = $extend(flixel_system_F
 			if(this.touchHereToPlay.get_alpha() < 1.0) {
 				this.touchHereSprite.set_buttonMode(true);
 				this.touchHereToPlay.set_alpha(1.0);
-				if(this.tapHintText != null) {
-					this.tapHintText.set_alpha(1.0);
-				}
 				this.removeChild(this.vfdBitmap);
 				this.addEventListener("click",$bind(this,this.onTouchHereToPlay));
 				this.touchHereSprite.addEventListener("mouseOver",$bind(this,this.overTouchHereToPlay));
@@ -254886,9 +254784,6 @@ funkin_ui_transition_preload_FunkinPreloader.prototype = $extend(flixel_system_F
 		this.updateProgressLeftText(funkin_ui_transition_preload_FunkinPreloaderState.getProgressLeftText(this.currentState,funkin_ui_transition_preload_FunkinPreloader.TOTAL_STEPS,ellipsis));
 		var percentage = Math.floor(percent * 100);
 		this.progressRightText.set_text("" + percentage + "%");
-		if(this.tapHintText != null && this.currentState == "TouchHereToPlay") {
-			this.tapHintText.set_alpha(0.55 + 0.45 * Math.sin(elapsed * 4));
-		}
 		if(funkin_ui_transition_preload_FunkinPreloaderState.getProgressLeftText(this.currentState) != null) {
 			haxe_Log.trace(funkin_util_AnsiUtil.apply(funkin_util_AnsiUtil.apply(" PRELOADER ","\x1B[1m"),"\x1B[48;2;255;34;170m") + (" " + this.currentState + " (" + percentage + "%, " + elapsed + " sec)"),{ fileName : "source/funkin/ui/transition/preload/FunkinPreloader.hx", lineNumber : 911, className : "funkin.ui.transition.preload.FunkinPreloader", methodName : "updateGraphics"});
 		}
@@ -406131,7 +406026,7 @@ if (typeof define === "function" && define.__amd) {
   }, 2);
 
   function install(H) {
-    var PH = H["funkin.modding.PolymodHandler"], LML = H["polymod.backends.LimeModLibrary"], WML = H["funkin.modding.WebModLoader"];
+    var PH = H["funkin.modding.PolymodHandler"], LML = H["polymod.backends.LimeModLibrary"];
     var pending = 0, waiters = [];
     // This web build compiles with NO_FEATURE_DEBUG_MENU / NO_FEATURE_CHART_EDITOR, so mods that
     // reference those feature-gated classes (e.g. `#if FEATURE_DEBUG_MENU import ... #end`) get the
@@ -406327,37 +406222,11 @@ if (typeof define === "function" && define.__amd) {
       } catch (e) {}
       return null;
     }
-    var P = LML.prototype, oExists = P.exists, oGetAudio = P.getAudioBuffer, oLoadAudio = P.loadAudioBuffer, oLoadImage = P.loadImage;
+    var P = LML.prototype, oExists = P.exists, oGetAudio = P.getAudioBuffer, oLoadAudio = P.loadAudioBuffer;
     P.exists = function (id, type) { return oExists.call(this, altId(this, id) || id, type); };
-    // Lazy mod files: files too large to keep in the in-memory zip are streamed from their normal
-    // URL when they are first requested. Scripts, charts and other data stay in memory because the
-    // engine reads those synchronously; images and long audio do not need to be bytes at all.
-    function lazyAudio(id) {
-      if (!WML || !WML.isLazyFile) return null;
-      try {
-        var naked = id.substring(id.indexOf(":") + 1);
-        if (this.p.check(naked)) {
-          var path = this.p.file(naked);
-          if (WML.isLazyFile(path)) return WML.streamAudioFile(path);
-        }
-      } catch (e) {}
-      return null;
-    }
-    P.getAudioBuffer = function (id) {
-      var a = altId(this, id) || id, lazy = lazyAudio.call(this, a);
-      if (lazy) return lazy;
-      return oGetAudio.call(this, a);
-    };
+    P.getAudioBuffer = function (id) { return oGetAudio.call(this, altId(this, id) || id); };
     P.loadAudioBuffer = function (id) {
-      var a = altId(this, id) || id, naked = a.substring(a.indexOf(":") + 1), lazy = lazyAudio.call(this, a);
-      if (lazy) {
-        var lazyHowl = lazy.__srcHowl;
-        if (!lazyHowl || lazyHowl.state() === "loaded") return H["lime.app.Future"].withValue(lazy);
-        var lazyPr = new H["lime.app.Promise"]();
-        lazyHowl.once("load", function () { lazyPr.complete(lazy); });
-        lazyHowl.once("loaderror", function (id, msg) { lazyPr.error(msg); });
-        return lazyPr.future;
-      }
+      var a = altId(this, id) || id, naked = a.substring(a.indexOf(":") + 1);
       try {
         if (this.p.check(naked)) {
           var buf = oGetAudio.call(this, a);
@@ -406373,108 +406242,12 @@ if (typeof define === "function" && define.__amd) {
       } catch (e) {}
       return oLoadAudio.call(this, a);
     };
-    P.loadImage = function (id) {
-      var self = this;
-      if (!WML || !WML.isLazyFile) return oLoadImage.apply(this, arguments);
-      try {
-        var naked = id.substring(id.indexOf(":") + 1);
-        if (this.p.check(naked)) {
-          var path = this.p.file(naked);
-          if (WML.isLazyFile(path)) {
-            if (Object.prototype.hasOwnProperty.call(this.imageCache.h, path)) {
-              return H["lime.app.Future"].withValue(this.imageCache.h[path]);
-            }
-            var fut = H["lime.graphics.Image"].loadFromFile(WML.modUrl(path));
-            fut.onComplete(function (image) { if (image != null) self.imageCache.h[path] = image; });
-            return fut;
-          }
-        }
-      } catch (e) {}
-      return oLoadImage.apply(this, arguments);
-    };
-    // 2a) Big mod audio (full instrumentals, vocals, previews) normally decodes into PCM through WebAudio, which costs
-    //     hundreds of MB per song (a 27 MB OGG becomes ~300 MB of RAM) and is what crashes low-memory devices such as
-    //     Chromebooks. Anything over a few MB is streamed from a Blob URL through an HTML5 audio element instead: the
-    //     browser keeps only a small decode buffer, so tracks no longer pile up in memory. Short SFX keep the low-latency
-    //     WebAudio path so their rate/panning still work.
-    try {
-      var AB = H["lime.media.AudioBuffer"];
-      if (AB && AB.fromBytes && !AB.__gamsStreamBig) {
-        var oABFromBytes = AB.fromBytes;
-        AB.fromBytes = function (bytes) {
-          if (!bytes || !bytes.b || bytes.length <= 3 * 1024 * 1024 || !globalThis.Howl || !globalThis.Blob || !globalThis.URL) {
-            return oABFromBytes.call(this, bytes);
-          }
-          try {
-            var codec = AB.__getCodec ? AB.__getCodec(bytes) : "audio/ogg";
-            var fmt = codec === "audio/ogg" ? "ogg" : codec === "audio/wav" ? "wav" : codec === "audio/flac" ? "flac" : "mp3";
-            var blobUrl = globalThis.URL.createObjectURL(new globalThis.Blob([bytes.b], { type: codec }));
-            var ab = new AB();
-            // A blob: URL has no file extension, so tell Howler the format explicitly or it refuses to load it.
-            ab.__srcHowl = new globalThis.Howl({ src: [blobUrl], html5: true, preload: true, format: [fmt] });
-            ab.__gamsBlobUrl = blobUrl;
-            return ab;
-          } catch (e) {
-            console.warn("[mod fixes] audio stream: " + e);
-            return oABFromBytes.call(this, bytes);
-          }
-        };
-        AB.__gamsStreamBig = true;
-      }
-      if (AB && AB.prototype && AB.prototype.unload && !AB.prototype.__gamsBlobUnload) {
-        var oABUnload = AB.prototype.unload;
-        AB.prototype.unload = function () {
-          try { if (this.__gamsBlobUrl) { globalThis.URL.revokeObjectURL(this.__gamsBlobUrl); this.__gamsBlobUrl = null; } } catch (e) {}
-          return oABUnload.apply(this, arguments);
-        };
-        AB.prototype.__gamsBlobUnload = true;
-      }
-    } catch (e) { console.warn("[mod fixes] audio stream setup: " + e); }
-    // 2a-2) A preview plays a sub-range of a streamed track. The range is expressed as a Howler sprite so only those
-    //       seconds are played and the sound length is the preview length. AudioSource reports absolute file time, so
-    //       translate it back to preview-relative time (otherwise FlxSound sees the track as already finished).
-    try {
-      var AS = H["lime._internal.backend.html5.HTML5AudioSource"];
-      if (AS && AS.prototype && AS.prototype.getCurrentTime && !AS.prototype.__gamsSpriteTime) {
-        var oGetCurrentTime = AS.prototype.getCurrentTime, oSetCurrentTime = AS.prototype.setCurrentTime;
-        AS.prototype.getCurrentTime = function () {
-          var t = oGetCurrentTime.call(this);
-          var b = this.parent && this.parent.buffer;
-          if (t > 0 && b && b.__gamsSpriteStartMs) { t -= b.__gamsSpriteStartMs; if (t < 0) t = 0; }
-          return t;
-        };
-        AS.prototype.setCurrentTime = function (v) {
-          var b = this.parent && this.parent.buffer;
-          var off = b && b.__gamsSpriteStartMs ? b.__gamsSpriteStartMs : 0;
-          return oSetCurrentTime.call(this, (v || 0) + off);
-        };
-        AS.prototype.__gamsSpriteTime = true;
-      }
-    } catch (e) { console.warn("[mod fixes] preview time: " + e); }
-    // 2a-3) A Sound's length normally comes from the whole streamed file. When a preview sprite is active, the
-    //       meaningful length is the sprite's, so FlxSound's timers and end time cover only the preview.
-    try {
-      var Snd = H["openfl.media.Sound"];
-      if (Snd && Snd.prototype && Snd.prototype.get_length && !Snd.prototype.__gamsSpriteLen) {
-        var oGetSoundLength = Snd.prototype.get_length;
-        Snd.prototype.get_length = function () {
-          var b = this.__buffer;
-          if (b && b.__srcHowl && b.__srcHowlerDefaultSprite && b.__srcHowl._sprite) {
-            var sp = b.__srcHowl._sprite[b.__srcHowlerDefaultSprite];
-            if (sp) return sp[1] | 0;
-          }
-          return oGetSoundLength.call(this);
-        };
-        Snd.prototype.__gamsSpriteLen = true;
-      }
-    } catch (e) { console.warn("[mod fixes] preview length: " + e); }
     // 2b) Freeplay song previews fetch a byte range of the audio straight from the server (FlxPartialSound). Mod audio lives in
-    //     memory, so serve it from there. Wait for the metadata before handing the sound over: the caller schedules the
-    //     preview timers from the sound length, and a length of 0 makes it advance instantly in a decode loop.
+    //     memory, so serve it from there (the whole file; the preview then starts from the beginning of the song).
     var FPS = H["funkin.util.flixel.sound.FlxPartialSound"];
     if (FPS && FPS.partialLoadFromFile) {
       var origPartial = FPS.partialLoadFromFile;
-      FPS.partialLoadFromFile = function (path, rangeStart, rangeEnd) {
+      FPS.partialLoadFromFile = function (path) {
         try {
           var al = H["polymod.Polymod"].assetLibrary, dl = H["lime.utils.Assets"].libraries.h["default"];
           if (al && dl && typeof path === "string") {
@@ -406482,35 +406255,7 @@ if (typeof define === "function" && define.__amd) {
             var modId = al.check(path) ? path : (alt && al.check(alt) ? alt : null);
             if (modId) {
               var buf = dl.getAudioBuffer(modId);
-              if (buf && buf.__srcHowl) {
-                var howl = buf.__srcHowl;
-                var snd = H["openfl.media.Sound"].fromAudioBuffer(buf);
-                var pr = new H["lime.app.Promise"]();
-                var cancelled = false, done = false;
-                var oPrError = pr.error;
-                pr.error = function (e) { cancelled = true; return oPrError.call(pr, e); };
-                var finish = function () {
-                  if (done) return;
-                  done = true;
-                  if (cancelled) return;
-                  try {
-                    var dur = howl.duration();
-                    var rs = rangeStart == null ? 0 : rangeStart, re = rangeEnd == null ? 1 : rangeEnd;
-                    if (dur > 0 && re > rs) {
-                      buf.__gamsSpriteStartMs = rs * dur * 1000;
-                      howl._sprite["__gamsPreview"] = [buf.__gamsSpriteStartMs, (re - rs) * dur * 1000];
-                      buf.__srcHowlerDefaultSprite = "__gamsPreview";
-                    }
-                  } catch (e) {}
-                  pr.complete(snd);
-                };
-                if (howl.state() === "loaded") setTimeout(finish, 0);
-                else {
-                  howl.once("load", finish);
-                  howl.once("loaderror", function () { if (!done) { done = true; if (!cancelled) oPrError.call(pr, "partial audio load error"); } });
-                }
-                return pr;
-              }
+              if (buf) { var pr = new H["lime.app.Promise"](); pr.complete(H["openfl.media.Sound"].fromAudioBuffer(buf)); return pr; }
             }
           }
         } catch (e) { console.warn("[mod fixes] partial audio: " + e); }
@@ -406562,62 +406307,26 @@ if (typeof define === "function" && define.__amd) {
     //    lime.utils.Assets.getAsset() takes the "exists, but only asynchronously" branch. This build turns on
     //    Log.throwErrors, so that branch THROWS and pops a dialog - that is the crash Baldi's mod hits on
     //    shared/sounds/3.mp3 (the mod actually ships 3.ogg). Return the mod's audio buffer directly; the normal
-    //    path hands out a buffer here too. Handles both "library:id" and bare "id" lookups (bare ids use the
-    //    default library, which is where runtime `Paths.sound(...)` calls land).
+    //    path hands out a buffer here too.
     if (A.getAsset) {
       var oAssetsGetAsset = A.getAsset;
       A.getAsset = function (id, type, useCache) {
         if ((type === "SOUND" || type === "MUSIC") && typeof id === "string") {
           var c = id.indexOf(":");
-          try {
-            var lib = A.getLibrary(c > 0 ? id.substring(0, c) : ""), naked = c > 0 ? id.substring(c + 1) : id;
-            if (lib && typeof lib.exists === "function" && typeof lib.isLocal === "function" &&
-                typeof lib.getAsset === "function" && lib.exists(naked, type) && !lib.isLocal(naked, type)) {
-              var buf = typeof lib.getAudioBuffer === "function" ? lib.getAudioBuffer(naked) : lib.getAsset(naked, type);
-              if (buf) return buf;
-            }
-          } catch (e) { console.warn("[mod fixes] audio fallback: " + e); }
+          if (c > 0) {
+            try {
+              var lib = A.getLibrary(id.substring(0, c)), naked = id.substring(c + 1);
+              if (lib && typeof lib.exists === "function" && typeof lib.isLocal === "function" &&
+                  typeof lib.getAsset === "function" && lib.exists(naked, type) && !lib.isLocal(naked, type)) {
+                var buf = typeof lib.getAudioBuffer === "function" ? lib.getAudioBuffer(naked) : lib.getAsset(naked, type);
+                if (buf) return buf;
+              }
+            } catch (e) { console.warn("[mod fixes] audio fallback: " + e); }
+          }
         }
         return oAssetsGetAsset.apply(this, arguments);
       };
     }
-    // 4b) Howler's stop() throws "cannot call stop without calling start first" when a sound that was loaded from
-    //     bytes finishes naturally and the mod then pauses it (e.g. IndieCross's countdown narrator on game over).
-    //     Howler cleans the buffer source right after emitting "end", but the mod's handler calls stop() from inside
-    //     that event, before the cleanup - and an already-ended source rejects stop(). Treat that as already stopped.
-    try {
-      var HowlCls = globalThis.Howl;
-      if (HowlCls && HowlCls.prototype && typeof HowlCls.prototype.stop === "function" && !HowlCls.prototype.__gamsSafeStop) {
-        var oHowlStop = HowlCls.prototype.stop;
-        HowlCls.prototype.stop = function () {
-          try { return oHowlStop.apply(this, arguments); }
-          catch (e) {
-            if (e && (e.name === "InvalidStateError" || /stop without calling start/i.test(String(e.message || e)))) return this;
-            throw e;
-          }
-        };
-        HowlCls.prototype.__gamsSafeStop = true;
-      }
-    } catch (e) { console.warn("[mod fixes] howler stop guard: " + e); }
-    // 4c) A sound loaded from mod bytes reports length 0 until its Howl decodes. FlxSound caches that 0 as _length /
-    //     endTime when it is created, so its natural-completion handler bails and never releases the channel. Refresh
-    //     the length once the audio is actually available, then run the normal completion logic.
-    try {
-      var FlxSound = H["flixel.sound.FlxSound"];
-      if (FlxSound && FlxSound.prototype && FlxSound.prototype.stopped && !FlxSound.prototype.__gamsLengthFix) {
-        var oStopped = FlxSound.prototype.stopped;
-        FlxSound.prototype.stopped = function (_) {
-          if (this._length <= 0 && this._sound && typeof this._sound.get_length === "function") {
-            try {
-              var len = this._sound.get_length();
-              if (len > 0) { this._length = len; if (!this.endTime || this.endTime <= 0) this.endTime = len; }
-            } catch (e) {}
-          }
-          return oStopped.call(this, _);
-        };
-        FlxSound.prototype.__gamsLengthFix = true;
-      }
-    } catch (e) { console.warn("[mod fixes] FlxSound length refresh: " + e); }
     // 5) Never let the engine pop a native dialog. It blocks the game, and when the game runs inside the Gams
     //    wrapper the dialog title shows the site address. Log it and show a thin strip inside the page instead.
     try {
