@@ -24,6 +24,10 @@ const MANIFEST_JSON = path.join(MODS_DIR, 'manifest.json');
 
 const MOD_SKIP = new Set(['__MACOSX', '.git', 'node_modules', '.DS_Store']);
 
+/* Mods kept on disk but hidden from the Gams listing/menu. Their files are
+   never touched; delete the folder name from this set to list it again. */
+const MOD_EXCLUDE = new Set(['IndieCross']);
+
 /* Mods that are still being tested keep the blue "Beta" badge even if their
    metadata doesn't set "beta": true. Add or remove folder names here. */
 const BETA_OVERRIDES = new Set(['Vs Whitty']);
@@ -50,9 +54,11 @@ let folders = process.argv.slice(2);
 if (!folders.length) {
   folders = fs.readdirSync(MODS_DIR).filter((name) => {
     if (name.startsWith('.')) return false;
+    if (MOD_EXCLUDE.has(name)) return false;
     return isModFolder(path.join(MODS_DIR, name));
   }).sort();
 }
+folders = folders.filter((name) => !MOD_EXCLUDE.has(name));
 if (!folders.length) {
   console.error('no mod folders found in ' + MODS_DIR);
   process.exit(1);
