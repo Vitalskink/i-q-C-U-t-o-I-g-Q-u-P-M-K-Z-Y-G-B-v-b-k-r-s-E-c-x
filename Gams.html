@@ -373,6 +373,68 @@ font-weight: 600;
 .gbtn:hover { border-color: var(--nc-lk-1); }
 a.gbtn { display: inline-block; text-decoration: none; }
 .muted { color: var(--nc-tx-2); font-size: 0.9rem; }
+
+/* ===== user-created games (Add Games) ===== */
+.add-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 16px; }
+.ubtn {
+ border: 1px solid var(--nc-bg-3);
+ background: var(--nc-bg-1);
+ color: var(--nc-tx-1);
+ border-radius: 8px;
+ padding: 8px 14px;
+ cursor: pointer;
+ font-family: inherit;
+ font-size: 0.9rem;
+ font-weight: 700;
+ line-height: 1.2;
+}
+.ubtn:hover { border-color: var(--nc-lk-1); }
+a.ubtn { display: inline-block; text-decoration: none; }
+.ubtn.green { background: #1db954; border-color: #1db954; color: #000; }
+.ubtn.green:hover { background: #28e065; border-color: #28e065; }
+.ubtn.red { background: #c62828; border-color: #c62828; color: #fff; }
+.ubtn.red:hover { background: #e53935; border-color: #e53935; }
+.ubtn:disabled { opacity: .5; cursor: not-allowed; }
+#userGames { display: flow-root; width: 100%; }
+#userGames h2 { float: left; width: 100%; }
+#userGames .tile { cursor: pointer; }
+.utile .del {
+ position: absolute; top: 6px; right: 6px; z-index: 3;
+ width: 26px; height: 26px; padding: 0; line-height: 22px;
+ border-radius: 50%; border: 1px solid #fff;
+ background: #c62828; color: #fff; font-size: 17px; font-weight: 700;
+ cursor: pointer;
+}
+.utile .dl { position: absolute; top: 6px; left: 6px; z-index: 3; padding: 3px 8px; font-size: 11px; }
+.utile .cat { font-size: .75rem; opacity: .72; margin: -6px 4px 8px; }
+.modal {
+ position: fixed; inset: 0; z-index: 1200;
+ display: none; align-items: center; justify-content: center;
+ background: rgba(0,0,0,.62); padding: 16px;
+}
+.modal.show { display: flex; }
+.modal-card {
+ width: min(560px, calc(100vw - 32px));
+ max-height: calc(100vh - 48px); overflow: auto;
+ box-sizing: border-box;
+ background: #181818; color: #fff;
+ border: 1px solid #333; border-radius: 12px; padding: 18px;
+ box-shadow: 0 10px 30px rgba(0,0,0,.6);
+ text-align: left;
+}
+.modal-card h2 { margin: 0 0 12px; font-size: 20px; color: #fff; }
+.modal-card p { color: #cfcfcf; font-size: .95rem; line-height: 1.5; }
+.modal-card label { display: block; font-weight: 700; margin: 14px 0 6px; font-size: .9rem; }
+.modal-card input[type=text], .modal-card select {
+ width: 100%; box-sizing: border-box; padding: 9px;
+ border-radius: 6px; border: 1px solid #444;
+ background: #0f0f0f; color: #fff; font-size: .95rem;
+}
+.modal-card input[type=file] { color: #b3b3b3; max-width: 100%; }
+.modal-card .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.modal-card .err { color: #ff8a80; min-height: 1.2em; margin-top: 10px; font-size: .9rem; }
+.modal-card .hint { color: #9a9a9a; font-size: .78rem; margin-top: 4px; }
+#customClose { display: none; position: absolute; top: 10px; right: 14px; z-index: 5; }
 </style>
 </head>
 
@@ -407,19 +469,17 @@ a.gbtn { display: inline-block; text-decoration: none; }
 
 <p id="totalGamesLine">Total Games: <span id="totalGames">Loading...</span></p>
 
-<label id="gamModeLabel">Open Gam Mode:</label>
-<select onchange='changeGamMode(this)' id='gamMode'>
-<option value="gam">In new tab</option>
-<option value="embed">On this tab</option>
-<option value="blank">In an about:blank tab</option>
-<option value="direct">Replace this tab</option>
-<option value="raw">Raw link in new tab</option>
-</select>
+<div class="add-bar">
+ <button type="button" class="ubtn green" id="addGamesBtn">&#xFF0B; Add Games</button>
+ <button type="button" class="ubtn" id="downloadGamesBtn">&#8681; Download my games</button>
+ <span class="muted" id="userGamesNote"></span>
+</div>
 
 <div class="overlay" id="overlay" style="display:none">
 <div class="shade" id="shade"></div>
 <div class="cont" id="cont">
 <iframe style="width:100%;height:100%;border-radius:10px" frameborder=0 id="mainGam"></iframe>
+<button type="button" class="ubtn red" id="customClose" title="Close the game">&#10005; Close game</button>
 
 <div class='loader' id='loader' style='display:none'>
 <div class='loader-card'>
@@ -434,6 +494,49 @@ a.gbtn { display: inline-block; text-decoration: none; }
 
 <div id="contain">
 
+</div>
+
+<div class="modal" id="addGameModal">
+ <div class="modal-card">
+  <h2>Add a game</h2>
+  <label for="agName">Game name</label>
+  <input type="text" id="agName" maxlength="60" placeholder="My Game" autocomplete="off">
+  <label for="agCategory">Category</label>
+  <input type="text" id="agCategory" maxlength="40" placeholder="My Games" list="agCats" autocomplete="off">
+  <datalist id="agCats"></datalist>
+  <label for="agIcon">Icon (PNG or other image)</label>
+  <input type="file" id="agIcon" accept="image/*">
+  <div class="hint">Optional. If you skip it, a colored letter tile is used.</div>
+  <label for="agHtml">Game file (HTML)</label>
+  <input type="file" id="agHtml" accept=".html,.htm,text/html">
+  <div class="hint">Use one self-contained .html file. Pictures or scripts that sit next to it cannot be included.</div>
+  <div class="err" id="agErr"></div>
+  <div class="actions">
+   <button type="button" class="ubtn green" id="agCreate">Create</button>
+   <button type="button" class="ubtn" id="agCancel">Cancel</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal" id="formModal">
+ <div class="modal-card">
+  <h2>Download ready</h2>
+  <p>Your file was saved to this computer. To get your games added to Gams for everyone, send the file in with this form:</p>
+  <div class="actions">
+   <a class="ubtn green" id="formLink" href="https://docs.google.com/forms/d/e/1FAIpQLSeK9QejasFD1ZwLAT2N7VTMCEv1pQG8S2eXbcrkeB2OzfLyaw/viewform?usp=dialog" target="_blank" rel="noopener">Open the upload form</a>
+   <button type="button" class="ubtn" id="formClose">Close</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal" id="ucAskModal">
+ <div class="modal-card">
+  <p id="ucAskText" style="white-space:pre-line"></p>
+  <div class="actions">
+   <button type="button" class="ubtn red" id="ucAskOk">Delete</button>
+   <button type="button" class="ubtn" id="ucAskNo">Cancel</button>
+  </div>
+ </div>
 </div>
 
 <div id="searcher">
@@ -2149,7 +2252,9 @@ function closeOverlay() {
  stopGameLoad();
  l('overlay').style.display = 'none';
  l('loader').style.display = 'none';
+ var cc = l('customClose'); if (cc) cc.style.display = 'none';
  f.onload = null;
+ try { f.removeAttribute('srcdoc'); } catch (e) {}
  try { f.src = 'about:blank'; } catch (e) {}
 }
 
@@ -2175,6 +2280,8 @@ function wireOverlayFrame(f) {
 
 function openInOverlay(wrapper, title) {
  var f = l('mainGam');
+ var cc = l('customClose'); if (cc) cc.style.display = 'none';
+ try { f.removeAttribute('srcdoc'); } catch (e) {}
  l('overlay').style.display = 'block';
  l('loader').style.display = 'flex';
  startGameLoad(title);
@@ -2323,5 +2430,467 @@ applyDisguise();
 };
 </script>
 <script src="m/musica.js"></script>
+<script>
+/* ==================================================================
+   ADD GAMES
+   Games the visitor creates are kept in this browser only, in
+   IndexedDB, so big HTML files and icons do not hit the tiny
+   localStorage limit. Nothing is sent anywhere.
+   ================================================================== */
+(function () {
+'use strict';
+
+var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeK9QejasFD1ZwLAT2N7VTMCEv1pQG8S2eXbcrkeB2OzfLyaw/viewform?usp=dialog';
+var DB_NAME = 'gams_user_content';
+var DB_VER = 1;
+var dbPromise = null;
+
+function byId(id) { return document.getElementById(id); }
+
+function openDB() {
+ if (dbPromise) return dbPromise;
+ dbPromise = new Promise(function (resolve) {
+  try {
+   var req = indexedDB.open(DB_NAME, DB_VER);
+   req.onupgradeneeded = function () {
+    var db = req.result;
+    if (!db.objectStoreNames.contains('games')) db.createObjectStore('games', { keyPath: 'id' });
+    if (!db.objectStoreNames.contains('artists')) db.createObjectStore('artists', { keyPath: 'id' });
+   };
+   req.onsuccess = function () { resolve(req.result); };
+   req.onerror = function () { resolve(null); };
+   req.onblocked = function () { resolve(null); };
+  } catch (e) { resolve(null); }
+ });
+ return dbPromise;
+}
+
+function allGames() {
+ return openDB().then(function (db) {
+  if (!db) return [];
+  return new Promise(function (resolve) {
+   try {
+    var rq = db.transaction('games', 'readonly').objectStore('games').getAll();
+    rq.onsuccess = function () { resolve(rq.result || []); };
+    rq.onerror = function () { resolve([]); };
+   } catch (e) { resolve([]); }
+  });
+ });
+}
+
+function putGame(game) {
+ return openDB().then(function (db) {
+  if (!db) throw new Error('This browser will not let the page save files.');
+  return new Promise(function (resolve, reject) {
+   var tx = db.transaction('games', 'readwrite');
+   tx.objectStore('games').put(game);
+   tx.oncomplete = function () { resolve(); };
+   tx.onerror = function () { reject(tx.error || new Error('Could not save the game.')); };
+   tx.onabort = function () { reject(tx.error || new Error('Could not save the game.')); };
+  });
+ });
+}
+
+function deleteGame(id) {
+ return openDB().then(function (db) {
+  if (!db) throw new Error('Storage unavailable.');
+  return new Promise(function (resolve, reject) {
+   var tx = db.transaction('games', 'readwrite');
+   tx.objectStore('games').delete(id);
+   tx.oncomplete = function () { resolve(); };
+   tx.onerror = function () { reject(tx.error || new Error('Could not delete the game.')); };
+  });
+ });
+}
+
+/* ---------- small helpers ---------- */
+function randomId(prefix) {
+ return (prefix || 'g') + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function safeName(text) {
+ return String(text || 'item')
+  .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_')
+  .replace(/^\.+$/, '_')
+  .slice(0, 80) || 'item';
+}
+
+function fileToIcon(file, max, fallbackName) {
+ if (!file) return Promise.resolve(placeholderIcon(fallbackName));
+ return new Promise(function (resolve, reject) {
+  var reader = new FileReader();
+  reader.onerror = function () { reject(new Error('Could not read that picture.')); };
+  reader.onload = function () {
+   var img = new Image();
+   img.onerror = function () { reject(new Error('That picture could not be opened.')); };
+   img.onload = function () {
+    try {
+     var scale = Math.min(1, max / Math.max(img.width || max, img.height || max));
+     var w = Math.max(1, Math.round((img.width || max) * scale));
+     var h = Math.max(1, Math.round((img.height || max) * scale));
+     var canvas = document.createElement('canvas');
+     canvas.width = w; canvas.height = h;
+     var ctx = canvas.getContext('2d');
+     ctx.drawImage(img, 0, 0, w, h);
+     resolve(canvas.toDataURL('image/png'));
+    } catch (e) { resolve(reader.result); }
+   };
+   img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+
+function placeholderIcon(name) {
+ var canvas = document.createElement('canvas');
+ canvas.width = 256; canvas.height = 256;
+ var ctx = canvas.getContext('2d');
+ ctx.fillStyle = '#1db954';
+ ctx.fillRect(0, 0, 256, 256);
+ ctx.fillStyle = '#06240f';
+ ctx.font = 'bold 150px Arial, sans-serif';
+ ctx.textAlign = 'center';
+ ctx.textBaseline = 'middle';
+ ctx.fillText((String(name || '?').trim().charAt(0) || '?').toUpperCase(), 128, 140);
+ return canvas.toDataURL('image/png');
+}
+
+function dataUrlBytes(url) {
+ var comma = String(url).indexOf(',');
+ if (comma < 0) return new Uint8Array(0);
+ var binary = atob(String(url).slice(comma + 1));
+ var bytes = new Uint8Array(binary.length);
+ for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+ return bytes;
+}
+
+/* ---------- tiny stored-ZIP writer (no compression) ---------- */
+var CRC_TABLE = (function () {
+ var table = new Uint32Array(256);
+ for (var n = 0; n < 256; n++) {
+  var c = n;
+  for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+  table[n] = c >>> 0;
+ }
+ return table;
+})();
+
+function crc32(bytes) {
+ var c = 0xFFFFFFFF;
+ for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+ return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function textBytes(text) { return new TextEncoder().encode(String(text)); }
+
+function buildZip(files) {
+ var parts = [], central = [], offset = 0;
+ var now = new Date();
+ var dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | ((Math.floor(now.getSeconds() / 2)) & 0x1f);
+ var dosDate = (((now.getFullYear() - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0xf) << 5) | (now.getDate() & 0x1f);
+ files.forEach(function (file) {
+  var name = textBytes(file.name);
+  var data = typeof file.data === 'string' ? textBytes(file.data) : file.data;
+  var crc = crc32(data);
+  var local = new DataView(new ArrayBuffer(30));
+  local.setUint32(0, 0x04034b50, true);
+  local.setUint16(4, 20, true);
+  local.setUint16(6, 0x0800, true);
+  local.setUint16(8, 0, true);
+  local.setUint16(10, dosTime, true);
+  local.setUint16(12, dosDate, true);
+  local.setUint32(14, crc, true);
+  local.setUint32(18, data.length, true);
+  local.setUint32(22, data.length, true);
+  local.setUint16(26, name.length, true);
+  local.setUint16(28, 0, true);
+  parts.push(new Uint8Array(local.buffer), name, data);
+  var dir = new DataView(new ArrayBuffer(46));
+  dir.setUint32(0, 0x02014b50, true);
+  dir.setUint16(4, 20, true);
+  dir.setUint16(6, 20, true);
+  dir.setUint16(8, 0x0800, true);
+  dir.setUint16(10, 0, true);
+  dir.setUint16(12, dosTime, true);
+  dir.setUint16(14, dosDate, true);
+  dir.setUint32(16, crc, true);
+  dir.setUint32(20, data.length, true);
+  dir.setUint32(24, data.length, true);
+  dir.setUint16(28, name.length, true);
+  dir.setUint16(30, 0, true);
+  dir.setUint16(32, 0, true);
+  dir.setUint16(34, 0, true);
+  dir.setUint16(36, 0, true);
+  dir.setUint32(38, 0, true);
+  dir.setUint32(42, offset, true);
+  central.push(new Uint8Array(dir.buffer), name);
+  offset += 30 + name.length + data.length;
+ });
+ var centralSize = 0;
+ central.forEach(function (part) { centralSize += part.length; });
+ var end = new DataView(new ArrayBuffer(22));
+ end.setUint32(0, 0x06054b50, true);
+ end.setUint16(8, files.length, true);
+ end.setUint16(10, files.length, true);
+ end.setUint32(12, centralSize, true);
+ end.setUint32(16, offset, true);
+ return new Blob(parts.concat(central, [new Uint8Array(end.buffer)]), { type: 'application/zip' });
+}
+
+function downloadBlob(blob, filename) {
+ var url = URL.createObjectURL(blob);
+ var a = document.createElement('a');
+ a.href = url;
+ a.download = filename;
+ a.style.display = 'none';
+ document.body.appendChild(a);
+ a.click();
+ setTimeout(function () {
+  try { document.body.removeChild(a); } catch (e) {}
+  try { URL.revokeObjectURL(url); } catch (e) {}
+ }, 4000);
+}
+
+/* ---------- small confirm card (keeps the address out of tab titles) ---------- */
+var askResolve = null;
+function ucAsk(text, okLabel) {
+ return new Promise(function (resolve) {
+  askResolve = resolve;
+  byId('ucAskText').textContent = text;
+  byId('ucAskOk').textContent = okLabel || 'Delete';
+  byId('ucAskModal').classList.add('show');
+  try { byId('ucAskOk').focus(); } catch (e) {}
+ });
+}
+function closeAsk(value) {
+ byId('ucAskModal').classList.remove('show');
+ var r = askResolve; askResolve = null;
+ if (r) r(value);
+}
+byId('ucAskOk').onclick = function () { closeAsk(true); };
+byId('ucAskNo').onclick = function () { closeAsk(false); };
+document.addEventListener('keydown', function (event) {
+ if ((event.key === 'Escape' || event.keyCode === 27) && byId('ucAskModal').classList.contains('show')) {
+  event.preventDefault(); closeAsk(false);
+ }
+});
+
+function showFormModal() {
+ byId('formLink').href = FORM_URL;
+ byId('formModal').classList.add('show');
+}
+byId('formClose').onclick = function () { byId('formModal').classList.remove('show'); };
+
+/* ---------- downloading created games ---------- */
+function downloadGames(list, singleName) {
+ list = (list || []).slice().sort(function (a, b) { return (a.created || 0) - (b.created || 0); });
+ if (!list.length) {
+  byId('userGamesNote').textContent = 'You have not created a game yet.';
+  return;
+ }
+ var files = [], index = [], used = {};
+ list.forEach(function (game) {
+  var base = safeName(game.name), folder = base, n = 2;
+  while (used[folder.toLowerCase()]) { folder = base + '_' + n; n++; }
+  used[folder.toLowerCase()] = true;
+  files.push({ name: 'games/' + folder + '/index.html', data: game.html || '' });
+  if (game.icon && /^data:/.test(game.icon)) {
+   try { files.push({ name: 'games/' + folder + '/icon.png', data: dataUrlBytes(game.icon) }); } catch (e) {}
+  }
+  files.push({
+   name: 'games/' + folder + '/game.json',
+   data: JSON.stringify({
+    name: game.name,
+    category: game.category || 'My Games',
+    icon: 'icon.png',
+    entry: 'index.html',
+    created: game.created || 0
+   }, null, 2)
+  });
+  index.push({ name: game.name, category: game.category || 'My Games', folder: 'games/' + folder });
+ });
+ files.push({
+  name: 'games/gams-games.json',
+  data: JSON.stringify({ version: 1, createdAt: new Date().toISOString(), games: index }, null, 2)
+ });
+ var filename = singleName ? (safeName(singleName) + '.zip') : 'Gams_games.zip';
+ downloadBlob(buildZip(files), filename);
+ showFormModal();
+}
+
+/* ---------- render the created games above the normal menu ---------- */
+var gamesCache = [];
+
+function makeTile(game) {
+ var tile = document.createElement('div');
+ tile.className = 'tile utile';
+ tile.title = game.name;
+
+ var img = document.createElement('img');
+ img.className = 'img';
+ img.src = game.icon || placeholderIcon(game.name);
+ img.alt = game.name;
+ tile.appendChild(img);
+
+ var name = document.createElement('p');
+ name.className = 'name';
+ name.textContent = game.name;
+ tile.appendChild(name);
+
+ var cat = document.createElement('p');
+ cat.className = 'cat';
+ cat.textContent = game.category || 'My Games';
+ tile.appendChild(cat);
+
+ var del = document.createElement('button');
+ del.type = 'button';
+ del.className = 'del';
+ del.textContent = '\u00D7';
+ del.title = 'Delete "' + game.name + '" from this browser';
+ del.onclick = function (event) {
+  event.preventDefault();
+  event.stopPropagation();
+  ucAsk('Delete "' + game.name + '" from this browser?\n\nThe HTML file you uploaded is removed too. This cannot be undone.', 'Delete game')
+   .then(function (yes) {
+    if (!yes) return;
+    deleteGame(game.id).then(renderUserGames).catch(function (err) {
+     byId('userGamesNote').textContent = err.message || 'Could not delete the game.';
+    });
+   });
+ };
+ tile.appendChild(del);
+
+ var dl = document.createElement('button');
+ dl.type = 'button';
+ dl.className = 'ubtn dl';
+ dl.textContent = '\u2913';
+ dl.title = 'Download this game as a ZIP';
+ dl.onclick = function (event) {
+  event.preventDefault();
+  event.stopPropagation();
+  downloadGames([game], game.name);
+ };
+ tile.appendChild(dl);
+
+ tile.onclick = function (event) {
+  if (event.target === del || event.target === dl) return;
+  openLocalGame(game);
+ };
+ return tile;
+}
+
+function openLocalGame(game) {
+ var frame = l('mainGam');
+ l('loader').style.display = 'none';
+ l('overlay').style.display = 'block';
+ byId('customClose').style.display = 'inline-block';
+ frame.onload = function () {
+  try { frame.contentWindow.focus(); } catch (e) {}
+ };
+ try { frame.removeAttribute('src'); } catch (e) {}
+ frame.srcdoc = game.html || '<!doctype html><title>Empty game</title><p>This game file was empty.</p>';
+ try { frame.focus(); } catch (e) {}
+}
+
+byId('customClose').onclick = function () { closeOverlay(); };
+
+function renderUserGames() {
+ return allGames().then(function (list) {
+  gamesCache = list.sort(function (a, b) { return (b.created || 0) - (a.created || 0); });
+  var contain = l('contain');
+  var host = byId('userGames');
+  if (!host) {
+   host = document.createElement('div');
+   host.id = 'userGames';
+   var container = byId('container');
+   if (container && container.parentNode === contain) contain.insertBefore(host, container);
+   else contain.appendChild(host);
+  }
+  host.innerHTML = '';
+  if (!gamesCache.length) {
+   byId('userGamesNote').textContent = '';
+   byId('downloadGamesBtn').disabled = false;
+   return;
+  }
+  var title = document.createElement('h2');
+ title.style.cssText = 'float:left;width:100%';
+  title.textContent = 'My Games';
+  host.appendChild(title);
+  host.appendChild(document.createElement('br'));
+  gamesCache.forEach(function (game) { host.appendChild(makeTile(game)); });
+  host.appendChild(document.createElement('br'));
+  byId('userGamesNote').textContent = gamesCache.length + (gamesCache.length === 1 ? ' game' : ' games') + ' saved in this browser';
+ });
+}
+
+/* ---------- Add Games dialog ---------- */
+function openAddGame() {
+ byId('agName').value = '';
+ byId('agCategory').value = 'My Games';
+ byId('agIcon').value = '';
+ byId('agHtml').value = '';
+ byId('agErr').textContent = '';
+ var cats = byId('agCats');
+ cats.innerHTML = '';
+ var seen = {};
+ (typeof gamsList !== 'undefined' ? gamsList : []).forEach(function (entry) {
+  if (!entry || !entry.title || seen[entry.title]) return;
+  seen[entry.title] = true;
+  var opt = document.createElement('option');
+  opt.value = entry.title;
+  cats.appendChild(opt);
+ });
+ byId('addGameModal').classList.add('show');
+ setTimeout(function () { try { byId('agName').focus(); } catch (e) {} }, 30);
+}
+function closeAddGame() { byId('addGameModal').classList.remove('show'); }
+
+byId('addGamesBtn').onclick = openAddGame;
+byId('agCancel').onclick = closeAddGame;
+byId('downloadGamesBtn').onclick = function () { downloadGames(gamesCache); };
+
+byId('agCreate').onclick = function () {
+ var name = byId('agName').value.trim();
+ var category = byId('agCategory').value.trim() || 'My Games';
+ var iconFile = byId('agIcon').files[0];
+ var htmlFile = byId('agHtml').files[0];
+ var err = byId('agErr');
+ var button = byId('agCreate');
+
+ if (!name) { err.textContent = 'Give the game a name first.'; return; }
+ if (!htmlFile) { err.textContent = 'Choose the game HTML file.'; return; }
+ if (htmlFile.size > 25 * 1024 * 1024) { err.textContent = 'That game file is over 25 MB. Try a smaller build.'; return; }
+
+ button.disabled = true;
+ err.textContent = 'Saving\u2026';
+
+ Promise.all([
+  fileToIcon(iconFile, 256, name),
+  htmlFile.text()
+ ]).then(function (results) {
+  var game = {
+   id: randomId('g'),
+   name: name,
+   category: category,
+   icon: results[0],
+   html: results[1],
+   created: Date.now()
+  };
+  if (!game.html || !game.html.trim()) throw new Error('That HTML file looks empty.');
+  return putGame(game);
+ }).then(function () {
+  button.disabled = false;
+  closeAddGame();
+  return renderUserGames();
+ }).catch(function (e) {
+  button.disabled = false;
+  err.textContent = e && e.message ? e.message : 'Could not save the game.';
+ });
+};
+
+/* load what is already saved */
+renderUserGames();
+})();
+</script>
 </body>
 </html>

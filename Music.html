@@ -156,33 +156,52 @@
         .song-meta .a { color: #b3b3b3; font-size: 0.85rem; }
         .song-btns { display: flex; gap: 8px; flex: none; }
         .toast { color: #3b9dff; margin-top: 8px; min-height: 1.2em; }
+        .custom-card { position: relative; }
+        .custom-card .artist-card { width: 100%; }
+        .card-del {
+            position: absolute; top: -6px; right: -6px; z-index: 3;
+            width: 26px; height: 26px; padding: 0; line-height: 22px;
+            border-radius: 50%; border: 1px solid #fff;
+            background: #c62828; color: #fff; font-size: 17px; font-weight: bold;
+            cursor: pointer;
+        }
+        .badge { display: inline-block; background: #3b9dff; color: #000; border-radius: 10px; padding: 1px 8px; font-size: .7rem; font-weight: bold; margin-left: 6px; vertical-align: middle; }
+        .modal { position: fixed; inset: 0; z-index: 1200; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.65); padding: 16px; }
+        .modal.show { display: flex; }
+        .modal-card {
+            width: min(620px, calc(100vw - 32px));
+            max-height: calc(100vh - 48px); overflow: auto;
+            box-sizing: border-box; background: #181818; color: #fff;
+            border: 1px solid #333; border-radius: 12px; padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.7); text-align: left;
+        }
+        .modal-card h2 { margin: 0 0 12px; font-size: 1.4rem; color: #fff; }
+        .modal-card p { color: #cfcfcf; font-size: .95rem; line-height: 1.5; }
+        .modal-card label { display: block; font-weight: bold; margin: 14px 0 6px; font-size: .9rem; }
+        .modal-card input[type=text], .modal-card select {
+            width: 100%; box-sizing: border-box; padding: 10px; border-radius: 6px;
+            border: 1px solid #444; background: #0f0f0f; color: #fff; font-size: .95rem;
+        }
+        .modal-card input[type=file] { color: #b3b3b3; max-width: 100%; }
+        .modal-card .hint { color: #9a9a9a; font-size: .78rem; margin-top: 4px; }
+        .modal-card .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+        .song-edit { border: 1px solid #333; border-radius: 8px; padding: 12px; margin-top: 12px; background: #141414; }
+        .song-edit .row-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .song-edit .row-head b { font-size: .9rem; }
+        .song-edit label { margin-top: 10px; }
+        .artist-head { display: flex; align-items: center; gap: 22px; padding-top: 20px; flex-wrap: wrap; }
+        .artist-head img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,.6); background: #222; }
+        .artist-head h2 { margin: 0 0 4px; font-size: 1.8rem; color: #fff; border: 0; padding: 0; }
+        .custom-tools { margin-top: 26px; padding: 14px 16px; background: #181818; border-radius: 8px; color: #b3b3b3; font-size: .88rem; }
+        .custom-tools .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     </style>
 </head>
 <body>
 
     <div class="nav-links">
-        <a id="homeLink" role="link" tabindex="0" style="cursor:pointer">Home</a> / 
-        <span style="color: #3b9dff;">Music</span>
+        <button type="button" class="pl-top-btn" id="addMusicBtn">&#xFF0B; Add Music</button>
     </div>
-    <script>
-    (function () {
-        var target = 'Gams.html';
-        /* No href: the status bar would show the tunnel address on hover. */
-        var home = document.getElementById('homeLink');
-        if (home) {
-            home.addEventListener('click', function (event) {
-                event.preventDefault();
-                if (!(window.__gamsGo && window.__gamsGo(target))) location.href = target;
-            });
-            home.addEventListener('keydown', function (event) {
-                if (event.key === 'Enter' || event.key === ' ' || event.keyCode === 13 || event.keyCode === 32) {
-                    event.preventDefault();
-                    if (!(window.__gamsGo && window.__gamsGo(target))) location.href = target;
-                }
-            });
-        }
-    })();
-    </script>
 
     <div class="top">
         <h1 id="pageTitle">Music Catalog</h1>
@@ -191,6 +210,348 @@
 
     <div id="view"></div>
 
+<script>
+/* ==================================================================
+   ADD MUSIC storage + small helpers.
+   Artist/song information lives in IndexedDB ("gams_user_content"),
+   while each song's audio is put in the same "musica_library" store
+   that m/musica.js already plays from, under a fake path
+   "cm/<artistId>/<songId>". That way the normal player works for
+   created songs and keeps working after a reload.
+   ================================================================== */
+window.GamsMusic = (function () {
+'use strict';
+
+var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeK9QejasFD1ZwLAT2N7VTMCEv1pQG8S2eXbcrkeB2OzfLyaw/viewform?usp=dialog';
+var DB_NAME = 'gams_user_content';
+var dbPromise = null, libPromise = null;
+
+function openDB() {
+ if (dbPromise) return dbPromise;
+ dbPromise = new Promise(function (resolve) {
+  try {
+   var req = indexedDB.open(DB_NAME, 1);
+   req.onupgradeneeded = function () {
+    var db = req.result;
+    if (!db.objectStoreNames.contains('games')) db.createObjectStore('games', { keyPath: 'id' });
+    if (!db.objectStoreNames.contains('artists')) db.createObjectStore('artists', { keyPath: 'id' });
+   };
+   req.onsuccess = function () { resolve(req.result); };
+   req.onerror = function () { resolve(null); };
+   req.onblocked = function () { resolve(null); };
+  } catch (e) { resolve(null); }
+ });
+ return dbPromise;
+}
+
+function openLib() {
+ if (libPromise) return libPromise;
+ libPromise = new Promise(function (resolve) {
+  try {
+   var req = indexedDB.open('musica_library', 1);
+   req.onupgradeneeded = function () {
+    if (!req.result.objectStoreNames.contains('songs')) req.result.createObjectStore('songs');
+   };
+   req.onsuccess = function () { resolve(req.result); };
+   req.onerror = function () { resolve(null); };
+   req.onblocked = function () { resolve(null); };
+  } catch (e) { resolve(null); }
+ });
+ return libPromise;
+}
+
+function all() {
+ return openDB().then(function (db) {
+  if (!db) return [];
+  return new Promise(function (resolve) {
+   try {
+    var rq = db.transaction('artists', 'readonly').objectStore('artists').getAll();
+    rq.onsuccess = function () { resolve(rq.result || []); };
+    rq.onerror = function () { resolve([]); };
+   } catch (e) { resolve([]); }
+  });
+ });
+}
+
+function put(artist) {
+ return openDB().then(function (db) {
+  if (!db) throw new Error('This browser will not let the page save music.');
+  return new Promise(function (resolve, reject) {
+   var tx = db.transaction('artists', 'readwrite');
+   tx.objectStore('artists').put(artist);
+   tx.oncomplete = function () { resolve(); };
+   tx.onerror = function () { reject(tx.error || new Error('Could not save the artist.')); };
+   tx.onabort = function () { reject(tx.error || new Error('Could not save the artist.')); };
+  });
+ });
+}
+
+function remove(id) {
+ return all().then(function (list) {
+  var artist = null;
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) { artist = list[i]; break; }
+  var jobs = [];
+  if (artist) artist.songs.forEach(function (song) { jobs.push(delAudio(song.path)); });
+  return Promise.all(jobs).then(function () {
+   return openDB();
+  });
+ }).then(function (db) {
+  if (!db) throw new Error('Storage unavailable.');
+  return new Promise(function (resolve, reject) {
+   var tx = db.transaction('artists', 'readwrite');
+   tx.objectStore('artists').delete(id);
+   tx.oncomplete = function () { resolve(); };
+   tx.onerror = function () { reject(tx.error || new Error('Could not delete the artist.')); };
+  });
+ });
+}
+
+function putAudio(path, blob) {
+ return openLib().then(function (db) {
+  if (!db) throw new Error('This browser will not let the page save audio.');
+  return new Promise(function (resolve, reject) {
+   var tx = db.transaction('songs', 'readwrite');
+   tx.objectStore('songs').put({ blob: blob }, path);
+   tx.oncomplete = function () { resolve(); };
+   tx.onerror = function () { reject(tx.error || new Error('Could not save the song audio.')); };
+   tx.onabort = function () { reject(tx.error || new Error('Could not save the song audio.')); };
+  });
+ });
+}
+
+function delAudio(path) {
+ return openLib().then(function (db) {
+  if (!db) return;
+  return new Promise(function (resolve) {
+   try {
+    var tx = db.transaction('songs', 'readwrite');
+    tx.objectStore('songs').delete(path);
+    tx.oncomplete = function () { resolve(); };
+    tx.onerror = function () { resolve(); };
+   } catch (e) { resolve(); }
+  });
+ });
+}
+
+function randomId(prefix) {
+ return (prefix || 'a') + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function safeName(text) {
+ return String(text || 'item')
+  .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_')
+  .replace(/^\.+$/, '_')
+  .slice(0, 80) || 'item';
+}
+
+function placeholder(name, round) {
+ var canvas = document.createElement('canvas');
+ canvas.width = 256; canvas.height = 256;
+ var ctx = canvas.getContext('2d');
+ ctx.fillStyle = '#3b9dff';
+ ctx.fillRect(0, 0, 256, 256);
+ ctx.fillStyle = '#00121f';
+ ctx.font = 'bold 140px Arial, sans-serif';
+ ctx.textAlign = 'center';
+ ctx.textBaseline = 'middle';
+ ctx.fillText((String(name || '?').trim().charAt(0) || '?').toUpperCase(), 128, 140);
+ return canvas.toDataURL('image/png');
+}
+
+/* Read a picture file and shrink it so browser storage stays small. */
+function makeCover(file, max, fallbackName) {
+ if (!file) return Promise.resolve(placeholder(fallbackName));
+ return new Promise(function (resolve, reject) {
+  var reader = new FileReader();
+  reader.onerror = function () { reject(new Error('Could not read that picture.')); };
+  reader.onload = function () {
+   var img = new Image();
+   img.onerror = function () { reject(new Error('That picture could not be opened.')); };
+   img.onload = function () {
+    try {
+     var scale = Math.min(1, max / Math.max(img.width || max, img.height || max));
+     var w = Math.max(1, Math.round((img.width || max) * scale));
+     var h = Math.max(1, Math.round((img.height || max) * scale));
+     var canvas = document.createElement('canvas');
+     canvas.width = w; canvas.height = h;
+     canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+     resolve(canvas.toDataURL('image/png'));
+    } catch (e) { resolve(reader.result); }
+   };
+   img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+
+/* ---------- tiny stored-ZIP writer ---------- */
+var CRC_TABLE = (function () {
+ var table = new Uint32Array(256);
+ for (var n = 0; n < 256; n++) {
+  var c = n;
+  for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+  table[n] = c >>> 0;
+ }
+ return table;
+})();
+function crc32(bytes) {
+ var c = 0xFFFFFFFF;
+ for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+ return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function textBytes(text) { return new TextEncoder().encode(String(text)); }
+function dataUrlBytes(url) {
+ var comma = String(url).indexOf(',');
+ if (comma < 0) return new Uint8Array(0);
+ var binary = atob(String(url).slice(comma + 1));
+ var bytes = new Uint8Array(binary.length);
+ for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+ return bytes;
+}
+function buildZip(files) {
+ var parts = [], central = [], offset = 0;
+ var now = new Date();
+ var dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | ((Math.floor(now.getSeconds() / 2)) & 0x1f);
+ var dosDate = (((now.getFullYear() - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0xf) << 5) | (now.getDate() & 0x1f);
+ files.forEach(function (file) {
+  var name = textBytes(file.name);
+  var data = typeof file.data === 'string' ? textBytes(file.data) : file.data;
+  var crc = crc32(data);
+  var local = new DataView(new ArrayBuffer(30));
+  local.setUint32(0, 0x04034b50, true);
+  local.setUint16(4, 20, true);
+  local.setUint16(6, 0x0800, true);
+  local.setUint16(8, 0, true);
+  local.setUint16(10, dosTime, true);
+  local.setUint16(12, dosDate, true);
+  local.setUint32(14, crc, true);
+  local.setUint32(18, data.length, true);
+  local.setUint32(22, data.length, true);
+  local.setUint16(26, name.length, true);
+  local.setUint16(28, 0, true);
+  parts.push(new Uint8Array(local.buffer), name, data);
+  var dir = new DataView(new ArrayBuffer(46));
+  dir.setUint32(0, 0x02014b50, true);
+  dir.setUint16(4, 20, true);
+  dir.setUint16(6, 20, true);
+  dir.setUint16(8, 0x0800, true);
+  dir.setUint16(10, 0, true);
+  dir.setUint16(12, dosTime, true);
+  dir.setUint16(14, dosDate, true);
+  dir.setUint32(16, crc, true);
+  dir.setUint32(20, data.length, true);
+  dir.setUint32(24, data.length, true);
+  dir.setUint16(28, name.length, true);
+  dir.setUint16(30, 0, true);
+  dir.setUint16(32, 0, true);
+  dir.setUint16(34, 0, true);
+  dir.setUint16(36, 0, true);
+  dir.setUint32(38, 0, true);
+  dir.setUint32(42, offset, true);
+  central.push(new Uint8Array(dir.buffer), name);
+  offset += 30 + name.length + data.length;
+ });
+ var centralSize = 0;
+ central.forEach(function (part) { centralSize += part.length; });
+ var end = new DataView(new ArrayBuffer(22));
+ end.setUint32(0, 0x06054b50, true);
+ end.setUint16(8, files.length, true);
+ end.setUint16(10, files.length, true);
+ end.setUint32(12, centralSize, true);
+ end.setUint32(16, offset, true);
+ return new Blob(parts.concat(central, [new Uint8Array(end.buffer)]), { type: 'application/zip' });
+}
+
+function downloadBlob(blob, filename) {
+ var url = URL.createObjectURL(blob);
+ var a = document.createElement('a');
+ a.href = url;
+ a.download = filename;
+ a.style.display = 'none';
+ document.body.appendChild(a);
+ a.click();
+ setTimeout(function () {
+  try { document.body.removeChild(a); } catch (e) {}
+  try { URL.revokeObjectURL(url); } catch (e) {}
+ }, 4000);
+}
+
+/* Load a song's audio back out of the library, for the download package. */
+function readAudio(path) {
+ return openLib().then(function (db) {
+  if (!db) return null;
+  return new Promise(function (resolve) {
+   try {
+    var rq = db.transaction('songs', 'readonly').objectStore('songs').get(path);
+    rq.onsuccess = function () {
+     var blob = rq.result && rq.result.blob ? rq.result.blob : null;
+     if (!blob) { resolve(null); return; }
+     blob.arrayBuffer().then(function (buffer) { resolve(new Uint8Array(buffer)); }, function () { resolve(null); });
+    };
+    rq.onerror = function () { resolve(null); };
+   } catch (e) { resolve(null); }
+  });
+ });
+}
+
+/* Download one artist (or every artist) as a ZIP, then offer the form. */
+function downloadArtists(list, single) {
+ list = (list || []).slice();
+ if (!list.length) { showToast('You have not created any music yet.'); return; }
+ var used = {};
+ Promise.all(list.map(function (artist) {
+  var base = safeName(artist.name), folder = base, n = 2;
+  while (used[folder.toLowerCase()]) { folder = base + '_' + n; n++; }
+  used[folder.toLowerCase()] = true;
+  var files = [], meta = { name: artist.name, folder: 'music/' + folder, songs: [] };
+  files.push({ name: 'music/' + folder + '/Artist.png', data: dataUrlBytes(artist.img || placeholder(artist.name)) });
+  return Promise.all(artist.songs.map(function (song) {
+   return readAudio(song.path).then(function (blob) {
+    var ext = song.ext || 'ogg';
+    var songName = safeName(song.name);
+    if (blob) files.push({ name: 'music/' + folder + '/' + songName + '.' + ext, data: blob });
+    if (song.img) files.push({ name: 'music/' + folder + '/' + songName + '.png', data: dataUrlBytes(song.img) });
+    meta.songs.push({ name: song.name, file: songName + '.' + ext, cover: song.img ? songName + '.png' : null });
+   });
+  })).then(function () {
+   files.push({ name: 'music/' + folder + '/artist.json', data: JSON.stringify(meta, null, 2) });
+   return files;
+  });
+ })).then(function (groups) {
+  var all = [];
+  groups.forEach(function (files) { all = all.concat(files); });
+  all.push({ name: 'music/gams-music.json', data: JSON.stringify({ version: 1, createdAt: new Date().toISOString(), artists: list.map(function (a) { return { name: a.name, folder: 'music/' + safeName(a.name) }; }) }, null, 2) });
+  downloadBlob(buildZip(all), single ? (safeName(single.name) + '.zip') : 'Gams_music.zip');
+  showForm();
+ });
+}
+
+function showToast(text) {
+ var t = document.getElementById('musicToast');
+ if (t) { t.textContent = text; }
+}
+
+function showForm() {
+ var box = document.getElementById('formModal');
+ if (box) box.classList.add('show');
+}
+
+return {
+ all: all,
+ put: put,
+ remove: remove,
+ putAudio: putAudio,
+ delAudio: delAudio,
+ randomId: randomId,
+ safeName: safeName,
+ makeCover: makeCover,
+ placeholder: placeholder,
+ downloadArtists: downloadArtists,
+ showForm: showForm,
+ showToast: showToast
+};
+})();
+</script>
 <script src="m/musica.js"></script>
     <script src="m/playlist-engine.js"></script>
     <script>
@@ -228,8 +589,73 @@
         const view = document.getElementById('view');
         const pageTitle = document.getElementById('pageTitle');
         const topBtn = document.getElementById('topBtn');
-        let screen = location.hash === '#playlists' ? 'playlists' : 'catalog';  // catalog | playlists | detail
+        let screen = location.hash === '#playlists' ? 'playlists' : 'catalog';  // catalog | playlists | detail | custom
         let openName = null;
+        let customArtists = [];        // artists created in this browser (IndexedDB)
+
+        function loadCustomArtists() {
+            return GamsMusic.all().then(function (list) {
+                customArtists = list.sort(function (a, b) { return (a.created || 0) - (b.created || 0); });
+            }, function () { customArtists = []; });
+        }
+
+        /* Built-in artists (Eminem, Toby Fox, ...) keep their songs in their own
+           artist.html. Their track list is read once so a built-in artist can
+           show the songs the visitor added next to the original ones. */
+        let baseTracks = {};   // href -> [songs] | null while loading or on failure
+
+        function fetchRepoText(path) {
+            if (typeof window.__gamsFetchText === 'function') return window.__gamsFetchText(path);
+            return fetch(path).then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.text();
+            });
+        }
+
+        function parseTrackConfig(html, fallbackArtist) {
+            var match = String(html).match(/trackConfig\s*=\s*(\{[\s\S]*?\}\s*;)/);
+            if (!match) return null;
+            var cfg;
+            try { cfg = new Function('return (' + match[1].replace(/;\s*$/, '') + ');')(); }
+            catch (e) { return null; }
+            if (!cfg || !Array.isArray(cfg.tracks)) return null;
+            var folder = cfg.folder || '';
+            var artistName = cfg.artistName || fallbackArtist || '';
+            return cfg.tracks.map(function (track) {
+                var href = track.href || '';
+                var cover = track.img || href.replace(/\.[^.\/]+$/, '') + '.png';
+                return {
+                    src: folder ? ('m/' + folder + '/' + href) : href,
+                    title: track.name || href.replace(/\.[^.]+$/, ''),
+                    artist: artistName,
+                    img: folder ? ('m/' + folder + '/' + cover) : cover,
+                    builtin: true
+                };
+            });
+        }
+
+        function loadBaseTracks(artist) {
+            if (!artist || !artist.baseHref) return;
+            if (baseTracks[artist.baseHref] !== undefined) return;
+            baseTracks[artist.baseHref] = null;
+            fetchRepoText(artist.baseHref).then(function (html) {
+                baseTracks[artist.baseHref] = parseTrackConfig(html, artist.name) || [];
+            }, function () {
+                baseTracks[artist.baseHref] = [];
+            }).then(function () {
+                if (screen === 'custom' && openName === artist.id) render();
+            });
+        }
+
+        function baseTracksFor(artist) {
+            if (!artist.baseHref) return [];
+            var list = baseTracks[artist.baseHref];
+            return Array.isArray(list) ? list : [];
+        }
+
+        function goToPage(href) {
+            if (!(window.__gamsGo && window.__gamsGo(href))) location.href = href;
+        }
 
         function el(tag, cls, text) {
             const e = document.createElement(tag);
@@ -246,7 +672,8 @@
 
         function go(next, name) {
             screen = next; openName = name || null;
-            history.replaceState(null, '', next === 'catalog' ? location.pathname : '#playlists');
+            var hash = next === 'catalog' ? location.pathname : (next === 'custom' ? '#artist' : '#playlists');
+            history.replaceState(null, '', hash);
             render();
         }
         topBtn.onclick = () => go(screen === 'catalog' ? 'playlists' : 'catalog');
@@ -256,22 +683,236 @@
             pageTitle.textContent = 'Music Catalog';
             topBtn.textContent = 'Playlists';
             const grid = el('div', 'catalog-grid');
+            const linkedByHref = {};
+            customArtists.forEach(a => { if (a.baseHref) linkedByHref[a.baseHref] = a; });
+
             musicData.forEach(artist => {
+                const linked = linkedByHref[artist.href];
                 const card = el('a', 'artist-card');
                 card.style.cursor = 'pointer';
                 card.addEventListener('click', function (event) {
                     event.preventDefault();
-                    if (!(window.__gamsGo && window.__gamsGo(artist.href))) location.href = artist.href;
+                    if (linked) { go('custom', linked.id); return; }
+                    goToPage(artist.href);
                 });
                 const image = el('img', 'artist-thumb');
                 image.src = artist.img;
                 image.alt = artist.name;
                 card.appendChild(image);
                 card.appendChild(el('p', 'artist-name', artist.name));
+                if (linked) {
+                    const sub = el('p', 'artist-sub', linked.songs.length + (linked.songs.length === 1 ? ' song' : ' songs') + ' added');
+                    sub.appendChild(el('span', 'badge', 'My additions'));
+                    card.appendChild(sub);
+                }
                 grid.appendChild(card);
             });
+
+            /* Artists made in this browser (built-in artists with added songs
+               already use their normal card above). */
+            customArtists.filter(artist => !artist.baseHref).forEach(artist => {
+                const wrap = el('div', 'custom-card');
+                const card = el('button', 'artist-card');
+                card.type = 'button';
+                card.addEventListener('click', function () { go('custom', artist.id); });
+                const image = safeImg(artist.img || GamsMusic.placeholder(artist.name));
+                image.className = 'artist-thumb';
+                image.alt = artist.name;
+                card.appendChild(image);
+                card.appendChild(el('p', 'artist-name', artist.name));
+                var sub = el('p', 'artist-sub', artist.songs.length + (artist.songs.length === 1 ? ' song' : ' songs'));
+                sub.appendChild(el('span', 'badge', 'My music'));
+                card.appendChild(sub);
+                wrap.appendChild(card);
+
+                const del = el('button', 'card-del', '\u00D7');
+                del.type = 'button';
+                del.title = 'Delete "' + artist.name + '" from this browser';
+                del.onclick = function (event) {
+                    event.preventDefault(); event.stopPropagation();
+                    gamsAsk('Delete the artist "' + artist.name + '" and all of their songs from this browser?\n\nThis cannot be undone.', 'Delete artist').then(yes => {
+                        if (!yes) return;
+                        GamsMusic.remove(artist.id).then(function () {
+                            return loadCustomArtists();
+                        }).then(function () {
+                            if (screen === 'custom' && openName === artist.id) go('catalog');
+                            else render();
+                        }, function (err) { GamsMusic.showToast(err.message || 'Could not delete the artist.'); });
+                    });
+                };
+                wrap.appendChild(del);
+                grid.appendChild(wrap);
+            });
+
             view.appendChild(grid);
+            if (customArtists.length) view.appendChild(renderCustomTools());
         }
+
+        function renderCustomTools() {
+            const panel = el('div', 'custom-tools');
+            const status = el('div');
+            const added = customArtists.filter(a => a.baseHref).length;
+            status.innerHTML = '<b>' + customArtists.length + (customArtists.length === 1 ? ' artist has' : ' artists have') + ' music saved in this browser.</b>' +
+                (added ? ' ' + added + (added === 1 ? ' is a built-in artist with songs you added.' : ' are built-in artists with songs you added.') : '') +
+                ' Download everything as a pack to share, or use the Add Music button to make more.';
+            const row = el('div', 'row');
+            const dl = el('button', 'btn green', '\u2913  Download my music');
+            dl.onclick = () => GamsMusic.downloadArtists(customArtists, null);
+            row.appendChild(dl);
+            panel.appendChild(status); panel.appendChild(row);
+            return panel;
+        }
+
+        /* ---------- one artist (made here, or a built-in with added songs) ---------- */
+        function renderCustomArtist() {
+            const artist = customArtists.find(a => a.id === openName);
+            if (!artist) { go('catalog'); return; }
+            if (artist.baseHref) loadBaseTracks(artist);
+
+            const builtins = baseTracksFor(artist);
+            const addedTracks = artistTracks(artist);
+            const allTracks = builtins.concat(addedTracks);
+            const stillLoading = artist.baseHref && baseTracks[artist.baseHref] === null;
+
+            pageTitle.textContent = 'Music Catalog';
+            topBtn.textContent = '\u2190 Music Catalog';
+            topBtn.onclick = () => go('catalog');
+
+            const head = el('div', 'artist-head');
+            head.appendChild(safeImg(artist.img || GamsMusic.placeholder(artist.name)));
+            const info = el('div');
+            info.appendChild(el('h2', '', artist.name));
+            var sub = el('div', 'artist-sub', allTracks.length + (allTracks.length === 1 ? ' song' : ' songs'));
+            sub.appendChild(el('span', 'badge', artist.baseHref ? 'My additions' : 'My music'));
+            info.appendChild(sub);
+
+            const acts = el('div', 'pl-actions');
+            const playBtn = el('button', 'btn green', '\u25B6  Play all');
+            playBtn.onclick = () => {
+                if (!allTracks.length) return;
+                Musica.playQueue(allTracks, { name: artist.name });
+            };
+            playBtn.disabled = !allTracks.length;
+            const addBtn = el('button', 'btn', '\uFF0B  Add songs');
+            addBtn.onclick = () => openAddMusic(artist.id);
+            acts.appendChild(playBtn); acts.appendChild(addBtn);
+
+            if (artist.baseHref) {
+                const origBtn = el('button', 'btn', '\u2197  Original artist page');
+                origBtn.onclick = () => goToPage(artist.baseHref);
+                acts.appendChild(origBtn);
+            }
+
+            const dlBtn = el('button', 'btn', '\u2913  ' + (artist.baseHref ? 'Download my additions' : 'Download'));
+            dlBtn.disabled = !artist.songs.length;
+            dlBtn.onclick = () => GamsMusic.downloadArtists([artist], artist);
+            acts.appendChild(dlBtn);
+
+            const delBtn = el('button', 'btn red', artist.baseHref ? 'Delete my additions' : 'Delete artist');
+            delBtn.onclick = () => {
+                const prompt = artist.baseHref
+                    ? 'Delete the songs you added to "' + artist.name + '" from this browser?\n\nThe original built-in artist page is not changed. This cannot be undone.'
+                    : 'Delete the artist "' + artist.name + '" and all of their songs from this browser?\n\nThis cannot be undone.';
+                gamsAsk(prompt, artist.baseHref ? 'Delete additions' : 'Delete artist').then(yes => {
+                    if (!yes) return;
+                    GamsMusic.remove(artist.id).then(function () {
+                        return loadCustomArtists();
+                    }).then(function () {
+                        go('catalog');
+                    }, function (err) { GamsMusic.showToast(err.message || 'Could not delete the music.'); });
+                });
+            };
+            acts.appendChild(delBtn);
+
+            info.appendChild(acts);
+            head.appendChild(info);
+            view.appendChild(head);
+
+            const box = el('div', 'song-box');
+            if (!allTracks.length) {
+                box.appendChild(el('div', 'empty-note', stillLoading ? 'Loading the original songs\u2026' : 'No songs yet. Use "Add songs" to put one here.'));
+            }
+
+            /* Songs that already belonged to the built-in artist. */
+            builtins.forEach((track, i) => {
+                const row = el('div', 'song-row');
+                const meta = el('div', 'song-meta');
+                meta.appendChild(safeImg(track.img));
+                const txt = el('div');
+                txt.style.minWidth = '0';
+                txt.appendChild(el('div', 't', track.title));
+                txt.appendChild(el('div', 'a', artist.name));
+                meta.appendChild(txt);
+                const btns = el('div', 'song-btns');
+                const p = el('button', 'btn green', 'PLAY');
+                p.onclick = () => Musica.playQueue(allTracks, { startIndex: i, name: artist.name });
+                const addPl = el('button', 'btn', 'Add to playlist');
+                addPl.onclick = () => {
+                    if (typeof Playlists !== 'undefined' && Playlists.openAddDialog) {
+                        Playlists.openAddDialog({ src: track.src, title: track.title, artist: track.artist, img: track.img });
+                    }
+                };
+                btns.appendChild(addPl); btns.appendChild(p);
+                row.appendChild(meta); row.appendChild(btns);
+                box.appendChild(row);
+            });
+
+            /* Songs the visitor uploaded for this artist. */
+            artist.songs.forEach((song, j) => {
+                const row = el('div', 'song-row');
+                const meta = el('div', 'song-meta');
+                meta.appendChild(safeImg(song.img || artist.img || GamsMusic.placeholder(song.name)));
+                const txt = el('div');
+                txt.style.minWidth = '0';
+                txt.appendChild(el('div', 't', song.name));
+                txt.appendChild(el('div', 'a', artist.name + ' \u00B7 added by me'));
+                meta.appendChild(txt);
+                const btns = el('div', 'song-btns');
+                const p = el('button', 'btn green', 'PLAY');
+                p.onclick = () => Musica.playQueue(allTracks, { startIndex: builtins.length + j, name: artist.name });
+                const r = el('button', 'btn red', 'Delete');
+                r.onclick = () => {
+                    gamsAsk('Delete the song "' + song.name + '" from this browser?', 'Delete song').then(yes => {
+                        if (!yes) return;
+                        GamsMusic.delAudio(song.path).then(function () {
+                            artist.songs = artist.songs.filter(s => s.id !== song.id);
+                            return GamsMusic.put(artist);
+                        }).then(function () {
+                            return loadCustomArtists();
+                        }).then(function () {
+                            render();
+                        }, function (err) { GamsMusic.showToast(err.message || 'Could not delete the song.'); });
+                    });
+                };
+                btns.appendChild(p); btns.appendChild(r);
+                row.appendChild(meta); row.appendChild(btns);
+                box.appendChild(row);
+            });
+            view.appendChild(box);
+
+            if (artist.baseHref) {
+                const note = el('div', 'custom-tools');
+                note.appendChild(el('b', '', 'These are songs added in this browser.'));
+                note.appendChild(document.createTextNode(' The original page for ' + artist.name + ' still has its own songs \u2014 use "Original artist page" above to open it.'));
+                view.appendChild(note);
+            } else {
+                const panel = el('div', 'custom-tools');
+                panel.innerHTML = '<b>Saved in this browser.</b> To share these songs, download the pack. The Add Music button can add more songs to this artist too.';
+                const row = el('div', 'row');
+                const dl = el('button', 'btn green', '\u2913  Download this artist');
+                dl.onclick = () => GamsMusic.downloadArtists([artist], artist);
+                row.appendChild(dl);
+                panel.appendChild(row);
+                view.appendChild(panel);
+            }
+        }
+
+        function artistTracks(artist) {
+            return artist.songs.map(function (song) {
+                return { src: song.path, title: song.name, artist: artist.name, img: song.img || '' };
+            });
+        }
+
 
         /* ---------- list of playlists ---------- */
         function renderPlaylists() {
@@ -454,12 +1095,328 @@
             if (screen === 'catalog') renderCatalog();
             else if (screen === 'playlists') renderPlaylists();
             else if (screen === 'edit') renderEdit();
+            else if (screen === 'custom') renderCustomArtist();
             else renderDetail();
         }
 
         Playlists.onChange(() => { if (screen === 'playlists' || screen === 'detail') render(); });
-        render();
+        loadCustomArtists().then(function () { render(); });
     </script>
+<div class="modal" id="addMusicModal">
+    <div class="modal-card">
+        <h2>Add Music</h2>
+        <div class="tabs">
+            <button type="button" class="btn green" id="amTabNew">New artist</button>
+            <button type="button" class="btn" id="amTabExisting">Add to existing artist</button>
+        </div>
+
+        <div id="amNewPane">
+            <label for="amArtistName">Artist name</label>
+            <input type="text" id="amArtistName" maxlength="60" placeholder="Artist" autocomplete="off">
+            <label for="amArtistImg">Artist picture</label>
+            <input type="file" id="amArtistImg" accept="image/*">
+            <div class="hint">Optional. If you skip it, a colored letter tile is used.</div>
+            <div id="amSongRows"></div>
+            <div class="actions" style="margin-top:10px">
+                <button type="button" class="btn" id="amAddSong">+ Add another song</button>
+            </div>
+        </div>
+
+        <div id="amExistingPane" style="display:none">
+            <label for="amExisting">Artist</label>
+            <select id="amExisting"></select>
+            <div id="amSongRowsExisting"></div>
+            <div class="actions" style="margin-top:10px">
+                <button type="button" class="btn" id="amAddSongExisting">+ Add another song</button>
+            </div>
+        </div>
+
+        <div class="err" id="amErr"></div>
+        <div class="actions">
+            <button type="button" class="btn green" id="amCreate">Create</button>
+            <button type="button" class="btn" id="amCancel">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="formModal">
+    <div class="modal-card">
+        <h2>Download ready</h2>
+        <p>Your file was saved to this computer. To get your music added to Gams for everyone, send the file in with this form:</p>
+        <div class="actions">
+            <a class="btn green" id="formLink" href="https://docs.google.com/forms/d/e/1FAIpQLSeK9QejasFD1ZwLAT2N7VTMCEv1pQG8S2eXbcrkeB2OzfLyaw/viewform?usp=dialog" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Open the upload form</a>
+            <button type="button" class="btn" id="formClose">Close</button>
+        </div>
+    </div>
+</div>
+
+<div id="musicToast" class="toast" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:1300;background:#181818;padding:10px 16px;border-radius:8px;margin:0"></div>
+
+<script>
+/* ==================================================================
+   ADD MUSIC dialog: build an artist + songs, or add songs to an
+   artist that was already created in this browser.
+   ================================================================== */
+(function () {
+'use strict';
+
+var mode = 'new';
+
+function byId(id) { return document.getElementById(id); }
+
+function addSongRow(container) {
+ var row = document.createElement('div');
+ row.className = 'song-edit';
+
+ var head = document.createElement('div');
+ head.className = 'row-head';
+ var title = document.createElement('b');
+ title.textContent = 'Song ' + (container.querySelectorAll('.song-edit').length + 1);
+ var remove = document.createElement('button');
+ remove.type = 'button';
+ remove.className = 'btn red';
+ remove.textContent = 'Remove';
+ remove.onclick = function () { row.remove(); };
+ head.appendChild(title);
+ head.appendChild(remove);
+ row.appendChild(head);
+
+ var nameLabel = document.createElement('label');
+ nameLabel.textContent = 'Song name';
+ row.appendChild(nameLabel);
+ var name = document.createElement('input');
+ name.type = 'text';
+ name.className = 'song-name';
+ name.maxLength = 80;
+ name.placeholder = 'Song name';
+ name.autocomplete = 'off';
+ row.appendChild(name);
+
+ var imgLabel = document.createElement('label');
+ imgLabel.textContent = 'Song picture';
+ row.appendChild(imgLabel);
+ var img = document.createElement('input');
+ img.type = 'file';
+ img.className = 'song-img';
+ img.accept = 'image/*';
+ row.appendChild(img);
+ var imgHint = document.createElement('div');
+ imgHint.className = 'hint';
+ imgHint.textContent = 'Optional. The artist picture is used when this is empty.';
+ row.appendChild(imgHint);
+
+ var audioLabel = document.createElement('label');
+ audioLabel.textContent = 'Song file (audio)';
+ row.appendChild(audioLabel);
+ var audio = document.createElement('input');
+ audio.type = 'file';
+ audio.className = 'song-audio';
+ audio.accept = 'audio/*,.ogg,.mp3,.wav,.m4a,.aac,.flac,.opus,.webm';
+ row.appendChild(audio);
+
+ container.appendChild(row);
+ return row;
+}
+
+function resetRows() {
+ byId('amSongRows').innerHTML = '';
+ byId('amSongRowsExisting').innerHTML = '';
+ addSongRow(byId('amSongRows'));
+ addSongRow(byId('amSongRowsExisting'));
+}
+
+function fillExisting() {
+ var select = byId('amExisting');
+ select.innerHTML = '';
+
+ var linkedByHref = {};
+ customArtists.forEach(function (a) { if (a.baseHref) linkedByHref[a.baseHref] = a; });
+
+ /* Every artist that already exists on Gams (Eminem, Toby Fox, ...). */
+ var catalog = (typeof musicData !== 'undefined' && Array.isArray(musicData)) ? musicData : [];
+ if (catalog.length) {
+  var builtinGroup = document.createElement('optgroup');
+  builtinGroup.label = 'Artists already on Gams';
+  catalog.forEach(function (info) {
+   var option = document.createElement('option');
+   option.value = 'base|' + info.href;
+   var linked = linkedByHref[info.href];
+   option.textContent = info.name + (linked ? ' (' + linked.songs.length + ' added)' : '');
+   builtinGroup.appendChild(option);
+  });
+  select.appendChild(builtinGroup);
+ }
+
+ /* Artists the visitor made in this browser. */
+ var mine = customArtists.filter(function (a) { return !a.baseHref; });
+ if (mine.length) {
+  var mineGroup = document.createElement('optgroup');
+  mineGroup.label = 'Artists I made in this browser';
+  mine.forEach(function (artist) {
+   var option = document.createElement('option');
+   option.value = 'custom|' + artist.id;
+   option.textContent = artist.name + ' (' + artist.songs.length + (artist.songs.length === 1 ? ' song' : ' songs') + ')';
+   mineGroup.appendChild(option);
+  });
+  select.appendChild(mineGroup);
+ }
+
+ select.disabled = !select.children.length;
+ if (select.disabled) {
+  var option = document.createElement('option');
+  option.value = '';
+  option.textContent = 'No artists available';
+  select.appendChild(option);
+ }
+}
+
+/* Turn a value from the artist list ("base|m/Eminem/artist.html" or
+   "custom|<id>") into the artist record saved in this browser. A built-in
+   artist gets a record the first time a song is added to it. */
+function resolveExistingArtist(value) {
+ if (!value) throw new Error('Choose an artist first.');
+ if (value.indexOf('custom|') === 0) {
+  var id = value.slice(7);
+  var artist = customArtists.find(function (a) { return a.id === id; });
+  if (!artist) throw new Error('That artist is no longer in this browser.');
+  return Promise.resolve(artist);
+ }
+ if (value.indexOf('base|') === 0) {
+  var href = value.slice(5);
+  var linked = customArtists.find(function (a) { return a.baseHref === href; });
+  if (linked) return Promise.resolve(linked);
+  var catalog = (typeof musicData !== 'undefined' && Array.isArray(musicData)) ? musicData : [];
+  var info = catalog.find(function (a) { return a.href === href; });
+  if (!info) throw new Error('That artist is not on Gams any more.');
+  return Promise.resolve({
+   id: GamsMusic.randomId('a'),
+   name: info.name,
+   img: info.img || GamsMusic.placeholder(info.name),
+   baseHref: href,
+   songs: [],
+   created: Date.now()
+  });
+ }
+ throw new Error('Choose an artist first.');
+}
+
+function setMode(next) {
+ mode = next;
+ byId('amNewPane').style.display = next === 'new' ? '' : 'none';
+ byId('amExistingPane').style.display = next === 'existing' ? '' : 'none';
+ byId('amTabNew').className = 'btn' + (next === 'new' ? ' green' : '');
+ byId('amTabExisting').className = 'btn' + (next === 'existing' ? ' green' : '');
+ if (next === 'existing') fillExisting();
+}
+
+var openAddMusic = function (existingId) {
+ byId('amArtistName').value = '';
+ byId('amArtistImg').value = '';
+ byId('amErr').textContent = '';
+ resetRows();
+ setMode(existingId ? 'existing' : 'new');
+ if (existingId) {
+  fillExisting();
+  var record = customArtists.find(function (a) { return a.id === existingId; });
+  var value = record ? (record.baseHref ? 'base|' + record.baseHref : 'custom|' + record.id) : '';
+  byId('amExisting').value = value;
+  if (!byId('amExisting').value) setMode('new');
+ }
+ byId('addMusicModal').classList.add('show');
+ setTimeout(function () { try { byId('amArtistName').focus(); } catch (e) {} }, 30);
+};
+window.openAddMusic = openAddMusic;
+
+function readRows(artist, container) {
+ return Promise.resolve().then(function () {
+  var rows = Array.prototype.slice.call(container.querySelectorAll('.song-edit'));
+  var items = [];
+  rows.forEach(function (row, index) {
+   var name = row.querySelector('.song-name').value.trim();
+   var audio = row.querySelector('.song-audio').files[0];
+   var picture = row.querySelector('.song-img').files[0];
+   if (!name && !audio && !picture) return;
+   if (!name) throw new Error('Give song ' + (index + 1) + ' a name.');
+   if (!audio) throw new Error('Choose the audio file for "' + name + '".');
+   if (audio.size > 60 * 1024 * 1024) throw new Error('"' + name + '" is over 60 MB.');
+   items.push({ name: name, audio: audio, picture: picture });
+  });
+  if (!items.length) throw new Error('Add at least one song with a name and an audio file.');
+
+  var chain = Promise.resolve();
+  items.forEach(function (item) {
+   chain = chain.then(function () {
+    var songId = GamsMusic.randomId('s');
+    var path = 'cm/' + artist.id + '/' + songId;
+    var ext = String(item.audio.name || '').split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'ogg';
+    return GamsMusic.makeCover(item.picture, 600, item.name).then(function (cover) {
+     if (!item.picture) cover = artist.img || cover;
+     return GamsMusic.putAudio(path, item.audio).then(function () {
+      artist.songs.push({ id: songId, name: item.name, img: cover, path: path, ext: ext });
+     });
+    });
+   });
+  });
+  return chain;
+ });
+}
+
+byId('amAddSong').onclick = function () { addSongRow(byId('amSongRows')); };
+byId('amAddSongExisting').onclick = function () { addSongRow(byId('amSongRowsExisting')); };
+byId('amTabNew').onclick = function () { setMode('new'); };
+byId('amTabExisting').onclick = function () {
+ byId('amErr').textContent = '';
+ setMode('existing');
+};
+byId('amCancel').onclick = function () { byId('addMusicModal').classList.remove('show'); };
+byId('formClose').onclick = function () { byId('formModal').classList.remove('show'); };
+
+byId('amCreate').onclick = function () {
+ var button = byId('amCreate');
+ var err = byId('amErr');
+ err.textContent = '';
+ button.disabled = true;
+
+ var job;
+ if (mode === 'new') {
+  var name = byId('amArtistName').value.trim();
+  if (!name) { err.textContent = 'Give the artist a name.'; button.disabled = false; return; }
+  var taken = (typeof musicData !== 'undefined' && musicData.some(function (a) { return String(a.name).toLowerCase() === name.toLowerCase(); })) ||
+   customArtists.some(function (a) { return a.name.toLowerCase() === name.toLowerCase(); });
+  if (taken) { err.textContent = 'There is already an artist called "' + name + '". Use "Add to existing artist" instead.'; button.disabled = false; return; }
+  job = GamsMusic.makeCover(byId('amArtistImg').files[0], 512, name).then(function (cover) {
+   var artist = { id: GamsMusic.randomId('a'), name: name, img: cover, songs: [], created: Date.now() };
+   return readRows(artist, byId('amSongRows')).then(function () {
+    return GamsMusic.put(artist).then(function () { return artist.id; });
+   });
+  });
+ } else {
+  var value = byId('amExisting').value;
+  job = Promise.resolve().then(function () {
+   return resolveExistingArtist(value);
+  }).then(function (artist) {
+   return readRows(artist, byId('amSongRowsExisting')).then(function () {
+    return GamsMusic.put(artist).then(function () { return artist.id; });
+   });
+  });
+ }
+
+ job.then(function (artistId) {
+  button.disabled = false;
+  byId('addMusicModal').classList.remove('show');
+  GamsMusic.showToast('Saved to this browser \u2713');
+  loadCustomArtists().then(function () { go('custom', artistId); });
+ }, function (e) {
+  button.disabled = false;
+  err.textContent = e && e.message ? e.message : 'Could not save the music.';
+ });
+};
+
+document.getElementById('addMusicBtn').onclick = function () { openAddMusic(null); };
+resetRows();
+})();
+</script>
+
 <!-- Browser alert/confirm dialogs print the site address in their title bar.
      This card replaces them so the tunnel never shows. -->
 <div id="gamsAsk" style="display:none;position:fixed;inset:0;z-index:250;align-items:center;justify-content:center;background:rgba(0,0,0,.55)">
