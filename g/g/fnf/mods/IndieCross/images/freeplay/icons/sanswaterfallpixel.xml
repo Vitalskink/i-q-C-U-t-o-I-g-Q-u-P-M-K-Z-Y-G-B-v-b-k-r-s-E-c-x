@@ -1,8 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<TextureAtlas imagePath="sanswaterfallpixel.png">
-<SubTexture name="idle0000" x="33" y="0" width="33" height="26" frameX="-8" frameY="-15" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm0000" x="66" y="26" width="33" height="13" frameX="-8" frameY="-28" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm0001" x="0" y="0" width="33" height="41" frameX="-8" frameY="0" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm0002" x="66" y="0" width="33" height="26" frameX="-8" frameY="-15" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm-hold0000" x="66" y="0" width="33" height="26" frameX="-8" frameY="-15" frameWidth="50" frameHeight="50" />
-</TextureAtlas>

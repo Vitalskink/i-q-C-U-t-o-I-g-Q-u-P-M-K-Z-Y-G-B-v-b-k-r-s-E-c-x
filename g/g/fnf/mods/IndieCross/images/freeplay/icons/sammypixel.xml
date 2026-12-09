@@ -1,8 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<TextureAtlas imagePath="sammypixel.png">
-<SubTexture name="idle0000" x="18" y="0" width="36" height="33" frameX="-8" frameY="-8" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm0000" x="0" y="41" width="36" height="16" frameX="-8" frameY="-25" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm0001" x="0" y="0" width="18" height="41" frameX="-17" frameY="0" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm0002" x="54" y="0" width="18" height="23" frameX="-17" frameY="-18" frameWidth="50" frameHeight="50" />
-<SubTexture name="confirm-hold0000" x="54" y="0" width="18" height="23" frameX="-17" frameY="-18" frameWidth="50" frameHeight="50" />
-</TextureAtlas>

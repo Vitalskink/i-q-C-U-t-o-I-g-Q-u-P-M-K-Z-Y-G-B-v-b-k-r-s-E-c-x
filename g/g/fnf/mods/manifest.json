@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T15:20:15.601Z",
+  "generatedAt": "2026-12-09T02:18:21.809Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -29,6 +29,19 @@
       "files": 1000
     },
     {
+      "folder": "Family Friendly",
+      "title": "FRIDAY NIGHT FAMILY FRIENDLY",
+      "author": "bearlake3dboy",
+      "description": "Removes some bad stuff!",
+      "apiVersion": "0.8.4",
+      "modVersion": "1.0.0",
+      "license": "CC BY 4.0,MIT",
+      "beta": false,
+      "hasIcon": true,
+      "bytes": 9613832,
+      "files": 34
+    },
+    {
       "folder": "Pico mix expansion + Icons",
       "title": "Pico mixes expansiom",
       "author": "AnotherGamer",
@@ -55,6 +68,19 @@
       "files": 30
     },
     {
+      "folder": "Vs Tricky",
+      "title": "Vs Tricky",
+      "author": "",
+      "description": "Vs Tricky FNF port",
+      "apiVersion": "0.8.0",
+      "modVersion": "1.0.0",
+      "license": "Apache-2.0",
+      "beta": false,
+      "hasIcon": true,
+      "bytes": 155058781,
+      "files": 176
+    },
+    {
       "folder": "Vs Whitty",
       "title": "vs. Whitty - V-Slice Port",
       "author": "Dipazio",
@@ -62,7 +88,7 @@
       "apiVersion": "0.8.6",
       "modVersion": "6.1.0",
       "license": "Apache-2.0",
-      "beta": false,
+      "beta": true,
       "hasIcon": true,
       "bytes": 180746096,
       "files": 241
