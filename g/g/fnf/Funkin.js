@@ -254377,6 +254377,7 @@ funkin_ui_transition_preload_FunkinPreloader.prototype = $extend(flixel_system_F
 	,completeTime: null
 	,touchHereToPlay: null
 	,touchHereSprite: null
+	,tapHintText: null
 	,progressBarPieces: null
 	,progressLeftText: null
 	,progressRightText: null
@@ -254477,6 +254478,15 @@ funkin_ui_transition_preload_FunkinPreloader.prototype = $extend(flixel_system_F
 		this.touchHereSprite.set_buttonMode(false);
 		this.touchHereSprite.addChild(this.touchHereToPlay);
 		this.addChild(this.touchHereSprite);
+		this.tapHintText = this.makeText(0,0,"CLICK OR TAP TO PLAY",funkin_util_Constants.COLOR_PRELOADER_BAR);
+		var tapHintFormat = new openfl_text_TextFormat("DS-Digital",56,funkin_util_Constants.COLOR_PRELOADER_BAR,true);
+		tapHintFormat.align = 0;
+		this.tapHintText.set_defaultTextFormat(tapHintFormat);
+		this.tapHintText.set_multiline(true);
+		this.tapHintText.set_wordWrap(true);
+		this.tapHintText.set_y((this._height - this.tapHintText.get_textHeight()) / 2);
+		this.tapHintText.set_alpha(0.0);
+		this.addChild(this.tapHintText);
 	}
 	,makeText: function(txtX,txtY,txt,color) {
 		var text = new openfl_text_TextField();
@@ -254729,6 +254739,9 @@ funkin_ui_transition_preload_FunkinPreloader.prototype = $extend(flixel_system_F
 			if(this.touchHereToPlay.get_alpha() < 1.0) {
 				this.touchHereSprite.set_buttonMode(true);
 				this.touchHereToPlay.set_alpha(1.0);
+				if(this.tapHintText != null) {
+					this.tapHintText.set_alpha(1.0);
+				}
 				this.removeChild(this.vfdBitmap);
 				this.addEventListener("click",$bind(this,this.onTouchHereToPlay));
 				this.touchHereSprite.addEventListener("mouseOver",$bind(this,this.overTouchHereToPlay));
@@ -254784,6 +254797,9 @@ funkin_ui_transition_preload_FunkinPreloader.prototype = $extend(flixel_system_F
 		this.updateProgressLeftText(funkin_ui_transition_preload_FunkinPreloaderState.getProgressLeftText(this.currentState,funkin_ui_transition_preload_FunkinPreloader.TOTAL_STEPS,ellipsis));
 		var percentage = Math.floor(percent * 100);
 		this.progressRightText.set_text("" + percentage + "%");
+		if(this.tapHintText != null && this.currentState == "TouchHereToPlay") {
+			this.tapHintText.set_alpha(0.55 + 0.45 * Math.sin(elapsed * 4));
+		}
 		if(funkin_ui_transition_preload_FunkinPreloaderState.getProgressLeftText(this.currentState) != null) {
 			haxe_Log.trace(funkin_util_AnsiUtil.apply(funkin_util_AnsiUtil.apply(" PRELOADER ","\x1B[1m"),"\x1B[48;2;255;34;170m") + (" " + this.currentState + " (" + percentage + "%, " + elapsed + " sec)"),{ fileName : "source/funkin/ui/transition/preload/FunkinPreloader.hx", lineNumber : 911, className : "funkin.ui.transition.preload.FunkinPreloader", methodName : "updateGraphics"});
 		}
