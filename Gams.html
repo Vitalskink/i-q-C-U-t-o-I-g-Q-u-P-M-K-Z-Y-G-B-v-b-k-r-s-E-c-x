@@ -2693,12 +2693,12 @@ function downloadGames(list, singleName) {
   var base = safeName(game.name), folder = base, n = 2;
   while (used[folder.toLowerCase()]) { folder = base + '_' + n; n++; }
   used[folder.toLowerCase()] = true;
-  files.push({ name: 'games/' + folder + '/index.html', data: game.html || '' });
+  files.push({ name: 'g/' + folder + '/index.html', data: game.html || '' });
   if (game.icon && /^data:/.test(game.icon)) {
-   try { files.push({ name: 'games/' + folder + '/icon.png', data: dataUrlBytes(game.icon) }); } catch (e) {}
+   try { files.push({ name: 'g/' + folder + '/icon.png', data: dataUrlBytes(game.icon) }); } catch (e) {}
   }
   files.push({
-   name: 'games/' + folder + '/game.json',
+   name: 'g/' + folder + '/game.json',
    data: JSON.stringify({
     name: game.name,
     category: game.category || 'My Games',
@@ -2707,10 +2707,10 @@ function downloadGames(list, singleName) {
     created: game.created || 0
    }, null, 2)
   });
-  index.push({ name: game.name, category: game.category || 'My Games', folder: 'games/' + folder });
+  index.push({ name: game.name, category: game.category || 'My Games', folder: 'g/' + folder });
  });
  files.push({
-  name: 'games/gams-games.json',
+  name: 'g/gams-games.json',
   data: JSON.stringify({ version: 1, createdAt: new Date().toISOString(), games: index }, null, 2)
  });
  var filename = singleName ? (safeName(singleName) + '.zip') : 'Gams_games.zip';
@@ -2859,7 +2859,7 @@ byId('agCreate').onclick = function () {
 
  if (!name) { err.textContent = 'Give the game a name first.'; return; }
  if (!htmlFile) { err.textContent = 'Choose the game HTML file.'; return; }
- if (htmlFile.size > 25 * 1024 * 1024) { err.textContent = 'That game file is over 25 MB. Try a smaller build.'; return; }
+ if (htmlFile.size > 1024 * 1024 * 1024) { err.textContent = 'That game file is over 1 GB. Try a smaller build.'; return; }
 
  button.disabled = true;
  err.textContent = 'Saving\u2026';

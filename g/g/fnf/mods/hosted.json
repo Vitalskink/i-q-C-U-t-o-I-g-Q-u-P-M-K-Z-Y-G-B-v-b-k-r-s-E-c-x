@@ -365,7 +365,7 @@
     },
     "FNF Spooky Mix": {
       "title": "FNF: SPOOKY MIX",
-      "bytes": 549316101,
+      "bytes": 540475796.0,
       "files": [
         {
           "path": "mods/FNF Spooky Mix/_merge/data/songs/2hot/2hot-metadata.json",
@@ -1464,22 +1464,6 @@
           "size": 4201
         },
         {
-          "path": "mods/FNF Spooky Mix/images/pumpDanceTitle.png",
-          "size": 764068
-        },
-        {
-          "path": "mods/FNF Spooky Mix/images/pumpDanceTitle.xml",
-          "size": 4178
-        },
-        {
-          "path": "mods/FNF Spooky Mix/images/skidDanceTitle.png",
-          "size": 764068
-        },
-        {
-          "path": "mods/FNF Spooky Mix/images/skidDanceTitle.xml",
-          "size": 4178
-        },
-        {
           "path": "mods/FNF Spooky Mix/images/spookyLogo.png",
           "size": 506830
         },
@@ -1821,7 +1805,7 @@
         },
         {
           "path": "mods/FNF Spooky Mix/scripts/menu/SpookyCredits.hxc",
-          "size": 4197
+          "size": 3777
         },
         {
           "path": "mods/FNF Spooky Mix/scripts/menu/SpookyFreeplay.hxc",
@@ -1845,7 +1829,7 @@
         },
         {
           "path": "mods/FNF Spooky Mix/scripts/options/SpookyMenuOption.hxc",
-          "size": 8151
+          "size": 7050
         },
         {
           "path": "mods/FNF Spooky Mix/scripts/options/SpookyOptionsHandler.hxc",
@@ -2858,22 +2842,6 @@
         {
           "path": "mods/FNF Spooky Mix/shared/images/ui/chart-editor/events/ZoomCamera.xml",
           "size": 172
-        },
-        {
-          "path": "mods/FNF Spooky Mix/shared/music/breakfast-pixel-spooky/breakfast-pixel-spooky-metadata.json",
-          "size": 265
-        },
-        {
-          "path": "mods/FNF Spooky Mix/shared/music/breakfast-pixel-spooky/breakfast-pixel-spooky.ogg",
-          "size": 3306402
-        },
-        {
-          "path": "mods/FNF Spooky Mix/shared/music/breakfast-spooky/breakfast-spooky-metadata.json",
-          "size": 249
-        },
-        {
-          "path": "mods/FNF Spooky Mix/shared/music/breakfast-spooky/breakfast-spooky.ogg",
-          "size": 3995376
         },
         {
           "path": "mods/FNF Spooky Mix/shared/music/gameplay/gameover/gameOver-spooky-pixel.ogg",
@@ -7652,6 +7620,6 @@
       ]
     }
   },
-  "contentHash": "8e9bebd33c1750d12b241d3337968cc79c0f5d3c",
-  "generatedAt": "2026-12-09T02:18:21.809Z"
+  "contentHash": "0e4154d35b6a41995256d6fdbd0b10a0ee1e9b23",
+  "generatedAt": "2026-12-09T19:36:55.6215979-06:00"
 }

@@ -41,16 +41,9 @@ class SpookyMenuOption extends Module {
 	}
 
 	function set_menuTheme(value:String) {
-		var baseAssetPath:String = Paths.music("freakyMenu/freakyMenu");
-		var newAssetPath:String = Assets.getPath(Paths.music(value + "/" + value));
-
-		if (FlxG.onMobile) {
-			var newAssetPath:String = Paths.music(value + "/" + value);
-			Assets.cache.setSound(baseAssetPath, Assets.getSound(newAssetPath));
-			Assets.cache.removeSound(newAssetPath);
-		} else {
-			Assets.cache.setSound(baseAssetPath, Sound.fromFile(newAssetPath));
-		}
+		// Menu music always stays the game's normal track; the Spooky Mix
+		// theme used to be swapped in here.
+		return value;
 	}
 
 	var newIcon = null;
@@ -177,11 +170,9 @@ class SpookyMenuOption extends Module {
 	}
 
 	public function getMusicId():String {
-		if (save.data.SpookyMixMenu == 'Always On'
-			|| (save.data.SpookyMixMenu == 'Spooky Kids Selected' && save.data.rememberedStartupCharacter == "spookymod"))
-			return "gettinSpooky";
-		else
-			return "freakyMenu";
+		// The title/menu music stays "freakyMenu"; the remixed "gettinSpooky"
+		// track is not used any more.
+		return "freakyMenu";
 	}
 
 	function addTitleScreenObjects():Void {
@@ -195,21 +186,8 @@ class SpookyMenuOption extends Module {
 		FlxG.state.logoBl.screenCenter(0x01);
 		FlxG.state.logoBl.animation.addByPrefix('bump', 'logo', 24);
 
-		skidDance = new FlxSprite(FlxG.state.logoBl.x - 275, 283);
-		skidDance.frames = Paths.getSparrowAtlas('skidDanceTitle');
-		skidDance.animation.addByPrefix('dance', 'skidDance instance 1', 24, true);
-		skidDance.animation.play('dance');
-		skidDance.shader = FlxG.state.swagShader.shader;
-		skidDance.visible = false;
-		FlxG.state.add(skidDance);
-
-		pumpDance = new FlxSprite(FlxG.state.logoBl.x + 565, 277);
-		pumpDance.frames = Paths.getSparrowAtlas('pumpDanceTitle');
-		pumpDance.animation.addByPrefix('dance', 'pumpDance instance 1', 24, true);
-		pumpDance.animation.play('dance');
-		pumpDance.shader = FlxG.state.swagShader.shader;
-		pumpDance.visible = false;
-		FlxG.state.add(pumpDance);
+		// The title screen keeps Girlfriend dancing (the mod used to hide her
+		// and put Skid & Pump in her place).
 
 		if (FlxG.onMobile) {
 			FlxG.state.titleText.frames = Paths.getSparrowAtlas('titleEnterSpooky_mobile');
@@ -222,10 +200,5 @@ class SpookyMenuOption extends Module {
 		FlxG.state.titleText.animation.addByPrefix('press', "ENTER PRESSED", 24);
 		FlxG.state.titleText.animation.play('idle');
 		FlxG.state.titleText.y = 605;
-
-		skidDance.visible = true;
-		pumpDance.visible = true;
-
-		FlxG.state.gfDance.visible = false;
 	}
 }

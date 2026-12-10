@@ -408,6 +408,22 @@ function dataUrlBytes(url) {
  for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
  return bytes;
 }
+
+/* Artist picture for a download pack. Pictures saved in this browser are data
+   URLs; a built-in artist's picture is a normal file, so fetch it. If neither
+   works, a letter tile is used instead. */
+function imageBytes(src, name) {
+ if (!src) return Promise.resolve(dataUrlBytes(placeholder(name)));
+ if (String(src).indexOf('data:') === 0) return Promise.resolve(dataUrlBytes(src));
+ return fetch(src).then(function (r) {
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.arrayBuffer();
+ }).then(function (buffer) {
+  return new Uint8Array(buffer);
+ }, function () {
+  return dataUrlBytes(placeholder(name));
+ });
+}
 function buildZip(files) {
  var parts = [], central = [], offset = 0;
  var now = new Date();
@@ -499,28 +515,32 @@ function downloadArtists(list, single) {
  list = (list || []).slice();
  if (!list.length) { showToast('You have not created any music yet.'); return; }
  var used = {};
+ var folderOf = {};
  Promise.all(list.map(function (artist) {
   var base = safeName(artist.name), folder = base, n = 2;
   while (used[folder.toLowerCase()]) { folder = base + '_' + n; n++; }
   used[folder.toLowerCase()] = true;
-  var files = [], meta = { name: artist.name, folder: 'music/' + folder, songs: [] };
-  files.push({ name: 'music/' + folder + '/Artist.png', data: dataUrlBytes(artist.img || placeholder(artist.name)) });
-  return Promise.all(artist.songs.map(function (song) {
-   return readAudio(song.path).then(function (blob) {
-    var ext = song.ext || 'ogg';
-    var songName = safeName(song.name);
-    if (blob) files.push({ name: 'music/' + folder + '/' + songName + '.' + ext, data: blob });
-    if (song.img) files.push({ name: 'music/' + folder + '/' + songName + '.png', data: dataUrlBytes(song.img) });
-    meta.songs.push({ name: song.name, file: songName + '.' + ext, cover: song.img ? songName + '.png' : null });
+  var files = [], meta = { name: artist.name, folder: 'm/' + folder, songs: [] };
+  folderOf[artist.id] = 'm/' + folder;
+  return imageBytes(artist.img, artist.name).then(function (hero) {
+   files.push({ name: 'm/' + folder + '/Artist.png', data: hero });
+   return Promise.all(artist.songs.map(function (song) {
+    return readAudio(song.path).then(function (blob) {
+     var ext = song.ext || 'ogg';
+     var songName = safeName(song.name);
+     if (blob) files.push({ name: 'm/' + folder + '/' + songName + '.' + ext, data: blob });
+     if (song.img) files.push({ name: 'm/' + folder + '/' + songName + '.png', data: dataUrlBytes(song.img) });
+     meta.songs.push({ name: song.name, file: songName + '.' + ext, cover: song.img ? songName + '.png' : null });
+    });
+   })).then(function () {
+    files.push({ name: 'm/' + folder + '/artist.json', data: JSON.stringify(meta, null, 2) });
+    return files;
    });
-  })).then(function () {
-   files.push({ name: 'music/' + folder + '/artist.json', data: JSON.stringify(meta, null, 2) });
-   return files;
   });
  })).then(function (groups) {
   var all = [];
   groups.forEach(function (files) { all = all.concat(files); });
-  all.push({ name: 'music/gams-music.json', data: JSON.stringify({ version: 1, createdAt: new Date().toISOString(), artists: list.map(function (a) { return { name: a.name, folder: 'music/' + safeName(a.name) }; }) }, null, 2) });
+  all.push({ name: 'm/gams-music.json', data: JSON.stringify({ version: 1, createdAt: new Date().toISOString(), artists: list.map(function (a) { return { name: a.name, folder: folderOf[a.id] || ('m/' + safeName(a.name)) }; }) }, null, 2) });
   downloadBlob(buildZip(all), single ? (safeName(single.name) + '.zip') : 'Gams_music.zip');
   showForm();
  });
@@ -663,9 +683,9 @@ return {
             if (text !== undefined) e.textContent = text;
             return e;
         }
-        function safeImg(src) {
+        function safeImg(src, fallback) {
             const i = document.createElement('img');
-            i.onerror = () => { i.onerror = null; i.src = Playlists.placeholder; };
+            i.onerror = () => { i.onerror = null; i.src = fallback || Playlists.placeholder; };
             i.src = src;
             return i;
         }
@@ -837,7 +857,7 @@ return {
             builtins.forEach((track, i) => {
                 const row = el('div', 'song-row');
                 const meta = el('div', 'song-meta');
-                meta.appendChild(safeImg(track.img));
+                meta.appendChild(safeImg(track.img, artist.img || GamsMusic.placeholder(artist.name)));
                 const txt = el('div');
                 txt.style.minWidth = '0';
                 txt.appendChild(el('div', 't', track.title));
@@ -1349,8 +1369,7 @@ function readRows(artist, container) {
     var songId = GamsMusic.randomId('s');
     var path = 'cm/' + artist.id + '/' + songId;
     var ext = String(item.audio.name || '').split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'ogg';
-    return GamsMusic.makeCover(item.picture, 600, item.name).then(function (cover) {
-     if (!item.picture) cover = artist.img || cover;
+    return Promise.resolve(item.picture ? GamsMusic.makeCover(item.picture, 600, item.name) : '').then(function (cover) {
      return GamsMusic.putAudio(path, item.audio).then(function () {
       artist.songs.push({ id: songId, name: item.name, img: cover, path: path, ext: ext });
      });

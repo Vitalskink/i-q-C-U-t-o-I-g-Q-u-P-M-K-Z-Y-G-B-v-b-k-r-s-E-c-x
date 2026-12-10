@@ -169,14 +169,6 @@ transform: translateX(-50%) translateY(-50%);
 
 <br><hr><br>
 
-<label>Open Gam Mode:</label>
-<select onchange='changeGamMode(this)' id='gamMode'>
-  <option value="embed">On this tab</option>
-  <option value="blank">In an about:blank tab</option>
-</select>
-
-<br><hr><br>
-
 <label>Display the popout menu with mode "In new tab" from:</label>
 <select onchange='changePopoutMode(this)' id='popoutMode'>
   <option value="top">Select</option>
@@ -300,14 +292,6 @@ function changeTheme(input) {
     }
 }
 
-function changeGamMode(input) {
- if (['embed', 'blank'].indexOf(input.value) === -1) { input.value = 'embed'; }
- storeJSON('gams', {
-  key: 'gamMode',
-  value: input.value
- });
-}
-
 function changePopoutMode(input) {
  storeJSON('gams', {
   key: 'popoutMode',
@@ -316,15 +300,6 @@ function changePopoutMode(input) {
 }
 
 function setSavedTheme() {
-//Set Gam Mode
-var savedGamMode = getStoredJSON('gams', {key: 'gamMode'});
-if (['embed', 'blank'].indexOf(savedGamMode) === -1) {
- savedGamMode = 'embed';
- storeJSON('gams', {key: 'gamMode', value: savedGamMode});
-}
-document.getElementById('gamMode').value = savedGamMode;
-//Set gam Mode
-
     if (getStoredJSON('gams') && getStoredJSON('gams', {key: 'theme'})) {
         var theme = getStoredJSON('gams', {key: 'theme'});
         if (theme == 'light') {

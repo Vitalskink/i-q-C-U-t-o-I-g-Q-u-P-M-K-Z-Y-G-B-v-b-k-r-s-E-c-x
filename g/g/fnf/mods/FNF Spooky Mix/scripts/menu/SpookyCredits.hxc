@@ -212,17 +212,4 @@ class SpookyCredits extends Module {
 			});
 	}
 
-	override function onStateChangeEnd(event) {
-		if (FlxG.state is CreditsState) {
-			if (save.data.SpookyMixMenu == 'Always On'
-			|| (save.data.SpookyMixMenu == 'Spooky Kids Selected' && save.data.rememberedStartupCharacter == "spookymod")) {
-				FunkinSound.playMusic('breakfast-spooky', {
-					startingVolume: 0.8,
-					overrideExisting: true,
-					restartTrack: true,
-					loop: true
-				});
-			}
-		}
-	}
 }
