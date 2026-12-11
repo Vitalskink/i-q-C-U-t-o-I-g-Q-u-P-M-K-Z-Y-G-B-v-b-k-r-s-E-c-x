@@ -1,0 +1,40 @@
+{
+ "version": "2.2.4",
+ "songName": "All Stars BONUS",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "offsets": { },
+  "playData": {
+    "difficulties": [
+      "nightmare"
+    ],
+    "characters": {
+      "player": "bf-deltarune_dark",
+      "opponent": "no",
+      "instrumental": "erect",
+      "opponentVocals": [
+        "gf_but_where_the_fuck_did_she_go"
+      ],
+      "playerVocals": [
+        "bef"
+      ]
+    },
+    "stage": "everyone",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "nightmare": 13
+    },
+    "album": "delt",
+    "stickerPack": "allstars",
+    "previewEnd": 0
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 170,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

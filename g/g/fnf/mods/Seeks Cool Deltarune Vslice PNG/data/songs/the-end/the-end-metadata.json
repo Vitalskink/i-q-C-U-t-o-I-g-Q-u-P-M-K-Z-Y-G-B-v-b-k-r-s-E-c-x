@@ -1,0 +1,40 @@
+{
+ "version": "2.2.4",
+ "songName": "The End",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "offsets": { },
+  "playData": {
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "bf-deltarune_gaster",
+      "girlfriend": "kris_gaster",
+      "opponent": "gaster",
+      "opponentVocals": [
+        "gaster"
+      ],
+      "playerVocals": [
+        "gbf"
+      ]
+    },
+    "stage": "shelter",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 9
+    },
+    "album": "delt",
+    "stickerPack": "gaster",
+    "previewEnd": 0.0287884414407615
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 157,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

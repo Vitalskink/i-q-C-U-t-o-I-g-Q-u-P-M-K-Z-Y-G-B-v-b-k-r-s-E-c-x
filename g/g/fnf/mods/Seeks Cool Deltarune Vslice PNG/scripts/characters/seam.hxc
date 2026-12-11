@@ -1,0 +1,80 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.modding.module.ModuleHandler;
+import funkin.audio.FunkinSound;
+import funkin.play.GameOverSubState;
+import funkin.play.PauseSubState;
+
+class SeamCharacter extends MultiSparrowCharacter
+{
+
+  var glitch:Bool = false;
+
+  function new()
+  {
+    super('seam');
+    glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+  }
+
+  override function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function onSongRetry(event):Void {
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function playAnimation(name:String, restart:Bool, ignoreOther:Bool = false):Void
+	{
+		var animName = name;
+
+		if (glitch) {
+			var madAnim = animation.getByName(name + "-alt");
+			if (madAnim != null) 
+			{
+				animName = name + "-alt";
+			}
+		}
+
+		super.playAnimation(animName, restart, ignoreOther);
+
+		// ВКЛЮЧАЕМ holy при нужной анимации
+		if (name == "ouch")
+		{
+			setGlitch(true);
+		}
+	}
+
+function onCreate(event:ScriptEvent) {
+  super.onCreate(event);
+
+  GameOverSubState.musicSuffix = '-delt';
+  GameOverSubState.blueBallSuffix = '-delt';
+
+  PauseSubState.musicSuffix = '-delt';
+ }
+
+  function setGlitch(glitchbool:Bool):Void {
+		glitch = glitchbool;
+		idleSuffix = glitch ? "" : "";
+	}
+
+	function onNoteMiss(event)
+    {
+      return;
+    }
+
+  function onNoteHoldDrop(event)
+    {
+      return;
+    }
+}

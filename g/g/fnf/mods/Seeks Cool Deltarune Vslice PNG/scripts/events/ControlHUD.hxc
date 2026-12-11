@@ -1,0 +1,879 @@
+import funkin.Conductor;
+import funkin.play.PlayState;
+import funkin.play.event.SongEvent;
+
+// ControlHUD — camera/HUD-only version.
+// Arrow/strumline transforms were moved to ArrowsControl.
+//
+// All durations are in beats and use Conductor.currentBeatTime.
+// No FlxTween is used, so effects naturally freeze with gameplay pause.
+class ControlHUD extends SongEvent
+{
+    var owner = null;
+    var enabled = false;
+    var frameActive = false;
+    var pendingEvents = [];
+
+    // 0 X, 1 Y, 2 angle, 3 scale, 4 sway amplitude, 5 drunk mix.
+    var values = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+    var starts = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+    var targets = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+    var startBeats = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    var durations = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    // Bit per HUD transition channel. Hot update touches only channels that are actually moving.
+    var movingMask:Int = 0;
+
+    // 0 HUD jump Y
+    // 1 HUD note Y
+    // 2 HUD note angle
+    // 3 HUD zoom
+    // 4 Game-camera note Y
+    // 5 Game-camera note angle
+    var kickStarts = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    var kickStartBeats = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    var kickDurations = [0.5, 0.35, 0.35, 0.35, 0.35, 0.35];
+    var kickStyles = [0, 0, 0, 0, 0, 0];
+    // Bitmask replaces six per-frame Bool array lookups.
+    var kickMask:Int = 0;
+
+    var baseZoom = 1.0;
+    var lastOwnZoom = 1.0;
+    var lastHudX = 0.0;
+    var lastHudY = 0.0;
+    var lastHudAngle = 0.0;
+    var lastGameY = 0.0;
+    var lastGameAngle = 0.0;
+
+    var moveBeats = 1.0;
+    var turnBeats = 1.0;
+    var returnBeats = 0.5;
+
+    var drunk = false;
+    var drunkX = 40.0;
+    var drunkY = 25.0;
+    var drunkSpeed = 0.2;
+    var drunkPhaseScale = Math.PI * 0.4;
+
+    var sway = false;
+    var swayTarget = 'hud';
+    var swayAffectsHud = true;
+    var swayAffectsGame = false;
+    var swayPower = 6.0;
+    var swayBeats = 1.0;
+    var swayStyle = 'smooth';
+    var swaySharpness = 5.0;
+    var swayPhase = 0.0;
+    var swayInvBeats = 1.0;
+    var swayRadiansPerBeat = Math.PI;
+    var swayPhaseRadians = 0.0;
+    var swayBopStyle = false;
+
+    var beatBop = false;
+    var jumpPower = 25.0;
+    var jumpStyle = 'sharp';
+    var jumpSmoothStyle = false;
+    var jumpBeats = 0.5;
+    var beatZoom = 0.03;
+    var flashPower = 0.15;
+
+    var noteTilt = false;
+    var noteTiltOpponent = false;
+    var noteTiltTarget = 'hud';
+    var noteTiltAffectsHud = true;
+    var noteTiltAffectsGame = false;
+    var noteAngle = 2.5;
+    var noteShift = 12.0;
+    var noteReturnBeats = 0.35;
+
+    var lastBeat = -2147483647;
+
+    // Hot references.
+    var cachedHud = null;
+    var cachedGameCam = null;
+    var cachedConductor = null;
+
+    public function new()
+    {
+        super('ControlHUD', {processOldEvents: true});
+    }
+
+    override function getTitle()
+    {
+        return 'Control HUD+';
+    }
+
+    override function getEventSchema()
+    {
+        return [
+            {name: 'action', title: 'Action', type: 'enum', defaultValue: 'apply',
+                keys: ['Apply' => 'apply', 'Reset Everything' => 'reset']},
+
+            {
+                name: 'hudTransformFrame',
+                title: 'HUD Transform',
+                type: 'frame',
+                collapsible: true,
+                children: [
+                    {name: 'x', title: 'HUD X', type: 'float', defaultValue: 0, min: -4096, max: 4096, step: 5, units: 'px'},
+                    {name: 'y', title: 'HUD Y', type: 'float', defaultValue: 0, min: -4096, max: 4096, step: 5, units: 'px'},
+                    {name: 'angle', title: 'HUD Angle', type: 'float', defaultValue: 0, min: -36000, max: 36000, step: 1, units: 'deg'},
+                    {name: 'scale', title: 'HUD Scale', type: 'float', defaultValue: 1, min: 0.05, max: 10, step: 0.05, units: 'x'},
+                    {name: 'duration', title: 'HUD Move Duration', type: 'float', defaultValue: 1, min: 0, max: 128, step: 0.25, units: 'beats'},
+                    {name: 'turnBeats', title: 'HUD Turn Duration', type: 'float', defaultValue: 1, min: 0, max: 128, step: 0.25, units: 'beats'},
+                    {name: 'returnBeats', title: 'Pulse Return', type: 'float', defaultValue: 0.5, min: 0.05, max: 16, step: 0.05, units: 'beats'}
+                ]
+            },
+
+            {
+                name: 'swayFrame',
+                title: 'Sway / Camera Bop',
+                type: 'frame',
+                collapsible: true,
+                children: [
+                    {name: 'sway', title: 'Sway', type: 'bool', defaultValue: false},
+                    {name: 'swayTarget', title: 'Target', type: 'enum', defaultValue: 'hud',
+                        keys: ['HUD' => 'hud', 'Game Camera' => 'game', 'HUD + Game Camera' => 'both']},
+                    {name: 'swayStyle', title: 'Sway Style', type: 'enum', defaultValue: 'smooth',
+                        keys: ['Smooth' => 'smooth', 'Sharp / Bop' => 'bop']},
+                    {name: 'swayPower', title: 'Sway Angle', type: 'float', defaultValue: 6, min: 0, max: 90, step: 0.5, units: 'deg'},
+                    {name: 'swayBeats', title: 'Sway Half-Cycle', type: 'float', defaultValue: 1, min: 0.125, max: 64, step: 0.125, units: 'beats'},
+                    {name: 'swaySharpness', title: 'Bop Sharpness', type: 'float', defaultValue: 5, min: 1, max: 20, step: 0.5, units: 'x'}
+                ]
+            },
+
+            {
+                name: 'beatEffectsFrame',
+                title: 'Beat Jump / Zoom',
+                type: 'frame',
+                collapsible: true,
+                children: [
+                    {name: 'beatBop', title: 'Beat Jump', type: 'bool', defaultValue: false},
+                    {name: 'jumpStyle', title: 'Jump Style', type: 'enum', defaultValue: 'sharp',
+                        keys: ['Sharp' => 'sharp', 'Smooth' => 'smooth']},
+                    {name: 'jumpPower', title: 'Jump Height', type: 'float', defaultValue: 25, min: 0, max: 500, step: 1, units: 'px'},
+                    {name: 'jumpBeats', title: 'Jump Duration', type: 'float', defaultValue: 0.5, min: 0.05, max: 16, step: 0.05, units: 'beats'},
+                    {name: 'beatZoom', title: 'Beat Zoom', type: 'float', defaultValue: 0.03, min: 0, max: 1, step: 0.005, units: 'x'},
+                    {name: 'flashBop', title: 'One-Shot Zoom Pulse', type: 'bool', defaultValue: false},
+                    {name: 'flashPower', title: 'One-Shot Zoom Power', type: 'float', defaultValue: 0.15, min: 0, max: 2, step: 0.01, units: 'x'}
+                ]
+            },
+
+            {
+                name: 'drunkFrame',
+                title: 'Drunk HUD',
+                type: 'frame',
+                collapsible: true,
+                children: [
+                    {name: 'drunk', title: 'Enabled', type: 'bool', defaultValue: false},
+                    {name: 'drunkX', title: 'X Distance', type: 'float', defaultValue: 40, min: 0, max: 1000, step: 5, units: 'px'},
+                    {name: 'drunkY', title: 'Y Distance', type: 'float', defaultValue: 25, min: 0, max: 1000, step: 5, units: 'px'},
+                    {name: 'drunkSpeed', title: 'Speed', type: 'float', defaultValue: 0.2, min: 0, max: 8, step: 0.05, units: 'cycles/beat'}
+                ]
+            },
+
+            {
+                name: 'noteTiltFrame',
+                title: 'Note Tilt / Camera Reaction',
+                type: 'frame',
+                collapsible: true,
+                children: [
+                    {name: 'noteTilt', title: 'Note Tilt', type: 'bool', defaultValue: false},
+                    {name: 'noteTiltOpponent', title: 'Opponent Too', type: 'bool', defaultValue: false},
+                    {name: 'noteTiltTarget', title: 'Target', type: 'enum', defaultValue: 'hud',
+                        keys: ['HUD' => 'hud', 'Game Camera' => 'game', 'HUD + Game Camera' => 'both']},
+                    {name: 'noteAngle', title: 'Left/Right Angle', type: 'float', defaultValue: 2.5, min: 0, max: 90, step: 0.25, units: 'deg'},
+                    {name: 'noteShift', title: 'Up/Down Shift', type: 'float', defaultValue: 12, min: 0, max: 500, step: 1, units: 'px'},
+                    {name: 'noteReturnBeats', title: 'Return Duration', type: 'float', defaultValue: 0.35, min: 0.05, max: 16, step: 0.05, units: 'beats'}
+                ]
+            }
+        ];
+    }
+
+    override function handleEvent(data)
+    {
+        var game = PlayState.instance;
+        if (data == null || game == null || game.camHUD == null) return;
+
+        this.bindGame(game);
+
+        if (this.isBlocked(game))
+        {
+            this.pendingEvents.push(data);
+            return;
+        }
+
+        this.applySettings(data);
+    }
+
+    function bindGame(game)
+    {
+        if (this.owner == game)
+        {
+            if (this.cachedHud != game.camHUD || this.cachedGameCam != game.camGame)
+            {
+                this.cachedHud = game.camHUD;
+                this.cachedGameCam = game.camGame;
+            }
+            return;
+        }
+
+        this.clearValues();
+        this.owner = game;
+        this.cachedHud = game.camHUD;
+        this.cachedGameCam = game.camGame;
+        this.cachedConductor = Conductor.instance;
+
+        this.baseZoom = game.defaultHUDCameraZoom;
+        if (!Math.isFinite(this.baseZoom) || this.baseZoom <= 0) this.baseZoom = 1.0;
+        this.lastOwnZoom = this.baseZoom;
+    }
+
+    function isBlocked(game)
+    {
+        return game.subState != null || game.shouldSubstatePause
+            || game.isPlayerDying || game.needsReset;
+    }
+
+    function getSongBeat()
+    {
+        var conductor = this.cachedConductor;
+        if (conductor == null)
+        {
+            conductor = Conductor.instance;
+            this.cachedConductor = conductor;
+        }
+
+        if (conductor == null) return 0.0;
+        var beat = conductor.currentBeatTime;
+        if (!Math.isFinite(beat)) return 0.0;
+        return beat;
+    }
+
+    function number(data, key, fallback, minimum, maximum)
+    {
+        var raw = data.getDynamic(key);
+        if (raw == null) return fallback;
+        var value = Std.parseFloat(Std.string(raw));
+        if (!Math.isFinite(value)) return fallback;
+        return Math.max(minimum, Math.min(maximum, value));
+    }
+
+    function flag(data, key, fallback)
+    {
+        var raw = data.getDynamic(key);
+        if (raw == null) return fallback;
+        if (raw == true || raw == 'true' || raw == 1) return true;
+        if (raw == false || raw == 'false' || raw == 0) return false;
+        return fallback;
+    }
+
+    function text(data, key, fallback)
+    {
+        var raw = data.getDynamic(key);
+        if (raw == null) return fallback;
+        return Std.string(raw);
+    }
+
+    function transition(arrayValues, arrayStarts, arrayTargets, arrayStartBeats, arrayDurations, index, value, beats, beat)
+    {
+        arrayStarts[index] = arrayValues[index];
+        arrayTargets[index] = value;
+        arrayStartBeats[index] = beat;
+        arrayDurations[index] = beats;
+
+        var bit = 1 << index;
+
+        if (beats <= 0 || arrayValues[index] == value)
+        {
+            arrayValues[index] = value;
+            this.movingMask &= ~bit;
+        }
+        else
+        {
+            this.movingMask |= bit;
+        }
+
+        if (this.movingMask != 0) this.frameActive = true;
+    }
+
+    function advanceTransitions(arrayValues, arrayStarts, arrayTargets, arrayStartBeats, arrayDurations, count, beat)
+    {
+        var mask = this.movingMask;
+        if (mask == 0) return false;
+
+        var index = 0;
+        while (mask != 0 && index < count)
+        {
+            if ((mask & 1) != 0)
+            {
+                var length = arrayDurations[index];
+                var t = length <= 0 ? 1.0 : (beat - arrayStartBeats[index]) / length;
+
+                if (t <= 0)
+                {
+                    arrayValues[index] = arrayStarts[index];
+                }
+                else if (t >= 1)
+                {
+                    arrayValues[index] = arrayTargets[index];
+                    this.movingMask &= ~(1 << index);
+                }
+                else
+                {
+                    var eased = t * t * (3.0 - 2.0 * t);
+                    arrayValues[index] = arrayStarts[index] + (arrayTargets[index] - arrayStarts[index]) * eased;
+                }
+            }
+
+            mask >>= 1;
+            index++;
+        }
+
+        return this.movingMask != 0;
+    }
+
+    function pulseAt(index, value, beats, style, beat)
+    {
+        this.kickStarts[index] = value;
+        this.kickStartBeats[index] = beat;
+        this.kickDurations[index] = Math.max(0.001, beats);
+        this.kickStyles[index] = style;
+
+        var bit = 1 << index;
+        if (value != 0.0)
+        {
+            this.kickMask |= bit;
+            this.frameActive = true;
+        }
+        else
+        {
+            this.kickMask &= ~bit;
+        }
+    }
+
+    function kickValue(index, beat)
+    {
+        var bit = 1 << index;
+        if ((this.kickMask & bit) == 0) return 0.0;
+
+        var duration = this.kickDurations[index];
+        var t = duration <= 0 ? 1.0 : (beat - this.kickStartBeats[index]) / duration;
+
+        if (t <= 0) return this.kickStyles[index] == 1 ? 0.0 : this.kickStarts[index];
+
+        if (t >= 1)
+        {
+            this.kickMask &= ~bit;
+            return 0.0;
+        }
+
+        if (this.kickStyles[index] == 1)
+        {
+            return this.kickStarts[index] * Math.sin(Math.PI * t);
+        }
+
+        var remaining = 1.0 - t;
+        return this.kickStarts[index] * remaining * remaining;
+    }
+
+    function applySettings(data)
+    {
+        if (data.getDynamic('action') == 'reset')
+        {
+            this.resetAll();
+            return;
+        }
+
+        var beat = this.getSongBeat();
+
+        this.moveBeats = this.number(data, 'duration', this.moveBeats, 0, 128);
+        this.turnBeats = this.number(data, 'turnBeats', this.turnBeats, 0, 128);
+
+        if (data.getDynamic('rotateTime') != null)
+        {
+            this.turnBeats = this.number(data, 'rotateTime', this.turnBeats, 0, 128);
+        }
+
+        this.returnBeats = this.number(data, 'returnBeats', this.returnBeats, 0.05, 16);
+
+        // Legacy speed support from older ControlHUD charts.
+        if (data.getDynamic('speed') != null && data.getDynamic('duration') == null)
+        {
+            var speed = this.number(data, 'speed', 12, 0, 1000);
+            if (speed <= 0)
+            {
+                this.moveBeats = 0;
+                this.turnBeats = 0;
+            }
+            else
+            {
+                var seconds = Math.min(60, 3.0 / speed);
+                var beatSeconds = 0.5;
+
+                if (Conductor.instance != null)
+                {
+                    beatSeconds = (Conductor.instance.stepLengthMs * 4.0) / 1000.0;
+                    if (!Math.isFinite(beatSeconds) || beatSeconds <= 0) beatSeconds = 0.5;
+                }
+
+                this.moveBeats = seconds / beatSeconds;
+                this.turnBeats = this.moveBeats;
+            }
+        }
+
+        if (data.getDynamic('x') != null)
+        {
+            this.transition(this.values, this.starts, this.targets, this.startBeats, this.durations, 0,
+                this.number(data, 'x', this.targets[0], -4096, 4096), this.moveBeats, beat);
+        }
+
+        if (data.getDynamic('y') != null)
+        {
+            this.transition(this.values, this.starts, this.targets, this.startBeats, this.durations, 1,
+                this.number(data, 'y', this.targets[1], -4096, 4096), this.moveBeats, beat);
+        }
+
+        if (data.getDynamic('angle') != null)
+        {
+            this.transition(this.values, this.starts, this.targets, this.startBeats, this.durations, 2,
+                this.number(data, 'angle', this.targets[2], -36000, 36000), this.turnBeats, beat);
+        }
+
+        if (data.getDynamic('scale') != null)
+        {
+            this.transition(this.values, this.starts, this.targets, this.startBeats, this.durations, 3,
+                this.number(data, 'scale', this.targets[3], 0.05, 10), this.moveBeats, beat);
+        }
+
+        this.drunk = this.flag(data, 'drunk', this.drunk);
+        this.drunkX = this.number(data, 'drunkX', this.drunkX, 0, 1000);
+        this.drunkY = this.number(data, 'drunkY', this.drunkY, 0, 1000);
+        this.drunkSpeed = this.number(data, 'drunkSpeed', this.drunkSpeed, 0, 8);
+
+        if (data.getDynamic('drunkSpeed') == null && data.getDynamic('drunkHz') != null)
+        {
+            var hz = this.number(data, 'drunkHz', 0.4, 0, 20);
+            var beatSeconds = 0.5;
+
+            if (Conductor.instance != null)
+            {
+                beatSeconds = (Conductor.instance.stepLengthMs * 4.0) / 1000.0;
+                if (!Math.isFinite(beatSeconds) || beatSeconds <= 0) beatSeconds = 0.5;
+            }
+
+            this.drunkSpeed = hz * beatSeconds;
+        }
+
+        this.drunkPhaseScale = this.drunkSpeed * Math.PI * 2.0;
+
+        var drunkTarget = this.drunk ? 1.0 : 0.0;
+        if (this.targets[5] != drunkTarget)
+        {
+            this.transition(this.values, this.starts, this.targets, this.startBeats, this.durations, 5,
+                drunkTarget, this.moveBeats, beat);
+        }
+
+        var newSwayBeats = this.number(data, 'swayBeats', this.swayBeats, 0.125, 64);
+        if (newSwayBeats != this.swayBeats && this.swayBeats > 0)
+        {
+            this.swayPhase += beat * (1.0 / this.swayBeats - 1.0 / newSwayBeats);
+        }
+
+        this.swayBeats = newSwayBeats;
+        this.swayInvBeats = 1.0 / this.swayBeats;
+        this.swayRadiansPerBeat = Math.PI * this.swayInvBeats;
+        this.swayPhaseRadians = Math.PI * this.swayPhase;
+        this.sway = this.flag(data, 'sway', this.sway);
+        this.swayTarget = this.text(data, 'swayTarget', this.swayTarget);
+        this.swayAffectsHud = this.swayTarget == 'hud' || this.swayTarget == 'both';
+        this.swayAffectsGame = this.swayTarget == 'game' || this.swayTarget == 'both';
+        this.swayStyle = this.text(data, 'swayStyle', this.swayStyle);
+        this.swayBopStyle = this.swayStyle == 'bop';
+        this.swayPower = this.number(data, 'swayPower', this.swayPower, 0, 90);
+        this.swaySharpness = this.number(data, 'swaySharpness', this.swaySharpness, 1, 20);
+
+        var swayTargetValue = this.sway ? this.swayPower : 0.0;
+        if (this.targets[4] != swayTargetValue)
+        {
+            this.transition(this.values, this.starts, this.targets, this.startBeats, this.durations, 4,
+                swayTargetValue, this.turnBeats, beat);
+        }
+
+        this.beatBop = this.flag(data, 'beatBop', this.beatBop);
+        this.jumpStyle = this.text(data, 'jumpStyle', this.jumpStyle);
+        this.jumpSmoothStyle = this.jumpStyle == 'smooth';
+        this.jumpPower = this.number(data, 'jumpPower', this.jumpPower, 0, 500);
+        this.jumpBeats = this.number(data, 'jumpBeats', this.jumpBeats, 0.05, 16);
+        this.beatZoom = this.number(data, 'beatZoom', this.beatZoom, 0, 1);
+        this.flashPower = this.number(data, 'flashPower', this.flashPower, 0, 2);
+
+        this.noteTilt = this.flag(data, 'noteTilt', this.noteTilt);
+        this.noteTiltOpponent = this.flag(data, 'noteTiltOpponent', this.noteTiltOpponent);
+        this.noteTiltTarget = this.text(data, 'noteTiltTarget', this.noteTiltTarget);
+        this.noteTiltAffectsHud = this.noteTiltTarget == 'hud' || this.noteTiltTarget == 'both';
+        this.noteTiltAffectsGame = this.noteTiltTarget == 'game' || this.noteTiltTarget == 'both';
+        this.noteAngle = this.number(data, 'noteAngle', this.noteAngle, 0, 90);
+        this.noteShift = this.number(data, 'noteShift', this.noteShift, 0, 500);
+        this.noteReturnBeats = this.number(data, 'noteReturnBeats', this.noteReturnBeats, 0.05, 16);
+
+        this.enabled = true;
+
+        if (this.flag(data, 'flashBop', false))
+        {
+            this.pulseAt(3, this.flashPower, this.returnBeats, 0, beat);
+        }
+
+        if (this.movingMask != 0)
+        {
+            this.advanceTransitions(this.values, this.starts, this.targets,
+                this.startBeats, this.durations, 6, beat);
+        }
+
+        this.renderHudAndGame(beat);
+    }
+
+    override function onUpdate(event)
+    {
+        // Static HUD transforms need no per-frame work. In the common idle
+        // case avoid even reading PlayState/cameras.
+        if (!this.frameActive && this.pendingEvents.length == 0) return;
+
+        var game = PlayState.instance;
+        if (game == null || game.camHUD == null || this.owner != game) return;
+        if (this.isBlocked(game)) return;
+
+        if (this.pendingEvents.length > 0)
+        {
+            var count = this.pendingEvents.length;
+            for (i in 0...count) this.applySettings(this.pendingEvents[i]);
+            this.pendingEvents.resize(0);
+        }
+
+        if (!this.enabled || !this.frameActive) return;
+
+        var beat = this.getSongBeat();
+
+        if (this.movingMask != 0)
+        {
+            this.advanceTransitions(this.values, this.starts, this.targets,
+                this.startBeats, this.durations, 6, beat);
+        }
+
+        this.renderHudAndGame(beat);
+    }
+
+    override function onBeatHit(event)
+    {
+        var game = PlayState.instance;
+        if (!this.enabled || game == null || game.camHUD == null || this.owner != game) return;
+        if (this.isBlocked(game) || event == null || event.eventCanceled) return;
+        if (event.beat == this.lastBeat) return;
+
+        this.lastBeat = event.beat;
+        if (!this.beatBop) return;
+
+        var beat = this.getSongBeat();
+        var jumpMode = this.jumpSmoothStyle ? 1 : 0;
+        this.pulseAt(0, -this.jumpPower, this.jumpBeats, jumpMode, beat);
+        this.pulseAt(3, this.beatZoom, this.returnBeats, 0, beat);
+    }
+
+    override function onNoteHit(event)
+    {
+        // This callback can fire many times per second. Most charts do not use
+        // Note Tilt, so reject that case before touching PlayState/cameras.
+        if (!this.enabled || !this.noteTilt || event == null || event.eventCanceled || event.note == null) return;
+
+        var game = PlayState.instance;
+        if (game == null || game.camHUD == null || this.owner != game) return;
+        if (this.isBlocked(game)) return;
+
+        var noteData = event.note.noteData;
+        if (noteData == null) return;
+
+        var mustHit = noteData.getMustHitNote();
+        if (!mustHit && !this.noteTiltOpponent) return;
+
+        var direction = noteData.getDirection();
+        var useHud = this.noteTiltAffectsHud;
+        var useGame = this.noteTiltAffectsGame;
+        if (!useHud && !useGame) return;
+
+        var beat = this.getSongBeat();
+
+        if (direction == 0)
+        {
+            if (useHud) this.pulseAt(2, -this.noteAngle, this.noteReturnBeats, 0, beat);
+            if (useGame) this.pulseAt(5, -this.noteAngle, this.noteReturnBeats, 0, beat);
+        }
+        else if (direction == 3)
+        {
+            if (useHud) this.pulseAt(2, this.noteAngle, this.noteReturnBeats, 0, beat);
+            if (useGame) this.pulseAt(5, this.noteAngle, this.noteReturnBeats, 0, beat);
+        }
+        else if (direction == 2)
+        {
+            if (useHud) this.pulseAt(1, -this.noteShift, this.noteReturnBeats, 0, beat);
+            if (useGame) this.pulseAt(4, -this.noteShift, this.noteReturnBeats, 0, beat);
+        }
+        else if (direction == 1)
+        {
+            if (useHud) this.pulseAt(1, this.noteShift, this.noteReturnBeats, 0, beat);
+            if (useGame) this.pulseAt(4, this.noteShift, this.noteReturnBeats, 0, beat);
+        }
+    }
+
+    function swayAngle(beat)
+    {
+        var amp = this.values[4];
+        if (amp == 0 || this.swayBeats <= 0) return 0.0;
+
+        if (this.swayBopStyle)
+        {
+            var position = beat * this.swayInvBeats + this.swayPhase;
+            var segment = Math.floor(position);
+            var t = position - segment;
+            if (t < 0) t += 1;
+
+            var fromAngle = (Std.int(segment) % 2 == 0) ? -amp : amp;
+            var toAngle = -fromAngle;
+            var eased = 1.0 - Math.pow(1.0 - t, this.swaySharpness);
+            return fromAngle + (toAngle - fromAngle) * eased;
+        }
+
+        return -Math.cos(beat * this.swayRadiansPerBeat + this.swayPhaseRadians) * amp;
+    }
+
+    function refreshFrameActive()
+    {
+        this.frameActive = this.movingMask != 0
+            || this.values[4] != 0.0 || this.values[5] != 0.0
+            || this.kickMask != 0;
+    }
+
+    function renderHudAndGame(beat)
+    {
+        var game = this.owner;
+        var hud = this.cachedHud;
+        if (!this.enabled || game == null || hud == null) return;
+
+        var swayAngleValue = 0.0;
+        if ((this.swayAffectsHud || this.swayAffectsGame) && this.values[4] != 0.0)
+            swayAngleValue = this.swayAngle(beat);
+
+        var hudX = this.values[0];
+        var hudY = this.values[1];
+
+        if ((this.kickMask & 1) != 0) hudY += this.kickValue(0, beat);
+        if ((this.kickMask & 2) != 0) hudY += this.kickValue(1, beat);
+
+        var hudAngle = this.values[2] + (this.swayAffectsHud ? swayAngleValue : 0.0);
+        if ((this.kickMask & 4) != 0) hudAngle += this.kickValue(2, beat);
+
+        var drunkMix = this.values[5];
+        if (drunkMix != 0.0)
+        {
+            var phase = beat * this.drunkPhaseScale;
+            if (this.drunkX != 0.0) hudX += Math.sin(phase) * this.drunkX * drunkMix;
+            if (this.drunkY != 0.0) hudY += Math.cos(phase * 0.72 + 1.137) * this.drunkY * drunkMix;
+        }
+
+        var dx = hudX - this.lastHudX;
+        var dy = hudY - this.lastHudY;
+        var da = hudAngle - this.lastHudAngle;
+
+        if (dx != 0.0) hud.x += dx;
+        if (dy != 0.0) hud.y += dy;
+        if (da != 0.0) hud.angle += da;
+
+        this.lastHudX = hudX;
+        this.lastHudY = hudY;
+        this.lastHudAngle = hudAngle;
+
+        var needZoomWork = this.values[3] != 1.0 || (this.kickMask & 8) != 0 || this.lastOwnZoom != this.baseZoom;
+        if (needZoomWork)
+        {
+            var nativeBop = hud.zoom - this.lastOwnZoom;
+            if (!Math.isFinite(nativeBop)) nativeBop = 0.0;
+
+            var zoomKick = (this.kickMask & 8) != 0 ? this.kickValue(3, beat) : 0.0;
+            var ownZoom = this.baseZoom * Math.max(0.05, this.values[3] + zoomKick);
+            var finalZoom = Math.max(0.05, ownZoom + nativeBop);
+
+            if (game.defaultHUDCameraZoom != ownZoom) game.defaultHUDCameraZoom = ownZoom;
+            if (hud.zoom != finalZoom) hud.zoom = finalZoom;
+            this.lastOwnZoom = ownZoom;
+        }
+
+        var needGameCameraWork = this.swayAffectsGame || (this.kickMask & 16) != 0 || (this.kickMask & 32) != 0
+            || this.lastGameY != 0.0 || this.lastGameAngle != 0.0;
+
+        if (needGameCameraWork && this.cachedGameCam != null)
+        {
+            var gameY = (this.kickMask & 16) != 0 ? this.kickValue(4, beat) : 0.0;
+            var gameAngle = this.swayAffectsGame ? swayAngleValue : 0.0;
+
+            if ((this.kickMask & 32) != 0) gameAngle += this.kickValue(5, beat);
+
+            var gdy = gameY - this.lastGameY;
+            var gda = gameAngle - this.lastGameAngle;
+
+            if (gdy != 0.0) this.cachedGameCam.y += gdy;
+            if (gda != 0.0) this.cachedGameCam.angle += gda;
+
+            this.lastGameY = gameY;
+            this.lastGameAngle = gameAngle;
+        }
+        this.refreshFrameActive();
+    }
+
+    function restoreInjectedTransforms(game)
+    {
+        if (game == null || this.owner != game) return;
+
+        if (game.camHUD != null)
+        {
+            game.camHUD.x -= this.lastHudX;
+            game.camHUD.y -= this.lastHudY;
+            game.camHUD.angle -= this.lastHudAngle;
+        }
+
+        if (game.camGame != null)
+        {
+            game.camGame.y -= this.lastGameY;
+            game.camGame.angle -= this.lastGameAngle;
+        }
+    }
+
+    function resetAll()
+    {
+        var game = PlayState.instance;
+
+        if (game != null && this.owner == game)
+        {
+            this.restoreInjectedTransforms(game);
+
+            if (game.camHUD != null)
+            {
+                game.defaultHUDCameraZoom = this.baseZoom;
+                game.camHUD.zoom = this.baseZoom;
+            }
+        }
+
+        this.clearValues();
+        this.lastOwnZoom = this.baseZoom;
+    }
+
+    function clearValues()
+    {
+        this.enabled = false;
+        this.frameActive = false;
+        this.pendingEvents.resize(0);
+        this.movingMask = 0;
+        this.kickMask = 0;
+
+        for (i in 0...6)
+        {
+            var value = i == 3 ? 1.0 : 0.0;
+
+            this.values[i] = value;
+            this.starts[i] = value;
+            this.targets[i] = value;
+            this.startBeats[i] = 0.0;
+            this.durations[i] = 0.0;
+
+            this.kickStarts[i] = 0.0;
+            this.kickStartBeats[i] = 0.0;
+            this.kickDurations[i] = 0.5;
+            this.kickStyles[i] = 0;
+        }
+
+        this.lastHudX = 0.0;
+        this.lastHudY = 0.0;
+        this.lastHudAngle = 0.0;
+        this.lastGameY = 0.0;
+        this.lastGameAngle = 0.0;
+
+        this.moveBeats = 1.0;
+        this.turnBeats = 1.0;
+        this.returnBeats = 0.5;
+
+        this.drunk = false;
+        this.drunkX = 40.0;
+        this.drunkY = 25.0;
+        this.drunkSpeed = 0.2;
+        this.drunkPhaseScale = Math.PI * 0.4;
+
+        this.sway = false;
+        this.swayTarget = 'hud';
+        this.swayAffectsHud = true;
+        this.swayAffectsGame = false;
+        this.swayPower = 6.0;
+        this.swayBeats = 1.0;
+        this.swayInvBeats = 1.0;
+        this.swayRadiansPerBeat = Math.PI;
+        this.swayPhaseRadians = 0.0;
+        this.swayStyle = 'smooth';
+        this.swayBopStyle = false;
+        this.swaySharpness = 5.0;
+        this.swayPhase = 0.0;
+
+        this.beatBop = false;
+        this.jumpPower = 25.0;
+        this.jumpStyle = 'sharp';
+        this.jumpSmoothStyle = false;
+        this.jumpBeats = 0.5;
+        this.beatZoom = 0.03;
+        this.flashPower = 0.15;
+
+        this.noteTilt = false;
+        this.noteTiltOpponent = false;
+        this.noteTiltTarget = 'hud';
+        this.noteTiltAffectsHud = true;
+        this.noteTiltAffectsGame = false;
+        this.noteAngle = 2.5;
+        this.noteShift = 12.0;
+        this.noteReturnBeats = 0.35;
+
+        this.lastBeat = -2147483647;
+        this.cachedConductor = null;
+    }
+
+    override function onSongRetry(event)
+    {
+        this.resetAll();
+    }
+
+    override function onSongLoaded(event)
+    {
+        this.owner = null;
+        this.clearValues();
+
+        var game = PlayState.instance;
+        if (game != null && game.camHUD != null) this.bindGame(game);
+    }
+
+    override function onSongEnd(event)
+    {
+        if (event != null && event.eventCanceled) return;
+
+        this.enabled = false;
+        this.frameActive = false;
+        this.pendingEvents.resize(0);
+        this.owner = null;
+        this.cachedHud = null;
+        this.cachedGameCam = null;
+        this.cachedConductor = null;
+    }
+
+    override function onDestroy(event)
+    {
+        this.enabled = false;
+        this.frameActive = false;
+        this.pendingEvents.resize(0);
+        this.owner = null;
+        this.cachedHud = null;
+        this.cachedGameCam = null;
+        this.cachedConductor = null;
+    }
+}

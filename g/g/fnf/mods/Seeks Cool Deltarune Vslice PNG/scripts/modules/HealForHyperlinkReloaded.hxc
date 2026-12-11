@@ -1,0 +1,154 @@
+import funkin.modding.module.Module;
+import funkin.play.PlayState;
+import funkin.audio.FunkinSound;
+import funkin.util.InputUtil;
+import funkin.Paths;
+import flixel.ui.FlxButton;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxColor;
+import flixel.FlxG;
+import funkin.Preferences;
+import StringTools;
+
+class HealForHyperlinkReloaded extends Module {
+	// === НАСТРОЙКИ МОДУЛЯ ===
+	var targetSong:String = "hyperlink-reloaded";         // Песня, в которой работает модуль
+	var maxHeals:Int = 12;                      // Максимальное количество хилок
+	var healAmount:Float = 0.5;                // Сколько лечить (0.4 = 20% полоски)
+	
+	// Настройки текста
+	var fontName:String = "spamton.ttf";           // Шрифт в assets/fonts/
+	var fontSize:Int = 22;                     // Размер
+	var fontColor:FlxColor = FlxColor.WHITE;   // Цвет
+	var borderSize:Float = 2;                  // Обводка
+	var borderColor:FlxColor = FlxColor.BLACK; // Цвет обводки
+
+	// Настройки звука
+	var healSoundName:String = "heal";  // Звук из assets/sounds/ (без .ogg)
+	var soundVolume:Float = 1;               // Громкость
+	// ========================
+
+	var healsRemaining:Int;
+	public var healText:FlxText;
+	var healButton:FlxButton;
+
+	function new() {
+		// Привязываем модуль только к PlayState, как в TauntButton
+		super("HealForHyperlinkReloaded", 1000, {state: PlayState});
+	}
+
+    override function onSongRetry(event) {
+        super.onSongRetry(event);
+
+		var songName = PlayState.instance.currentSong.id.toLowerCase();
+		
+		if (songName != targetSong.toLowerCase()) return;
+
+        healsRemaining = maxHeals;
+        healText.text = "Heals left: " + healsRemaining;
+        healText.alpha = 1;
+		healText.color = FlxColor.WHITE;
+    }
+
+	// Вызывается движком V-Slice сразу после полной загрузки PlayState
+	function onStateChangeEnd(event) {
+		if (!(event.targetState is PlayState)) return;
+
+		if (PlayState.instance == null || PlayState.instance.currentSong == null) return;
+		var songName = PlayState.instance.currentSong.id.toLowerCase();
+		
+		// Если песня не совпадает, полностью выходим и ничего не создаем
+		if (songName != targetSong.toLowerCase()) return;
+
+		healsRemaining = maxHeals;
+
+		// Фикс ошибки: вместо ключевого слова LEFT мы передаем строку "left" или вызов через FlxTextAlign
+        healText = new FlxText(0, 0, 0, "Heals left: " + healsRemaining);
+		healText.setFormat(Paths.font(fontName), fontSize, fontColor, "left", FlxTextBorderStyle.OUTLINE, borderColor);
+		healText.borderSize = borderSize;
+		healText.cameras = [PlayState.instance.camHUD];
+		PlayState.instance.add(healText);
+
+		if (!FlxG.onMobile) {
+			healText.x = PlayState.instance.playerStrumline.x + 200;
+			healText.y = PlayState.instance.playerStrumline.y - 5;
+		} else {
+			healText.x = PlayState.instance.playerStrumline.x + 550;
+			healText.y = PlayState.instance.playerStrumline.y + 150; 
+			}
+
+		// 2. СОЗДАНИЕ МОБИЛЬНОЙ КНОПКИ (Только если запуск на телефоне)
+		if (FlxG.onMobile) {
+			// Создаем FlxButton с коллбэком на функцию useHeal
+			healButton = new FlxButton(0, 0, null, function() {
+				attemptHeal();
+			});
+
+			// Пытаемся загрузить картинку кнопки из мода
+			healButton.loadGraphic(Paths.image("HealButton"));
+			healButton.scale.set(1.5, 1.5);
+			healButton.updateHitbox();
+
+			// Размещаем кнопку сбоку экрана (чуть выше кнопки таунта, чтобы не перекрывались)
+			healButton.setPosition(
+				FlxG.width - 130 - healButton.width,
+				FlxG.height - 80 - healButton.height // Подняли повыше, так как таунт на самом низу
+			);
+
+			healButton.cameras = [PlayState.instance.camHUD];
+			PlayState.instance.add(healButton);
+		}
+
+		// Принудительно обновляем слои сцены, чтобы текст и кнопка зарендерились поверх интерфейса
+		PlayState.instance.refresh();
+	}
+
+	function onUpdate(event) {
+		if (PlayState.instance == null || healText == null) return;
+
+		// Логика нажатия для ПК (клавиша ПРОБЕЛ)
+		if (!FlxG.onMobile && FlxG.keys.justPressed.SPACE) {
+			attemptHeal();
+		}
+
+		// Контроль видимости элементов в катсценах (как в модуле TauntButton)
+		var isVisible = !PlayState.instance.isInCutscene 
+						&& PlayState.instance.camHUD.alpha != 0 
+						&& PlayState.instance.camHUD.visible;
+
+		healText.visible = isVisible;
+		
+		if (healButton != null) {
+			// Кнопка мобилки исчезает, если кончились хилки, либо идет катсцена
+			healButton.visible = isVisible && (healsRemaining > 0);
+		}
+	}
+
+	function attemptHeal() {
+		// Проверяем условия: есть хилки, здоровье не на максимуме, игра не на паузе
+		if (healsRemaining > 0 && PlayState.instance.health < 2.0 && !PlayState.instance.isGamePaused) {
+			
+			healsRemaining--;
+			healText.text = "Heals left: " + healsRemaining;
+
+			// Прибавляем здоровье (ограничивая его двойкой)
+			PlayState.instance.health += healAmount;
+			if (PlayState.instance.health > 2.0) {
+				PlayState.instance.health = 2.0;
+			}
+
+			// ПРОИГРЫВАЕМ ЗВУК
+			FunkinSound.playOnce(Paths.sound(healSoundName), soundVolume);
+
+			// Если это была последняя хилка — визуально тушим текст
+			if (healsRemaining <= 0) {
+				healText.alpha = 0.5;
+				healText.color = FlxColor.GRAY;
+				if (healButton != null) {
+					healButton.visible = false;
+				}
+			}
+		}
+	}
+}

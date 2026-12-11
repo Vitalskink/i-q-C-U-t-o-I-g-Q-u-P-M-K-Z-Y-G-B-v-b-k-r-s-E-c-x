@@ -1,0 +1,143 @@
+import flixel.FlxSprite;
+import funkin.play.character.BaseCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+import funkin.data.character.CharacterDataParser;
+import flixel.FlxG;
+import funkin.Paths;
+import flixel.tweens.FlxTween;
+import funkin.util.FlxTweenUtil;
+import funkin.modding.module.Module;
+
+class BoingStage extends Stage {
+
+    // Mobile optimization: createFilledBar recreates FlxBar artwork.
+    // Only redo that work when the displayed icon or HP bar changes.
+    var cachedHPColorIcon:String = null;
+    var cachedHPColorBar = null;
+
+
+    var singDir = ["LEFT", "DOWN", "UP", "RIGHT"];
+    public var gf;
+
+    function new() {
+        super('boing');
+    }
+
+	function onCountdownStart(event:ScriptEvent):Void {
+        cachedHPColorIcon = null;
+        cachedHPColorBar = null;
+        HPbarColor();
+    }
+
+    override function buildStage() {
+        super.buildStage();
+
+        gf = CharacterDataParser.fetchCharacter('susie_boingo');
+        PlayState.instance.currentStage.addCharacter(gf, CharacterType.OTHER);
+        gf.zIndex = 500;
+	    gf.flipX = false;
+        gf.scale.set(1, 1);
+        gf.scrollFactor.set(1, 1);
+        gf.setPosition(-150 - gf.characterOrigin.x, 1000 - gf.characterOrigin.y);
+
+        PlayState.instance.currentStage.refresh();
+    }
+
+    // Код анимаций и нот без изменений [cite: 20, 26]
+    public function GfSing(dir, miss, suffix) {
+        var missString = miss ? "miss" : "";
+        var suffixString = (suffix != null && suffix != "") ? "-" + suffix : "";
+        var anim = "sing" + singDir[dir] + missString + suffixString;
+        gf.animation.reset();
+        gf.playAnimation(anim, true, true);
+    }
+
+    override function onNoteHit(event) {
+        if (event.note.noteData.getMustHitNote()) { 
+            if (event.note.noteData.kind == "gf2") {
+                gf.holdTimer = 0;
+                GfSing(event.note.noteData.getDirection(), false, "");
+                return;
+            }
+        }
+        super.onNoteHit(event);
+    }
+
+    function onUpdate(event)
+    {
+        HPbarColor();
+
+        var ps = PlayState.instance;
+
+        if (ps == null || ps.playerStrumline == null || gf == null || !gf.isSinging())
+            return;
+
+        for (holdNote in ps.playerStrumline.holdNotes.members)
+        {
+            if (holdNote == null || !holdNote.alive || holdNote.noteData == null)
+                continue;
+
+            if (holdNote.noteData.kind != "gf2")
+                continue;
+
+            if (
+                holdNote.hitNote
+                && !holdNote.missedNote
+                && holdNote.sustainLength > 0
+                && gf.isSinging()
+            )
+            {
+                gf.holdTimer = 0;
+                break;
+            }
+        }
+    }
+
+	override function onSongRetry(event):Void
+    {
+        cachedHPColorIcon = null;
+        cachedHPColorBar = null;
+        super.onSongRetry(event);
+    }
+
+    function HPbarColor() 
+        {
+        var colorPS = PlayState.instance;
+        if (colorPS == null || colorPS.healthBar == null || colorPS.iconP1 == null) return;
+        var newColorIcon:String = colorPS.iconP1.characterId;
+        if (cachedHPColorBar == colorPS.healthBar && cachedHPColorIcon == newColorIcon) return;
+        cachedHPColorBar = colorPS.healthBar;
+        cachedHPColorIcon = newColorIcon;
+
+        
+            if (PlayState.instance.iconP1.characterId == "kris") 
+            {
+                var opponentColor = 0xFFFF4340; 
+                var playerColor = 0xFF5EFAFF; 
+         
+                PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+                PlayState.instance.healthBar.updateBar();
+            }
+
+            if (PlayState.instance.iconP1.characterId == "ralsei") 
+            {
+                var opponentColor = 0xFFFF4340; 
+                var playerColor = 0xFF20A174; 
+         
+                PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+                PlayState.instance.healthBar.updateBar();
+            }
+
+            if (PlayState.instance.iconP1.characterId == "susie") 
+            {
+                var opponentColor = 0xFFFF4340; 
+                var playerColor = 0xFFCA47FF; 
+         
+                PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+                PlayState.instance.healthBar.updateBar();
+            }
+
+        }
+}

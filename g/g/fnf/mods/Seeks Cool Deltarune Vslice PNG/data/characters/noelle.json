@@ -1,0 +1,99 @@
+{
+  "version": "1.0.0",
+  "name": "Noelle",
+  "renderType": "multisparrow",
+  "assetPath": "characters/noelle",
+  "singTime": 6.0,
+  "flipX": true,
+  "healthIcon": {
+    "id": "noelle",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "noelle idle0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 9
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "noelle left0",
+      "offsets": [ -55, 3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "noelle down0",
+      "offsets": [ -1, 7 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "noelle up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "noelle right0",
+      "offsets": [ 37, 7 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "noelle left0",
+      "offsets": [ -55, 3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "noelle down0",
+      "offsets": [ -1, 7 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "noelle up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "noelle right0",
+      "offsets": [ 37, 7 ],
+      "frameRate": 12
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul firstDeath0",
+      "name": "firstDeath",
+      "assetPath": "soul",
+      "frameRate": 9
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul deathLoop0",
+      "name": "deathLoop",
+      "looped": true,
+      "assetPath": "soul",
+      "frameRate": 9
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul deathConfirm0",
+      "name": "deathConfirm",
+      "assetPath": "soul",
+      "frameRate": 9
+    }
+  ]
+}

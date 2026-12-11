@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T01:53:44.756Z",
+  "generatedAt": "2026-12-11T13:09:25.124Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -53,6 +53,19 @@
       "hasIcon": true,
       "bytes": 133874477,
       "files": 145
+    },
+    {
+      "folder": "Seeks Cool Deltarune Vslice PNG",
+      "title": "Seeks Cool Deltarune Vslice",
+      "author": "Porting: _JNG_; Original mod main author: seeksstuff",
+      "description": "V-slice port for Seeks Cool Deltarune mod!",
+      "apiVersion": "0.8.6",
+      "modVersion": "1.0.0",
+      "license": "CC BY 4.0,MIT",
+      "beta": true,
+      "hasIcon": true,
+      "bytes": 272681881,
+      "files": 625
     },
     {
       "folder": "Senpai & Roses (Pico Mix With Lyrics) Charted",

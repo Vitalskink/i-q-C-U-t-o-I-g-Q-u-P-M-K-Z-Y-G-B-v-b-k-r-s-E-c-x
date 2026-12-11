@@ -1,0 +1,92 @@
+{
+ "version": "1.0.2",
+ "name": "Shelter",
+ "props": [
+  {
+   "assetPath": "stages/Shelter/IMAGE_SKY",
+   "atlasSettings": null,
+   "name": "bg",
+   "position": [-1265, -1641],
+   "scale": 1.15,
+   "startingAnimation": "",
+   "zIndex": 1
+  },
+  {
+   "alpha": 0,
+   "animations": [
+    {
+     "animType": null,
+     "assetPath": null,
+     "atlasSettings": null,
+     "looped": true,
+     "name": "idle",
+     "prefix": "ocean wobble0"
+    }
+   ],
+   "assetPath": "stages/Shelter/ocean",
+   "atlasSettings": null,
+   "name": "bgalt",
+   "position": [-1319, -1746],
+   "scale": 2.15,
+   "startingAnimation": "idle",
+   "zIndex": 2
+  },
+  {
+   "assetPath": "stages/Shelter/IMAGE_TREES",
+   "atlasSettings": null,
+   "name": "trees",
+   "position": [-1265, -1491],
+   "scale": 1.15,
+   "startingAnimation": "",
+   "zIndex": 3
+  },
+  {
+   "assetPath": "stages/Shelter/IMAGE_SHELTER",
+   "atlasSettings": null,
+   "name": "shelter",
+   "position": [-1265, -1641],
+   "scale": 1.15,
+   "startingAnimation": "",
+   "zIndex": 10
+  },
+  {
+   "assetPath": "#000000",
+   "atlasSettings": null,
+   "name": "blacksquare",
+   "position": [-1700, -2371],
+   "scale": 5000,
+   "scroll": [0, 0],
+   "startingAnimation": "",
+   "zIndex": 220
+  },
+  {
+   "alpha": 0,
+   "assetPath": "#000000",
+   "atlasSettings": null,
+   "name": "blacksquare2",
+   "position": [-1706, -2392],
+   "scale": 5000,
+   "scroll": [0, 0],
+   "startingAnimation": "",
+   "zIndex": 1500
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-330, -70],
+   "position": [1270, 278],
+   "zIndex": 350
+  },
+  "dad": {
+   "cameraOffsets": [150, 230],
+   "position": [184, 430],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [0, 0],
+   "position": [1764, 404],
+   "zIndex": 500
+  }
+ },
+ "cameraZoom": 0.55
+}

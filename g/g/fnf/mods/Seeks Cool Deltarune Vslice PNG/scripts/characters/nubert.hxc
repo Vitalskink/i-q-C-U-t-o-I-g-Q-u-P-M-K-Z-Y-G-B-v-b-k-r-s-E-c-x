@@ -1,0 +1,52 @@
+import funkin.play.character.MultiSparrowCharacter; 
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+
+class NubertCharacter extends MultiSparrowCharacter {
+
+	var cool:Bool = false;
+
+	function new() {
+		super('nubert');
+		cool = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		cool = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function onSongRetry(event):Void {
+		cool = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function playAnimation(name:String, restart:Bool, ignoreOther:Bool = false):Void
+	{
+		var animName = name;
+
+		if (cool) {
+			var coolAnim = animation.getByName(name + "-alt");
+			if (coolAnim != null) {
+				animName = name + "-alt";
+			}
+		}
+
+		super.playAnimation(animName, restart, ignoreOther);
+
+		if (name == "cool"){
+			makeNubertCool(true);
+		}
+	}
+
+	function makeNubertCool(coolbool:Bool):Void {
+		cool = coolbool;
+		idleSuffix = cool ? "-alt" : "";
+	}
+}

@@ -1,0 +1,41 @@
+{
+ "version": "2.2.4",
+ "songName": "HYPERLINK NEO",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "offsets": { },
+  "playData": {
+    "difficulties": [
+      "nightmare"
+    ],
+    "characters": {
+      "player": "kris_neo",
+      "girlfriend": "ralsei_neo",
+      "opponent": "neo_FUCKING_bitch",
+      "instrumental": "erect",
+      "opponentVocals": [
+        "neo_FUCKING_bitch"
+      ],
+      "playerVocals": [
+        "kris_neo"
+      ]
+    },
+    "stage": "NEO",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "nightmare": 12
+    },
+    "album": "delt",
+    "stickerPack": "spamton",
+    "previewEnd": 0
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 150,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

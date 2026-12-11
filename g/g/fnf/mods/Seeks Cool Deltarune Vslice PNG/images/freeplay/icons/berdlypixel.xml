@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="berdlypixel.png">
+<SubTexture name="idle0001" x="84" y="0" width="40" height="44" frameX="-2" frameY="-4" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0001" x="84" y="0" width="40" height="44" frameX="-2" frameY="-4" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0002" x="0" y="47" width="40" height="44" frameX="-3" frameY="-8" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0003" x="0" y="0" width="42" height="47" frameX="-4" frameY="2" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0004" x="42" y="0" width="42" height="47" frameX="-6" frameY="-2" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm-hold0001" x="42" y="0" width="42" height="47" frameX="-6" frameY="-2" frameWidth="50" frameHeight="50" />
+</TextureAtlas>

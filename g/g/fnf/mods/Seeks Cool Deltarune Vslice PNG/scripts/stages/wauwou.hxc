@@ -1,0 +1,45 @@
+import funkin.util.FlxTweenUtil;
+import flixel.FlxG;
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+
+class WauwouStage extends Stage {
+
+    function new() {
+        super('wauwou');
+    }
+
+override function onCreate(event:ScriptEvent):Void
+	{
+		super.onCreate(event);
+
+		resetBlackBox();
+	}
+
+	function onCountdownStart(event:ScriptEvent):Void {
+        HPbarColor();
+    }
+
+	override function onSongRetry(event:ScriptEvent):Void {
+		super.onSongRetry(event);
+
+		resetBlackBox();
+	}
+
+	function resetBlackBox():Void
+	{
+		var blackSquare = getNamedProp('blacksquare');
+		blackSquare.alpha = 0;
+		var blackSquare2 = getNamedProp('blacksquare2');
+		blackSquare2.alpha = 0;
+	}
+
+	function HPbarColor() 
+        { 
+        var opponentColor = 0xFFA1A0A3; 
+        var playerColor = 0xFF34AFD1; 
+         
+        PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+        PlayState.instance.healthBar.updateBar(); 
+        }
+}

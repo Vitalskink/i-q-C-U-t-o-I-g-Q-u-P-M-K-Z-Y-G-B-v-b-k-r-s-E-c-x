@@ -1,0 +1,23 @@
+import flixel.FlxG;
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+
+class ManStage extends Stage {
+
+    function new() {
+        super('Man');
+    }
+
+	function onCountdownStart(event:ScriptEvent):Void {
+        HPbarColor();
+    }
+
+	function HPbarColor() 
+        { 
+        var opponentColor = 0xFF000000; 
+        var playerColor = 0xFF4ADDFD; 
+         
+        PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+        PlayState.instance.healthBar.updateBar(); 
+        }
+}

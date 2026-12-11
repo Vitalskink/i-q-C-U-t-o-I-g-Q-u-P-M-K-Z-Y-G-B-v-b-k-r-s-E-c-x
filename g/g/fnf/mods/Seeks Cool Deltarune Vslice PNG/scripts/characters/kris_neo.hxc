@@ -1,0 +1,81 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.play.GameOverSubState;
+import funkin.play.PauseSubState;
+import funkin.audio.FunkinSound;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.character.BaseCharacter;
+import StringTools;
+import flixel.FlxG;
+
+
+class KrisNEOCharacter extends MultiSparrowCharacter
+{
+
+  var opName:String = "";
+
+  function new()
+  {
+    super('kris_neo');
+  }
+
+function onCreate(event:ScriptEvent) {
+  super.onCreate(event);
+
+  GameOverSubState.musicSuffix = '-delt';
+  GameOverSubState.blueBallSuffix = '-delt';
+
+  PauseSubState.musicSuffix = '-delt';
+ }
+
+  function onNoteHit(event:HitNoteScriptEvent)
+  {
+    if (event.note.noteData.kind == "gf-delt")
+    {
+    	return;
+    }
+
+    if (event.note.noteData.kind == "gf2")
+    {
+    	return;
+    }
+
+    if (event.note.noteData.kind == "ad")
+    {
+    	return;
+    }
+
+    if (event.note.noteData.kind == "shield")
+    {
+	      this.animation.play('singRIGHT', true); 
+        this.holdTimer = 0;
+
+        return;
+    }
+
+    super.onNoteHit(event);
+  }
+
+  function onNoteMiss(event)
+    {
+      return;
+    }
+
+  function onNoteHoldDrop(event)
+    {
+      return;
+    }
+
+  override function getDeathQuote():Null<String> {
+		opName = PlayState.instance.currentStage.getDad().characterId;
+
+		if (StringTools.contains(opName, "neo_bitch")) {
+			return Paths.sound('SpamCalls/SpamCall-' + FlxG.random.int(1, 9));
+		}
+
+		if (StringTools.contains(opName, "neo_FUCKING_bitch")) {
+			return Paths.sound('SpamCalls/SpamCall-' + FlxG.random.int(1, 9));
+		}
+	}
+}

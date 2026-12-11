@@ -1,0 +1,54 @@
+{
+ "version": "2.2.4",
+ "songName": "My man",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "divisions": 96,
+ "looped": false,
+ "offsets": {
+  "instrumental": 0,
+  "altInstrumentals": {  },
+  "vocals": {  },
+  "altVocals": {  }
+ },
+  "playData": {
+    "songVariations": [],
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "bf-deltarune",
+      "girlfriend": "",
+      "opponent": "nubert",
+      "instrumental": "",
+      "altInstrumentals": [],
+      "opponentVocals": [
+        "nubert"
+      ],
+      "playerVocals": [
+        "bf-deltarune"
+      ]
+    },
+    "stage": "TrashNubert",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 6
+    },
+    "album": "delt",
+    "stickerPack": "bef",
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.1",
+ "timeFormat": "ms",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 152,
+   "n": 4,
+   "d": 4,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

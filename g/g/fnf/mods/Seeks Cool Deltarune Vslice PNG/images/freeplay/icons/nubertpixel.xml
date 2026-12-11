@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="nubertpixel.png">
+<SubTexture name="idle0001" x="0" y="0" width="21" height="36" frameX="-16" frameY="-6" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0001" x="0" y="0" width="21" height="36" frameX="-16" frameY="-6" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0002" x="11" y="36" width="9" height="22" frameX="-24" frameY="-23" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0003" x="21" y="0" width="19" height="36" frameX="-18" frameY="-2" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0004" x="40" y="0" width="19" height="34" frameX="-18" frameY="-8" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm-hold0001" x="59" y="0" width="19" height="34" frameX="-18" frameY="-8" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm-hold0002" x="0" y="36" width="11" height="34" frameX="-23" frameY="-8" frameWidth="50" frameHeight="50" />
+</TextureAtlas>

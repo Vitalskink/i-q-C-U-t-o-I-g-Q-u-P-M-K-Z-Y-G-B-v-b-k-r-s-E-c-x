@@ -1,0 +1,77 @@
+{
+ "version": "1.0.2",
+ "name": "SMILE",
+ "props": [
+  {
+   "assetPath": "stages/Smile/smile_bg",
+   "atlasSettings": null,
+   "name": "bg",
+   "position": [-1120, -648],
+   "scale": 1,
+   "startingAnimation": ""
+  },
+  {
+   "assetPath": "stages/Smile/backchairs",
+   "atlasSettings": null,
+   "name": "chairs1",
+   "position": [-826, -507],
+   "scale": 0.85,
+   "scroll": [0.85, 0.85],
+   "startingAnimation": "",
+   "zIndex": 2
+  },
+  {
+   "assetPath": "stages/Smile/smile_heaven",
+   "atlasSettings": null,
+   "name": "heaven",
+   "position": [-832, -494],
+   "scale": [
+	1.05,
+	0.85
+],
+   "scroll": [1.15, 1.15],
+   "startingAnimation": "",
+   "zIndex": 15
+  },
+  {
+   "assetPath": "stages/Smile/forechairs",
+   "atlasSettings": null,
+   "name": "chairs2",
+   "position": [-1587, -118],
+   "scale": 1.05,
+   "scroll": [1.05, 1.05],
+   "startingAnimation": "",
+   "zIndex": 1000
+  },
+  {
+   "assetPath": "stages/Smile/smile_light",
+   "atlasSettings": null,
+   "name": "aura",
+   "position": [-520, -650],
+   "scale": 0.75,
+   "scroll": [0, 0],
+   "startingAnimation": "",
+   "zIndex": 1500
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-320, -170],
+   "position": [1220, 852],
+   "scale": 0.9,
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [310, -85],
+   "position": [278, 884],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [-20, -100],
+   "position": [940, 752],
+   "scale": 0.9,
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.85
+}

@@ -1,0 +1,40 @@
+{
+  "version": "2.2.4",
+  "songName": "Ragdoll Chaos CHAOS",
+  "artist": "Seek's Music and Stuff",
+  "charter": "Seek's Music and Stuff",
+  "offsets": {},
+  "playData": {
+    "difficulties": [
+      "nightmare"
+    ],
+    "characters": {
+      "player": "seam",
+      "opponent": "jevil_FUCKING",
+      "instrumental": "erect",
+      "opponentVocals": [
+        "jevil_FUCKING"
+      ],
+      "playerVocals": [
+        "seam"
+      ]
+    },
+    "stage": "society",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "nightmare": 10
+    },
+    "album": "delt",
+    "stickerPack": "chaos",
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.6",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 180,
+      "bt": [ 4, 4, 4, 4 ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+import flixel.FlxG;
+import funkin.play.song.Song;
+import funkin.play.PlayState;
+import funkin.play.stage.Stage;
+import funkin.play.character.CharacterDataParser;
+import funkin.play.character.CharacterType;
+import funkin.play.character.BaseCharacter;
+import funkin.data.stage.StageRegistry;
+
+class RagdollChaosSong extends Song {
+
+    function new() {
+        super('ragdoll-chaos');
+    }
+
+     function onCountdownStart(event)
+    {
+        PlayState.instance.tweenCameraToPosition(
+            PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.x,
+            PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.y,
+            0
+        );
+
+        PlayState.instance.tweenCameraZoom(1.5, 0);
+    }
+}

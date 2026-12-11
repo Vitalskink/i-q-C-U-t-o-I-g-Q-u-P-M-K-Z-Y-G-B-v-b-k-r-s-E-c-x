@@ -1,0 +1,82 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.modding.module.ModuleHandler;
+import flixel.FlxG;
+
+class SusieCharacter extends MultiSparrowCharacter
+{
+	var cheer:Bool = false;
+
+	function new() 
+        {
+		super('susie');
+		cheer = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		cheer = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function onSongRetry(event):Void {
+		cheer = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function playAnimation(name:String, restart:Bool, ignoreOther:Bool = false):Void
+	{
+		var animName = name;
+
+		if (cheer) {
+			var cheerAnim = animation.getByName(name + "-alt");
+			if (cheerAnim != null) 
+			{
+				animName = name + "-alt";
+			}
+		}
+
+		super.playAnimation(animName, restart, ignoreOther);
+
+		if (name == "cheer")
+		{
+			setCheer(true);
+		}
+
+		if (name == "argh")
+		{
+			setCheer(false);
+		}
+	     }
+
+	function setCheer(cheerbool:Bool):Void {
+		cheer = cheerbool;
+		idleSuffix = cheer ? "-alt" : "";
+	}
+
+
+  	override function onNoteHit(event:HitNoteScriptEvent):Void 
+    {
+        if (event.note.noteData.kind == 'axe') 
+        {
+            if (PlayState.instance != null) 
+            {
+                var targetHealth = PlayState.instance.health - 0.8;
+                PlayState.instance.health = Math.max(targetHealth, 0.4);
+
+		FlxG.camera.shake(0.01, 0.5);
+
+                playAnimation('atk', true);
+                this.holdTimer = 0;
+            }
+            return; 
+        }
+        super.onNoteHit(event);
+    }
+}

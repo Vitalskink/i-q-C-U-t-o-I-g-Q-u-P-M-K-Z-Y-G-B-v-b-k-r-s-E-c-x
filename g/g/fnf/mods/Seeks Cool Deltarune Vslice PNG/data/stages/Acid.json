@@ -1,0 +1,212 @@
+{
+ "version": "1.0.2",
+ "name": "Acid",
+  "props": [
+    {
+      "danceEvery": 0,
+      "zIndex": 500,
+      "position": [ -500, -400 ],
+      "scale": [ 5000, 5000 ],
+      "animType": "sparrow",
+      "name": "blacksquare",
+      "isPixel": false,
+      "assetPath": "#000000",
+      "scroll": [ 0, 0 ],
+      "animations": []
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [],
+      "assetPath": "stages/Acid/bg",
+      "atlasSettings": null,
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "bg",
+      "position": [ -870, -933 ],
+      "scale": 2,
+      "scroll": [ 1.1, 1.1 ],
+      "startingAnimation": "",
+      "zIndex": 0
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [],
+      "assetPath": "stages/Acid/acid",
+      "atlasSettings": null,
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "acid",
+      "position": [ -954, -1155 ],
+      "scale": 2.2,
+      "scroll": [ 1.1, 1.1 ],
+      "startingAnimation": "",
+      "zIndex": 1
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [
+        {
+          "animType": null,
+          "assetPath": null,
+          "flipX": false,
+          "flipY": false,
+          "frameIndices": [],
+          "frameRate": 24,
+          "looped": true,
+          "name": "idle",
+          "offsets": [ 0, 0 ],
+          "prefix": "queen2 idle0"
+        },
+        {
+          "animType": null,
+          "assetPath": null,
+          "flipX": false,
+          "flipY": false,
+          "frameIndices": [],
+          "frameRate": 24,
+          "looped": true,
+          "name": "lmao",
+          "offsets": [ 0, 0 ],
+          "prefix": "queen2 lmao0"
+        }
+      ],
+      "assetPath": "stages/Acid/queen2",
+      "atlasSettings": null,
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "lmao",
+      "position": [ 332, -310 ],
+      "scale": 1.25,
+      "scroll": [ 1, 1 ],
+      "startingAnimation": "idle",
+      "zIndex": 90
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [
+        {
+          "animType": null,
+          "assetPath": null,
+          "flipX": false,
+          "flipY": false,
+          "frameIndices": [],
+          "frameRate": 24,
+          "looped": true,
+          "name": "idle",
+          "offsets": [ 0, 0 ],
+          "prefix": "queen idle0"
+        },
+        {
+          "animType": null,
+          "assetPath": null,
+          "flipX": false,
+          "flipY": false,
+          "frameIndices": [],
+          "frameRate": 24,
+          "looped": true,
+          "name": "oh",
+          "offsets": [ 0, 0 ],
+          "prefix": "queen oh0"
+        }
+      ],
+      "assetPath": "stages/Acid/queen",
+      "atlasSettings": null,
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "oh",
+      "position": [ 405, -257 ],
+      "scale": 1.25,
+      "scroll": [ 1, 1 ],
+      "startingAnimation": "idle",
+      "zIndex": 90
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [
+        {
+          "animType": null,
+          "assetPath": null,
+          "flipX": false,
+          "flipY": false,
+          "frameIndices": [],
+          "frameRate": 19,
+          "looped": true,
+          "name": "idle",
+          "offsets": [ 0, 0 ],
+          "prefix": "duck dance0"
+        }
+      ],
+      "assetPath": "stages/Acid/duck",
+      "atlasSettings": null,
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "duck",
+      "position": [ -351, -3 ],
+      "scale": 1.25,
+      "scroll": [ 1, 1 ],
+      "startingAnimation": "idle",
+      "zIndex": 150
+    }
+  ],
+ "characters": {
+  "bf": {
+   "alpha": 1,
+   "angle": 0,
+   "cameraOffsets": [100, -38],
+   "position": [959, 841],
+   "scale": 1,
+   "scroll": [1, 1],
+   "zIndex": 300
+  },
+  "dad": {
+   "alpha": 1,
+   "angle": 0,
+   "cameraOffsets": [230, 10],
+   "position": [169, 737],
+   "scale": 1,
+   "scroll": [1, 1],
+   "zIndex": 100
+  },
+  "gf": {
+   "alpha": 1,
+   "angle": 0,
+   "cameraOffsets": [-422, 0],
+   "position": [1598, 835],
+   "scale": 1,
+   "scroll": [1, 1],
+   "zIndex": 200
+  }
+ },
+ "cameraZoom": 0.75,
+ "directory": "shared"
+}

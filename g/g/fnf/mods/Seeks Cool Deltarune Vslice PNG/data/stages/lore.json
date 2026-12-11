@@ -1,0 +1,84 @@
+{
+ "version": "1.0.2",
+ "name": "Lore",
+ "props": [
+  {
+   "animations": [
+    {
+     "animType": null,
+     "assetPath": null,
+     "atlasSettings": null,
+     "looped": true,
+     "name": "idle",
+     "prefix": "ocean wobble0"
+    }
+   ],
+   "assetPath": "stages/Lore/ocean",
+   "atlasSettings": null,
+   "name": "bg",
+   "position": [-988, -730],
+   "scale": 2,
+   "startingAnimation": "idle",
+   "zIndex": 2
+  },
+  {
+   "animations": [
+    {
+      "animType": null,
+      "assetPath": null,
+      "atlasSettings": null,
+      "looped": true,
+      "name": "idle",
+      "prefix": "deltacast1 idle0",
+      "frameRate": 12
+    }
+   ],
+   "assetPath": "stages/Lore/deltacast1",
+   "atlasSettings": null,
+   "name": "freaks",
+   "position": [-416, -174],
+   "scale": 1,
+   "startingAnimation": "idle",
+   "zIndex": 5
+  },
+  {
+   "animations": [
+    {
+      "animType": null,
+      "assetPath": null,
+      "atlasSettings": null,
+      "looped": true,
+      "name": "idle",
+      "prefix": "deltacast2 idle0",
+      "frameRate": 12
+    }
+   ],
+   "assetPath": "stages/Lore/deltacast2",
+   "atlasSettings": null,
+   "name": "assholes",
+   "position": [302, -268],
+   "scale": 1,
+   "flipX": true,
+   "startingAnimation": "idle",
+   "zIndex": 6
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-420, -150],
+   "position": [1638, 886],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [300, -140],
+   "position": [344, 868],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [-200, -120],
+   "position": [1096, 814],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.5
+}

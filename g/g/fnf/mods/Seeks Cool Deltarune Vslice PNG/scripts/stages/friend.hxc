@@ -1,0 +1,58 @@
+import flixel.FlxG;
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+
+class FriendStage extends Stage {
+
+    function new() {
+        super('friend');
+    }
+
+	function onCountdownStart(event:ScriptEvent):Void {
+        HPbarColor();
+
+        PlayState.instance.healthBar.alpha = 0;
+        PlayState.instance.healthBarBG.alpha = 0;
+        PlayState.instance.scoreText.alpha = 0;
+        PlayState.instance.iconP1.alpha = 0;
+        PlayState.instance.iconP2.alpha = 0;
+
+        PlayState.instance.opponentStrumline.alpha = 0;
+        hideOpponentStrumline();
+
+        resetBlackBox();
+    }
+
+    override function onSongRetry(event:ScriptEvent):Void {
+		super.onSongRetry(event);
+
+		resetBlackBox();
+	}
+
+    function hideOpponentStrumline()
+    {
+        var opponentStrumline:FlxSprite = PlayState.instance.opponentStrumline;
+        if (opponentStrumline != null)
+        {
+        for (arrow in opponentStrumline.members)
+            {
+                arrow.visible = false;
+            }
+        }
+    }
+
+    function resetBlackBox():Void
+	{
+		var blackSquare = getNamedProp('blacksquare');
+		blackSquare.alpha = 1;
+	}
+
+	function HPbarColor() 
+        { 
+        var opponentColor = 0xFF645065; 
+        var playerColor = 0xFF34AFD1; 
+         
+        PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+        PlayState.instance.healthBar.updateBar(); 
+        }
+}

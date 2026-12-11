@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="thesperus_FUCKINGpixel.png">
+<SubTexture name="idle0001" x="86" y="0" width="43" height="43" frameX="-5" frameY="-2" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0001" x="86" y="0" width="43" height="43" frameX="-5" frameY="-2" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0002" x="0" y="45" width="43" height="43" frameX="-6" frameY="-6" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0003" x="0" y="0" width="43" height="45" frameX="-4" frameY="3" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0004" x="43" y="0" width="43" height="45" frameX="-4" frameY="-2" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm-hold0001" x="43" y="0" width="43" height="45" frameX="-4" frameY="-2" frameWidth="50" frameHeight="50" />
+</TextureAtlas>

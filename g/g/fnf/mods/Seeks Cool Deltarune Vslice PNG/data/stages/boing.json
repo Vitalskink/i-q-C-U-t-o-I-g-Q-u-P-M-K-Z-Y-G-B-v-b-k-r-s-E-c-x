@@ -1,0 +1,33 @@
+{
+ "version": "1.0.2",
+ "name": "Boing",
+ "props": [
+  {
+    "assetPath": "stages/Boing/Boinger",
+    "atlasSettings": null,
+    "name": "bg",
+    "position": [ -1464, -780 ],
+    "scale": 1,
+    "startingAnimation": ""
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-50, -20],
+   "position": [848, 960],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [100, -40],
+   "position": [277, 816],
+   "scale": 0.75,
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [-400, -30],
+   "position": [1350, 964],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.7
+}

@@ -1,0 +1,42 @@
+{
+  "version": "2.2.4",
+  "songName": "All Stars",
+  "artist": "Seek's Music and Stuff",
+  "charter": "Seek's Music and Stuff",
+  "offsets": {},
+  "playData": {
+    "songVariations": [
+      "erect"
+    ],
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "bf-deltarune_dark",
+      "opponent": "no",
+      "opponentVocals": [
+        "gf_but_where_the_fuck_did_she_go"
+      ],
+      "playerVocals": [
+        "bef"
+      ]
+    },
+    "stage": "everyone",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 7
+    },
+    "album": "delt",
+    "stickerPack": "allstars",
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.6",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 170,
+      "bt": [ 4, 4, 4, 4 ]
+    }
+  ]
+}

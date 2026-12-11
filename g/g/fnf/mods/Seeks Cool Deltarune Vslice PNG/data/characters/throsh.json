@@ -1,0 +1,130 @@
+{
+	"version": "1.0.0",
+	"renderType": "multisparrow",
+	"offsets": [
+		0,
+		0
+	],
+	"danceEvery": 1,
+	"applyStageMatrix": false,
+	"scale": 1,
+	"name": "Lancer >:3",
+	"cameraOffsets": [
+		0,
+		0
+	],
+	"flipX": false,
+	"startingAnimation": "idle",
+	"isPixel": false,
+	"singTime": 6.0,
+	"healthIcon": {
+		"isPixel": false,
+		"offsets": [
+			0,
+			0
+		],
+		"shouldBop": true,
+		"scale": 1,
+		"id": "no",
+		"flipX": false
+	},
+	"assetPath": "characters/throsh",
+	"atlasSettings": {
+		"applyStageMatrix": false,
+		"useRenderTexture": false,
+		"filterQuality": 1,
+		"cacheOnLoad": false,
+		"swfMode": true
+	},
+	"animations": [
+		{
+			"flipY": false,
+			"offsets": [
+				0,
+				0
+			],
+			"frameRate": 18,
+			"prefix": "throsh idle0",
+			"animType": "framelabel",
+			"flipX": false,
+			"looped": false,
+			"name": "idle"
+		},
+		{
+			"flipY": false,
+			"offsets": [
+				0,
+				0
+			],
+			"frameRate": 12,
+			"prefix": "throsh left0",
+			"animType": "framelabel",
+			"flipX": false,
+			"looped": false,
+			"name": "singLEFT"
+		},
+		{
+			"flipY": false,
+			"offsets": [
+				0,
+				0
+			],
+			"frameRate": 12,
+			"prefix": "throsh down0",
+			"animType": "framelabel",
+			"flipX": false,
+			"looped": false,
+			"name": "singDOWN"
+		},
+		{
+			"flipY": false,
+			"offsets": [
+				0,
+				0
+			],
+			"frameRate": 12,
+			"prefix": "throsh up0",
+			"animType": "framelabel",
+			"flipX": false,
+			"looped": false,
+			"name": "singUP"
+		},
+		{
+			"flipY": false,
+			"offsets": [
+				0,
+				0
+			],
+			"frameRate": 12,
+			"prefix": "throsh right0",
+			"animType": "framelabel",
+			"flipX": false,
+			"looped": false,
+			"name": "singRIGHT"
+		},
+		{
+			"name": "singLEFTmiss",
+			"prefix": "throsh left0",
+			"offsets": [ 0, 0 ],
+			"frameRate": 10
+		},
+		{
+			"name": "singDOWNmiss",
+			"prefix": "throsh down0",
+			"offsets": [ 0, 0 ],
+			"frameRate": 12
+		},
+		{
+			"name": "singUPmiss",
+			"prefix": "throsh up0",
+			"offsets": [ 0, 0 ],
+			"frameRate": 12
+		},
+		{
+			"name": "singRIGHTmiss",
+			"prefix": "throsh right0",
+			"offsets": [ 0, 0 ],
+			"frameRate": 12
+		}
+	]
+}

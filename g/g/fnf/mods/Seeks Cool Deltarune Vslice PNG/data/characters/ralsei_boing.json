@@ -1,0 +1,100 @@
+{
+  "version": "1.0.0",
+  "name": "Ralsei Boing",
+  "renderType": "multisparrow",
+  "assetPath": "characters/ralsei",
+  "flipX": true,
+  "singTime": 6.0,
+  "scale": 1.1,
+  "healthIcon": {
+    "id": "ralsei",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "ralsei idle0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "ralsei left0",
+      "offsets": [ -38, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "ralsei down0",
+      "offsets": [ 27, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "ralsei up0",
+      "offsets": [ -19, -0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "ralsei right0",
+      "offsets": [ 97, -0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "ralsei left0",
+      "offsets": [ -38, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "ralsei down0",
+      "offsets": [ 27, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "ralsei up0",
+      "offsets": [ -19, -0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "ralsei right0",
+      "offsets": [ 97, -0 ],
+      "frameRate": 12
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul firstDeath0",
+      "name": "firstDeath",
+      "assetPath": "soul",
+      "frameRate": 9
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul deathLoop0",
+      "name": "deathLoop",
+      "looped": true,
+      "assetPath": "soul",
+      "frameRate": 9
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul deathConfirm0",
+      "name": "deathConfirm",
+      "assetPath": "soul",
+      "frameRate": 9
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "name": "Susie Neo",
+  "renderType": "multisparrow",
+  "assetPath": "characters/susie_neo",
+  "singTime": 6.0,
+  "flipX": true,
+  "scale": 0.8,
+  "healthIcon": {
+    "id": "susie",
+    "flipX": true
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "susie_neo idle0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 9
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "susie_neo left0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "susie_neo down0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singUP",
+      "prefix": "susie_neo up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "susie_neo right0",
+      "offsets": [ -3, -2 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "susie_neo left0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "susie_neo down0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "susie_neo up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "susie_neo right0",
+      "offsets": [ -3, -2 ],
+      "frameRate": 10
+    }
+  ]
+}

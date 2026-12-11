@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "name": "Skuntle",
+  "renderType": "multisparrow",
+  "assetPath": "characters/skuntle",
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "skuntle",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "skuntle idle0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "skuntle left0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "skuntle down0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "skuntle up0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "skuntle right0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "oo",
+      "prefix": "skuntle oo0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="skuntlepixel.png">
+<SubTexture name="idle0001" x="0" y="0" width="37" height="44" frameX="-5" frameY="-3" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0001" x="0" y="0" width="37" height="44" frameX="-5" frameY="-3" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0002" x="37" y="0" width="37" height="44" frameX="-6" frameY="-7" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0003" x="74" y="0" width="37" height="44" frameX="-5" frameY="2" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0004" x="0" y="44" width="37" height="44" frameX="-5" frameY="-3" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm-idle0001" x="0" y="44" width="37" height="44" frameX="-5" frameY="-3" frameWidth="50" frameHeight="50" />
+</TextureAtlas>

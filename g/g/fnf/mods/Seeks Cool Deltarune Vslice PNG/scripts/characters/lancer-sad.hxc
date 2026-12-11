@@ -1,0 +1,47 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.modding.module.ModuleHandler;
+import funkin.audio.FunkinSound;
+import funkin.play.GameOverSubState;
+import funkin.play.PauseSubState;
+
+class LancerSadCharacter extends MultiSparrowCharacter
+{
+  function new()
+  {
+    super('lancer-sad');
+  }
+
+function onCreate(event:ScriptEvent) {
+  super.onCreate(event);
+
+  GameOverSubState.musicSuffix = '-delt';
+  GameOverSubState.blueBallSuffix = '-delt';
+
+  PauseSubState.musicSuffix = '-delt';
+ }
+
+function onNoteMiss(event)
+    {
+      return;
+    }
+
+  function onNoteHoldDrop(event)
+    {
+      return;
+    }
+
+override function onNoteHit(event:HitNoteScriptEvent):Void 
+{
+    if (event.note.noteData.kind == 'axe' && characterType != CharacterType.PLAYER) 
+    {
+        playAnimation('ouch', true);
+        this.holdTimer = 0;
+
+	return;
+    }
+
+    super.onNoteHit(event);
+}
+}

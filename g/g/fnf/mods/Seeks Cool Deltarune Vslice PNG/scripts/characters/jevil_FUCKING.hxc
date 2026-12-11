@@ -1,0 +1,212 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import flixel.tweens.FlxTween;
+import funkin.util.FlxTweenUtil;
+import flixel.tweens.FlxEase;
+
+class JevilFUCKINGCharacter extends MultiSparrowCharacter
+{
+	var jevilTween:FlxTween;
+	var jevilBaseY:Float = 0;
+	var jevilBaseYSet:Bool = false;
+
+	var glitch:Bool = false;
+
+	var noteDamage:Float = 0.021;
+
+	var holdDamagePerSecond:Float = 0.11;
+
+	var minHealth:Float = 0.35;
+
+	var activeHolds = [];
+
+	function new()
+	{
+		super('jevil_FUCKING');
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	function damagePlayer(amount:Float):Void
+	{
+		var ps = PlayState.instance;
+		if (ps == null || ps.health <= minHealth) return;
+
+		ps.health = Math.max(minHealth, ps.health - amount);
+	}
+
+	override function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		activeHolds.resize(0);
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+
+		if (!jevilBaseYSet)
+		{
+			jevilBaseY = y;
+			jevilBaseYSet = true;
+		}
+
+		if (jevilTween != null)
+		{
+			jevilTween.cancel();
+		}
+
+		// Всегда начинаем левитацию от исходной позиции сцены.
+		set_y(jevilBaseY);
+
+		jevilTween = FlxTween.num(0, 50, 0.75,{
+			ease: FlxEase.sineInOut,
+			type: 4
+		}, function (value:Float) {
+			if (jevilTween != null && jevilTween.active)
+			{
+				set_y(jevilBaseY + value);
+			}
+		});
+	}
+
+	override function playAnimation(name:String, restart:Bool, ignoreOther:Bool = false):Void
+	{
+		var animName = name;
+
+		if (glitch) {
+			var madAnim = animation.getByName(name + "-alt");
+			if (madAnim != null) 
+			{
+				animName = name + "-alt";
+			}
+		}
+
+		super.playAnimation(animName, restart, ignoreOther);
+
+		// ВКЛЮЧАЕМ holy при нужной анимации
+		if (name == "chaos")
+		{
+			setGlitch(true);
+		}
+	}
+
+	function onNoteHit(event:HitNoteScriptEvent):Void 
+	{
+
+		if (event != null
+			&& event.note != null
+			&& event.note.noteData != null
+			&& !event.note.noteData.getMustHitNote()
+			&& characterType == CharacterType.DAD)
+		{
+			// Старое поведение: обычное попадание снимает HP один раз.
+			damagePlayer(noteDamage);
+
+			// Если у этой ноты есть sustain, запоминаем именно его.
+			// В дальнейшем нам не важно, клавиатура это или мобильный touch:
+			// сам V-Slice выставляет hitNote/missedNote.
+			if (event.note.holdNoteSprite != null)
+			{
+				activeHolds.push(event.note.holdNoteSprite);
+			}
+		}
+
+		if (!event.note.noteData.getMustHitNote()
+			&& characterType == CharacterType.DAD) {
+			FlxG.camera.shake(0.005, 0.05);
+		}
+
+		super.onNoteHit(event);
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+		var ps = PlayState.instance;
+		if (ps == null
+			|| characterType != CharacterType.DAD
+			|| ps.isGamePaused
+			|| ps.isInCutscene
+			|| activeHolds.length == 0)
+		{
+			return;
+		}
+
+		var heldCount:Int = 0;
+		var i:Int = activeHolds.length - 1;
+
+		// Обычно здесь 0-1 sustain, поэтому нагрузка практически нулевая.
+		while (i >= 0)
+		{
+			var hold = activeHolds[i];
+
+			// Sustain закончился/удалён/сорван — больше его не отслеживаем.
+			if (hold == null
+				|| !hold.alive
+				|| hold.missedNote
+				|| hold.sustainLength <= 0)
+			{
+				activeHolds.splice(i, 1);
+				i--;
+				continue;
+			}
+
+			// Урон идёт только пока движок считает sustain реально удерживаемым.
+			if (hold.hitNote)
+			{
+				heldCount++;
+			}
+
+			i--;
+		}
+
+		if (heldCount > 0)
+		{
+			// event.elapsed делает урон независимым от FPS:
+			// 60 FPS, 120 FPS или 1500 FPS дадут одинаковый урон за секунду.
+			damagePlayer(holdDamagePerSecond * event.elapsed * heldCount);
+		}
+	}
+
+	override function onCreate(event:ScriptEvent):Void
+	{
+		super.onCreate(event);
+		
+		jevilTween = FlxTween.num(0, 50, 0.75,{
+			ease: FlxEase.sineInOut,
+			type: 4
+		}, function (value:Float) {if (jevilTween.active){set_y(value);}});
+	}
+
+	function onPause(event:PauseScriptEvent) {
+		FlxTweenUtil.pauseTween(jevilTween);
+
+	}
+
+  function onResume(event:ScriptEvent) {
+		FlxTweenUtil.resumeTween(jevilTween);
+
+	}
+
+	function onSongRetry(event:SongRetryEvent):Void
+	{
+		super.onSongRetry(event);
+		activeHolds.resize(0);
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	function onSongEnd(event:ScriptEvent):Void
+	{
+		activeHolds.resize(0);
+		super.onSongEnd(event);
+	}
+
+	function setGlitch(glitchbool:Bool):Void {
+		glitch = glitchbool;
+		idleSuffix = glitch ? "" : "";
+	}
+}

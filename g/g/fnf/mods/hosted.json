@@ -5065,6 +5065,2512 @@
         }
       ]
     },
+    "Seeks Cool Deltarune Vslice PNG": {
+      "title": "Seeks Cool Deltarune Vslice",
+      "bytes": 272681881,
+      "files": [
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/_polymod_icon.png",
+          "size": 43990
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/_polymod_meta.json",
+          "size": 264
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/berdly.json",
+          "size": 876
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/bf-deltarune_dark.json",
+          "size": 3863
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/bf-deltarune_gaster.json",
+          "size": 3504
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/bf-deltarune.json",
+          "size": 2036
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/bf-deltarune2.json",
+          "size": 2194
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/bitch.json",
+          "size": 1679
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/friend.json",
+          "size": 849
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/gaser.json",
+          "size": 2024
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/gaster.json",
+          "size": 1505
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/hbc.json",
+          "size": 1604
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/jaru.json",
+          "size": 1633
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/jevil_FUCKING.json",
+          "size": 2003
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/jevil-p.json",
+          "size": 2238
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/jevil.json",
+          "size": 2003
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/kris_aura.json",
+          "size": 3196
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/kris_gaster.json",
+          "size": 1659
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/kris_gf.json",
+          "size": 1978
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/kris_neo.json",
+          "size": 2003
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/kris.json",
+          "size": 1977
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/lancer-sad.json",
+          "size": 2117
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/mike.json",
+          "size": 1242
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/neo_bitch.json",
+          "size": 1985
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/neo_FUCKING_bitch.json",
+          "size": 1993
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/no.json",
+          "size": 866
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/noelle.json",
+          "size": 1981
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/nubert.json",
+          "size": 1638
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/ralsei_boing.json",
+          "size": 2013
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/ralsei_neo.json",
+          "size": 1575
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/ralsei_smile.json",
+          "size": 2727
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/ralsei.json",
+          "size": 2012
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/rouxls.json",
+          "size": 978
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/seam.json",
+          "size": 3267
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/skuntle.json",
+          "size": 980
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/soos.json",
+          "size": 2207
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/starwalker.json",
+          "size": 1034
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/susie_boingo.json",
+          "size": 1496
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/susie_gaster.json",
+          "size": 1673
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/susie_neo.json",
+          "size": 1451
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/susie_smile.json",
+          "size": 2511
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/susie.json",
+          "size": 2069
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/thesperus_FUCKING.json",
+          "size": 1659
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/thesperus.json",
+          "size": 1651
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/throsh.json",
+          "size": 2053
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/characters/vessel.json",
+          "size": 2035
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/levels/seek's cool.json",
+          "size": 1536
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/notestyles/deltnocombo.json",
+          "size": 5748
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/all-stars-delt/all-stars-delt-chart-erect.json",
+          "size": 150685
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/all-stars-delt/all-stars-delt-chart.json",
+          "size": 134146
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/all-stars-delt/all-stars-delt-metadata-erect.json",
+          "size": 771
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/all-stars-delt/all-stars-delt-metadata.json",
+          "size": 793
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/astra-perambulis/astra-perambulis-chart-erect.json",
+          "size": 251617
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/astra-perambulis/astra-perambulis-chart.json",
+          "size": 112442
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/astra-perambulis/astra-perambulis-metadata-erect.json",
+          "size": 1037
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/astra-perambulis/astra-perambulis-metadata.json",
+          "size": 1020
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/boingo-doo/boingo-doo-chart.json",
+          "size": 77627
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/boingo-doo/boingo-doo-metadata.json",
+          "size": 742
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/chips-ahoyeth/chips-ahoyeth-chart.json",
+          "size": 48930
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/chips-ahoyeth/chips-ahoyeth-metadata.json",
+          "size": 995
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/clown-around-town/clown-around-town-chart.json",
+          "size": 51618
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/clown-around-town/clown-around-town-metadata.json",
+          "size": 1032
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/friend/friend-chart.json",
+          "size": 73077
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/friend/friend-metadata.json",
+          "size": 750
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/goner/goner-chart.json",
+          "size": 66648
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/goner/goner-metadata.json",
+          "size": 716
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/hyperlink-reloaded/hyperlink-reloaded-chart.json",
+          "size": 107330
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/hyperlink-reloaded/hyperlink-reloaded-metadata.json",
+          "size": 1026
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/hyperlink/hyperlink-chart-erect.json",
+          "size": 108959
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/hyperlink/hyperlink-chart.json",
+          "size": 103465
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/hyperlink/hyperlink-metadata-erect.json",
+          "size": 793
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/hyperlink/hyperlink-metadata.json",
+          "size": 776
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/in-my-way/in-my-way-chart.json",
+          "size": 49332
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/in-my-way/in-my-way-metadata.json",
+          "size": 991
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/lore/lore-chart.json",
+          "size": 65376
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/lore/lore-metadata.json",
+          "size": 736
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/man/man-chart.json",
+          "size": 2501
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/man/man-metadata.json",
+          "size": 724
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/my-man/my-man-chart.json",
+          "size": 46837
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/my-man/my-man-metadata.json",
+          "size": 996
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/proceed/proceed-chart.json",
+          "size": 68306
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/proceed/proceed-metadata.json",
+          "size": 1027
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/ragdoll-chaos/ragdoll-chaos-chart-erect.json",
+          "size": 69896
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/ragdoll-chaos/ragdoll-chaos-chart.json",
+          "size": 79965
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/ragdoll-chaos/ragdoll-chaos-metadata-erect.json",
+          "size": 776
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/ragdoll-chaos/ragdoll-chaos-metadata.json",
+          "size": 732
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/showstopping/showstopping-chart.json",
+          "size": 54453
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/showstopping/showstopping-metadata.json",
+          "size": 688
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/smile-award/smile-award-chart-erect.json",
+          "size": 121292
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/smile-award/smile-award-chart.json",
+          "size": 92282
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/smile-award/smile-award-metadata-erect.json",
+          "size": 801
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/smile-award/smile-award-metadata.json",
+          "size": 783
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/the-end/the-end-chart.json",
+          "size": 196777
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/the-end/the-end-metadata.json",
+          "size": 750
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/thrashed/thrashed-chart.json",
+          "size": 60023
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/songs/thrashed/thrashed-metadata.json",
+          "size": 729
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/Acid.json",
+          "size": 4716
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/boing.json",
+          "size": 562
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/everyone.json",
+          "size": 384
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/field.json",
+          "size": 2501
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/fountain.json",
+          "size": 1945
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/friend.json",
+          "size": 655
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/lore.json",
+          "size": 1572
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/Man.json",
+          "size": 1334
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/NEO.json",
+          "size": 4234
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/Prison.json",
+          "size": 1371
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/shelter.json",
+          "size": 1765
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/sMILE.json",
+          "size": 1455
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/SnowGrave.json",
+          "size": 1348
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/society.json",
+          "size": 1516
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/Stars.json",
+          "size": 4587
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/trash.json",
+          "size": 548
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/trashNubert.json",
+          "size": 966
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/tVWorld.json",
+          "size": 2196
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stages/wauwou.json",
+          "size": 1177
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/allstars.json",
+          "size": 1629
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/bef.json",
+          "size": 286
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/boing.json",
+          "size": 655
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/chaos.json",
+          "size": 344
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/dark.json",
+          "size": 338
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/egg.json",
+          "size": 289
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/field.json",
+          "size": 601
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/gaster.json",
+          "size": 592
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/lore.json",
+          "size": 193
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/prison.json",
+          "size": 247
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/rouxls.json",
+          "size": 552
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/smile.json",
+          "size": 659
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/snowgrave.json",
+          "size": 304
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/spamton-snowgrave.json",
+          "size": 512
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/spamton.json",
+          "size": 760
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/trash.json",
+          "size": 403
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/stickerpacks/tvtime.json",
+          "size": 443
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/data/ui/freeplay/albums/delt.json",
+          "size": 229
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/fonts/pixelated-wingdings.ttf",
+          "size": 33552
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/fonts/spamton.ttf",
+          "size": 49728
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/DARKNOTE_hold_assets.png",
+          "size": 4417
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/darkNotes.png",
+          "size": 37913
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/darkNotes.xml",
+          "size": 1127
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/DeltTitle/DeltBG.png",
+          "size": 132764
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/DeltTitle/logoDelt.png",
+          "size": 752437
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/DeltTitle/logoDelt.xml",
+          "size": 2178
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/albumRoll/delt-text.png",
+          "size": 23931
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/albumRoll/delt-text.xml",
+          "size": 352
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/albumRoll/delt.png",
+          "size": 59417
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/freeplayBGweek1-bf.png",
+          "size": 75788
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/berdlypixel.png",
+          "size": 1907
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/berdlypixel.xml",
+          "size": 860
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/bitchpixel.png",
+          "size": 2678
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/bitchpixel.xml",
+          "size": 858
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/friendpixel.png",
+          "size": 907
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/friendpixel.xml",
+          "size": 1000
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/gasterpixel.png",
+          "size": 907
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/gasterpixel.xml",
+          "size": 1000
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/hbcpixel.png",
+          "size": 907
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/hbcpixel.xml",
+          "size": 997
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/jevil_FUCKINGpixel.png",
+          "size": 2343
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/jevil_FUCKINGpixel.xml",
+          "size": 867
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/jevilpixel.png",
+          "size": 2343
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/jevilpixel.xml",
+          "size": 859
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/mikepixel.png",
+          "size": 1940
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/mikepixel.xml",
+          "size": 1369
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/neo_bitchpixel.png",
+          "size": 2678
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/neo_bitchpixel.xml",
+          "size": 862
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/neo_FUCKING_bitchpixel.png",
+          "size": 2678
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/neo_FUCKING_bitchpixel.xml",
+          "size": 870
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/nopixel.png",
+          "size": 907
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/nopixel.xml",
+          "size": 996
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/nubertpixel.png",
+          "size": 907
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/nubertpixel.xml",
+          "size": 1000
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/rouxlspixel.png",
+          "size": 2284
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/rouxlspixel.xml",
+          "size": 860
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/skuntlepixel.png",
+          "size": 1895
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/skuntlepixel.xml",
+          "size": 860
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/soospixel.png",
+          "size": 1562
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/soospixel.xml",
+          "size": 860
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/starwalkerpixel.png",
+          "size": 907
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/starwalkerpixel.xml",
+          "size": 1004
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/susiepixel.png",
+          "size": 1562
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/susiepixel.xml",
+          "size": 861
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/thesperus_FUCKINGpixel.png",
+          "size": 3153
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/thesperus_FUCKINGpixel.xml",
+          "size": 871
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/thesperuspixel.png",
+          "size": 3153
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/thesperuspixel.xml",
+          "size": 863
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/vesselpixel.png",
+          "size": 1018
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/freeplay/icons/vesselpixel.xml",
+          "size": 862
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/HealButton.png",
+          "size": 1418
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-berdly.png",
+          "size": 36715
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-bf-delt.png",
+          "size": 19936
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-eth.png",
+          "size": 33490
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-gaster.png",
+          "size": 23725
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-hbc.png",
+          "size": 23943
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-jevil.png",
+          "size": 27775
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-kris.png",
+          "size": 22508
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-lancer-sad.png",
+          "size": 21638
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-mike.png",
+          "size": 23516
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-neo.png",
+          "size": 24906
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-no.png",
+          "size": 537
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-noelle.png",
+          "size": 38731
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-ralsei-kris.png",
+          "size": 29415
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-ralsei.png",
+          "size": 11407
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-seam-hurt.png",
+          "size": 13091
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-seam.png",
+          "size": 23827
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-skuntle.png",
+          "size": 32318
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-susie.png",
+          "size": 24743
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-thesperus.png",
+          "size": 30355
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/icons/icon-vinny.png",
+          "size": 24797
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/ribbonAssets.png",
+          "size": 96421
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/ribbonAssets.xml",
+          "size": 1130
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/shield_note.png",
+          "size": 17275
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/shield_note.xml",
+          "size": 615
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam.png",
+          "size": 62796
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam.xml",
+          "size": 1122
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam01.png",
+          "size": 60591
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam02.png",
+          "size": 82565
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam03.png",
+          "size": 46439
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam04.png",
+          "size": 66861
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam05.png",
+          "size": 215777
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam06.png",
+          "size": 55597
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam07.png",
+          "size": 101435
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam08.png",
+          "size": 67905
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam09.png",
+          "size": 41909
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam10.png",
+          "size": 41348
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam11.png",
+          "size": 49034
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam12.png",
+          "size": 67552
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam13.png",
+          "size": 69525
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam14.png",
+          "size": 21235
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam15.png",
+          "size": 60831
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam16.png",
+          "size": 63456
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam17.png",
+          "size": 166981
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam18.png",
+          "size": 48043
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam19.png",
+          "size": 54502
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/images/spam/Spam20.png",
+          "size": 27336
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/berdly.hxc",
+          "size": 3540
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/bf-deltarune_dark.hxc",
+          "size": 1927
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/bf-deltarune_gaster.hxc",
+          "size": 2081
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/bf-deltarune.hxc",
+          "size": 858
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/bf-deltarune2.hxc",
+          "size": 2032
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/bitch.hxc",
+          "size": 1171
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/gaser.hxc",
+          "size": 781
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/gaster.hxc",
+          "size": 2535
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/hbc.hxc",
+          "size": 681
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/jevil_FUCKING.hxc",
+          "size": 5018
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/jevil-p.hxc",
+          "size": 724
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/jevil.hxc",
+          "size": 2537
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/kris_aura.hxc",
+          "size": 1594
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/kris_gaster.hxc",
+          "size": 618
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/kris_gf.hxc",
+          "size": 610
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/kris_neo.hxc",
+          "size": 1712
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/kris.hxc",
+          "size": 1346
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/lancer-sad.hxc",
+          "size": 1007
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/mike.hxc",
+          "size": 2528
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/neo_bitch.hxc",
+          "size": 3539
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/neo_FUCKING_bitch.hxc",
+          "size": 3625
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/noelle.hxc",
+          "size": 727
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/nubert.hxc",
+          "size": 1090
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/ralsei_boing.hxc",
+          "size": 1067
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/ralsei_neo.hxc",
+          "size": 616
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/ralsei_smile.hxc",
+          "size": 620
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/ralsei.hxc",
+          "size": 981
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/seam.hxc",
+          "size": 1656
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/skuntle.hxc",
+          "size": 4113
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/soos.hxc",
+          "size": 643
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/starwalker.hxc",
+          "size": 1748
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/susie_boingo.hxc",
+          "size": 620
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/susie_gaster.hxc",
+          "size": 620
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/susie_neo.hxc",
+          "size": 614
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/susie_smile.hxc",
+          "size": 618
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/susie.hxc",
+          "size": 1778
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/thesperus_FUCKING.hxc",
+          "size": 2597
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/thesperus.hxc",
+          "size": 2582
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/characters/vessel.hxc",
+          "size": 4572
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/addLyricsEvent.hxc",
+          "size": 19741
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/ArrowsControl.hxc",
+          "size": 106654
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/BitchAllStars.hxc",
+          "size": 5691
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/BitchEvent.hxc",
+          "size": 4603
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/BlackSquareEvent.hxc",
+          "size": 2281
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/cameraFlashEvent.hxc",
+          "size": 4655
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/cameraShakeEvent.hxc",
+          "size": 5254
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/CharacterAlphaEvent.hxc",
+          "size": 15973
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/ControlHUD.hxc",
+          "size": 31410
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/HudShakeEvent.hxc",
+          "size": 1124
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/JevilCarousel.hxc",
+          "size": 11086
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/ScriptedMoveEvent.hxc",
+          "size": 3164
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/SusieDamageAllStars.hxc",
+          "size": 4701
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/UniversalRotateEvent.hxc",
+          "size": 6703
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/UniversalTweenEvent.hxc",
+          "size": 2839
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/events/WarningEvent.hxc",
+          "size": 2850
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/modules/DeltaruneTitle.hxc",
+          "size": 1902
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/modules/extraEventsSaveHandler.hxc",
+          "size": 3015
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/modules/extraEventsWaterMark.hxc",
+          "size": 1156
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/modules/ForceIdleAfterNoteTweakFromUltimate.hxc",
+          "size": 13387
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/modules/HealForBoingoDoo.hxc",
+          "size": 31294
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/modules/HealForHyperlink.hxc",
+          "size": 33934
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/modules/HealForHyperlinkReloaded.hxc",
+          "size": 6288
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/modules/HealForSmileAward.hxc",
+          "size": 33939
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/modules/Hurt.hxc",
+          "size": 2496
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/notekinds/adnotes.hxc",
+          "size": 7476
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/notekinds/altanimnotesfoedeltarune.hxc",
+          "size": 201
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/notekinds/darknotes.hxc",
+          "size": 2338
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/notekinds/gfnotesfordeltarune.hxc",
+          "size": 1940
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/notekinds/shieldnote.hxc",
+          "size": 2287
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/notekinds/smilenotes.hxc",
+          "size": 9927
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/songs/astra-perambulis.hxc",
+          "size": 758
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/songs/hyperlink-reloaded.hxc",
+          "size": 3264
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/songs/hyperlink.hxc",
+          "size": 3544
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/songs/man.hxc",
+          "size": 677
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/songs/proceed.hxc",
+          "size": 751
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/songs/ragdoll-chaos.hxc",
+          "size": 752
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/songs/the-end.hxc",
+          "size": 4687
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/Acid.hxc",
+          "size": 1948
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/boing.hxc",
+          "size": 4636
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/everyone.hxc",
+          "size": 11985
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/field.hxc",
+          "size": 3429
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/Fountain.hxc",
+          "size": 1006
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/friend.hxc",
+          "size": 1465
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/lore.hxc",
+          "size": 743
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/Man.hxc",
+          "size": 539
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/NEO.hxc",
+          "size": 5863
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/Prison.hxc",
+          "size": 922
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/shelter.hxc",
+          "size": 8589
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/sMILE.hxc",
+          "size": 4636
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/SnowGrave.hxc",
+          "size": 928
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/society.hxc",
+          "size": 900
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/Stars.hxc",
+          "size": 3348
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/Trash.hxc",
+          "size": 543
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/TrashNubert.hxc",
+          "size": 1580
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/tVWorld.hxc",
+          "size": 2544
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/scripts/stages/wauwou.hxc",
+          "size": 1001
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/allstarbg.png",
+          "size": 797969
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/bitch.png",
+          "size": 935084
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/bitch.xml",
+          "size": 7110
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/boom.png",
+          "size": 28791
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/boom.xml",
+          "size": 2347
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/carousel.png",
+          "size": 154246
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/bef.png",
+          "size": 3021168
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/bef.xml",
+          "size": 20075
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/befd.png",
+          "size": 1026670
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/befd.xml",
+          "size": 3378
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/berdly.png",
+          "size": 1823643
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/berdly.xml",
+          "size": 2632
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/friend.png",
+          "size": 426326
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/friend.xml",
+          "size": 1514
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/gaser.png",
+          "size": 628025
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/gaser.xml",
+          "size": 2637
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/gaster.png",
+          "size": 7967691
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/gaster.xml",
+          "size": 7827
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/gbf.png",
+          "size": 3232407
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/gbf.xml",
+          "size": 11288
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/gkris.png",
+          "size": 2699933
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/gkris.xml",
+          "size": 7267
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/gsusie.png",
+          "size": 2875907
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/gsusie.xml",
+          "size": 5429
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/hbc.png",
+          "size": 932837
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/hbc.xml",
+          "size": 3271
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/jaru.png",
+          "size": 632661
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/jaru.xml",
+          "size": 4878
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/jevil.png",
+          "size": 2892598
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/jevil.xml",
+          "size": 8883
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/kris_neo.png",
+          "size": 377417
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/kris_neo.xml",
+          "size": 2696
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/Kris_smile.png",
+          "size": 429046
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/Kris_smile.xml",
+          "size": 3168
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/kris.png",
+          "size": 1108964
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/kris.xml",
+          "size": 2327
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/lancer.png",
+          "size": 1237023
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/lancer.xml",
+          "size": 3941
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/mike.png",
+          "size": 2224446
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/mike.xml",
+          "size": 6264
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/nelson.png",
+          "size": 4731792
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/nelson.xml",
+          "size": 16613
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/no.png",
+          "size": 37912
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/no.xml",
+          "size": 14994
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/noelle.png",
+          "size": 1240695
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/noelle.xml",
+          "size": 2504
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/nubert.png",
+          "size": 340886
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/nubert.xml",
+          "size": 3863
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/ralsei_neo.png",
+          "size": 303747
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/ralsei_neo.xml",
+          "size": 2726
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/Ralsei_smile.png",
+          "size": 238452
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/Ralsei_smile.xml",
+          "size": 2909
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/ralsei.png",
+          "size": 1042991
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/ralsei.xml",
+          "size": 2370
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/rouxls.png",
+          "size": 2295023
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/rouxls.xml",
+          "size": 6389
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/seam.png",
+          "size": 2736651
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/seam.xml",
+          "size": 4630
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/skuntle.png",
+          "size": 1642737
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/skuntle.xml",
+          "size": 5170
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/soos.png",
+          "size": 3019259
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/soos.xml",
+          "size": 6290
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/spom.png",
+          "size": 1193719
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/spom.xml",
+          "size": 5071
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/starwalker.png",
+          "size": 218203
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/starwalker.xml",
+          "size": 1721
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/susie_neo.png",
+          "size": 584843
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/susie_neo.xml",
+          "size": 2637
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/Susie_smile.png",
+          "size": 440059
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/Susie_smile.xml",
+          "size": 2600
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/susie.png",
+          "size": 3580613
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/susie.xml",
+          "size": 8251
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/Thesperus.png",
+          "size": 1307463
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/Thesperus.xml",
+          "size": 2398
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/throsh.png",
+          "size": 980401
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/throsh.xml",
+          "size": 3227
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/vindiesel.png",
+          "size": 1289240
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/vindiesel.xml",
+          "size": 3193
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/vinny.png",
+          "size": 1049115
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/characters/vinny.xml",
+          "size": 3107
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/goner.png",
+          "size": 1433216
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/goner.xml",
+          "size": 4311
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/menuBG.png",
+          "size": 132764
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/menuBGBlue.png",
+          "size": 108031
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/menuBGMagenta.png",
+          "size": 115350
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/menuDesat.png",
+          "size": 92140
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/popup.png",
+          "size": 372
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/ribbonJumpscare.png",
+          "size": 756474
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/ribbonJumpscare.xml",
+          "size": 7153
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/soul.png",
+          "size": 89586
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/soul.xml",
+          "size": 2834
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Acid/acid.png",
+          "size": 84661
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Acid/bg.png",
+          "size": 111410
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Acid/duck.png",
+          "size": 402057
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Acid/duck.xml",
+          "size": 2216
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Acid/queen.png",
+          "size": 226998
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Acid/queen.xml",
+          "size": 4909
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Acid/queen2.png",
+          "size": 495439
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Acid/queen2.xml",
+          "size": 6460
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Boing/Boinger.png",
+          "size": 191804
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Field/lancerfloor.png",
+          "size": 91410
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Field/lancertree.png",
+          "size": 91164
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Fountain/ass.png",
+          "size": 773783
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Fountain/ass.xml",
+          "size": 3279
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Fountain/dangle.png",
+          "size": 57173
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Fountain/fountain.png",
+          "size": 294046
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Fountain/fountain.xml",
+          "size": 1080
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Fountain/neobg.png",
+          "size": 479795
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Lore/deltacast1.png",
+          "size": 249977
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Lore/deltacast1.xml",
+          "size": 1521
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Lore/deltacast2.png",
+          "size": 315751
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Lore/deltacast2.xml",
+          "size": 1818
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Lore/ocean.png",
+          "size": 7525107
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Lore/ocean.xml",
+          "size": 1799
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Man/Tree.png",
+          "size": 77323
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/NEO/dangle.png",
+          "size": 57173
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/NEO/neo_amongus.png",
+          "size": 261160
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/NEO/neo_city.png",
+          "size": 131500
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/NEO/neobg.png",
+          "size": 479795
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/NEO/rail.png",
+          "size": 48432
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/NEO/rail.xml",
+          "size": 773
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Prison/PrisonBg.png",
+          "size": 1101327
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Shelter/IMAGE_SHELTER.png",
+          "size": 210171
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Shelter/IMAGE_SKY.png",
+          "size": 120190
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Shelter/IMAGE_TREES.png",
+          "size": 159442
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Shelter/ocean.png",
+          "size": 7525107
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Shelter/ocean.xml",
+          "size": 1799
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Shelter/rain.png",
+          "size": 140348
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Shelter/rain.xml",
+          "size": 774
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Smile/backchairs.png",
+          "size": 407528
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Smile/forechairs.png",
+          "size": 587090
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Smile/smile_bg.png",
+          "size": 133677
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Smile/smile_gradient.png",
+          "size": 133305
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Smile/smile_heaven.png",
+          "size": 484472
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Smile/smile_light.png",
+          "size": 565361
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/SnowGrave/frozenChickenBG.png",
+          "size": 131285
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Society/society_bg.png",
+          "size": 41198
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Society/society_candles.png",
+          "size": 120023
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Society/society_floor.png",
+          "size": 222214
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Society/society_prison.png",
+          "size": 256163
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Stars/path.png",
+          "size": 113710
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Stars/star_particles.png",
+          "size": 134609
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Stars/star.png",
+          "size": 365275
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Stars/stars.png",
+          "size": 415378
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Stars/Tree.png",
+          "size": 77323
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Trash/spongebob.png",
+          "size": 352374
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Trash/starwalker.png",
+          "size": 218203
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Trash/starwalker.xml",
+          "size": 1721
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/TVWorld/fountain.png",
+          "size": 294046
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/TVWorld/fountain.xml",
+          "size": 1080
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/TVWorld/mike_bg.png",
+          "size": 117735
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/TVWorld/mike_city_2.png",
+          "size": 585736
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/TVWorld/mike_city.png",
+          "size": 225475
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/TVWorld/mike_lights.png",
+          "size": 355788
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/TVWorld/mikelings.png",
+          "size": 1558822
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/TVWorld/mikelings.xml",
+          "size": 3040
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Wauwou/ocean.png",
+          "size": 7525107
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/stages/Wauwou/ocean.xml",
+          "size": 1799
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/befSticker1.png",
+          "size": 28565
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/befSticker2.png",
+          "size": 29525
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/befSticker3.png",
+          "size": 30589
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/berdlySticker1.png",
+          "size": 25024
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/berdlySticker2.png",
+          "size": 24997
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/gasterSticker.png",
+          "size": 19362
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/jevilSticker1.png",
+          "size": 27527
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/jevilSticker2.png",
+          "size": 27526
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/krisSticker1.png",
+          "size": 22262
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/krisSticker2.png",
+          "size": 19048
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/krisSticker3.png",
+          "size": 19697
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/lancerSticker1.png",
+          "size": 11709
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/lancerSticker2.png",
+          "size": 13643
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/mikeSticker1.png",
+          "size": 15437
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/mikeSticker2.png",
+          "size": 13662
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/mikeSticker3.png",
+          "size": 17223
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/noelleSticker1.png",
+          "size": 31110
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/noelleSticker2.png",
+          "size": 28730
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/pipisSticker.png",
+          "size": 11420
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/ralseiSticker1.png",
+          "size": 17722
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/ralseiSticker2.png",
+          "size": 18947
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/ralseiSticker3.png",
+          "size": 18436
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/rouxlsSticker1.png",
+          "size": 25498
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/rouxlsSticker2.png",
+          "size": 26624
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/seamSticker1.png",
+          "size": 15216
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/seamSticker2.png",
+          "size": 16374
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/seamSticker3.png",
+          "size": 15845
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/skuntleSticker1.png",
+          "size": 21228
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/skuntleSticker2.png",
+          "size": 23661
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/soulsticker.png",
+          "size": 18543
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/spamtonSticker1.png",
+          "size": 24075
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/spamtonSticker2.png",
+          "size": 31871
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/spamtonSticker3.png",
+          "size": 23667
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/susieSticker1.png",
+          "size": 23172
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/susieSticker2.png",
+          "size": 24819
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/thesperusSticker1.png",
+          "size": 26042
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/thesperusSticker2.png",
+          "size": 25854
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/transitionSwag/deltarune-set/vesselSticker.png",
+          "size": 11382
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/images/warning.png",
+          "size": 47713
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/music/breakfast-delt/breakfast-delt.ogg",
+          "size": 7844067
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/music/gameplay/gameover/gameOver-delt.ogg",
+          "size": 543719
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/music/gameplay/gameover/gameOverEnd-delt.ogg",
+          "size": 30126
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/gameplay/gameover/fnf_loss_sfx-delt.ogg",
+          "size": 25140
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/hurt1.ogg",
+          "size": 9097
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/hurt2.ogg",
+          "size": 9097
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/hurt3.ogg",
+          "size": 9097
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/silence1.ogg",
+          "size": 130032
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/silence2.ogg",
+          "size": 130032
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/silence3.ogg",
+          "size": 130032
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-1.ogg",
+          "size": 55990
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-10.ogg",
+          "size": 50217
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-11.ogg",
+          "size": 40904
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-12.ogg",
+          "size": 42329
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-13.ogg",
+          "size": 31297
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-14.ogg",
+          "size": 38668
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-15.ogg",
+          "size": 29780
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-2.ogg",
+          "size": 40230
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-3.ogg",
+          "size": 49154
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-4.ogg",
+          "size": 52616
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-5.ogg",
+          "size": 38870
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-6.ogg",
+          "size": 43042
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-7.ogg",
+          "size": 52058
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-8.ogg",
+          "size": 33995
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SmileDeathQuotes/SmileDeathQuote-9.ogg",
+          "size": 49303
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SpamCalls/SpamCall-1.ogg",
+          "size": 98896
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SpamCalls/SpamCall-2.ogg",
+          "size": 101079
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SpamCalls/SpamCall-3.ogg",
+          "size": 118222
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SpamCalls/SpamCall-4.ogg",
+          "size": 196296
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SpamCalls/SpamCall-5.ogg",
+          "size": 82858
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SpamCalls/SpamCall-6.ogg",
+          "size": 81297
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SpamCalls/SpamCall-7.ogg",
+          "size": 69552
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SpamCalls/SpamCall-8.ogg",
+          "size": 128056
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/shared/sounds/SpamCalls/SpamCall-9.ogg",
+          "size": 115063
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/all-stars-delt/Inst-erect.ogg",
+          "size": 4391437
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/all-stars-delt/Inst.ogg",
+          "size": 4391437
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/all-stars-delt/Voices-bef.ogg",
+          "size": 4146966
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/all-stars-delt/Voices-bf-deltarune_dark-erect.ogg",
+          "size": 4146966
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/all-stars-delt/Voices-gf_but_where_the_fuck_did_she_go.ogg",
+          "size": 4146966
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/all-stars-delt/Voices-no-erect.ogg",
+          "size": 4146966
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/astra-perambulis/Inst-erect.ogg",
+          "size": 1936612
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/astra-perambulis/Inst.ogg",
+          "size": 1925630
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/astra-perambulis/Voices-bf-deltarune2-erect.ogg",
+          "size": 1804454
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/astra-perambulis/Voices-bf-deltarune2.ogg",
+          "size": 1868667
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/astra-perambulis/Voices-starwalker-erect.ogg",
+          "size": 1804454
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/astra-perambulis/Voices-starwalker.ogg",
+          "size": 1868667
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/boingo-doo/Inst.ogg",
+          "size": 2636968
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/boingo-doo/Voices-ralsei_boing.ogg",
+          "size": 2460011
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/boingo-doo/Voices-skuntle.ogg",
+          "size": 2460011
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/chips-ahoyeth/Inst.ogg",
+          "size": 2462175
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/chips-ahoyeth/Voices-ralsei.ogg",
+          "size": 2442875
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/chips-ahoyeth/Voices-rouxls.ogg",
+          "size": 2442875
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/clown-around-town/Inst.ogg",
+          "size": 2167058
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/friend/Inst.ogg",
+          "size": 2248551
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/goner/Inst.ogg",
+          "size": 2896462
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/goner/Voices-bef.ogg",
+          "size": 3185132
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/goner/Voices-vessel.ogg",
+          "size": 3185132
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/hyperlink-reloaded/Inst.ogg",
+          "size": 3041483
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/hyperlink-reloaded/Voices-kris.ogg",
+          "size": 2956567
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/hyperlink-reloaded/Voices-neo_FUCKING_bitch.ogg",
+          "size": 2956567
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/hyperlink/Inst-erect.ogg",
+          "size": 2368695
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/hyperlink/Inst.ogg",
+          "size": 2368695
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/hyperlink/Voices-kris_neo-erect.ogg",
+          "size": 2422527
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/hyperlink/Voices-kris_neo.ogg",
+          "size": 2422527
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/hyperlink/Voices-neo_bitch.ogg",
+          "size": 2422527
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/hyperlink/Voices-neo_FUCKING_bitch-erect.ogg",
+          "size": 2422527
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/in-my-way/Inst.ogg",
+          "size": 1496638
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/in-my-way/Voices-lancer-sad.ogg",
+          "size": 1422469
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/in-my-way/Voices-susie.ogg",
+          "size": 1422469
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/lore/Inst.ogg",
+          "size": 2482139
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/lore/Voices-gaser.ogg",
+          "size": 2146121
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/lore/Voices-halfbreadchaos.ogg",
+          "size": 2146121
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/man/Inst.ogg",
+          "size": 348364
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/my-man/Inst.ogg",
+          "size": 1821810
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/my-man/Voices-bf-deltarune.ogg",
+          "size": 1451915
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/my-man/Voices-nubert.ogg",
+          "size": 1451915
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/proceed/Inst.ogg",
+          "size": 2800961
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/proceed/Voices-berdly.ogg",
+          "size": 2737351
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/proceed/Voices-noelle.ogg",
+          "size": 2737351
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/ragdoll-chaos/Inst-erect.ogg",
+          "size": 1913451
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/ragdoll-chaos/Inst.ogg",
+          "size": 1913451
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/ragdoll-chaos/Voices-jevil_FUCKING-erect.ogg",
+          "size": 2060282
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/ragdoll-chaos/Voices-jevil.ogg",
+          "size": 2060282
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/ragdoll-chaos/Voices-seam-erect.ogg",
+          "size": 2060282
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/ragdoll-chaos/Voices-seam.ogg",
+          "size": 2060282
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/showstopping/Inst.ogg",
+          "size": 1414717
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/showstopping/Voices-kris_p1.ogg",
+          "size": 1692939
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/showstopping/Voices-mike.ogg",
+          "size": 1692939
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/smile-award/Inst-erect.ogg",
+          "size": 2511386
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/smile-award/Inst.ogg",
+          "size": 2511386
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/smile-award/Voices-kris_aura-erect.ogg",
+          "size": 2381987
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/smile-award/Voices-kris_aura.ogg",
+          "size": 2381987
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/smile-award/Voices-thesperus-FUCKING-erect.ogg",
+          "size": 2381987
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/smile-award/Voices-thesperus.ogg",
+          "size": 2381987
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/the-end/Inst.ogg",
+          "size": 4147641
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/songs/thrashed/Inst.ogg",
+          "size": 2598965
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/sounds/bigshot.ogg",
+          "size": 19893
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/sounds/defend.ogg",
+          "size": 9560
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/sounds/heal.ogg",
+          "size": 7996
+        },
+        {
+          "path": "mods/Seeks Cool Deltarune Vslice PNG/sounds/RibbonSound.ogg",
+          "size": 37152
+        }
+      ]
+    },
     "Senpai & Roses (Pico Mix With Lyrics) Charted": {
       "title": "Senpai & Roses (Pico Mix With Lyrics) Charted",
       "bytes": 3330480,
@@ -9492,6 +11998,6 @@
       ]
     }
   },
-  "contentHash": "fa46c62af86639c23f2064b4b65974e4aeecfd10",
-  "generatedAt": "2026-12-11T01:53:44.756Z"
+  "contentHash": "4ee2b18a1f5f0c8eb0ff7b8062e60b695b195298",
+  "generatedAt": "2026-12-11T13:09:25.124Z"
 }

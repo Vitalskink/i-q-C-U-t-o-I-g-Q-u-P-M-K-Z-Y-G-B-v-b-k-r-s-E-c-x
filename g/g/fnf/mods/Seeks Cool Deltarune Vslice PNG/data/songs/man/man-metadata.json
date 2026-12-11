@@ -1,0 +1,40 @@
+{
+ "version": "2.2.4",
+ "songName": "Man",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "offsets": { },
+  "playData": {
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "kris",
+      "opponent": "no",
+      "opponentVocals": [
+        "no"
+      ],
+      "playerVocals": [
+        "kris"
+      ]
+    },
+    "stage": "Man",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 1
+    },
+    "album": "delt",
+    "stickerPack": "egg",
+    "previewStart": 0.00407262163139030,
+    "previewEnd": 0.00407262163139041
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 120,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

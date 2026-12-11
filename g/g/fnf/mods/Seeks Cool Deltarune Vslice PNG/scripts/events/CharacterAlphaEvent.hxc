@@ -1,0 +1,600 @@
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+
+import funkin.Conductor;
+import funkin.play.PlayState;
+import funkin.play.event.ScriptedSongEvent;
+
+import funkin.data.event.SongEventSchema;
+import funkin.data.event.SongEventSchema.SongEventFieldType;
+
+class CharacterAlphaEvent extends ScriptedSongEvent
+{
+    // Cached character refs for the current PlayState.
+    var owner = null;
+
+    var bf = null;
+    var opponent = null;
+    var gf = null;
+
+    // Original alpha values are remembered once so Retry/Reset can restore
+    // whatever the stage/character JSON originally used (not hardcoded 1.0).
+    var bfDefaultAlpha:Float = 1.0;
+    var opponentDefaultAlpha:Float = 1.0;
+    var gfDefaultAlpha:Float = 1.0;
+
+    var bfCaptured:Bool = false;
+    var opponentCaptured:Bool = false;
+    var gfCaptured:Bool = false;
+
+    // Only our own tweens are tracked.
+    // No onUpdate loop is needed at all.
+    var bfTween:FlxTween = null;
+    var opponentTween:FlxTween = null;
+    var gfTween:FlxTween = null;
+
+    // -------------------------------------------------------------------------
+    // FIRST-ALPHA PREWARM
+    // -------------------------------------------------------------------------
+    //
+    // In HaxeFlixel, alpha != 1 switches the sprite into the color-transform
+    // rendering path. On some mobile GPUs the FIRST rendered frame through that
+    // path can cause a noticeable shader/batch warmup hitch.
+    //
+    // We scan the chart once, then during countdown render only the characters
+    // that will actually be affected at a practically invisible alpha for one
+    // frame each. This moves the one-time renderer warmup out of gameplay.
+    var wantsPrewarmBF:Bool = false;
+    var wantsPrewarmOpponent:Bool = false;
+    var wantsPrewarmGF:Bool = false;
+    var wantsTweenWarmup:Bool = false;
+
+    var prewarmQueue:Array<Dynamic> = [];
+    var prewarmIndex:Int = 0;
+    var prewarmPhase:Int = 0;
+    var prewarmCurrent = null;
+    var prewarmOriginalAlpha:Float = 1.0;
+    var prewarmOwner = null;
+
+    public function new()
+    {
+        super("CharacterAlpha");
+    }
+
+    public override function onSongLoaded(event):Void
+    {
+        wantsPrewarmBF = false;
+        wantsPrewarmOpponent = false;
+        wantsPrewarmGF = false;
+        wantsTweenWarmup = false;
+
+        if (event == null || event.events == null) return;
+
+        // Scan the full chart once. If CharacterAlpha is not used,
+        // absolutely no prewarm work is done.
+        for (chartEvent in event.events)
+        {
+            if (chartEvent == null || chartEvent.eventKind != "CharacterAlpha")
+                continue;
+
+            var target:String = chartEvent.getString("target");
+            if (target == null || target.length == 0)
+                target = "player";
+
+            switch (target)
+            {
+                case "opponent":
+                    wantsPrewarmOpponent = true;
+
+                case "girlfriend":
+                    wantsPrewarmGF = true;
+
+                case "all":
+                    wantsPrewarmBF = true;
+                    wantsPrewarmOpponent = true;
+                    wantsPrewarmGF = true;
+
+                default:
+                    wantsPrewarmBF = true;
+            }
+
+            var duration:Float = chartEvent.getFloat("duration") ?? 0.0;
+
+            if (duration > 0.0)
+                wantsTweenWarmup = true;
+        }
+    }
+
+    function queueCharacterForPrewarm(character):Void
+    {
+        if (character == null) return;
+
+        prewarmQueue.push({
+            character: character,
+            alpha: character.alpha
+        });
+    }
+
+    function beginPrewarm(ps):Void
+    {
+        if (ps == null || ps.currentStage == null) return;
+
+        // Same PlayState already warmed once (retry does not need GPU recompile).
+        if (prewarmOwner == ps) return;
+
+        prewarmOwner = ps;
+
+        prewarmQueue = [];
+        prewarmIndex = 0;
+        prewarmPhase = 0;
+        prewarmCurrent = null;
+
+        if (wantsPrewarmBF)
+            queueCharacterForPrewarm(bf);
+
+        if (wantsPrewarmOpponent)
+            queueCharacterForPrewarm(opponent);
+
+        if (wantsPrewarmGF)
+            queueCharacterForPrewarm(gf);
+
+        // Also warm FlxTween's VarTween/reflection path once before gameplay.
+        // This is cheap, but avoids paying its first-use setup on the event frame.
+        if (wantsTweenWarmup)
+            warmTweenSystem();
+    }
+
+    function warmTweenSystem():Void
+    {
+        var target = bf;
+
+        if (target == null) target = opponent;
+        if (target == null) target = gf;
+        if (target == null) return;
+
+        var warmTween:FlxTween = FlxTween.tween(
+            target,
+            {alpha: target.alpha},
+            0.001,
+            {ease: FlxEase.linear}
+        );
+
+        if (warmTween != null)
+            warmTween.cancel();
+    }
+
+    function finishPrewarm():Void
+    {
+        if (prewarmCurrent != null)
+        {
+            prewarmCurrent.alpha = prewarmOriginalAlpha;
+        }
+
+        prewarmCurrent = null;
+        prewarmQueue = [];
+        prewarmIndex = 0;
+        prewarmPhase = 0;
+    }
+
+    public override function onUpdate(event):Void
+    {
+        if (prewarmQueue == null || prewarmQueue.length == 0) return;
+
+        // Never let startup prewarm interfere with actual gameplay.
+        if (Conductor.instance != null && Conductor.instance.songPosition >= 0)
+        {
+            finishPrewarm();
+            return;
+        }
+
+        // Phase 0: set one character to an imperceptibly different alpha.
+        // It remains like this until the renderer draws the current frame.
+        if (prewarmPhase == 0)
+        {
+            if (prewarmIndex >= prewarmQueue.length)
+            {
+                finishPrewarm();
+                return;
+            }
+
+            var item = prewarmQueue[prewarmIndex];
+            prewarmCurrent = item.character;
+            prewarmOriginalAlpha = item.alpha;
+
+            if (prewarmCurrent == null)
+            {
+                prewarmIndex++;
+                return;
+            }
+
+            // alpha == 0 is skipped entirely by FlxSprite.draw(), so use 0.0001.
+            // alpha == 1 does not use the color-transform path, so use 0.999.
+            // Existing fractional alpha is already using the target render path.
+            if (prewarmOriginalAlpha <= 0.0)
+            {
+                prewarmCurrent.alpha = 0.0001;
+            }
+            else if (prewarmOriginalAlpha >= 0.9999)
+            {
+                prewarmCurrent.alpha = 0.999;
+            }
+            else
+            {
+                // Already fractional: renderer path is naturally warmed.
+                prewarmIndex++;
+                prewarmCurrent = null;
+                return;
+            }
+
+            prewarmPhase = 1;
+            return;
+        }
+
+        // Phase 1 runs on the NEXT update, after one actual rendered frame.
+        // Restore the exact original alpha, then move to the next character.
+        if (prewarmPhase == 1)
+        {
+            if (prewarmCurrent != null)
+                prewarmCurrent.alpha = prewarmOriginalAlpha;
+
+            prewarmCurrent = null;
+            prewarmIndex++;
+            prewarmPhase = 0;
+        }
+    }
+
+    public override function handleEvent(data):Void
+    {
+        var ps = PlayState.instance;
+        if (ps == null || ps.currentStage == null) return;
+
+        ensureState(ps);
+        captureCharacters();
+
+        var target:String = data.getString("target") ?? "player";
+        var alpha:Float = data.getFloat("alpha") ?? 1.0;
+        var durationBeats:Float = data.getFloat("duration") ?? 0.0;
+        var easeName:String = data.getString("ease") ?? "linear";
+
+        if (alpha < 0.0) alpha = 0.0;
+        if (alpha > 1.0) alpha = 1.0;
+        if (durationBeats < 0.0) durationBeats = 0.0;
+
+        var durationSeconds:Float = 0.0;
+
+        if (durationBeats > 0.0)
+        {
+            durationSeconds = (Conductor.instance.beatLengthMs * durationBeats) / 1000.0;
+        }
+
+        var ease = getEase(easeName);
+
+        switch (target)
+        {
+            case "opponent":
+                applyOpponent(alpha, durationSeconds, ease);
+
+            case "girlfriend":
+                applyGF(alpha, durationSeconds, ease);
+
+            case "all":
+                applyBF(alpha, durationSeconds, ease);
+                applyOpponent(alpha, durationSeconds, ease);
+                applyGF(alpha, durationSeconds, ease);
+
+            default:
+                applyBF(alpha, durationSeconds, ease);
+        }
+    }
+
+    // Cache refs only when PlayState changes.
+    // This avoids repeated currentStage lookups for every character in "all".
+    function ensureState(ps):Void
+    {
+        if (owner == ps) return;
+
+        cancelTweens();
+
+        owner = ps;
+
+        bf = null;
+        opponent = null;
+        gf = null;
+
+        bfCaptured = false;
+        opponentCaptured = false;
+        gfCaptured = false;
+
+        bfDefaultAlpha = 1.0;
+        opponentDefaultAlpha = 1.0;
+        gfDefaultAlpha = 1.0;
+
+        // A different PlayState may need renderer prewarm again.
+        if (prewarmOwner != ps)
+        {
+            finishPrewarm();
+        }
+    }
+
+    function captureCharacters():Void
+    {
+        if (owner == null || owner.currentStage == null) return;
+
+        // Refresh only missing refs. Normal songs pay for these lookups once.
+        if (bf == null)
+        {
+            bf = owner.currentStage.getBoyfriend();
+
+            if (bf != null && !bfCaptured)
+            {
+                bfDefaultAlpha = bf.alpha;
+                bfCaptured = true;
+            }
+        }
+
+        if (opponent == null)
+        {
+            opponent = owner.currentStage.getOpponent();
+
+            if (opponent != null && !opponentCaptured)
+            {
+                opponentDefaultAlpha = opponent.alpha;
+                opponentCaptured = true;
+            }
+        }
+
+        if (gf == null)
+        {
+            gf = owner.currentStage.getGirlfriend();
+
+            if (gf != null && !gfCaptured)
+            {
+                gfDefaultAlpha = gf.alpha;
+                gfCaptured = true;
+            }
+        }
+    }
+
+    function applyBF(alpha:Float, duration:Float, ease):Void
+    {
+        if (bf == null) return;
+
+        if (bfTween != null)
+        {
+            bfTween.cancel();
+            bfTween = null;
+        }
+
+        if (duration <= 0.0)
+        {
+            bf.alpha = alpha;
+            return;
+        }
+
+        bfTween = FlxTween.tween(bf, {alpha: alpha}, duration, {ease: ease});
+    }
+
+    function applyOpponent(alpha:Float, duration:Float, ease):Void
+    {
+        if (opponent == null) return;
+
+        if (opponentTween != null)
+        {
+            opponentTween.cancel();
+            opponentTween = null;
+        }
+
+        if (duration <= 0.0)
+        {
+            opponent.alpha = alpha;
+            return;
+        }
+
+        opponentTween = FlxTween.tween(opponent, {alpha: alpha}, duration, {ease: ease});
+    }
+
+    function applyGF(alpha:Float, duration:Float, ease):Void
+    {
+        if (gf == null) return;
+
+        if (gfTween != null)
+        {
+            gfTween.cancel();
+            gfTween = null;
+        }
+
+        if (duration <= 0.0)
+        {
+            gf.alpha = alpha;
+            return;
+        }
+
+        gfTween = FlxTween.tween(gf, {alpha: alpha}, duration, {ease: ease});
+    }
+
+    function getEase(name:String)
+    {
+        switch (name)
+        {
+            case "quadIn":
+                return FlxEase.quadIn;
+
+            case "quadOut":
+                return FlxEase.quadOut;
+
+            case "quadInOut":
+                return FlxEase.quadInOut;
+
+            case "cubeIn":
+                return FlxEase.cubeIn;
+
+            case "cubeOut":
+                return FlxEase.cubeOut;
+
+            case "cubeInOut":
+                return FlxEase.cubeInOut;
+
+            case "sineIn":
+                return FlxEase.sineIn;
+
+            case "sineOut":
+                return FlxEase.sineOut;
+
+            case "sineInOut":
+                return FlxEase.sineInOut;
+
+            default:
+                return FlxEase.linear;
+        }
+    }
+
+    function cancelTweens():Void
+    {
+        if (bfTween != null)
+        {
+            bfTween.cancel();
+            bfTween = null;
+        }
+
+        if (opponentTween != null)
+        {
+            opponentTween.cancel();
+            opponentTween = null;
+        }
+
+        if (gfTween != null)
+        {
+            gfTween.cancel();
+            gfTween = null;
+        }
+    }
+
+    function restoreDefaults():Void
+    {
+        cancelTweens();
+
+        if (bf != null && bfCaptured)
+        {
+            bf.alpha = bfDefaultAlpha;
+        }
+
+        if (opponent != null && opponentCaptured)
+        {
+            opponent.alpha = opponentDefaultAlpha;
+        }
+
+        if (gf != null && gfCaptured)
+        {
+            gf.alpha = gfDefaultAlpha;
+        }
+    }
+
+    public override function onCountdownStart(event):Void
+    {
+        var ps = PlayState.instance;
+        if (ps == null) return;
+
+        ensureState(ps);
+        captureCharacters();
+
+        beginPrewarm(ps);
+    }
+
+    public override function onPause(event):Void
+    {
+        if (bfTween != null) bfTween.active = false;
+        if (opponentTween != null) opponentTween.active = false;
+        if (gfTween != null) gfTween.active = false;
+    }
+
+    public override function onResume(event):Void
+    {
+        if (bfTween != null) bfTween.active = true;
+        if (opponentTween != null) opponentTween.active = true;
+        if (gfTween != null) gfTween.active = true;
+    }
+
+    public override function onSongRetry(event):Void
+    {
+        restoreDefaults();
+    }
+
+    public override function onSongEnd(event):Void
+    {
+        finishPrewarm();
+        cancelTweens();
+    }
+
+    public override function onDestroy(event):Void
+    {
+        finishPrewarm();
+        cancelTweens();
+
+        prewarmOwner = null;
+
+        owner = null;
+        bf = null;
+        opponent = null;
+        gf = null;
+    }
+
+    public override function getTitle():String
+    {
+        return "Character Alpha";
+    }
+
+    public override function getEventSchema():SongEventSchema
+    {
+        return new SongEventSchema([
+            {
+                name: "target",
+                title: "Character",
+                type: SongEventFieldType.ENUM,
+                defaultValue: "player",
+                keys: [
+                    "Player" => "player",
+                    "Opponent" => "opponent",
+                    "Girlfriend" => "girlfriend",
+                    "All" => "all"
+                ]
+            },
+            {
+                name: "alpha",
+                title: "Alpha",
+                type: SongEventFieldType.FLOAT,
+                defaultValue: 1.0,
+                min: 0.0,
+                max: 1.0,
+                step: 0.05
+            },
+            {
+                name: "duration",
+                title: "Duration",
+                type: SongEventFieldType.FLOAT,
+                defaultValue: 0.0,
+                min: 0.0,
+                max: 64.0,
+                step: 0.25,
+                units: "beats"
+            },
+            {
+                name: "ease",
+                title: "Ease",
+                type: SongEventFieldType.ENUM,
+                defaultValue: "linear",
+                keys: [
+                    "Linear" => "linear",
+                    "Quad In" => "quadIn",
+                    "Quad Out" => "quadOut",
+                    "Quad In Out" => "quadInOut",
+                    "Cube In" => "cubeIn",
+                    "Cube Out" => "cubeOut",
+                    "Cube In Out" => "cubeInOut",
+                    "Sine In" => "sineIn",
+                    "Sine Out" => "sineOut",
+                    "Sine In Out" => "sineInOut"
+                ]
+            }
+        ]);
+    }
+}

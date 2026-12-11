@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="friend.png"><SubTexture name="friend idle0000" x="1132" y="500" width="539" height="497" frameX="-135" frameY="-249" frameWidth="800" frameHeight="800" />
+<SubTexture name="friend idle0001" x="0" y="1075" width="535" height="496" frameX="-137" frameY="-250" frameWidth="800" frameHeight="800" />
+<SubTexture name="friend left0000" x="535" y="1075" width="541" height="477" frameX="-132" frameY="-271" frameWidth="800" frameHeight="800" />
+<SubTexture name="friend left0001" x="1132" y="0" width="550" height="500" frameX="-125" frameY="-247" frameWidth="800" frameHeight="800" />
+<SubTexture name="friend up0000" x="0" y="0" width="564" height="564" frameX="-126" frameY="-181" frameWidth="800" frameHeight="800" />
+<SubTexture name="friend up0001" x="564" y="0" width="568" height="563" frameX="-120" frameY="-182" frameWidth="800" frameHeight="800" />
+<SubTexture name="friend down0000" x="1682" y="0" width="528" height="369" frameX="-135" frameY="-376" frameWidth="800" frameHeight="800" />
+<SubTexture name="friend down0001" x="1076" y="1075" width="533" height="370" frameX="-131" frameY="-375" frameWidth="800" frameHeight="800" />
+<SubTexture name="friend right0000" x="0" y="564" width="487" height="511" frameX="-157" frameY="-235" frameWidth="800" frameHeight="800" />
+<SubTexture name="friend right0001" x="487" y="564" width="491" height="508" frameX="-154" frameY="-237" frameWidth="800" frameHeight="800" />
+</TextureAtlas>

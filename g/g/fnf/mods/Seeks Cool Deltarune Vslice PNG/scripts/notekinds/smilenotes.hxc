@@ -1,0 +1,299 @@
+import funkin.play.PlayState;
+import funkin.Paths;
+import funkin.audio.FunkinSound;
+import funkin.play.notes.notekind.NoteKind;
+import funkin.modding.events.ScriptEventType;
+
+import flixel.FlxG;
+import flixel.FlxSprite;
+
+class SmileNotes extends NoteKind
+{
+    var screenAtlas:String = "ribbonJumpscare";
+    var screenAnimPrefix:String = "ribbon idle0";
+    var screenAnimFPS:Int = 24;
+
+    var smileSound:String = "RibbonSound";
+    var smileSoundVolume:Float = 1.0;
+
+    // Fullscreen-эффект.
+    var screenFrames = null;
+    var smileSfx = null;
+    var smileSprite:FlxSprite = null;
+
+    // Шаблон самой Smile Note.
+    //
+    // ВАЖНО:
+    // atlas + addByPrefix теперь выполняются ОДИН РАЗ перед началом песни,
+    // если в чарте вообще существует хотя бы одна note kind "smile".
+    //
+    // onNoteIncoming больше НЕ ищет prefix'ы в atlas.
+    var smileNoteFrames = null;
+    var smileNoteTemplate:FlxSprite = null;
+
+    // Не создаём новый Array на каждую входящую ноту.
+    var smileAnimNames:Array<String> = [
+        "purpleScroll",
+        "blueScroll",
+        "greenScroll",
+        "redScroll"
+    ];
+
+    // Есть ли Smile Notes в текущем чарте.
+    var hasSmileNotes:Bool = false;
+
+    // NoteKind живёт дольше одного PlayState, поэтому все state-зависимые
+    // объекты пересоздаются для нового PlayState.
+    var smileOwner = null;
+
+    public function new()
+    {
+        super("smile");
+
+        scoreable = false;
+
+        this.noteKind = "smile";
+        this.description = "Smile notes. Ribbon Jumpscare";
+    }
+
+    override function onCreate(event)
+    {
+        super.onCreate(event);
+
+        // Здесь специально ничего тяжёлого не грузим.
+        //
+        // NoteKind может существовать даже в песне, где Smile Notes вообще нет.
+        // Проверка всего чарта произойдёт в SONG_LOADED, ещё до размещения нот.
+    }
+
+    override function onScriptEvent(event)
+    {
+        super.onScriptEvent(event);
+
+        // NoteKind не реализует IPlayStateScriptedClass, поэтому SONG_LOADED
+        // перехватываем через общий onScriptEvent.
+        //
+        // Этот эвент вызывается после чтения chart JSON и ДО размещения нот.
+        if (event == null || event.type != ScriptEventType.SONG_LOADED) return;
+
+        hasSmileNotes = false;
+
+        if (event.notes != null)
+        {
+            for (noteData in event.notes)
+            {
+                if (noteData != null && noteData.kind == this.noteKind)
+                {
+                    hasSmileNotes = true;
+                    break;
+                }
+            }
+        }
+
+        // Если в песне нет ни одной Smile Note —
+        // не создаём ни fullscreen sprite, ни note template, ни SFX.
+        if (!hasSmileNotes)
+        {
+            clearStateReferences();
+            return;
+        }
+
+        // Всё тяжёлое готовим один раз ДО начала песни.
+        prepareForCurrentState();
+    }
+
+    function prepareForCurrentState():Void
+    {
+        var ps = PlayState.instance;
+        if (ps == null || !hasSmileNotes) return;
+
+        // Новый PlayState после retry / нового запуска песни.
+        // Не держим FlxAtlasFrames от старого PlayState.
+        if (smileOwner != ps)
+        {
+            smileOwner = ps;
+
+            smileSprite = null;
+            smileSfx = null;
+            screenFrames = null;
+
+            smileNoteFrames = null;
+            smileNoteTemplate = null;
+
+            // =========================
+            // FULLSCREEN JUMPSCARE CACHE
+            // =========================
+
+            screenFrames = Paths.getSparrowAtlas(screenAtlas);
+
+            smileSfx = FunkinSound.load(
+                Paths.sound(smileSound),
+                smileSoundVolume,
+                false,
+                false,
+                false
+            );
+
+            // =========================
+            // SMILE NOTE PRE-BAKE
+            // =========================
+
+            // Atlas читается/парсится только ОДИН раз для текущего PlayState.
+            smileNoteFrames = Paths.getSparrowAtlas("ribbonAssets");
+
+            // Создаём один невидимый шаблон.
+            // addByPrefix здесь заранее "запекает" frame lists для четырёх направлений.
+            smileNoteTemplate = new FlxSprite();
+            smileNoteTemplate.frames = smileNoteFrames;
+
+            smileNoteTemplate.animation.addByPrefix("purpleScroll", "purple0");
+            smileNoteTemplate.animation.addByPrefix("blueScroll",   "blue0");
+            smileNoteTemplate.animation.addByPrefix("greenScroll",  "green0");
+            smileNoteTemplate.animation.addByPrefix("redScroll",    "red0");
+
+            smileNoteTemplate.scale.set(0.75, 0.75);
+            smileNoteTemplate.updateHitbox();
+
+            // Шаблон не добавляется в PlayState:
+            // он существует только как готовый набор frames + animations.
+            smileNoteTemplate.visible = false;
+            smileNoteTemplate.active = false;
+        }
+
+        // Сам fullscreen sprite тоже создаётся заранее только если Smile Notes есть.
+        if (smileSprite != null) return;
+
+        smileSprite = new FlxSprite();
+        smileSprite.frames = screenFrames;
+
+        smileSprite.animation.addByPrefix(
+            "play",
+            screenAnimPrefix,
+            screenAnimFPS,
+            false
+        );
+
+        smileSprite.scrollFactor.set(0, 0);
+        smileSprite.cameras = [ps.camCutscene];
+
+        smileSprite.setGraphicSize(FlxG.width, FlxG.height);
+        smileSprite.updateHitbox();
+        smileSprite.x = 0;
+        smileSprite.y = 0;
+
+        // Объект полностью готов до начала песни,
+        // но до hit вообще не рисуется и не обновляется.
+        smileSprite.visible = false;
+        smileSprite.active = false;
+
+        ps.add(smileSprite);
+    }
+
+    override function onNoteIncoming(event)
+    {
+        var note = event.note;
+        if (note == null) return;
+
+        // Никакого Paths.getSparrowAtlas() и addByPrefix() здесь больше нет.
+        //
+        // Atlas и prefix lookup были сделаны заранее в SONG_LOADED.
+        // Здесь только дешёво переносим уже готовые animation frame lists
+        // на конкретный pooled NoteSprite.
+        if (smileNoteTemplate == null || smileNoteFrames == null) return;
+
+        note.frames = smileNoteFrames;
+        note.animation.copyFrom(smileNoteTemplate.animation);
+
+        if (note.direction >= 0 && note.direction < 4)
+        {
+            note.animation.play(smileAnimNames[note.direction]);
+        }
+
+        note.scale.set(0.75, 0.75);
+        note.updateHitbox();
+    }
+
+    override function onNoteHit(event)
+    {
+        // BOTPLAY — оставлено ровно как в твоём текущем варианте.
+        if (PlayState.instance.isBotPlayMode)
+        {
+            event.cancelEvent();
+            return;
+        }
+
+        if (PlayState.instance == null) return;
+
+        if (PlayState.instance.health < 2.0)
+        {
+            PlayState.instance.health -= 0.015;
+        }
+
+        // В нормальном случае всё уже готово до countdown.
+        // Fallback оставлен только на случай необычного порядка загрузки.
+        if (smileSprite == null && hasSmileNotes)
+        {
+            prepareForCurrentState();
+        }
+
+        // Уже загруженный звук — никакой тяжёлой загрузки в момент hit.
+        if (smileSfx != null)
+        {
+            smileSfx.volume = smileSoundVolume;
+            smileSfx.play(true);
+        }
+        else
+        {
+            // Только аварийный fallback.
+            FunkinSound.playOnce(Paths.sound(smileSound), smileSoundVolume);
+        }
+
+        if (smileSprite == null) return;
+
+        smileSprite.visible = true;
+        smileSprite.active = true;
+        smileSprite.animation.play("play", true);
+    }
+
+    override function onUpdate(event)
+    {
+        super.onUpdate(event);
+
+        if (smileSprite == null || !smileSprite.visible) return;
+
+        var anim = smileSprite.animation.curAnim;
+
+        // Не уничтожаем FlxSprite внутри finishCallback.
+        // После завершения просто выключаем и потом переиспользуем.
+        if (anim != null && anim.name == "play" && anim.finished)
+        {
+            smileSprite.visible = false;
+            smileSprite.active = false;
+        }
+    }
+
+    override function onNoteMiss(event)
+    {
+        // MISS — оставлено ровно как в твоём текущем варианте.
+        super.onNoteMiss(event);
+        event.cancel();
+    }
+
+    override function onDestroy(event)
+    {
+        super.onDestroy(event);
+        clearStateReferences();
+    }
+
+    function clearStateReferences():Void
+    {
+        smileOwner = null;
+
+        smileSprite = null;
+        smileSfx = null;
+        screenFrames = null;
+
+        smileNoteTemplate = null;
+        smileNoteFrames = null;
+    }
+}

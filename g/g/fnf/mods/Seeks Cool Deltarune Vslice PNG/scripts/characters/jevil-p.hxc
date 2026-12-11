@@ -1,0 +1,34 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.modding.module.ModuleHandler;
+import funkin.audio.FunkinSound;
+import funkin.play.GameOverSubState;
+import funkin.play.PauseSubState;
+
+class JevilPCharacter extends MultiSparrowCharacter
+{
+  function new()
+  {
+    super('jevil-p');
+  }
+
+function onCreate(event:ScriptEvent) {
+  super.onCreate(event);
+
+  GameOverSubState.musicSuffix = '-delt';
+  GameOverSubState.blueBallSuffix = '-delt';
+
+  PauseSubState.musicSuffix = '-delt';
+ }
+
+  function onNoteMiss(event)
+    {
+      return;
+    }
+
+  function onNoteHoldDrop(event)
+    {
+      return;
+    }
+}

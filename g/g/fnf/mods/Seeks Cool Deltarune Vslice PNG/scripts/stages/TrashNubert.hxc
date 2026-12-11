@@ -1,0 +1,45 @@
+import funkin.play.stage.Stage;
+import flixel.tweens.FlxTween;
+import funkin.play.PlayState;
+import funkin.util.FlxTweenUtil;
+import flixel.tweens.FlxEase;
+import flixel.FlxG;
+
+class TrashNubertStage extends Stage {
+
+    function new() {
+        super('TrashNubert');
+    }
+
+    // Срабатывает при начале отсчета (в том числе при рестарте)
+    function onCountdownStart(event:ScriptEvent):Void {
+        teleportObjects();
+        HPbarColor();
+    }
+
+    // Сброс при нажатии "Retry" в меню паузы
+    override function onSongRetry(event:ScriptEvent):Void {
+        super.onSongRetry(event);
+        teleportObjects();
+    }
+
+    function teleportObjects():Void {
+        // Для каждого объекта: находим его, отменяем движение и ставим координаты
+        
+        var starwalker = getNamedProp('starwalker');
+        if (starwalker != null) {
+            FlxTween.cancelTweensOf(starwalker); // Останавливаем эвент, если он еще двигал объект 
+            starwalker.x = 1651; // ВПИШИ СЮДА СВОЙ X
+            starwalker.y = 84; // ВПИШИ СЮДА СВОЙ Y
+        }
+    }
+
+    function HPbarColor() 
+        { 
+        var opponentColor = 0xFFFE3B4E; 
+        var playerColor = 0xFF34AFD1; 
+         
+        PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+        PlayState.instance.healthBar.updateBar(); 
+        }
+}

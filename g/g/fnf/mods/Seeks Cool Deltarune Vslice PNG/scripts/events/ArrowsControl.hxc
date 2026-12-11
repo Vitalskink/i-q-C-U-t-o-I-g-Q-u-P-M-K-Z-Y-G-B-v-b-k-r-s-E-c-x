@@ -1,0 +1,3035 @@
+import funkin.Conductor;
+import funkin.play.PlayState;
+import funkin.play.event.SongEvent;
+import haxe.ds.ObjectMap;
+
+// ArrowsControl — split/optimized arrow + strumline controller.
+//
+// IMPORTANT:
+// - All transition durations are measured in BEATS, not seconds.
+// - No FlxTween is used: movement is calculated from Conductor.currentBeatTime,
+//   so it naturally freezes with the song/pause and stays music-synced.
+// - Whole-strumline movement moves receptors + spawned notes + sustains because
+//   Strumline is a FlxSpriteGroup.
+// - Individual arrow movement/rotation is mirrored onto incoming notes in that
+//   lane. Static transforms are applied once on spawn; note pools are scanned
+//   only while a transition/infinite spin is actually changing.
+// - HUD-only effects never touch note/sustain pools.
+// - On mobile "Arrows", the native FunkinHint still follows the receptor.
+class ArrowsControl extends SongEvent
+{
+    var owner = null;
+    var enabled = false;
+    // Per-frame work is separate from note-event tracking. Static lane offsets
+    // keep enabled=true for incoming notes but frameActive=false.
+    var frameActive = false;
+    var pendingEvents = [];
+
+    // Arrow/strumline-only state.
+
+
+    // Whole-strumline movement.
+    // indices: player X/Y, opponent X/Y.
+    var strumValues = [0.0, 0.0, 0.0, 0.0];
+    var strumStarts = [0.0, 0.0, 0.0, 0.0];
+    var strumTargets = [0.0, 0.0, 0.0, 0.0];
+    var strumStartBeats = [0.0, 0.0, 0.0, 0.0];
+    var strumDurations = [0.0, 0.0, 0.0, 0.0, 0.0];
+    var lastStrumApplied = [0.0, 0.0, 0.0, 0.0];
+
+    // Whole-strumline opacity, one channel per side.
+    // Kept separate from line.alpha so individual-arrow opacity can combine
+    // cleanly without FlxSpriteGroup multiplying child alpha behind our back.
+    var strumAlphaValues = [1.0, 1.0];
+    var strumAlphaStarts = [1.0, 1.0];
+    var strumAlphaTargets = [1.0, 1.0];
+    var strumAlphaStartBeats = [0.0, 0.0];
+    var strumAlphaDurations = [0.0, 0.0];
+
+    // Individual receptors.
+    // 2 sides * 4 lanes * 3 props (X, Y, angle) = 24 channels.
+    var arrowValues = [];
+    var arrowStarts = [];
+    var arrowTargets = [];
+    var arrowStartBeats = [];
+    var arrowDurations = [];
+
+    // Split arrow motion into position and angle channels. This avoids advancing
+    // all 24 channels every frame when only rotation is animated.
+
+    // Per-lane dirty flags. Only lanes whose property actually changed are
+    // touched by the hot transform path.
+    // Hot lane state is represented as 8-bit masks instead of Bool arrays.
+    // This removes repeated 8-lane HScript scans from every active frame.
+    var positionDirtyMask:Int = 0;
+    var alphaDirtyMask:Int = 0;
+    var rotationFrameMask:Int = 0;
+    var hardAngleSyncMask:Int = 0;
+
+    // Active transition/spin masks. Bit = (side << 2) + lane.
+    var arrowPositionMoveMask:Int = 0;
+    var arrowAngleMoveMask:Int = 0;
+    var arrowAlphaMoveMask:Int = 0;
+    var activeSpinMask:Int = 0;
+
+    // Two-bit side masks for whole-strum work.
+    var strumMoveMask:Int = 0;
+    var strumAlphaMoveMask:Int = 0;
+    var strumDirtySideMask:Int = 0;
+
+    // Individual-arrow opacity, 2 sides * 4 lanes.
+    var arrowAlphaValues = [];
+    var arrowAlphaStarts = [];
+    var arrowAlphaTargets = [];
+    var arrowAlphaStartBeats = [];
+    var arrowAlphaDurations = [];
+
+    // Receptor alpha bookkeeping. We store our multiplier separately so Reset
+    // can restore the receptor's real/base alpha and other scripts are preserved.
+    var receptorBaseAlpha = [];
+    var receptorAlphaFactor = [];
+    var receptorAlphaTracked = [];
+
+    // PERFORMANCE: heavy note/sustain work is disabled until Individual Arrows
+    // has actually been used.
+    var arrowFeatureUsed = false;
+
+    // Position changes still need the normal note/sustain transform path.
+    // Rotation is handled separately by a much cheaper tracked-note path.
+
+    // Active NoteSprites are registered per lane when they spawn (or during the
+    // one full scan when Arrow Control is first applied). Infinite spin and
+    // angle tweens then touch only those live notes, never the whole note pool
+    // and never sustain trails.
+    var rotatingNoteBuckets = [];
+    // Parallel SongNoteData arrays keep the hot loop on indexed Array access
+    // instead of allocating/reading Dynamic {note,data,state} wrapper objects.
+    var rotatingNoteDataBuckets = [];
+
+    // Sustain trails are tracked per lane too, so X/Y + opacity transitions
+    // never have to scan Strumline.holdNotes every frame.
+    var activeHoldBuckets = [];
+    var activeHoldDataBuckets = [];
+
+    // Dynamic lane tracking. Only lanes that currently have an individual
+    // transform/opacity/spin are registered. Once a lane returns fully neutral,
+    // its buckets are dropped and new notes on that lane cost nothing until a
+    // future event activates it again.
+    var trackingLaneMask:Int = 0;
+    var seededLaneMask:Int = 0;
+
+    // Only lanes that are changing every frame stay in the live buckets.
+    // Static non-zero transforms still apply to incoming notes but do not keep
+    // bucket membership/untrack work between events.
+    var liveUpdateLaneMask:Int = 0;
+
+    // Only lanes with individual X/Y need NoteSplash correction.
+    var positionEffectMask:Int = 0;
+
+    // Side-level hint for recycled pooled sprites. This only affects
+    // onNoteIncoming (never the per-frame hot path) and lets a neutral lane
+    // strip a stale yOffset/angle left by an older pooled incarnation.
+    var transformStateSideMask:Int = 0;
+
+    // Cache the private NoteSplash child group after the first lookup.
+    // Current V-Slice stores it as the Strumline child with zIndex 50.
+    var splashGroups = [null, null];
+
+    // Cached hot Strumline references.
+    var cachedLines = [null, null];
+    var cachedReceptors = [];
+    var cachedConductor = null;
+
+    // Per-lane contribution already applied to tracked incoming notes/holds.
+    // Hot transforms use one lane delta/ratio rather than per-object base math.
+    var trackedLaneX = [];
+    var trackedLaneY = [];
+    var trackedLaneAngle = [];
+    var trackedLaneAlpha = [];
+
+    // Only needed when receptor opacity crosses exact zero.
+    var receptorZeroBaseAlpha = [];
+    var receptorZeroBaseValid = [];
+
+    // Opacity only scans active notes while alpha is changing, plus once when
+    // settings are applied. Static incoming notes are handled in onNoteIncoming.
+    // Stays false until opacity is actually used at least once, so the existing
+    // movement-only fast path remains just as cheap as before.
+    var opacityFeatureUsed = false;
+
+    // Whole-strum movement is cheap, but even those writes are skipped until used.
+    var strumFeatureUsed = false;
+
+    // Stores X/Y/current total angle previously injected into each receptor.
+    var lastArrowApplied = [];
+
+    // Individual receptor transforms must also be mirrored onto the notes that
+    // travel through that lane. Strumline only derives note X when a note is
+    // spawned, so moving a receptor alone does NOT move already/newly spawned
+    // notes. Track our per-sprite contribution so we can add/remove it without
+    // fighting other scripts or the engine's own note positioning.
+    var noteTransformState = new ObjectMap();
+    var holdTransformState = new ObjectMap();
+
+    // NoteSplash position is recomputed directly from the receptor whenever
+    // sync is needed. No per-frame splash work while transforms are static.
+    var splashSyncPending = [false, false];
+
+    // noteSplashes and noteStyle are private inside Strumline in current V-Slice,
+    // so HScript cannot safely Reflect.field() them. Instead we discover the
+    // public child group by its zIndex (50 in Strumline) and remember the
+    // engine-created visual offset of each recycled splash relative to its lane.
+    var splashTransformState = new ObjectMap();
+
+    // Hot splash cache. Discovery still scans the native splash pool only when
+    // a new splash was requested; movement frames update direct refs with no
+    // ObjectMap/animation parsing.
+    var activeSplashRefs = [[], []];
+    var activeSplashLanes = [[], []];
+    var activeSplashAnimNames = [[], []];
+    var activeSplashOffsetX = [[], []];
+    var activeSplashOffsetY = [[], []];
+
+    // Infinite spin: 2 sides * 4 lanes.
+    var spinBase = [];
+    var spinAnchorBeat = [];
+    var spinSpeed = [];
+
+    var strumMoveBeats = 1.0;
+    var arrowMoveBeats = 1.0;
+    var arrowTurnBeats = 1.0;
+
+
+    // hardAngleSyncMask stores one-shot exact angle rebases used at finite
+    // transition boundaries and when Infinite Spin is stopped.
+    // ArrowShake merged into this event.
+    // Capped at 60 updates/sec because receptor jitter does not benefit from
+    // running at 200-1000+ FPS.
+    static final SHAKE_INTERVAL:Float = 1.0 / 60.0;
+    var shakeEnabled = false;
+    var shakeStrength = 0.0;
+    var shakeSide = 'player';
+    var shakeLanes = [true, true, true, true];
+    var shakeSlots = [];
+    var lastShakeX = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    var lastShakeY = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    var shakeAccumulator = 0.0;
+
+    public function new()
+    {
+        super('ArrowsControl', {processOldEvents: true});
+        this.initArrowArrays();
+    }
+
+    override function getTitle()
+    {
+        return 'Arrows Control';
+    }
+
+    override function getEventSchema()
+    {
+        return [
+            {name: 'action', title: 'Action', type: 'enum', defaultValue: 'apply',
+                keys: ['Apply' => 'apply', 'Reset Everything' => 'reset']},
+
+            {
+                name: 'wholeStrumFrame',
+                title: 'Whole Strumline',
+                type: 'frame',
+                collapsible: true,
+                children: [
+                    {name: 'strumControl', title: 'Apply Settings', type: 'bool', defaultValue: false},
+                    {name: 'strumSide', title: 'Target', type: 'enum', defaultValue: 'player',
+                        keys: ['Player' => 'player', 'Opponent' => 'opponent', 'Both' => 'both']},
+                    {name: 'strumX', title: 'X Offset', type: 'float', defaultValue: 0, min: -4096, max: 4096, step: 5, units: 'px'},
+                    {name: 'strumY', title: 'Y Offset', type: 'float', defaultValue: 0, min: -4096, max: 4096, step: 5, units: 'px'},
+                    {name: 'strumAlpha', title: 'Opacity', type: 'float', defaultValue: 1, min: 0, max: 1, step: 0.05},
+                    {name: 'strumMoveBeats', title: 'Move Duration', type: 'float', defaultValue: 1, min: 0, max: 128, step: 0.25, units: 'beats'}
+                ]
+            },
+
+            {
+                name: 'arrowFrame',
+                title: 'Individual Arrows',
+                type: 'frame',
+                collapsible: true,
+                children: [
+                    {name: 'arrowControl', title: 'Apply Settings', type: 'bool', defaultValue: false},
+                    {name: 'arrow', title: 'Arrow Target', type: 'enum', defaultValue: -1,
+                        keys: ['All Arrows' => -1, 'Left' => 0, 'Down' => 1, 'Up' => 2, 'Right' => 3]},
+                    {name: 'arrowX', title: 'X Offset', type: 'float', defaultValue: 0, min: -4096, max: 4096, step: 5, units: 'px'},
+                    {name: 'arrowY', title: 'Y Offset', type: 'float', defaultValue: 0, min: -4096, max: 4096, step: 5, units: 'px'},
+                    {name: 'arrowAngle', title: 'Angle', type: 'float', defaultValue: 0, min: -36000, max: 36000, step: 1, units: 'deg'},
+                    {name: 'arrowAlpha', title: 'Opacity', type: 'float', defaultValue: 1, min: 0, max: 1, step: 0.05},
+                    {name: 'arrowMoveBeats', title: 'Move Duration', type: 'float', defaultValue: 1, min: 0, max: 128, step: 0.25, units: 'beats'},
+                    {name: 'arrowTurnBeats', title: 'Turn Duration', type: 'float', defaultValue: 1, min: 0, max: 128, step: 0.25, units: 'beats'},
+                    {name: 'arrowSpin', title: 'Infinite Spin', type: 'bool', defaultValue: false},
+                    {name: 'arrowSpinSpeed', title: 'Spin Speed', type: 'float', defaultValue: 180, min: -5000, max: 5000, step: 15, units: 'deg/beat'}
+                ]
+            },
+
+            {
+                name: 'shakeFrame',
+                title: 'Arrow Shake',
+                type: 'frame',
+                collapsible: true,
+                children: [
+                    {name: 'shakeControl', title: 'Apply Settings', type: 'bool', defaultValue: false},
+                    {name: 'shakeEnabled', title: 'Enabled', type: 'bool', defaultValue: true},
+                    {name: 'shakeStrength', title: 'Strength', type: 'float', defaultValue: 5, min: 0, max: 100, step: 0.5, units: 'px'},
+                    {name: 'shakeSide', title: 'Side', type: 'enum', defaultValue: 'player',
+                        keys: ['Player' => 'player', 'Opponent' => 'opponent', 'Both' => 'both']},
+                    {name: 'shakeAllArrows', title: 'All Arrows', type: 'bool', defaultValue: true},
+                    {name: 'shakeLeft', title: 'Left', type: 'bool', defaultValue: false},
+                    {name: 'shakeDown', title: 'Down', type: 'bool', defaultValue: false},
+                    {name: 'shakeUp', title: 'Up', type: 'bool', defaultValue: false},
+                    {name: 'shakeRight', title: 'Right', type: 'bool', defaultValue: false}
+                ]
+            }
+        ];
+    }
+
+    override function handleEvent(data)
+    {
+        var game = PlayState.instance;
+        if (data == null || game == null) return;
+
+        this.bindGame(game);
+
+        if (this.isBlocked(game))
+        {
+            this.pendingEvents.push(data);
+            return;
+        }
+
+        this.applySettings(data);
+    }
+
+
+    function initArrowArrays()
+    {
+        if (this.arrowValues.length == 24) return;
+
+        for (i in 0...24)
+        {
+            this.arrowValues.push(0.0);
+            this.arrowStarts.push(0.0);
+            this.arrowTargets.push(0.0);
+            this.arrowStartBeats.push(0.0);
+            this.arrowDurations.push(0.0);
+            this.lastArrowApplied.push(0.0);
+        }
+
+        for (i in 0...8)
+        {
+            this.spinBase.push(0.0);
+            this.spinAnchorBeat.push(0.0);
+            this.spinSpeed.push(0.0);
+
+            this.arrowAlphaValues.push(1.0);
+            this.arrowAlphaStarts.push(1.0);
+            this.arrowAlphaTargets.push(1.0);
+            this.arrowAlphaStartBeats.push(0.0);
+            this.arrowAlphaDurations.push(0.0);
+
+            this.receptorBaseAlpha.push(1.0);
+            this.receptorAlphaFactor.push(1.0);
+            this.receptorAlphaTracked.push(false);
+            this.receptorZeroBaseAlpha.push(1.0);
+            this.receptorZeroBaseValid.push(false);
+
+            this.rotatingNoteBuckets.push([]);
+            this.rotatingNoteDataBuckets.push([]);
+            this.activeHoldBuckets.push([]);
+            this.activeHoldDataBuckets.push([]);
+
+            this.trackedLaneX.push(0.0);
+            this.trackedLaneY.push(0.0);
+            this.trackedLaneAngle.push(0.0);
+            this.trackedLaneAlpha.push(1.0);
+
+            this.cachedReceptors.push(null);
+        }
+    }
+
+    function refreshCachedRefs(game)
+    {
+        if (game == null)
+        {
+            this.cachedLines[0] = null;
+            this.cachedLines[1] = null;
+            for (i in 0...8) this.cachedReceptors[i] = null;
+            return;
+        }
+
+        this.cachedLines[0] = game.playerStrumline;
+        this.cachedLines[1] = game.opponentStrumline;
+
+        for (side in 0...2)
+        {
+            var line = this.cachedLines[side];
+
+            for (lane in 0...4)
+            {
+                var slot = (side << 2) + lane;
+                this.cachedReceptors[slot] = line == null ? null : line.getByIndex(lane);
+            }
+        }
+    }
+
+    function bindGame(game)
+    {
+        if (this.owner == game)
+        {
+            if (this.cachedLines[0] != game.playerStrumline
+                || this.cachedLines[1] != game.opponentStrumline)
+            {
+                this.refreshCachedRefs(game);
+            }
+            return;
+        }
+
+        // Old PlayState refs are no longer safe to restore here.
+        this.clearValues();
+        this.clearShakeState();
+        this.owner = game;
+        this.cachedConductor = Conductor.instance;
+        this.refreshCachedRefs(game);
+    }
+
+    function isBlocked(game)
+    {
+        return game.subState != null || game.shouldSubstatePause
+            || game.isPlayerDying || game.needsReset;
+    }
+
+    function getSongBeat()
+    {
+        var conductor = this.cachedConductor;
+        if (conductor == null)
+        {
+            conductor = Conductor.instance;
+            this.cachedConductor = conductor;
+        }
+
+        if (conductor == null) return 0.0;
+        var beat = conductor.currentBeatTime;
+        if (!Math.isFinite(beat)) return 0.0;
+        return beat;
+    }
+
+    function number(data, key, fallback, minimum, maximum)
+    {
+        var raw = data.getDynamic(key);
+        if (raw == null) return fallback;
+        var value = Std.parseFloat(Std.string(raw));
+        if (!Math.isFinite(value)) return fallback;
+        return Math.max(minimum, Math.min(maximum, value));
+    }
+
+    function flag(data, key, fallback)
+    {
+        var raw = data.getDynamic(key);
+        if (raw == null) return fallback;
+        if (raw == true || raw == 'true' || raw == 1) return true;
+        if (raw == false || raw == 'false' || raw == 0) return false;
+        return fallback;
+    }
+
+    function text(data, key, fallback)
+    {
+        var raw = data.getDynamic(key);
+        if (raw == null) return fallback;
+        return Std.string(raw);
+    }
+
+    function transition(arrayValues, arrayStarts, arrayTargets, arrayStartBeats, arrayDurations, index, value, beats, beat)
+    {
+        arrayStarts[index] = arrayValues[index];
+        arrayTargets[index] = value;
+        arrayStartBeats[index] = beat;
+        arrayDurations[index] = beats;
+
+        if (beats <= 0)
+        {
+            arrayValues[index] = value;
+        }
+    }
+
+    function applySettings(data)
+    {
+        if (data.getDynamic('action') == 'reset')
+        {
+            this.resetAll();
+            return;
+        }
+
+        var beat = this.getSongBeat();
+        var sideMode = this.text(data, 'strumSide', 'player');
+
+        // Whole strumline movement / opacity.
+        if (this.flag(data, 'strumControl', false))
+        {
+            this.strumFeatureUsed = true;
+            this.strumMoveBeats = this.number(data, 'strumMoveBeats', this.strumMoveBeats, 0, 128);
+
+            var strumX = this.number(data, 'strumX', 0, -4096, 4096);
+            var strumY = this.number(data, 'strumY', 0, -4096, 4096);
+            var strumAlpha = this.number(data, 'strumAlpha', 1, 0, 1);
+
+            for (side in 0...2)
+            {
+                if (!this.sideSelected(sideMode, side)) continue;
+
+                var index = side * 2;
+
+                this.transition(this.strumValues, this.strumStarts, this.strumTargets,
+                    this.strumStartBeats, this.strumDurations,
+                    index, strumX, this.strumMoveBeats, beat);
+
+                this.transition(this.strumValues, this.strumStarts, this.strumTargets,
+                    this.strumStartBeats, this.strumDurations,
+                    index + 1, strumY, this.strumMoveBeats, beat);
+
+                var xBit = 1 << index;
+                var yBit = 1 << (index + 1);
+                if (this.strumValues[index] != this.strumTargets[index]) this.strumMoveMask |= xBit;
+                else this.strumMoveMask &= ~xBit;
+                if (this.strumValues[index + 1] != this.strumTargets[index + 1]) this.strumMoveMask |= yBit;
+                else this.strumMoveMask &= ~yBit;
+
+                // One immediate side render is needed even for duration=0.
+                this.strumDirtySideMask |= 1 << side;
+
+                if (this.opacityFeatureUsed || strumAlpha != 1.0
+                    || this.strumAlphaValues[side] != 1.0 || this.strumAlphaTargets[side] != 1.0)
+                {
+                    this.opacityFeatureUsed = true;
+
+                    this.transition(this.strumAlphaValues, this.strumAlphaStarts, this.strumAlphaTargets,
+                        this.strumAlphaStartBeats, this.strumAlphaDurations,
+                        side, strumAlpha, this.strumMoveBeats, beat);
+
+                    var sideBit = 1 << side;
+                    if (this.strumAlphaValues[side] != this.strumAlphaTargets[side])
+                        this.strumAlphaMoveMask |= sideBit;
+                    else
+                        this.strumAlphaMoveMask &= ~sideBit;
+                    var sideLaneBits = 0x0F << (side << 2);
+                    this.alphaDirtyMask |= sideLaneBits;
+                    this.trackingLaneMask |= sideLaneBits;
+                }
+            }
+        }
+
+        // Individual receptor movement / angle / opacity / infinite spin.
+        if (this.flag(data, 'arrowControl', false))
+        {
+            this.arrowFeatureUsed = true;
+
+            // One dirty application frame is required even for duration=0.
+            // Only the selected lanes are seeded/tracked.
+
+            this.arrowMoveBeats = this.number(data, 'arrowMoveBeats', this.arrowMoveBeats, 0, 128);
+            this.arrowTurnBeats = this.number(data, 'arrowTurnBeats', this.arrowTurnBeats, 0, 128);
+
+            var arrowSelect = Std.int(this.number(data, 'arrow', -1, -1, 3));
+            var arrowX = this.number(data, 'arrowX', 0, -4096, 4096);
+            var arrowY = this.number(data, 'arrowY', 0, -4096, 4096);
+            var arrowAngle = this.number(data, 'arrowAngle', 0, -36000, 36000);
+            var arrowAlpha = this.number(data, 'arrowAlpha', 1, 0, 1);
+            var requestedSpin = this.flag(data, 'arrowSpin', false);
+            var requestedSpinSpeed = this.number(data, 'arrowSpinSpeed', 180, -5000, 5000);
+
+            for (side in 0...2)
+            {
+                if (!this.sideSelected(sideMode, side)) continue;
+
+                for (lane in 0...4)
+                {
+                    if (arrowSelect >= 0 && lane != arrowSelect) continue;
+
+                    var slot = (side << 2) + lane;
+                    var slotBit = 1 << slot;
+                    var baseIndex = slot * 3;
+
+                    // Activate this lane long enough to apply/rebase the event.
+                    // It will be dropped again immediately if the final state is neutral.
+                    this.trackingLaneMask |= slotBit;
+
+                    this.setSpin(slot, requestedSpin, requestedSpinSpeed, beat);
+
+                    if (!requestedSpin)
+                    {
+                        // Preserve the exact visual angle at the stop moment,
+                        // then tween the finite angle toward arrowAngle.
+                        this.foldStoppedSpinIntoAngle(slot);
+
+                        // Force one exact rebase of all currently flying notes.
+                        // This fixes pooled notes remaining tilted after spin is
+                        // stopped and the lane is returned to a base position.
+                        this.hardAngleSyncMask |= 1 << slot;
+                    }
+
+                    this.transition(this.arrowValues, this.arrowStarts, this.arrowTargets,
+                        this.arrowStartBeats, this.arrowDurations,
+                        baseIndex, arrowX, this.arrowMoveBeats, beat);
+
+                    this.transition(this.arrowValues, this.arrowStarts, this.arrowTargets,
+                        this.arrowStartBeats, this.arrowDurations,
+                        baseIndex + 1, arrowY, this.arrowMoveBeats, beat);
+
+                    this.transition(this.arrowValues, this.arrowStarts, this.arrowTargets,
+                        this.arrowStartBeats, this.arrowDurations,
+                        baseIndex + 2, arrowAngle, this.arrowTurnBeats, beat);
+
+                    // One-shot application frame. This also makes duration=0 work.
+                    this.positionDirtyMask |= slotBit;
+                    if (this.arrowValues[baseIndex] != 0.0 || this.arrowValues[baseIndex + 1] != 0.0
+                        || this.arrowTargets[baseIndex] != 0.0 || this.arrowTargets[baseIndex + 1] != 0.0)
+                    {
+                        this.positionEffectMask |= slotBit;
+                    }
+
+                    if (this.opacityFeatureUsed || arrowAlpha != 1.0
+                        || this.arrowAlphaValues[slot] != 1.0 || this.arrowAlphaTargets[slot] != 1.0)
+                    {
+                        this.opacityFeatureUsed = true;
+
+                        this.transition(this.arrowAlphaValues, this.arrowAlphaStarts, this.arrowAlphaTargets,
+                            this.arrowAlphaStartBeats, this.arrowAlphaDurations,
+                            slot, arrowAlpha, this.arrowMoveBeats, beat);
+
+                        if (this.arrowAlphaValues[slot] != this.arrowAlphaTargets[slot])
+                            this.arrowAlphaMoveMask |= slotBit;
+                        else
+                            this.arrowAlphaMoveMask &= ~slotBit;
+                        this.alphaDirtyMask |= slotBit;
+                    }
+                }
+            }
+
+            this.refreshArrowMotionFlags();
+        }
+
+        if (this.flag(data, 'shakeControl', false))
+        {
+            this.applyShakeSettings(data);
+        }
+
+        var liveMask = this.arrowPositionMoveMask | this.arrowAngleMoveMask
+            | this.arrowAlphaMoveMask | this.activeSpinMask;
+        if ((this.strumAlphaMoveMask & 1) != 0) liveMask |= 0x0F;
+        if ((this.strumAlphaMoveMask & 2) != 0) liveMask |= 0xF0;
+        this.liveUpdateLaneMask = liveMask;
+
+        this.enabled = true;
+
+        // Apply zero-duration settings immediately.
+        this.updateState(beat);
+        this.renderStrumSystems(this.owner, beat);
+    }
+
+    function sideSelected(mode, side)
+    {
+        if (mode == 'both') return true;
+        if (mode == 'opponent') return side == 1;
+        return side == 0;
+    }
+
+    function currentSpin(slot, beat)
+    {
+        return this.spinBase[slot] + (beat - this.spinAnchorBeat[slot]) * this.spinSpeed[slot];
+    }
+
+    function setSpin(slot, active, speed, beat)
+    {
+        var current = this.currentSpin(slot, beat);
+        this.spinBase[slot] = current;
+        this.spinAnchorBeat[slot] = beat;
+
+        var newSpeed = active ? speed : 0.0;
+        var bit = 1 << slot;
+
+        if (newSpeed != 0.0) this.activeSpinMask |= bit;
+        else this.activeSpinMask &= ~bit;
+
+        this.spinSpeed[slot] = newSpeed;
+    }
+
+    function foldStoppedSpinIntoAngle(slot)
+    {
+        if (this.spinSpeed[slot] != 0) return;
+        var frozen = this.spinBase[slot];
+        if (frozen == 0) return;
+
+        var angleIndex = slot * 3 + 2;
+        this.arrowValues[angleIndex] += frozen;
+        this.arrowStarts[angleIndex] = this.arrowValues[angleIndex];
+        this.arrowTargets[angleIndex] = this.arrowValues[angleIndex];
+        this.spinBase[slot] = 0.0;
+    }
+
+    function refreshArrowMotionFlags()
+    {
+        var positionMask = 0;
+        var angleMask = 0;
+
+        // Event-time only (not per-frame): rebuild active transition masks.
+        for (slot in 0...8)
+        {
+            var index = slot * 3;
+            var bit = 1 << slot;
+
+            if (this.arrowValues[index] != this.arrowTargets[index]
+                || this.arrowValues[index + 1] != this.arrowTargets[index + 1])
+            {
+                positionMask |= bit;
+            }
+
+            if (this.arrowValues[index + 2] != this.arrowTargets[index + 2])
+            {
+                angleMask |= bit;
+            }
+        }
+
+        this.arrowPositionMoveMask = positionMask;
+        this.arrowAngleMoveMask = angleMask;
+    }
+
+    function advanceArrowPositionTransitions(beat)
+    {
+        var mask = this.arrowPositionMoveMask;
+        if (mask == 0)
+        {
+            return;
+        }
+
+        var slot = 0;
+        while (mask != 0)
+        {
+            if ((mask & 1) != 0)
+            {
+                var baseIndex = slot * 3;
+                var slotChanged = false;
+                var slotStillMoving = false;
+
+                for (axis in 0...2)
+                {
+                    var index = baseIndex + axis;
+                    if (this.arrowValues[index] == this.arrowTargets[index]) continue;
+
+                    var length = this.arrowDurations[index];
+                    var t = length <= 0 ? 1.0 : (beat - this.arrowStartBeats[index]) / length;
+                    var nextValue = this.arrowTargets[index];
+
+                    if (t <= 0)
+                    {
+                        nextValue = this.arrowStarts[index];
+                        slotStillMoving = true;
+                    }
+                    else if (t < 1)
+                    {
+                        var eased = t * t * (3.0 - 2.0 * t);
+                        nextValue = this.arrowStarts[index]
+                            + (this.arrowTargets[index] - this.arrowStarts[index]) * eased;
+                        slotStillMoving = true;
+                    }
+
+                    if (this.arrowValues[index] != nextValue)
+                    {
+                        this.arrowValues[index] = nextValue;
+                        slotChanged = true;
+                    }
+                }
+
+                var bit = 1 << slot;
+                if (!slotStillMoving) this.arrowPositionMoveMask &= ~bit;
+
+                if (slotChanged)
+                {
+                    this.positionDirtyMask |= bit;
+                }
+            }
+
+            mask >>= 1;
+            slot++;
+        }
+    }
+
+
+    function advanceArrowAngleTransitions(beat)
+    {
+        var mask = this.arrowAngleMoveMask;
+        if (mask == 0)
+        {
+            return;
+        }
+
+        var slot = 0;
+        while (mask != 0)
+        {
+            if ((mask & 1) != 0)
+            {
+                var index = slot * 3 + 2;
+                var bit = 1 << slot;
+
+                if (this.arrowValues[index] == this.arrowTargets[index])
+                {
+                    this.arrowAngleMoveMask &= ~bit;
+                }
+                else
+                {
+                    var length = this.arrowDurations[index];
+                    var t = length <= 0 ? 1.0 : (beat - this.arrowStartBeats[index]) / length;
+                    var nextValue = this.arrowTargets[index];
+
+                    if (t <= 0)
+                    {
+                        nextValue = this.arrowStarts[index];
+                    }
+                    else if (t < 1)
+                    {
+                        var eased = t * t * (3.0 - 2.0 * t);
+                        nextValue = this.arrowStarts[index]
+                            + (this.arrowTargets[index] - this.arrowStarts[index]) * eased;
+                    }
+                    else
+                    {
+                        // One exact rebase only on the final finite-angle frame.
+                        this.hardAngleSyncMask |= bit;
+                        this.arrowAngleMoveMask &= ~bit;
+                    }
+
+                    if (this.arrowValues[index] != nextValue)
+                    {
+                        this.arrowValues[index] = nextValue;
+                        this.rotationFrameMask |= bit;
+                    }
+                }
+            }
+
+            mask >>= 1;
+            slot++;
+        }
+    }
+
+
+    function advanceStrumAlphaTransitions(beat)
+    {
+        var mask = this.strumAlphaMoveMask;
+        if (mask == 0)
+        {
+            return;
+        }
+
+        var side = 0;
+        while (mask != 0)
+        {
+            if ((mask & 1) != 0)
+            {
+                var bit = 1 << side;
+
+                if (this.strumAlphaValues[side] == this.strumAlphaTargets[side])
+                {
+                    this.strumAlphaMoveMask &= ~bit;
+                }
+                else
+                {
+                    var length = this.strumAlphaDurations[side];
+                    var t = length <= 0 ? 1.0 : (beat - this.strumAlphaStartBeats[side]) / length;
+                    var nextValue = this.strumAlphaTargets[side];
+
+                    if (t <= 0)
+                    {
+                        nextValue = this.strumAlphaStarts[side];
+                    }
+                    else if (t < 1)
+                    {
+                        var eased = t * t * (3.0 - 2.0 * t);
+                        nextValue = this.strumAlphaStarts[side]
+                            + (this.strumAlphaTargets[side] - this.strumAlphaStarts[side]) * eased;
+                    }
+                    else
+                    {
+                        this.strumAlphaMoveMask &= ~bit;
+                    }
+
+                    if (this.strumAlphaValues[side] != nextValue)
+                    {
+                        this.strumAlphaValues[side] = nextValue;
+                        this.alphaDirtyMask |= 0x0F << (side << 2);
+                    }
+                }
+            }
+
+            mask >>= 1;
+            side++;
+        }
+    }
+
+
+    function advanceArrowAlphaTransitions(beat)
+    {
+        var mask = this.arrowAlphaMoveMask;
+        if (mask == 0)
+        {
+            return;
+        }
+
+        var slot = 0;
+        while (mask != 0)
+        {
+            if ((mask & 1) != 0)
+            {
+                var bit = 1 << slot;
+
+                if (this.arrowAlphaValues[slot] == this.arrowAlphaTargets[slot])
+                {
+                    this.arrowAlphaMoveMask &= ~bit;
+                }
+                else
+                {
+                    var length = this.arrowAlphaDurations[slot];
+                    var t = length <= 0 ? 1.0 : (beat - this.arrowAlphaStartBeats[slot]) / length;
+                    var nextValue = this.arrowAlphaTargets[slot];
+
+                    if (t <= 0)
+                    {
+                        nextValue = this.arrowAlphaStarts[slot];
+                    }
+                    else if (t < 1)
+                    {
+                        var eased = t * t * (3.0 - 2.0 * t);
+                        nextValue = this.arrowAlphaStarts[slot]
+                            + (this.arrowAlphaTargets[slot] - this.arrowAlphaStarts[slot]) * eased;
+                    }
+                    else
+                    {
+                        this.arrowAlphaMoveMask &= ~bit;
+                    }
+
+                    if (this.arrowAlphaValues[slot] != nextValue)
+                    {
+                        this.arrowAlphaValues[slot] = nextValue;
+                        this.alphaDirtyMask |= bit;
+                    }
+                }
+            }
+
+            mask >>= 1;
+            slot++;
+        }
+    }
+
+
+    function advanceStrumTransitions(beat)
+    {
+        var mask = this.strumMoveMask;
+        if (mask == 0)
+        {
+            return;
+        }
+
+        var index = 0;
+        while (mask != 0)
+        {
+            if ((mask & 1) != 0)
+            {
+                var bit = 1 << index;
+
+                if (this.strumValues[index] == this.strumTargets[index])
+                {
+                    this.strumMoveMask &= ~bit;
+                }
+                else
+                {
+                    var length = this.strumDurations[index];
+                    var t = length <= 0 ? 1.0 : (beat - this.strumStartBeats[index]) / length;
+                    var nextValue = this.strumTargets[index];
+
+                    if (t <= 0)
+                    {
+                        nextValue = this.strumStarts[index];
+                    }
+                    else if (t < 1)
+                    {
+                        var eased = t * t * (3.0 - 2.0 * t);
+                        nextValue = this.strumStarts[index]
+                            + (this.strumTargets[index] - this.strumStarts[index]) * eased;
+                    }
+                    else
+                    {
+                        this.strumMoveMask &= ~bit;
+                    }
+
+                    if (this.strumValues[index] != nextValue)
+                    {
+                        this.strumValues[index] = nextValue;
+                        this.strumDirtySideMask |= 1 << (index >> 1);
+                    }
+                }
+            }
+
+            mask >>= 1;
+            index++;
+        }
+    }
+
+    function updateState(beat)
+    {
+        this.rotationFrameMask = 0;
+
+        if (this.strumMoveMask != 0) this.advanceStrumTransitions(beat);
+        if (this.arrowPositionMoveMask != 0) this.advanceArrowPositionTransitions(beat);
+        if (this.arrowAngleMoveMask != 0) this.advanceArrowAngleTransitions(beat);
+
+        if (this.activeSpinMask != 0) this.rotationFrameMask |= this.activeSpinMask;
+
+        if (this.strumAlphaMoveMask != 0) this.advanceStrumAlphaTransitions(beat);
+        if (this.arrowAlphaMoveMask != 0) this.advanceArrowAlphaTransitions(beat);
+
+        var liveMask = this.arrowPositionMoveMask | this.arrowAngleMoveMask
+            | this.arrowAlphaMoveMask | this.activeSpinMask;
+
+        if ((this.strumAlphaMoveMask & 1) != 0) liveMask |= 0x0F;
+        if ((this.strumAlphaMoveMask & 2) != 0) liveMask |= 0xF0;
+
+        this.liveUpdateLaneMask = liveMask;
+    }
+
+    function refreshRuntimeEnabled()
+    {
+        this.frameActive =
+            this.strumMoveMask != 0 || this.strumDirtySideMask != 0
+            || this.arrowPositionMoveMask != 0 || this.arrowAngleMoveMask != 0
+            || this.strumAlphaMoveMask != 0 || this.arrowAlphaMoveMask != 0
+            || this.activeSpinMask != 0
+            || this.positionDirtyMask != 0 || this.rotationFrameMask != 0
+            || this.alphaDirtyMask != 0 || this.hardAngleSyncMask != 0
+            || this.splashSyncPending[0] || this.splashSyncPending[1];
+
+        this.enabled = this.trackingLaneMask != 0 || this.frameActive;
+    }
+
+    function renderRotationFast(game, beat)
+    {
+        // Angle-only path: iterate only dirty/spinning slots.
+        var mask = this.rotationFrameMask;
+        var slot = 0;
+
+        while (mask != 0)
+        {
+            if ((mask & 1) != 0)
+            {
+                var index = slot * 3;
+                var receptor = this.cachedReceptors[slot];
+
+                var arrowAngle = this.arrowValues[index + 2];
+                if ((this.activeSpinMask & (1 << slot)) != 0)
+                    arrowAngle += this.spinBase[slot] + (beat - this.spinAnchorBeat[slot]) * this.spinSpeed[slot];
+                else
+                    arrowAngle += this.spinBase[slot];
+
+                if (receptor != null)
+                {
+                    var deltaAngle = arrowAngle - this.lastArrowApplied[index + 2];
+                    if (deltaAngle != 0.0) receptor.angle += deltaAngle;
+                    this.lastArrowApplied[index + 2] = arrowAngle;
+                }
+
+                this.updateTrackedLaneAngle(slot, arrowAngle);
+            }
+
+            mask >>= 1;
+            slot++;
+        }
+        this.rotationFrameMask = 0;
+        this.refreshRuntimeEnabled();
+    }
+
+    override function onUpdate(event)
+    {
+        // Static lane transforms are handled by onNoteIncoming. If there is no
+        // animated work, no shake and no deferred event, avoid even touching
+        // PlayState on this frame.
+        if (!this.frameActive && !this.shakeEnabled && this.pendingEvents.length == 0) return;
+
+        var game = PlayState.instance;
+        if (game == null || this.owner != game) return;
+        if (this.isBlocked(game)) return;
+
+        if (this.pendingEvents.length > 0)
+        {
+            var count = this.pendingEvents.length;
+            for (i in 0...count) this.applySettings(this.pendingEvents[i]);
+            this.pendingEvents.resize(0);
+        }
+
+        if (this.frameActive)
+        {
+            var beat = this.getSongBeat();
+            this.updateState(beat);
+
+            var rotationOnly = this.rotationFrameMask != 0
+                && this.hardAngleSyncMask == 0
+                && this.strumMoveMask == 0 && this.strumDirtySideMask == 0
+                && this.arrowPositionMoveMask == 0
+                && this.strumAlphaMoveMask == 0 && this.arrowAlphaMoveMask == 0
+                && !this.splashSyncPending[0] && !this.splashSyncPending[1]
+                && this.positionDirtyMask == 0 && this.alphaDirtyMask == 0;
+
+            if (rotationOnly) this.renderRotationFast(game, beat);
+            else this.renderStrumSystems(game, beat);
+        }
+
+        // Shake is independent and capped at 60 Hz.
+        if (this.shakeEnabled && event != null)
+        {
+            this.shakeAccumulator += event.elapsed;
+
+            if (this.shakeAccumulator >= SHAKE_INTERVAL)
+            {
+                this.shakeAccumulator = 0.0;
+                this.applyShakeNow();
+            }
+        }
+    }
+
+
+    override function onNoteIncoming(event)
+    {
+        if (event == null || event.note == null) return;
+
+        var note = event.note;
+        var noteData = note.noteData;
+        if (noteData == null) return;
+
+        var side = noteData.getStrumlineIndex();
+        if (side < 0 || side > 1) return;
+
+        var lane = this.normalizeLane(note.direction);
+        var slot = (side << 2) + lane;
+        var slotBit = 1 << slot;
+
+        // Fully neutral lanes normally return here. The only exception is a
+        // recycled sprite that still carries our yOffset/angle contribution
+        // from an older pooled incarnation. Clean that once at spawn time.
+        if ((this.trackingLaneMask & slotBit) == 0)
+        {
+            if ((this.transformStateSideMask & (1 << side)) != 0)
+            {
+                var staleState = this.noteTransformState.get(note);
+                if (staleState != null && staleState.data != noteData)
+                {
+                    this.applyNoteTransform(note, 0.0, 0.0, 0.0, 1.0);
+                    this.noteTransformState.remove(note);
+                }
+
+                var staleHold = note.holdNoteSprite;
+                if (staleHold != null)
+                {
+                    var staleHoldState = this.holdTransformState.get(staleHold);
+                    if (staleHoldState != null && staleHoldState.data != staleHold.noteData)
+                    {
+                        this.applyHoldTransform(staleHold, 0.0, 0.0, 1.0);
+                        this.holdTransformState.remove(staleHold);
+                    }
+                }
+            }
+            return;
+        }
+
+        if (!this.enabled) return;
+
+        var game = PlayState.instance;
+        if (game == null || this.owner != game || this.isBlocked(game)) return;
+
+        var index = slot * 3;
+
+        var desiredX = this.arrowFeatureUsed ? this.arrowValues[index] : 0.0;
+        var desiredY = this.arrowFeatureUsed ? this.arrowValues[index + 1] : 0.0;
+        var desiredAngle = this.arrowFeatureUsed ? this.arrowValues[index + 2] : 0.0;
+        if (this.arrowFeatureUsed)
+        {
+            var spinSpeed = this.spinSpeed[slot];
+            var spinBase = this.spinBase[slot];
+            if (spinSpeed != 0.0) desiredAngle += spinBase + (this.getSongBeat() - this.spinAnchorBeat[slot]) * spinSpeed;
+            else if (spinBase != 0.0) desiredAngle += spinBase;
+        }
+        var desiredAlpha = this.opacityFeatureUsed
+            ? this.strumAlphaValues[side] * this.arrowAlphaValues[slot]
+            : 1.0;
+
+        // Apply the lane's current transform once. Bucket membership is only
+        // kept while that lane is actively changing every frame.
+        this.transformStateSideMask |= 1 << side;
+        this.applyNoteTransform(note, desiredX, desiredY, desiredAngle, desiredAlpha);
+
+        var liveUpdate = (this.liveUpdateLaneMask & slotBit) != 0;
+        if (liveUpdate) this.trackRotatingNote(note, slot);
+
+        if (note.holdNoteSprite != null)
+        {
+            this.applyHoldTransform(note.holdNoteSprite, desiredX, desiredY, desiredAlpha);
+            if (liveUpdate) this.trackActiveHold(note.holdNoteSprite, slot);
+        }
+    }
+
+    override function onNoteHit(event)
+    {
+        if (!this.enabled || event == null || event.eventCanceled || event.note == null) return;
+        if (this.seededLaneMask == 0 && this.positionEffectMask == 0) return;
+
+        var note = event.note;
+        var noteData = note.noteData;
+        if (noteData == null) return;
+
+        var side = noteData.getStrumlineIndex();
+        if (side < 0 || side > 1) return;
+
+        var lane = this.normalizeLane(note.direction);
+        var slot = (side << 2) + lane;
+        var slotBit = 1 << slot;
+
+        // If this lane has neither tracked sprites nor position-corrected splashes,
+        // there is no hit-time work at all.
+        if ((this.seededLaneMask & slotBit) == 0 && (this.positionEffectMask & slotBit) == 0) return;
+
+        var game = PlayState.instance;
+        if (game == null || this.owner != game || this.isBlocked(game)) return;
+
+        if (!event.isComboBreak && (this.seededLaneMask & slotBit) != 0)
+        {
+            this.untrackNoteSprite(note);
+        }
+
+        // NoteSplash is created after onNoteHit. Only lanes with active
+        // individual X/Y need correction; angle/alpha-only lanes do nothing.
+        if (event.doesNotesplash && (this.positionEffectMask & slotBit) != 0)
+        {
+            this.splashSyncPending[side] = true;
+            this.frameActive = true;
+            this.enabled = true;
+        }
+    }
+
+
+
+
+    function renderStrumSystems(game, beat)
+    {
+        if (game == null || this.owner != game) return;
+
+        var laneDirtyMask = this.positionDirtyMask | this.rotationFrameMask
+            | this.alphaDirtyMask | this.hardAngleSyncMask;
+
+        var sideMask = this.strumDirtySideMask;
+        if ((laneDirtyMask & 0x0F) != 0 || this.splashSyncPending[0]) sideMask |= 1;
+        if ((laneDirtyMask & 0xF0) != 0 || this.splashSyncPending[1]) sideMask |= 2;
+
+        if ((sideMask & 1) != 0) this.renderStrumline(0, this.cachedLines[0], beat);
+        if ((sideMask & 2) != 0) this.renderStrumline(1, this.cachedLines[1], beat);
+
+        this.positionDirtyMask = 0;
+        this.alphaDirtyMask = 0;
+        this.rotationFrameMask = 0;
+        this.hardAngleSyncMask = 0;
+        this.strumDirtySideMask = 0;
+
+        this.splashSyncPending[0] = false;
+        this.splashSyncPending[1] = false;
+
+        this.refreshRuntimeEnabled();
+    }
+
+
+
+    function renderStrumline(side, line, beat)
+    {
+        if (!this.enabled || line == null) return;
+
+        var splashPositionChanged = false;
+        var sideBit = 1 << side;
+
+        // Whole-strumline X/Y: FlxSpriteGroup moves children in compiled Haxe.
+        if (this.strumFeatureUsed && (this.strumDirtySideMask & sideBit) != 0)
+        {
+            var strumIndex = side * 2;
+            var desiredX = this.strumValues[strumIndex];
+            var desiredY = this.strumValues[strumIndex + 1];
+
+            var dx = desiredX - this.lastStrumApplied[strumIndex];
+            var dy = desiredY - this.lastStrumApplied[strumIndex + 1];
+
+            if (dx != 0.0) line.x += dx;
+            if (dy != 0.0) line.y += dy;
+
+            this.lastStrumApplied[strumIndex] = desiredX;
+            this.lastStrumApplied[strumIndex + 1] = desiredY;
+        }
+
+        var sideShift = side << 2;
+        var sideLaneMask = ((this.positionDirtyMask | this.rotationFrameMask
+            | this.alphaDirtyMask | this.hardAngleSyncMask) >> sideShift) & 0x0F;
+
+        // Seed only newly-active lanes on this side. A future event can reseed
+        // a lane after it spent time fully neutral.
+        var sideBits = 0x0F << sideShift;
+        var seedRequestMask = (sideLaneMask | this.liveUpdateLaneMask) & sideBits;
+        if ((seedRequestMask & ~this.seededLaneMask) != 0)
+        {
+            this.ensureTrackedPools(side, line, beat, seedRequestMask);
+        }
+
+        if (sideLaneMask != 0 && (this.arrowFeatureUsed || this.opacityFeatureUsed))
+        {
+            var sideAlpha = this.opacityFeatureUsed ? this.strumAlphaValues[side] : 1.0;
+            var lane = 0;
+            var localMask = sideLaneMask;
+
+            while (localMask != 0)
+            {
+                if ((localMask & 1) != 0)
+                {
+                    var slot = sideShift + lane;
+                    var slotBit = 1 << slot;
+                    var positionDirty = (this.positionDirtyMask & slotBit) != 0;
+                    var angleDirty = this.arrowFeatureUsed
+                        && (((this.rotationFrameMask | this.positionDirtyMask) & slotBit) != 0);
+                    var alphaDirty = (this.alphaDirtyMask & slotBit) != 0;
+
+                    var receptor = this.cachedReceptors[slot];
+                    var index = slot * 3;
+
+                    var desiredX = this.arrowFeatureUsed ? this.arrowValues[index] : 0.0;
+                    var desiredY = this.arrowFeatureUsed ? this.arrowValues[index + 1] : 0.0;
+                    var desiredAngle = this.trackedLaneAngle[slot];
+
+                    if (this.arrowFeatureUsed && positionDirty && receptor != null)
+                    {
+                        var dx = desiredX - this.lastArrowApplied[index];
+                        var dy = desiredY - this.lastArrowApplied[index + 1];
+
+                        if (dx != 0.0)
+                        {
+                            receptor.x += dx;
+                            splashPositionChanged = true;
+                        }
+                        if (dy != 0.0)
+                        {
+                            receptor.y += dy;
+                            splashPositionChanged = true;
+                        }
+
+                        this.lastArrowApplied[index] = desiredX;
+                        this.lastArrowApplied[index + 1] = desiredY;
+                    }
+
+                    if (angleDirty)
+                    {
+                        desiredAngle = this.arrowValues[index + 2]
+                            + this.spinBase[slot]
+                            + (beat - this.spinAnchorBeat[slot]) * this.spinSpeed[slot];
+
+                        if (receptor != null)
+                        {
+                            var da = desiredAngle - this.lastArrowApplied[index + 2];
+                            if (da != 0.0) receptor.angle += da;
+                            this.lastArrowApplied[index + 2] = desiredAngle;
+                        }
+                    }
+
+                    var desiredAlpha = this.opacityFeatureUsed
+                        ? sideAlpha * this.arrowAlphaValues[slot]
+                        : 1.0;
+
+                    if (alphaDirty && receptor != null)
+                    {
+                        this.applyReceptorAlpha(receptor, slot, desiredAlpha);
+                    }
+
+                    if (angleDirty && (this.hardAngleSyncMask & slotBit) != 0)
+                    {
+                        this.hardSyncTrackedLaneAngle(slot, desiredAngle);
+                        this.hardAngleSyncMask &= ~slotBit;
+                    }
+
+                    this.updateTrackedLaneTransforms(slot, desiredX, desiredY, desiredAngle, desiredAlpha,
+                        positionDirty, angleDirty, alphaDirty);
+
+                    this.updateLaneActivity(slot, desiredX, desiredY, desiredAngle, desiredAlpha);
+                }
+
+                localMask >>= 1;
+                lane++;
+            }
+        }
+
+        if (this.splashSyncPending[side] || splashPositionChanged)
+        {
+            this.syncNoteSplashes(side, line);
+        }
+    }
+
+    function removeTrackedNoteAt(slot, index, captureState)
+    {
+        if (slot < 0 || slot >= 8) return;
+
+        var bucket = this.rotatingNoteBuckets[slot];
+        var dataBucket = this.rotatingNoteDataBuckets[slot];
+        if (bucket == null || dataBucket == null || index < 0 || index >= bucket.length) return;
+
+        var note = bucket[index];
+        var oldData = dataBucket[index];
+        var state = note == null ? null : this.noteTransformState.get(note);
+
+        if (state != null && state.bucketSlot == slot && state.bucketIndex == index && state.data == oldData)
+        {
+            // IMPORTANT: when a pooled NoteSprite dies, it stops receiving the
+            // lane's per-frame angle deltas immediately, but the lane itself can
+            // keep rotating later in the same frame. Capturing trackedLaneAngle
+            // here would therefore save an angle the sprite NEVER actually had.
+            // On the next pool reuse that tiny mismatch becomes a leftover tilt.
+            // Capture the transform that is physically on the sprite instead.
+            if (captureState) this.captureTrackedNoteStateFromSprite(state, note, slot);
+            state.bucketSlot = -1;
+            state.bucketIndex = -1;
+        }
+
+        var lastIndex = bucket.length - 1;
+        if (index != lastIndex)
+        {
+            var movedNote = bucket[lastIndex];
+            var movedData = dataBucket[lastIndex];
+            bucket[index] = movedNote;
+            dataBucket[index] = movedData;
+
+            if (movedNote != null)
+            {
+                var movedState = this.noteTransformState.get(movedNote);
+                if (movedState != null && movedState.bucketSlot == slot
+                    && movedState.bucketIndex == lastIndex && movedState.data == movedData)
+                {
+                    movedState.bucketIndex = index;
+                }
+            }
+        }
+
+        bucket.pop();
+        dataBucket.pop();
+    }
+
+    function removeTrackedHoldAt(slot, index, captureState)
+    {
+        if (slot < 0 || slot >= 8) return;
+
+        var bucket = this.activeHoldBuckets[slot];
+        var dataBucket = this.activeHoldDataBuckets[slot];
+        if (bucket == null || dataBucket == null || index < 0 || index >= bucket.length) return;
+
+        var hold = bucket[index];
+        var oldData = dataBucket[index];
+        var state = hold == null ? null : this.holdTransformState.get(hold);
+
+        if (state != null && state.bucketSlot == slot && state.bucketIndex == index && state.data == oldData)
+        {
+            if (captureState) this.captureTrackedHoldState(state, slot);
+            state.bucketSlot = -1;
+            state.bucketIndex = -1;
+        }
+
+        var lastIndex = bucket.length - 1;
+        if (index != lastIndex)
+        {
+            var movedHold = bucket[lastIndex];
+            var movedData = dataBucket[lastIndex];
+            bucket[index] = movedHold;
+            dataBucket[index] = movedData;
+
+            if (movedHold != null)
+            {
+                var movedState = this.holdTransformState.get(movedHold);
+                if (movedState != null && movedState.bucketSlot == slot
+                    && movedState.bucketIndex == lastIndex && movedState.data == movedData)
+                {
+                    movedState.bucketIndex = index;
+                }
+            }
+        }
+
+        bucket.pop();
+        dataBucket.pop();
+    }
+
+    function trackRotatingNote(note, slot)
+    {
+        if (note == null || slot < 0 || slot >= 8) return;
+
+        var state = this.noteTransformState.get(note);
+        if (state == null) return;
+
+        var currentSlot = state.bucketSlot;
+        var currentIndex = state.bucketIndex;
+        if (currentSlot == slot && currentIndex >= 0)
+        {
+            var bucket = this.rotatingNoteBuckets[slot];
+            var dataBucket = this.rotatingNoteDataBuckets[slot];
+            if (currentIndex < bucket.length && bucket[currentIndex] == note
+                && dataBucket[currentIndex] == note.noteData)
+            {
+                return;
+            }
+        }
+
+        // A pooled NoteSprite can be reused for another note/lane. Remove the
+        // previous registration in O(1) using its cached bucket index.
+        if (currentSlot >= 0 && currentSlot < 8 && currentIndex >= 0)
+        {
+            this.removeTrackedNoteAt(currentSlot, currentIndex, state.data == note.noteData);
+        }
+
+        var targetBucket = this.rotatingNoteBuckets[slot];
+        var targetDataBucket = this.rotatingNoteDataBuckets[slot];
+        state.bucketSlot = slot;
+        state.bucketIndex = targetBucket.length;
+        targetBucket.push(note);
+        targetDataBucket.push(note.noteData);
+    }
+
+    function trackActiveHold(hold, slot)
+    {
+        if (hold == null || slot < 0 || slot >= 8) return;
+
+        var state = this.holdTransformState.get(hold);
+        if (state == null) return;
+
+        var currentSlot = state.bucketSlot;
+        var currentIndex = state.bucketIndex;
+        if (currentSlot == slot && currentIndex >= 0)
+        {
+            var bucket = this.activeHoldBuckets[slot];
+            var dataBucket = this.activeHoldDataBuckets[slot];
+            if (currentIndex < bucket.length && bucket[currentIndex] == hold
+                && dataBucket[currentIndex] == hold.noteData)
+            {
+                return;
+            }
+        }
+
+        if (currentSlot >= 0 && currentSlot < 8 && currentIndex >= 0)
+        {
+            this.removeTrackedHoldAt(currentSlot, currentIndex, state.data == hold.noteData);
+        }
+
+        var targetBucket = this.activeHoldBuckets[slot];
+        var targetDataBucket = this.activeHoldDataBuckets[slot];
+        state.bucketSlot = slot;
+        state.bucketIndex = targetBucket.length;
+        targetBucket.push(hold);
+        targetDataBucket.push(hold.noteData);
+    }
+
+    function untrackNoteSprite(note)
+    {
+        if (note == null) return;
+
+        var state = this.noteTransformState.get(note);
+        if (state == null) return;
+
+        var slot = state.bucketSlot;
+        var index = state.bucketIndex;
+        if (slot >= 0 && slot < 8 && index >= 0)
+        {
+            this.removeTrackedNoteAt(slot, index, true);
+        }
+        else
+        {
+            state.bucketSlot = -1;
+            state.bucketIndex = -1;
+        }
+    }
+
+    function ensureTrackedPools(side, line, beat, requestMask)
+    {
+        if (side < 0 || side > 1 || line == null) return;
+
+        var sideBits = 0x0F << (side << 2);
+        var seedMask = requestMask & sideBits & ~this.seededLaneMask;
+        if (seedMask == 0) return;
+
+        this.transformStateSideMask |= 1 << side;
+
+        if (line.notes != null)
+        {
+            for (note in line.notes.members)
+            {
+                if (note == null || !note.alive || note.noteData == null) continue;
+
+                var lane = this.normalizeLane(note.direction);
+                var slot = (side << 2) + lane;
+                var slotBit = 1 << slot;
+                if ((seedMask & slotBit) == 0) continue;
+
+                var index = slot * 3;
+
+                var desiredX = this.arrowFeatureUsed ? this.arrowValues[index] : 0.0;
+                var desiredY = this.arrowFeatureUsed ? this.arrowValues[index + 1] : 0.0;
+                var desiredAngle = this.arrowFeatureUsed
+                    ? this.arrowValues[index + 2] + this.currentSpin(slot, beat)
+                    : 0.0;
+                var desiredAlpha = this.opacityFeatureUsed
+                    ? this.strumAlphaValues[side] * this.arrowAlphaValues[slot]
+                    : 1.0;
+
+                this.applyNoteTransform(note, desiredX, desiredY, desiredAngle, desiredAlpha);
+                this.trackRotatingNote(note, slot);
+            }
+        }
+
+        if (line.holdNotes != null)
+        {
+            for (hold in line.holdNotes.members)
+            {
+                if (hold == null || !hold.alive || hold.noteData == null) continue;
+
+                var lane = this.normalizeLane(hold.noteDirection);
+                var slot = (side << 2) + lane;
+                var slotBit = 1 << slot;
+                if ((seedMask & slotBit) == 0) continue;
+
+                var index = slot * 3;
+
+                var desiredX = this.arrowFeatureUsed ? this.arrowValues[index] : 0.0;
+                var desiredY = this.arrowFeatureUsed ? this.arrowValues[index + 1] : 0.0;
+                var desiredAlpha = this.opacityFeatureUsed
+                    ? this.strumAlphaValues[side] * this.arrowAlphaValues[slot]
+                    : 1.0;
+
+                this.applyHoldTransform(hold, desiredX, desiredY, desiredAlpha);
+                this.trackActiveHold(hold, slot);
+            }
+        }
+
+        var localMask = (seedMask >> (side << 2)) & 0x0F;
+        var lane = 0;
+
+        while (localMask != 0)
+        {
+            if ((localMask & 1) != 0)
+            {
+                var slot = (side << 2) + lane;
+                var index = slot * 3;
+
+                this.trackedLaneX[slot] = this.arrowFeatureUsed ? this.arrowValues[index] : 0.0;
+                this.trackedLaneY[slot] = this.arrowFeatureUsed ? this.arrowValues[index + 1] : 0.0;
+                this.trackedLaneAngle[slot] = this.arrowFeatureUsed
+                    ? this.arrowValues[index + 2] + this.currentSpin(slot, beat)
+                    : 0.0;
+                this.trackedLaneAlpha[slot] = this.opacityFeatureUsed
+                    ? this.strumAlphaValues[side] * this.arrowAlphaValues[slot]
+                    : 1.0;
+            }
+
+            localMask >>= 1;
+            lane++;
+        }
+
+        this.seededLaneMask |= seedMask;
+    }
+
+    function releaseTrackedLane(slot, removeStates)
+    {
+        if (slot < 0 || slot >= 8) return;
+
+        var bit = 1 << slot;
+        if ((this.seededLaneMask & bit) == 0) return;
+
+        var noteBucket = this.rotatingNoteBuckets[slot];
+        if (noteBucket != null)
+        {
+            for (note in noteBucket)
+            {
+                if (note == null) continue;
+                var state = this.noteTransformState.get(note);
+                if (state != null && state.bucketSlot == slot)
+                {
+                    // Persist the exact transform retained by this pooled sprite
+                    // before dropping the live bucket. Keep the ObjectMap state:
+                    // V-Slice NoteSprite.revive() resets alpha/visibility/etc.
+                    // but does NOT reset angle, so we need this tiny amount of
+                    // metadata later to strip our old rotation on pool reuse.
+                    this.captureTrackedNoteStateFromSprite(state, note, slot);
+                    state.bucketSlot = -1;
+                    state.bucketIndex = -1;
+                }
+            }
+            noteBucket.resize(0);
+        }
+
+        var noteDataBucket = this.rotatingNoteDataBuckets[slot];
+        if (noteDataBucket != null) noteDataBucket.resize(0);
+
+        var holdBucket = this.activeHoldBuckets[slot];
+        if (holdBucket != null)
+        {
+            for (hold in holdBucket)
+            {
+                if (hold == null) continue;
+                var state = this.holdTransformState.get(hold);
+                if (state != null && state.bucketSlot == slot)
+                {
+                    this.captureTrackedHoldState(state, slot);
+                    state.bucketSlot = -1;
+                    state.bucketIndex = -1;
+                }
+            }
+            holdBucket.resize(0);
+        }
+
+        var holdDataBucket = this.activeHoldDataBuckets[slot];
+        if (holdDataBucket != null) holdDataBucket.resize(0);
+
+        this.seededLaneMask &= ~bit;
+
+        // Lane contribution remains valid for static transformed notes.
+        // A neutral lane can reset the lane-wide cache, while per-sprite pool
+        // cleanup metadata stays in ObjectMaps until that sprite is reused.
+        if (removeStates)
+        {
+            this.trackedLaneX[slot] = 0.0;
+            this.trackedLaneY[slot] = 0.0;
+            this.trackedLaneAngle[slot] = 0.0;
+            this.trackedLaneAlpha[slot] = 1.0;
+        }
+    }
+
+    function updateLaneActivity(slot, desiredX, desiredY, desiredAngle, desiredAlpha)
+    {
+        if (slot < 0 || slot >= 8) return;
+
+        var bit = 1 << slot;
+        var side = (slot >> 2);
+        var index = slot * 3;
+
+        var transitionActive = ((this.arrowPositionMoveMask | this.arrowAngleMoveMask
+            | this.arrowAlphaMoveMask | this.activeSpinMask | this.hardAngleSyncMask) & bit) != 0;
+
+        if ((this.strumAlphaMoveMask & (1 << side)) != 0) transitionActive = true;
+
+        var needsTracking = transitionActive
+            || desiredX != 0.0 || desiredY != 0.0 || desiredAngle != 0.0
+            || desiredAlpha != 1.0;
+
+        if (needsTracking) this.trackingLaneMask |= bit;
+        else this.trackingLaneMask &= ~bit;
+
+        var needsLiveBucket = (this.liveUpdateLaneMask & bit) != 0;
+
+        if (!needsLiveBucket)
+        {
+            // Static transforms still need onNoteIncoming state, but not a
+            // continuously maintained live bucket. Neutral lanes can discard
+            // their state entirely.
+            this.releaseTrackedLane(slot, !needsTracking);
+        }
+
+        var positionActive = (this.arrowPositionMoveMask & bit) != 0
+            || desiredX != 0.0 || desiredY != 0.0
+            || this.arrowTargets[index] != 0.0 || this.arrowTargets[index + 1] != 0.0;
+
+        if (positionActive) this.positionEffectMask |= bit;
+        else this.positionEffectMask &= ~bit;
+    }
+
+    function captureTrackedNoteState(state, slot)
+    {
+        if (state == null || slot < 0 || slot >= 8) return;
+        state.x = this.trackedLaneX[slot];
+        state.y = this.trackedLaneY[slot];
+        state.angle = this.trackedLaneAngle[slot];
+        state.alpha = this.trackedLaneAlpha[slot];
+    }
+
+    // Save the exact transform which is currently present on a NoteSprite.
+    // This is intentionally used when removing a note from a live bucket.
+    // A killed/recycled note may have stopped updating a fraction of a frame
+    // before trackedLaneAngle advanced, so the lane-wide value is not always
+    // the value retained by the pooled sprite.
+    function captureTrackedNoteStateFromSprite(state, note, slot)
+    {
+        if (state == null || note == null || slot < 0 || slot >= 8) return;
+
+        state.x = note.x - state.baseX;
+        state.y = note.yOffset - state.baseY;
+        state.angle = note.angle - state.baseAngle;
+        state.alpha = this.trackedLaneAlpha[slot];
+    }
+
+    function captureTrackedHoldState(state, slot)
+    {
+        if (state == null || slot < 0 || slot >= 8) return;
+        state.x = this.trackedLaneX[slot];
+        state.y = this.trackedLaneY[slot];
+        state.alpha = this.trackedLaneAlpha[slot];
+    }
+
+    function updateTrackedLaneTransforms(slot, desiredX, desiredY, desiredAngle, desiredAlpha,
+        updatePosition, updateAngle, updateAlpha)
+    {
+        if (slot < 0 || slot >= 8) return;
+
+        // Compute each lane delta ONCE. Every live object in the lane receives
+        // the same ArrowsControl contribution, so the hot path needs no ObjectMap
+        // lookup and no per-object base/expected/current calculations.
+        var oldX = this.trackedLaneX[slot];
+        var oldY = this.trackedLaneY[slot];
+        var oldAngle = this.trackedLaneAngle[slot];
+        var oldAlpha = this.trackedLaneAlpha[slot];
+
+        var dx = updatePosition ? desiredX - oldX : 0.0;
+        var dy = updatePosition ? desiredY - oldY : 0.0;
+        var da = updateAngle ? desiredAngle - oldAngle : 0.0;
+
+        var alphaChanged = updateAlpha && desiredAlpha != oldAlpha;
+        var alphaRatio = 1.0;
+        if (alphaChanged && oldAlpha > 0.0001 && desiredAlpha > 0.0001)
+        {
+            alphaRatio = desiredAlpha / oldAlpha;
+        }
+
+        if (dx == 0.0 && dy == 0.0 && da == 0.0 && !alphaChanged)
+        {
+            if (updatePosition)
+            {
+                this.trackedLaneX[slot] = desiredX;
+                this.trackedLaneY[slot] = desiredY;
+            }
+            if (updateAngle) this.trackedLaneAngle[slot] = desiredAngle;
+            if (updateAlpha) this.trackedLaneAlpha[slot] = desiredAlpha;
+            return;
+        }
+
+        var noteBucket = this.rotatingNoteBuckets[slot];
+        var noteDataBucket = this.rotatingNoteDataBuckets[slot];
+        if (noteBucket != null && noteBucket.length > 0)
+        {
+            var i = noteBucket.length - 1;
+            while (i >= 0)
+            {
+                var note = noteBucket[i];
+
+                // No Dynamic wrapper objects in the hot loop: one indexed data
+                // comparison is enough to detect dead/recycled pooled sprites.
+                if (note == null || !note.alive || note.noteData != noteDataBucket[i])
+                {
+                    this.removeTrackedNoteAt(slot, i, true);
+                    i--;
+                    continue;
+                }
+
+                if (dx != 0.0) note.x += dx;
+                if (dy != 0.0) note.yOffset += dy;
+                if (da != 0.0) note.angle += da;
+
+                if (alphaChanged)
+                {
+                    if (oldAlpha > 0.0001)
+                    {
+                        if (desiredAlpha > 0.0001)
+                        {
+                            // Ratio multiplication preserves third-party alpha
+                            // edits while avoiding per-note base-alpha math.
+                            note.alpha *= alphaRatio;
+                        }
+                        else
+                        {
+                            // Exact-zero crossings are rare. Only here do we
+                            // pay for the ObjectMap lookup needed to remember the
+                            // external/base alpha that multiplication cannot keep.
+                            var state = this.noteTransformState.get(note);
+                            if (state != null)
+                            {
+                                state.zeroBaseAlpha = note.alpha / oldAlpha;
+                                state.zeroAlphaSaved = true;
+                            }
+                            note.alpha = 0.0;
+                        }
+                    }
+                    else
+                    {
+                        var state = this.noteTransformState.get(note);
+                        var baseAlpha = 1.0;
+
+                        if (state != null)
+                        {
+                            if (note.alpha > 0.0001)
+                            {
+                                state.zeroBaseAlpha = note.alpha;
+                                state.zeroAlphaSaved = true;
+                            }
+
+                            baseAlpha = state.zeroAlphaSaved ? state.zeroBaseAlpha : state.baseAlpha;
+                            if (desiredAlpha > 0.0001) state.zeroAlphaSaved = false;
+                        }
+
+                        note.alpha = Math.max(0.0, Math.min(1.0, baseAlpha * desiredAlpha));
+                    }
+                }
+
+                i--;
+            }
+        }
+
+        // SustainTrail does not rotate here. Angle-only frames never touch the
+        // hold bucket at all.
+        var needHoldWork = dx != 0.0 || dy != 0.0 || alphaChanged;
+        var holdBucket = this.activeHoldBuckets[slot];
+        var holdDataBucket = this.activeHoldDataBuckets[slot];
+        if (needHoldWork && holdBucket != null && holdBucket.length > 0)
+        {
+            var j = holdBucket.length - 1;
+            while (j >= 0)
+            {
+                var hold = holdBucket[j];
+
+                if (hold == null || !hold.alive || hold.noteData != holdDataBucket[j])
+                {
+                    this.removeTrackedHoldAt(slot, j, true);
+                    j--;
+                    continue;
+                }
+
+                if (dx != 0.0) hold.x += dx;
+                if (dy != 0.0) hold.yOffset += dy;
+
+                if (alphaChanged)
+                {
+                    if (oldAlpha > 0.0001)
+                    {
+                        if (desiredAlpha > 0.0001)
+                        {
+                            hold.alpha *= alphaRatio;
+                        }
+                        else
+                        {
+                            var state = this.holdTransformState.get(hold);
+                            if (state != null)
+                            {
+                                state.zeroBaseAlpha = hold.alpha / oldAlpha;
+                                state.zeroAlphaSaved = true;
+                            }
+                            hold.alpha = 0.0;
+                        }
+                    }
+                    else
+                    {
+                        var state = this.holdTransformState.get(hold);
+                        var baseAlpha = 1.0;
+
+                        if (state != null)
+                        {
+                            if (hold.alpha > 0.0001)
+                            {
+                                state.zeroBaseAlpha = hold.alpha;
+                                state.zeroAlphaSaved = true;
+                            }
+
+                            baseAlpha = state.zeroAlphaSaved ? state.zeroBaseAlpha : state.baseAlpha;
+                            if (desiredAlpha > 0.0001) state.zeroAlphaSaved = false;
+                        }
+
+                        hold.alpha = Math.max(0.0, Math.min(1.0, baseAlpha * desiredAlpha));
+                    }
+                }
+
+                j--;
+            }
+        }
+
+        if (updatePosition)
+        {
+            this.trackedLaneX[slot] = desiredX;
+            this.trackedLaneY[slot] = desiredY;
+        }
+        if (updateAngle) this.trackedLaneAngle[slot] = desiredAngle;
+        if (updateAlpha) this.trackedLaneAlpha[slot] = desiredAlpha;
+    }
+
+    function updateTrackedLaneAngle(slot, desiredAngle)
+    {
+        if (!this.arrowFeatureUsed || slot < 0 || slot >= 8) return;
+
+        var oldAngle = this.trackedLaneAngle[slot];
+        var delta = desiredAngle - oldAngle;
+        if (delta == 0.0) return;
+
+        var bucket = this.rotatingNoteBuckets[slot];
+        var dataBucket = this.rotatingNoteDataBuckets[slot];
+        if (bucket != null && bucket.length > 0)
+        {
+            var i = bucket.length - 1;
+            while (i >= 0)
+            {
+                var note = bucket[i];
+
+                if (note == null || !note.alive || note.noteData != dataBucket[i])
+                {
+                    this.removeTrackedNoteAt(slot, i, true);
+                    i--;
+                    continue;
+                }
+
+                note.angle += delta;
+                i--;
+            }
+        }
+
+        this.trackedLaneAngle[slot] = desiredAngle;
+    }
+
+
+    function hardSyncTrackedLaneAngle(slot, desiredAngle)
+    {
+        if (slot < 0 || slot >= 8) return;
+
+        var oldAngle = this.trackedLaneAngle[slot];
+        var bucket = this.rotatingNoteBuckets[slot];
+        var dataBucket = this.rotatingNoteDataBuckets[slot];
+
+        if (bucket != null && bucket.length > 0)
+        {
+            var i = bucket.length - 1;
+
+            while (i >= 0)
+            {
+                var note = bucket[i];
+
+                if (note == null || !note.alive || note.noteData != dataBucket[i])
+                {
+                    this.removeTrackedNoteAt(slot, i, true);
+                    i--;
+                    continue;
+                }
+
+                var state = this.noteTransformState.get(note);
+
+                if (state != null)
+                {
+                    // Preserve any angle contribution made by another script.
+                    var expected = state.baseAngle + oldAngle;
+                    if (note.angle != expected)
+                    {
+                        state.baseAngle += note.angle - expected;
+                    }
+
+                    var finalAngle = state.baseAngle + desiredAngle;
+                    if (note.angle != finalAngle) note.angle = finalAngle;
+                    state.angle = desiredAngle;
+                }
+
+                i--;
+            }
+        }
+
+        this.trackedLaneAngle[slot] = desiredAngle;
+    }
+
+    function normalizeLane(direction)
+    {
+        // Note directions are integer-backed. & 3 is the normalized modulo-4
+        // lane and avoids %, branch and second assignment on every note event.
+        return Std.int(direction) & 3;
+    }
+
+    function applyNoteTransform(note, desiredX, desiredY, desiredAngle, desiredAlpha)
+    {
+        if (note == null) return;
+
+        var state = this.noteTransformState.get(note);
+
+        if (state == null)
+        {
+            state = {
+                data: note.noteData,
+                baseX: note.x,
+                baseY: note.yOffset,
+                baseAngle: note.angle,
+                baseAlpha: note.alpha,
+                x: 0.0,
+                y: 0.0,
+                angle: 0.0,
+                alpha: 1.0,
+                zeroBaseAlpha: note.alpha,
+                zeroAlphaSaved: false,
+                bucketSlot: -1,
+                bucketIndex: -1
+            };
+            this.noteTransformState.set(note, state);
+        }
+        else if (state.data != note.noteData)
+        {
+            // Pooled sprite reuse: V-Slice rebuilds X and alpha, but yOffset/
+            // angle may still contain our previous lane contribution.
+            var previousY = state.y;
+            var previousAngle = state.angle;
+
+            if (state.bucketSlot >= 0 && state.bucketSlot < 8)
+            {
+                previousY = this.trackedLaneY[state.bucketSlot];
+                previousAngle = this.trackedLaneAngle[state.bucketSlot];
+            }
+
+            note.yOffset -= previousY;
+            note.angle -= previousAngle;
+
+            // Remove the old pooled incarnation from its lane bucket before
+            // rebasing this NoteSprite for the new SongNoteData.
+            if (state.bucketSlot >= 0 && state.bucketSlot < 8 && state.bucketIndex >= 0)
+            {
+                this.removeTrackedNoteAt(state.bucketSlot, state.bucketIndex, false);
+            }
+
+            state.data = note.noteData;
+            state.baseX = note.x;
+            state.baseY = note.yOffset;
+            state.baseAngle = note.angle;
+            state.baseAlpha = note.alpha;
+            state.x = 0.0;
+            state.y = 0.0;
+            state.angle = 0.0;
+            state.alpha = 1.0;
+            state.zeroBaseAlpha = note.alpha;
+            state.zeroAlphaSaved = false;
+            state.bucketSlot = -1;
+            state.bucketIndex = -1;
+        }
+        else
+        {
+            // One-shot path only. If this already-tracked object is re-applied,
+            // use the lane contribution rather than stale per-frame state.
+            var appliedX = state.x;
+            var appliedY = state.y;
+            var appliedAngle = state.angle;
+            var appliedAlpha = state.alpha;
+
+            if (state.bucketSlot >= 0 && state.bucketSlot < 8)
+            {
+                appliedX = this.trackedLaneX[state.bucketSlot];
+                appliedY = this.trackedLaneY[state.bucketSlot];
+                appliedAngle = this.trackedLaneAngle[state.bucketSlot];
+                appliedAlpha = this.trackedLaneAlpha[state.bucketSlot];
+            }
+
+            var expectedX = state.baseX + appliedX;
+            var expectedY = state.baseY + appliedY;
+            var expectedAngle = state.baseAngle + appliedAngle;
+
+            if (note.x != expectedX) state.baseX += note.x - expectedX;
+            if (note.yOffset != expectedY) state.baseY += note.yOffset - expectedY;
+            if (note.angle != expectedAngle) state.baseAngle += note.angle - expectedAngle;
+
+            if (appliedAlpha > 0.0001)
+            {
+                var expectedAlpha = state.baseAlpha * appliedAlpha;
+                if (Math.abs(note.alpha - expectedAlpha) > 0.0001)
+                {
+                    state.baseAlpha = note.alpha / appliedAlpha;
+                }
+            }
+            else if (note.alpha > 0.0001)
+            {
+                state.baseAlpha = note.alpha;
+            }
+        }
+
+        var finalX = state.baseX + desiredX;
+        var finalY = state.baseY + desiredY;
+        var finalAngle = state.baseAngle + desiredAngle;
+        var finalAlpha = Math.max(0.0, Math.min(1.0, state.baseAlpha * desiredAlpha));
+
+        if (note.x != finalX) note.x = finalX;
+        if (note.yOffset != finalY) note.yOffset = finalY;
+        if (note.angle != finalAngle) note.angle = finalAngle;
+        if (note.alpha != finalAlpha) note.alpha = finalAlpha;
+
+        state.x = desiredX;
+        state.y = desiredY;
+        state.angle = desiredAngle;
+        state.alpha = desiredAlpha;
+
+        if (desiredAlpha <= 0.0001)
+        {
+            state.zeroBaseAlpha = state.baseAlpha;
+            state.zeroAlphaSaved = true;
+        }
+        else
+        {
+            state.zeroAlphaSaved = false;
+        }
+    }
+
+    function applyHoldTransform(hold, desiredX, desiredY, desiredAlpha)
+    {
+        if (hold == null) return;
+
+        var state = this.holdTransformState.get(hold);
+
+        if (state == null)
+        {
+            state = {
+                data: hold.noteData,
+                baseX: hold.x,
+                baseY: hold.yOffset,
+                baseAlpha: hold.alpha,
+                x: 0.0,
+                y: 0.0,
+                alpha: 1.0,
+                zeroBaseAlpha: hold.alpha,
+                zeroAlphaSaved: false,
+                bucketSlot: -1,
+                bucketIndex: -1
+            };
+            this.holdTransformState.set(hold, state);
+        }
+        else if (state.data != hold.noteData)
+        {
+            var previousY = state.y;
+            if (state.bucketSlot >= 0 && state.bucketSlot < 8)
+            {
+                previousY = this.trackedLaneY[state.bucketSlot];
+            }
+
+            hold.yOffset -= previousY;
+
+            if (state.bucketSlot >= 0 && state.bucketSlot < 8 && state.bucketIndex >= 0)
+            {
+                this.removeTrackedHoldAt(state.bucketSlot, state.bucketIndex, false);
+            }
+
+            state.data = hold.noteData;
+            state.baseX = hold.x;
+            state.baseY = hold.yOffset;
+            state.baseAlpha = hold.alpha;
+            state.x = 0.0;
+            state.y = 0.0;
+            state.alpha = 1.0;
+            state.zeroBaseAlpha = hold.alpha;
+            state.zeroAlphaSaved = false;
+            state.bucketSlot = -1;
+            state.bucketIndex = -1;
+        }
+        else
+        {
+            var appliedX = state.x;
+            var appliedY = state.y;
+            var appliedAlpha = state.alpha;
+
+            if (state.bucketSlot >= 0 && state.bucketSlot < 8)
+            {
+                appliedX = this.trackedLaneX[state.bucketSlot];
+                appliedY = this.trackedLaneY[state.bucketSlot];
+                appliedAlpha = this.trackedLaneAlpha[state.bucketSlot];
+            }
+
+            var expectedX = state.baseX + appliedX;
+            var expectedY = state.baseY + appliedY;
+
+            if (hold.x != expectedX) state.baseX += hold.x - expectedX;
+            if (hold.yOffset != expectedY) state.baseY += hold.yOffset - expectedY;
+
+            if (appliedAlpha > 0.0001)
+            {
+                var expectedAlpha = state.baseAlpha * appliedAlpha;
+                if (Math.abs(hold.alpha - expectedAlpha) > 0.0001)
+                {
+                    state.baseAlpha = hold.alpha / appliedAlpha;
+                }
+            }
+            else if (hold.alpha > 0.0001)
+            {
+                state.baseAlpha = hold.alpha;
+            }
+        }
+
+        var finalX = state.baseX + desiredX;
+        var finalY = state.baseY + desiredY;
+        var finalAlpha = Math.max(0.0, Math.min(1.0, state.baseAlpha * desiredAlpha));
+
+        if (hold.x != finalX) hold.x = finalX;
+        if (hold.yOffset != finalY) hold.yOffset = finalY;
+        if (hold.alpha != finalAlpha) hold.alpha = finalAlpha;
+
+        state.x = desiredX;
+        state.y = desiredY;
+        state.alpha = desiredAlpha;
+
+        if (desiredAlpha <= 0.0001)
+        {
+            state.zeroBaseAlpha = state.baseAlpha;
+            state.zeroAlphaSaved = true;
+        }
+        else
+        {
+            state.zeroAlphaSaved = false;
+        }
+    }
+
+    function applyReceptorAlpha(receptor, slot, factor)
+    {
+        if (receptor == null || slot < 0 || slot >= 8) return;
+
+        var oldFactor = this.receptorAlphaFactor[slot];
+        if (factor == oldFactor)
+        {
+            if (factor == 1.0) this.receptorAlphaTracked[slot] = false;
+            return;
+        }
+
+        if (oldFactor > 0.0001)
+        {
+            if (factor > 0.0001)
+            {
+                // Ratio multiplication preserves any external alpha edit.
+                receptor.alpha *= factor / oldFactor;
+            }
+            else
+            {
+                this.receptorZeroBaseAlpha[slot] = receptor.alpha / oldFactor;
+                this.receptorZeroBaseValid[slot] = true;
+                receptor.alpha = 0.0;
+            }
+        }
+        else
+        {
+            // Preserve a third-party edit that happened while ArrowsControl was 0.
+            if (receptor.alpha > 0.0001)
+            {
+                this.receptorZeroBaseAlpha[slot] = receptor.alpha;
+                this.receptorZeroBaseValid[slot] = true;
+            }
+
+            var baseAlpha = this.receptorZeroBaseValid[slot]
+                ? this.receptorZeroBaseAlpha[slot]
+                : this.receptorBaseAlpha[slot];
+
+            receptor.alpha = Math.max(0.0, Math.min(1.0, baseAlpha * factor));
+
+            if (factor > 0.0001)
+            {
+                this.receptorZeroBaseValid[slot] = false;
+            }
+        }
+
+        this.receptorAlphaFactor[slot] = factor;
+        this.receptorAlphaTracked[slot] = factor != 1.0;
+    }
+
+    function restoreReceptorAlpha(receptor, slot)
+    {
+        if (receptor == null || slot < 0 || slot >= 8) return;
+
+        var factor = this.receptorAlphaFactor[slot];
+        if (factor == 1.0)
+        {
+            this.receptorAlphaTracked[slot] = false;
+            this.receptorZeroBaseValid[slot] = false;
+            return;
+        }
+
+        if (factor > 0.0001)
+        {
+            receptor.alpha /= factor;
+        }
+        else
+        {
+            if (receptor.alpha > 0.0001)
+            {
+                this.receptorZeroBaseAlpha[slot] = receptor.alpha;
+                this.receptorZeroBaseValid[slot] = true;
+            }
+
+            var baseAlpha = this.receptorZeroBaseValid[slot]
+                ? this.receptorZeroBaseAlpha[slot]
+                : this.receptorBaseAlpha[slot];
+
+            receptor.alpha = Math.max(0.0, Math.min(1.0, baseAlpha));
+        }
+
+        this.receptorAlphaFactor[slot] = 1.0;
+        this.receptorAlphaTracked[slot] = false;
+        this.receptorZeroBaseValid[slot] = false;
+    }
+
+    function getSplashGroup(side, line)
+    {
+        if (line == null || side < 0 || side > 1) return null;
+
+        var cached = this.splashGroups[side];
+        if (cached != null && cached.members != null) return cached;
+
+        if (line.members == null) return null;
+
+        for (child in line.members)
+        {
+            if (child == null) continue;
+            if (child.zIndex == 50)
+            {
+                this.splashGroups[side] = child;
+                return child;
+            }
+        }
+
+        return null;
+    }
+
+    function splashLane(splash)
+    {
+        if (splash == null || splash.animation == null || splash.animation.curAnim == null) return -1;
+
+        var name = splash.animation.curAnim.name;
+        if (name == null) return -1;
+
+        if (name.indexOf('splashLEFT') == 0) return 0;
+        if (name.indexOf('splashDOWN') == 0) return 1;
+        if (name.indexOf('splashUP') == 0) return 2;
+        if (name.indexOf('splashRIGHT') == 0) return 3;
+        return -1;
+    }
+
+    function removeCachedSplashAt(side, index)
+    {
+        if (side < 0 || side > 1) return;
+
+        var refs = this.activeSplashRefs[side];
+        if (refs == null || index < 0 || index >= refs.length) return;
+
+        var lanes = this.activeSplashLanes[side];
+        var names = this.activeSplashAnimNames[side];
+        var offsetsX = this.activeSplashOffsetX[side];
+        var offsetsY = this.activeSplashOffsetY[side];
+
+        var last = refs.length - 1;
+        if (index != last)
+        {
+            refs[index] = refs[last];
+            lanes[index] = lanes[last];
+            names[index] = names[last];
+            offsetsX[index] = offsetsX[last];
+            offsetsY[index] = offsetsY[last];
+        }
+
+        refs.pop();
+        lanes.pop();
+        names.pop();
+        offsetsX.pop();
+        offsetsY.pop();
+    }
+
+    function rebuildSplashCache(side, line)
+    {
+        if (line == null || side < 0 || side > 1) return;
+
+        var group = this.getSplashGroup(side, line);
+        if (group == null || group.members == null) return;
+
+        var refs = this.activeSplashRefs[side];
+        var lanes = this.activeSplashLanes[side];
+        var names = this.activeSplashAnimNames[side];
+        var offsetsX = this.activeSplashOffsetX[side];
+        var offsetsY = this.activeSplashOffsetY[side];
+
+        refs.resize(0);
+        lanes.resize(0);
+        names.resize(0);
+        offsetsX.resize(0);
+        offsetsY.resize(0);
+
+        for (splash in group.members)
+        {
+            if (splash == null || !splash.alive
+                || splash.animation == null || splash.animation.curAnim == null)
+            {
+                continue;
+            }
+
+            var animName = splash.animation.curAnim.name;
+            var state = this.splashTransformState.get(splash);
+            var lane = -1;
+
+            if (state != null && state.animName == animName)
+            {
+                lane = state.lane;
+            }
+            else
+            {
+                lane = this.splashLane(splash);
+                if (lane < 0 || lane > 3) continue;
+
+                var slot = (side << 2) + lane;
+                var receptor = this.cachedReceptors[slot];
+                if (receptor == null) continue;
+
+                var index = slot * 3;
+                var arrowX = this.arrowFeatureUsed ? this.arrowValues[index] : 0.0;
+                var arrowY = this.arrowFeatureUsed ? this.arrowValues[index + 1] : 0.0;
+
+                if (state == null || state.lane != lane)
+                {
+                    state = {
+                        lane: lane,
+                        animName: animName,
+                        offsetX: splash.x - (receptor.x - arrowX),
+                        offsetY: splash.y - (receptor.y - arrowY)
+                    };
+                    this.splashTransformState.set(splash, state);
+                }
+                else
+                {
+                    state.animName = animName;
+                }
+            }
+
+            refs.push(splash);
+            lanes.push(lane);
+            names.push(animName);
+            offsetsX.push(state.offsetX);
+            offsetsY.push(state.offsetY);
+        }
+    }
+
+    function syncNoteSplashes(side, line)
+    {
+        if (line == null || side < 0 || side > 1) return;
+
+        // A splash is constructed after onNoteHit. Only that frame needs pool
+        // discovery; normal X/Y movement frames stay on direct cached refs.
+        if (this.splashSyncPending[side])
+        {
+            this.rebuildSplashCache(side, line);
+        }
+
+        var refs = this.activeSplashRefs[side];
+        if (refs == null || refs.length == 0) return;
+
+        var lanes = this.activeSplashLanes[side];
+        var names = this.activeSplashAnimNames[side];
+        var offsetsX = this.activeSplashOffsetX[side];
+        var offsetsY = this.activeSplashOffsetY[side];
+
+        var i = refs.length - 1;
+        while (i >= 0)
+        {
+            var splash = refs[i];
+
+            if (splash == null || !splash.alive
+                || splash.animation == null || splash.animation.curAnim == null
+                || splash.animation.curAnim.name != names[i])
+            {
+                this.removeCachedSplashAt(side, i);
+                i--;
+                continue;
+            }
+
+            var lane = lanes[i];
+            if (lane < 0 || lane > 3)
+            {
+                this.removeCachedSplashAt(side, i);
+                i--;
+                continue;
+            }
+
+            var receptor = this.cachedReceptors[(side << 2) + lane];
+            if (receptor == null)
+            {
+                i--;
+                continue;
+            }
+
+            var desiredX = receptor.x + offsetsX[i];
+            var desiredY = receptor.y + offsetsY[i];
+
+            if (splash.x != desiredX) splash.x = desiredX;
+            if (splash.y != desiredY) splash.y = desiredY;
+
+            i--;
+        }
+    }
+
+    function restoreAllSplashes(side, line)
+    {
+        if (line == null || side < 0 || side > 1 || line.members == null) return;
+
+        var group = this.getSplashGroup(side, line);
+        if (group == null || group.members == null) return;
+
+        for (splash in group.members)
+        {
+            if (splash == null) continue;
+
+            var state = this.splashTransformState.get(splash);
+            if (state == null) continue;
+
+            if (splash.alive)
+            {
+                var lane = state.lane;
+                if (lane < 0 || lane > 3) lane = this.splashLane(splash);
+
+                if (lane >= 0 && lane <= 3)
+                {
+                    var receptor = this.cachedReceptors[(side << 2) + lane];
+                    if (receptor != null)
+                    {
+                        splash.x = receptor.x + state.offsetX;
+                        splash.y = receptor.y + state.offsetY;
+                    }
+                }
+            }
+
+            this.splashTransformState.remove(splash);
+        }
+
+        this.activeSplashRefs[side].resize(0);
+        this.activeSplashLanes[side].resize(0);
+        this.activeSplashAnimNames[side].resize(0);
+        this.activeSplashOffsetX[side].resize(0);
+        this.activeSplashOffsetY[side].resize(0);
+    }
+
+    function restoreTrackedNote(note)
+    {
+        if (note == null) return;
+
+        var state = this.noteTransformState.get(note);
+        if (state == null) return;
+
+        var appliedX = state.x;
+        var appliedY = state.y;
+        var appliedAngle = state.angle;
+        var appliedAlpha = state.alpha;
+
+        if (state.bucketSlot >= 0 && state.bucketSlot < 8)
+        {
+            appliedX = this.trackedLaneX[state.bucketSlot];
+            appliedY = this.trackedLaneY[state.bucketSlot];
+            appliedAngle = this.trackedLaneAngle[state.bucketSlot];
+            appliedAlpha = this.trackedLaneAlpha[state.bucketSlot];
+        }
+
+        note.x -= appliedX;
+        note.yOffset -= appliedY;
+        note.angle -= appliedAngle;
+
+        if (appliedAlpha > 0.0001)
+        {
+            note.alpha = Math.max(0.0, Math.min(1.0, note.alpha / appliedAlpha));
+        }
+        else
+        {
+            var baseAlpha = state.zeroAlphaSaved ? state.zeroBaseAlpha : state.baseAlpha;
+            if (note.alpha > 0.0001) baseAlpha = note.alpha;
+            note.alpha = Math.max(0.0, Math.min(1.0, baseAlpha));
+        }
+
+        this.noteTransformState.remove(note);
+    }
+
+    function restoreTrackedHold(hold)
+    {
+        if (hold == null) return;
+
+        var state = this.holdTransformState.get(hold);
+        if (state == null) return;
+
+        var appliedX = state.x;
+        var appliedY = state.y;
+        var appliedAlpha = state.alpha;
+
+        if (state.bucketSlot >= 0 && state.bucketSlot < 8)
+        {
+            appliedX = this.trackedLaneX[state.bucketSlot];
+            appliedY = this.trackedLaneY[state.bucketSlot];
+            appliedAlpha = this.trackedLaneAlpha[state.bucketSlot];
+        }
+
+        hold.x -= appliedX;
+        hold.yOffset -= appliedY;
+
+        if (appliedAlpha > 0.0001)
+        {
+            hold.alpha = Math.max(0.0, Math.min(1.0, hold.alpha / appliedAlpha));
+        }
+        else
+        {
+            var baseAlpha = state.zeroAlphaSaved ? state.zeroBaseAlpha : state.baseAlpha;
+            if (hold.alpha > 0.0001) baseAlpha = hold.alpha;
+            hold.alpha = Math.max(0.0, Math.min(1.0, baseAlpha));
+        }
+
+        this.holdTransformState.remove(hold);
+    }
+
+    function restoreAllNoteTransforms(line)
+    {
+        if (line == null) return;
+
+        if (line.notes != null)
+        {
+            for (note in line.notes.members)
+            {
+                if (note != null) this.restoreTrackedNote(note);
+            }
+        }
+
+        if (line.holdNotes != null)
+        {
+            for (hold in line.holdNotes.members)
+            {
+                if (hold != null) this.restoreTrackedHold(hold);
+            }
+        }
+    }
+
+
+
+
+    function applyShakeSettings(data)
+    {
+        // Remove old offsets before changing target/lanes.
+        this.restoreShakeAll();
+
+        this.shakeEnabled = this.flag(data, 'shakeEnabled', true);
+        this.shakeStrength = this.number(data, 'shakeStrength', 5.0, 0, 100);
+        this.shakeSide = this.text(data, 'shakeSide', 'player');
+
+        var all = this.flag(data, 'shakeAllArrows', true);
+
+        if (all)
+        {
+            this.shakeLanes[0] = true;
+            this.shakeLanes[1] = true;
+            this.shakeLanes[2] = true;
+            this.shakeLanes[3] = true;
+        }
+        else
+        {
+            this.shakeLanes[0] = this.flag(data, 'shakeLeft', false);
+            this.shakeLanes[1] = this.flag(data, 'shakeDown', false);
+            this.shakeLanes[2] = this.flag(data, 'shakeUp', false);
+            this.shakeLanes[3] = this.flag(data, 'shakeRight', false);
+        }
+
+        if (this.shakeStrength <= 0
+            || (!this.shakeLanes[0] && !this.shakeLanes[1] && !this.shakeLanes[2] && !this.shakeLanes[3]))
+        {
+            this.shakeEnabled = false;
+        }
+
+        this.rebuildShakeSlots();
+        this.shakeAccumulator = 0.0;
+
+        // Match the old standalone ArrowShake behavior: the effect is visible
+        // immediately when its settings event fires.
+        if (this.shakeEnabled) this.applyShakeNow();
+    }
+
+    function rebuildShakeSlots()
+    {
+        this.shakeSlots.resize(0);
+
+        if (!this.shakeEnabled) return;
+
+        for (side in 0...2)
+        {
+            if (!this.sideSelected(this.shakeSide, side)) continue;
+
+            for (lane in 0...4)
+            {
+                if (this.shakeLanes[lane])
+                {
+                    this.shakeSlots.push((side << 2) + lane);
+                }
+            }
+        }
+    }
+
+    function applyShakeNow()
+    {
+        if (!this.shakeEnabled || this.owner == null) return;
+
+        // Only selected receptors are iterated. No note/sustain work.
+        for (slot in this.shakeSlots)
+        {
+            if (slot < 0 || slot >= 8) continue;
+
+            var receptor = this.cachedReceptors[slot];
+            if (receptor == null) continue;
+
+            // Remove this event's previous transient offset first.
+            receptor.x -= this.lastShakeX[slot];
+            receptor.y -= this.lastShakeY[slot];
+
+            var ox = (Math.random() * 2.0 - 1.0) * this.shakeStrength;
+            var oy = (Math.random() * 2.0 - 1.0) * this.shakeStrength;
+
+            receptor.x += ox;
+            receptor.y += oy;
+
+            this.lastShakeX[slot] = ox;
+            this.lastShakeY[slot] = oy;
+        }
+    }
+
+    function restoreShakeAll()
+    {
+        if (this.owner == null)
+        {
+            this.clearShakeOffsets();
+            return;
+        }
+
+        for (slot in 0...8)
+        {
+            var ox = this.lastShakeX[slot];
+            var oy = this.lastShakeY[slot];
+
+            if (ox == 0.0 && oy == 0.0) continue;
+
+            var receptor = this.cachedReceptors[slot];
+
+            if (receptor != null)
+            {
+                receptor.x -= ox;
+                receptor.y -= oy;
+            }
+
+            this.lastShakeX[slot] = 0.0;
+            this.lastShakeY[slot] = 0.0;
+        }
+    }
+
+    function clearShakeOffsets()
+    {
+        for (slot in 0...8)
+        {
+            this.lastShakeX[slot] = 0.0;
+            this.lastShakeY[slot] = 0.0;
+        }
+    }
+
+    function clearShakeState()
+    {
+        this.shakeEnabled = false;
+        this.shakeStrength = 0.0;
+        this.shakeSide = 'player';
+        this.shakeLanes[0] = true;
+        this.shakeLanes[1] = true;
+        this.shakeLanes[2] = true;
+        this.shakeLanes[3] = true;
+        this.shakeSlots.resize(0);
+        this.shakeAccumulator = 0.0;
+        this.clearShakeOffsets();
+    }
+
+    function restoreInjectedTransforms(game)
+    {
+        if (game == null || this.owner != game) return;
+
+        this.restoreStrumline(0, game.playerStrumline);
+        this.restoreStrumline(1, game.opponentStrumline);
+    }
+
+    function restoreStrumline(side, line)
+    {
+        if (line == null) return;
+
+        // Remove our per-note lane transforms before clearing receptor/strum data.
+        this.restoreAllNoteTransforms(line);
+
+        var strumIndex = side * 2;
+        line.x -= this.lastStrumApplied[strumIndex];
+        line.y -= this.lastStrumApplied[strumIndex + 1];
+
+        for (lane in 0...4)
+        {
+            var receptor = line.getByIndex(lane);
+            if (receptor == null) continue;
+
+            var slot = (side << 2) + lane;
+            var index = slot * 3;
+            receptor.x -= this.lastArrowApplied[index];
+            receptor.y -= this.lastArrowApplied[index + 1];
+            receptor.angle -= this.lastArrowApplied[index + 2];
+            this.restoreReceptorAlpha(receptor, slot);
+        }
+
+        // Re-anchor any splash that is still playing after the receptors return.
+        this.restoreAllSplashes(side, line);
+    }
+
+    function resetAll()
+    {
+        var game = PlayState.instance;
+
+        if (game != null && this.owner == game)
+        {
+            // Shake is a receptor-only offset. Remove it before restoring the
+            // persistent ArrowsControl contribution.
+            this.restoreShakeAll();
+            this.restoreInjectedTransforms(game);
+        }
+
+        this.clearValues();
+        this.clearShakeState();
+    }
+
+
+    function clearValues()
+    {
+        this.enabled = false;
+        this.frameActive = false;
+        this.pendingEvents.resize(0);
+
+        this.strumFeatureUsed = false;
+        this.arrowFeatureUsed = false;
+        this.opacityFeatureUsed = false;
+
+        this.splashSyncPending[0] = false;
+        this.splashSyncPending[1] = false;
+        this.activeSpinMask = 0;
+        this.arrowPositionMoveMask = 0;
+        this.arrowAngleMoveMask = 0;
+        this.arrowAlphaMoveMask = 0;
+        this.strumMoveMask = 0;
+        this.strumAlphaMoveMask = 0;
+        this.positionDirtyMask = 0;
+        this.alphaDirtyMask = 0;
+        this.rotationFrameMask = 0;
+        this.hardAngleSyncMask = 0;
+        this.strumDirtySideMask = 0;
+
+        for (i in 0...4)
+        {
+            this.strumValues[i] = 0.0;
+            this.strumStarts[i] = 0.0;
+            this.strumTargets[i] = 0.0;
+            this.strumStartBeats[i] = 0.0;
+            this.strumDurations[i] = 0.0;
+            this.lastStrumApplied[i] = 0.0;
+        }
+
+        for (i in 0...2)
+        {
+            this.strumAlphaValues[i] = 1.0;
+            this.strumAlphaStarts[i] = 1.0;
+            this.strumAlphaTargets[i] = 1.0;
+            this.strumAlphaStartBeats[i] = 0.0;
+            this.strumAlphaDurations[i] = 0.0;
+        }
+
+        this.initArrowArrays();
+
+        for (i in 0...24)
+        {
+            this.arrowValues[i] = 0.0;
+            this.arrowStarts[i] = 0.0;
+            this.arrowTargets[i] = 0.0;
+            this.arrowStartBeats[i] = 0.0;
+            this.arrowDurations[i] = 0.0;
+            this.lastArrowApplied[i] = 0.0;
+        }
+
+        for (i in 0...8)
+        {
+            this.spinBase[i] = 0.0;
+            this.spinAnchorBeat[i] = 0.0;
+            this.spinSpeed[i] = 0.0;
+
+            this.arrowAlphaValues[i] = 1.0;
+            this.arrowAlphaStarts[i] = 1.0;
+            this.arrowAlphaTargets[i] = 1.0;
+            this.arrowAlphaStartBeats[i] = 0.0;
+            this.arrowAlphaDurations[i] = 0.0;
+
+            this.receptorBaseAlpha[i] = 1.0;
+            this.receptorAlphaFactor[i] = 1.0;
+            this.receptorAlphaTracked[i] = false;
+            this.receptorZeroBaseAlpha[i] = 1.0;
+            this.receptorZeroBaseValid[i] = false;
+
+            this.trackedLaneX[i] = 0.0;
+            this.trackedLaneY[i] = 0.0;
+            this.trackedLaneAngle[i] = 0.0;
+            this.trackedLaneAlpha[i] = 1.0;
+
+            this.rotatingNoteBuckets[i] = [];
+            this.rotatingNoteDataBuckets[i] = [];
+            this.activeHoldBuckets[i] = [];
+            this.activeHoldDataBuckets[i] = [];
+
+        }
+
+        this.trackingLaneMask = 0;
+        this.seededLaneMask = 0;
+        this.liveUpdateLaneMask = 0;
+        this.positionEffectMask = 0;
+        this.transformStateSideMask = 0;
+        this.splashGroups[0] = null;
+        this.splashGroups[1] = null;
+
+        for (side in 0...2)
+        {
+            this.activeSplashRefs[side].resize(0);
+            this.activeSplashLanes[side].resize(0);
+            this.activeSplashAnimNames[side].resize(0);
+            this.activeSplashOffsetX[side].resize(0);
+            this.activeSplashOffsetY[side].resize(0);
+        }
+
+        this.noteTransformState = new ObjectMap();
+        this.holdTransformState = new ObjectMap();
+        this.splashTransformState = new ObjectMap();
+
+        this.strumMoveBeats = 1.0;
+        this.arrowMoveBeats = 1.0;
+        this.arrowTurnBeats = 1.0;
+        this.cachedConductor = null;
+    }
+
+    override function onSongRetry(event)
+    {
+        this.resetAll();
+    }
+
+    override function onSongLoaded(event)
+    {
+        this.owner = null;
+        this.clearValues();
+        this.clearShakeState();
+
+        var game = PlayState.instance;
+        if (game != null) this.bindGame(game);
+    }
+
+    override function onSongEnd(event)
+    {
+        if (event != null && event.eventCanceled) return;
+
+        this.enabled = false;
+        this.frameActive = false;
+        this.shakeEnabled = false;
+        this.pendingEvents.resize(0);
+        this.owner = null;
+        this.clearShakeOffsets();
+    }
+
+    override function onDestroy(event)
+    {
+        this.enabled = false;
+        this.frameActive = false;
+        this.shakeEnabled = false;
+        this.pendingEvents.resize(0);
+        this.owner = null;
+        this.clearShakeOffsets();
+    }
+}

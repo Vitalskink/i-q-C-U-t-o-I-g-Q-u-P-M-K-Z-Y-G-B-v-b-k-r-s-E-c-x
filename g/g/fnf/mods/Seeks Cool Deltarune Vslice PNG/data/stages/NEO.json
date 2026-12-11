@@ -1,0 +1,200 @@
+{
+ "version": "1.0.2",
+ "name": "NEO",
+  "props": [
+    {
+      "danceEvery": 0,
+      "zIndex": 3,
+      "position": [ -500, -400 ],
+      "scale": [ 5000, 5000 ],
+      "animType": "sparrow",
+      "name": "blacksquare",
+      "isPixel": false,
+      "assetPath": "#000000",
+      "scroll": [ 0, 0 ],
+      "animations": []
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [],
+      "assetPath": "stages/NEO/neobg",
+      "atlasSettings": null,
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "neobg",
+      "position": [ -1322, -862 ],
+      "scale": 1.7,
+      "scroll": [ 1, 1 ],
+      "startingAnimation": "",
+      "zIndex": 1
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [
+        {
+          "animType": null,
+          "assetPath": null,
+          "flipX": false,
+          "flipY": false,
+          "frameIndices": [],
+          "frameRate": 12,
+          "looped": true,
+          "name": "idle",
+          "offsets": [ 0, 0 ],
+          "prefix": "rail move0"
+        }
+      ],
+      "assetPath": "stages/NEO/rail",
+      "atlasSettings": null,
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "rail2",
+      "position": [ -836, 533 ],
+      "scale": [
+        2.5,
+        1.2
+      ],
+      "scroll": [ 1, 1 ],
+      "startingAnimation": "idle",
+      "zIndex": 4
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [
+        {
+          "animType": null,
+          "assetPath": null,
+          "flipX": false,
+          "flipY": false,
+          "frameIndices": [],
+          "frameRate": 12,
+          "looped": true,
+          "name": "idle",
+          "offsets": [ 0, 0 ],
+          "prefix": "rail move0"
+        }
+      ],
+      "assetPath": "stages/NEO/rail",
+      "atlasSettings": null,
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "rail",
+      "position": [ -844, 644 ],
+      "scale": [
+        2.5,
+        1.2
+      ],
+      "scroll": [ 1, 1 ],
+      "startingAnimation": "idle",
+      "zIndex": 5
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [
+        {
+          "animType": null,
+          "assetPath": null,
+          "flipX": false,
+          "flipY": false,
+          "frameIndices": [],
+          "frameRate": 12,
+          "looped": true,
+          "name": "idle",
+          "offsets": [ 0, 0 ],
+          "prefix": "rail move0"
+        }
+      ],
+      "assetPath": "stages/NEO/rail",
+      "atlasSettings": null,
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "rail3",
+      "position": [ -874, 752 ],
+      "scale": [
+        2.5,
+        1.2
+      ],
+      "scroll": [ 1, 1 ],
+      "startingAnimation": "idle",
+      "zIndex": 6
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [],
+      "assetPath": "stages/NEO/dangle",
+      "atlasSettings": null,
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "dangle",
+      "position": [ -645, -455 ],
+      "scale": [
+        0.9,
+        1.6
+      ],
+      "scroll": [ 1, 1 ],
+      "startingAnimation": "",
+      "zIndex": 5
+    }
+  ],
+ "characters": {
+  "bf": {
+   "alpha": 1,
+   "angle": 0,
+   "cameraOffsets": [35, -200],
+   "position": [1432, 1282],
+   "scale": 1,
+   "scroll": [1, 1],
+   "zIndex": 300
+  },
+  "dad": {
+   "alpha": 1,
+   "angle": 0,
+   "cameraOffsets": [200, -10],
+   "position": [155.4, 942.8],
+   "scale": 1.1,
+   "scroll": [1, 1],
+   "zIndex": 200
+  },
+  "gf": {
+   "alpha": 1,
+   "angle": 0,
+   "cameraOffsets": [316, -156],
+   "position": [1176, 1199],
+   "scale": 1,
+   "scroll": [1, 1],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.75,
+ "directory": "shared"
+}

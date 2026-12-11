@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "name": "Susie Boing",
+  "renderType": "multisparrow",
+  "assetPath": "characters/susie",
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "susie",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "susie idle0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "susie left0",
+      "offsets": [ 8, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "susie down0",
+      "offsets": [ 26, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "susie up0",
+      "offsets": [ -7, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "susie right0",
+      "offsets": [ 103, -0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "susie left0",
+      "offsets": [ 8, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "susie down0",
+      "offsets": [ 26, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "susie up0",
+      "offsets": [ -7, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "susie right0",
+      "offsets": [ 103, -0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "atk",
+      "prefix": "susie atk0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    }
+  ]
+}

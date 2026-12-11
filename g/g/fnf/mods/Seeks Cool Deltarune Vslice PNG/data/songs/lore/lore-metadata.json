@@ -1,0 +1,40 @@
+{
+  "version": "2.2.4",
+  "songName": "Lore",
+  "artist": "Seek's Music and Stuff",
+  "charter": "Seek's Music and Stuff",
+  "offsets": {},
+  "playData": {
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "gaser",
+      "girlfriend": "jaru",
+      "opponent": "hbc",
+      "opponentVocals": [
+        "halfbreadchaos"
+      ],
+      "playerVocals": [
+        "gaser"
+      ]
+    },
+    "stage": "lore",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 6
+    },
+    "album": "delt",
+    "stickerPack": "lore",
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.6",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 210,
+      "bt": [ 4, 4, 4, 4 ]
+    }
+  ]
+}

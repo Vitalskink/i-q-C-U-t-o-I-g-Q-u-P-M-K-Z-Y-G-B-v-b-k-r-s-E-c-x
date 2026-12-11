@@ -1,0 +1,97 @@
+import funkin.play.stage.Stage;
+import flixel.tweens.FlxTween;
+import funkin.play.PlayState;
+import funkin.util.FlxTweenUtil;
+import flixel.tweens.FlxEase;
+import flixel.FlxG;
+
+class StarsStage extends Stage {
+
+    function new() {
+        super('Stars');
+    }
+
+    // Срабатывает при начале отсчета (в том числе при рестарте)
+    function onCountdownStart(event:ScriptEvent):Void {
+        teleportObjects();
+        resetStage();
+
+        HPbarColor();
+    }
+
+    // Сброс при нажатии "Retry" в меню паузы
+    override function onSongRetry(event:ScriptEvent):Void {
+        super.onSongRetry(event);
+        teleportObjects();
+        resetStage();
+    }
+
+    function resetStage():Void {
+        var blackSquare = getNamedProp('blacksquare');
+        if (blackSquare != null) blackSquare.alpha = 1;
+
+        var starsObj = getNamedProp('stars');
+        if (starsObj != null) starsObj.alpha = 0.0001;
+
+        var holyObj = getNamedProp('holy');
+        if (holyObj != null) holyObj.alpha = 0.0001;
+    }
+
+    function teleportObjects():Void {
+        // Для каждого объекта: находим его, отменяем движение и ставим координаты
+        
+        var road = getNamedProp('road');
+        if (road != null) {
+            FlxTween.cancelTweensOf(road); // Останавливаем эвент, если он еще двигал объект 
+            road.x = -978; // ВПИШИ СЮДА СВОЙ X
+            road.y = -704; // ВПИШИ СЮДА СВОЙ Y
+        }
+
+        var tree1 = getNamedProp('tree1');
+        if (tree1 != null) {
+            FlxTween.cancelTweensOf(tree1);
+            tree1.x = 1074; // ВПИШИ СВОЙ X
+            tree1.y = -318; // ВПИШИ СВОЙ Y
+        }
+
+        var tree1_2 = getNamedProp('tree1 (2)');
+        if (tree1_2 != null) {
+            FlxTween.cancelTweensOf(tree1_2);
+            tree1_2.x = -396; // ВПИШИ СВОЙ X
+            tree1_2.y = -229; // ВПИШИ СВОЙ Y
+        }
+
+	var tree1_2 = getNamedProp('tree1 (2) (2)');
+        if (tree1_2 != null) {
+            FlxTween.cancelTweensOf(tree1_2);
+            tree1_2.x = 789; // ВПИШИ СВОЙ X
+            tree1_2.y = -229; // ВПИШИ СВОЙ Y
+        }
+
+	var tree1_2 = getNamedProp('tree1 (2) (1)');
+        if (tree1_2 != null) {
+            FlxTween.cancelTweensOf(tree1_2);
+            tree1_2.x = -1026; // ВПИШИ СВОЙ X
+            tree1_2.y = -324; // ВПИШИ СВОЙ Y
+        }
+
+	var tree1_2 = getNamedProp('tree1 (1)');
+        if (tree1_2 != null) {
+            FlxTween.cancelTweensOf(tree1_2);
+            tree1_2.x = 9; // ВПИШИ СВОЙ X
+            tree1_2.y = -312; // ВПИШИ СВОЙ Y
+        }
+
+        // ПОВТОРИ ТАКУЮ ЖЕ ПРОВЕРКУ ДЛЯ ОСТАЛЬНЫХ ДЕРЕВЬЕВ:
+        // "tree1 (2) (2)", "tree1 (2) (1)", "tree1 (1)"
+    }
+
+    function HPbarColor() 
+        { 
+        var opponentColor = 0xFFFFFE23; 
+        var playerColor = 0xFF34AFD1; 
+         
+        PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+        PlayState.instance.healthBar.updateBar(); 
+        }
+}

@@ -1,0 +1,120 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import flixel.tweens.FlxTween;
+import funkin.util.FlxTweenUtil;
+import flixel.tweens.FlxEase;
+
+class JevilCharacter extends MultiSparrowCharacter
+{
+	var jevilTween:FlxTween;
+	var jevilBaseY:Float = 0;
+	var jevilBaseYSet:Bool = false;
+
+	var glitch:Bool = false;
+
+	function new()
+	{
+		super('jevil');
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+
+		if (!jevilBaseYSet)
+		{
+			jevilBaseY = y;
+			jevilBaseYSet = true;
+		}
+
+		if (jevilTween != null)
+		{
+			jevilTween.cancel();
+		}
+
+		// Всегда начинаем левитацию от исходной позиции сцены.
+		set_y(jevilBaseY);
+
+		jevilTween = FlxTween.num(0, 50, 0.75,{
+			ease: FlxEase.sineInOut,
+			type: 4
+		}, function (value:Float) {
+			if (jevilTween != null && jevilTween.active)
+			{
+				set_y(jevilBaseY + value);
+			}
+		});
+	}
+
+	override function playAnimation(name:String, restart:Bool, ignoreOther:Bool = false):Void
+	{
+		var animName = name;
+
+		if (glitch) {
+			var madAnim = animation.getByName(name + "-alt");
+			if (madAnim != null) 
+			{
+				animName = name + "-alt";
+			}
+		}
+
+		super.playAnimation(animName, restart, ignoreOther);
+
+		// ВКЛЮЧАЕМ holy при нужной анимации
+		if (name == "chaos")
+		{
+			setGlitch(true);
+		}
+	}
+
+	function onNoteHit(event:HitNoteScriptEvent):Void 
+	{
+
+		if (!event.note.noteData.getMustHitNote()
+			&& characterType == CharacterType.DAD) {
+			FlxG.camera.shake(0.005, 0.05);
+		}
+
+		super.onNoteHit(event);
+	}
+
+	override function onCreate(event:ScriptEvent):Void
+	{
+		super.onCreate(event);
+		
+		jevilTween = FlxTween.num(0, 50, 0.75,{
+			ease: FlxEase.sineInOut,
+			type: 4
+		}, function (value:Float) {if (jevilTween.active){set_y(value);}});
+	}
+
+	function onPause(event:PauseScriptEvent) {
+		FlxTweenUtil.pauseTween(jevilTween);
+
+	}
+
+  function onResume(event:ScriptEvent) {
+		FlxTweenUtil.resumeTween(jevilTween);
+
+	}
+
+	function onSongRetry(event:SongRetryEvent):Void
+	{
+		super.onSongRetry(event);
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	function setGlitch(glitchbool:Bool):Void {
+		glitch = glitchbool;
+		idleSuffix = glitch ? "" : "";
+	}
+}

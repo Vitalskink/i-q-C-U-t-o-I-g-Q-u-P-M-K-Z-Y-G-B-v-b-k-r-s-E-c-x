@@ -1,0 +1,88 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.modding.module.ModuleHandler;
+import funkin.audio.FunkinSound;
+import funkin.play.GameOverSubState;
+import funkin.play.PauseSubState;
+import flixel.FlxSprite;
+import funkin.effects.FunkTrail;
+
+class BFDeltaruneSecondCharacter extends MultiSparrowCharacter
+{
+
+  var holy:Bool = false;
+
+  function new()
+  {
+    super('bf-deltarune2');
+    holy = false;
+    idleSuffix = "";
+    shouldAlternate = false;
+  }
+
+override function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		holy = false;
+		idleSuffix = "";
+    		shouldAlternate = false;
+	}
+
+	override function onSongRetry(event):Void {
+		holy = false;
+		idleSuffix = "";
+    		shouldAlternate = false;
+	}
+
+  function onCreate(event:ScriptEvent) {
+  super.onCreate(event);
+
+  GameOverSubState.musicSuffix = '-delt';
+
+  PauseSubState.musicSuffix = '-delt';
+}
+
+ override function playAnimation(name:String, restart:Bool, ignoreOther:Bool = false):Void
+	{
+		var animName = name;
+
+		if (holy) {
+			var holyAnim = animation.getByName(name + "");
+			if (holyAnim != null) {
+				animName = name + "";
+			}
+		}
+
+		super.playAnimation(animName, restart, ignoreOther);
+
+		if (name == "holy"){
+			makeHoly(true);
+		}
+	}
+
+ function makeHoly(holybool:Bool):Void {
+		holy = holybool;
+		idleSuffix = holy ? "" : "";
+	}
+
+ function onNoteHit(event:HitNoteScriptEvent)
+  {
+
+    if (event.note.noteData.kind == "shield")
+    {
+	this.animation.play('singRIGHT', true); 
+        this.holdTimer = 0;
+		
+		PlayState.instance.health += 0.015;
+
+        return;
+    }
+        if (PlayState.instance != null && event.note.noteData.getMustHitNote()) {
+            // Отнимаем здоровье (0.01 = 1% от полоски, так как вся полоска = 2.0)
+            PlayState.instance.health += 0.02; 
+        }
+
+    super.onNoteHit(event);
+  }
+}

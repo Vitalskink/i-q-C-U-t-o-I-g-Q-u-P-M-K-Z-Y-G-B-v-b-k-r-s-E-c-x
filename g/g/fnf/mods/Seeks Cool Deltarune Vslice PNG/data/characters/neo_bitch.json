@@ -1,0 +1,94 @@
+{
+  "version": "1.0.0",
+  "name": "NEO Bitch",
+  "renderType": "multisparrow",
+  "assetPath": "characters/nelson",
+  "scale": 0.9,
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "neo",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "nelson dance 0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 9
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "nelson left0",
+      "offsets": [ -10, 10 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "nelson down0",
+      "offsets": [ 0, -30 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "nelson up0",
+      "offsets": [ -6, 50 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "nelson right0",
+      "offsets": [ 0, 27 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT-alt",
+      "prefix": "nelson left-alt0",
+      "offsets": [ -10, 10 ],
+      "frameRate": 15
+    },
+    {
+      "name": "singDOWN-alt",
+      "prefix": "nelson down-alt0",
+      "offsets": [ 0, -30 ],
+      "frameRate": 15
+    },
+    {
+      "name": "singUP-alt",
+      "prefix": "nelson up-alt0",
+      "offsets": [ -6, 50 ],
+      "frameRate": 15
+    },
+    {
+      "name": "singRIGHT-alt",
+      "prefix": "nelson right-alt0",
+      "offsets": [ 0, 27 ],
+      "frameRate": 15
+    },
+    {
+      "name": "forme",
+      "prefix": "nelson forme0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "foryou",
+      "prefix": "nelson foryou0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "glitch",
+      "prefix": "nelson forme0",
+      "offsets": [ 0, 0 ],
+      "frameIndices": [ 0, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "norm",
+      "prefix": "nelson forme0",
+      "offsets": [ 0, 0 ],
+      "frameIndices": [ 0, 1 ],
+      "frameRate": 12
+    }
+  ]
+}

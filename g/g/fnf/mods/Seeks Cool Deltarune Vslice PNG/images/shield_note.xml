@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="shield_note.png">
+<SubTexture name="left0000" x="0" y="0" width="132" height="129" frameX="-12" frameY="-18" frameWidth="160" frameHeight="160" />
+<SubTexture name="down0000" x="0" y="0" width="132" height="129" frameX="-12" frameY="-18" frameWidth="160" frameHeight="160" />
+<SubTexture name="up0000" x="0" y="0" width="132" height="129" frameX="-12" frameY="-18" frameWidth="160" frameHeight="160" />
+<SubTexture name="right0000" x="0" y="0" width="132" height="129" frameX="-12" frameY="-18" frameWidth="160" frameHeight="160" />
+</TextureAtlas>

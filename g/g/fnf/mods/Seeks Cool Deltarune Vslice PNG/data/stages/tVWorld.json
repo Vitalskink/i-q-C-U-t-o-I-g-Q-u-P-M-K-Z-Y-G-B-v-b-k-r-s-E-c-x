@@ -1,0 +1,115 @@
+{
+ "version": "1.0.2",
+ "name": "TVWorld",
+ "props": [
+  {
+   "assetPath": "stages/TVWorld/mike_bg",
+   "atlasSettings": null,
+   "name": "bg",
+   "position": [-1328, -1306],
+   "scale": 2.1,
+   "startingAnimation": ""
+  },
+  {
+   "assetPath": "stages/TVWorld/mike_city_2",
+   "atlasSettings": null,
+   "name": "city1",
+   "position": [-906, -850],
+   "scale": 1.7,
+   "startingAnimation": "",
+   "zIndex": 1
+  },
+  {
+   "assetPath": "stages/TVWorld/mike_city",
+   "atlasSettings": null,
+   "name": "city2",
+   "position": [-1034, -817],
+   "scale": 1.75,
+   "scroll": [1.15, 1],
+   "startingAnimation": "",
+   "zIndex": 2
+  },
+  {
+   "animations": [
+    {
+     "animType": null,
+     "assetPath": null,
+     "atlasSettings": null,
+     "frameRate": 12,
+     "looped": true,
+     "name": "idle",
+     "prefix": "fountain loop0"
+    }
+   ],
+   "assetPath": "stages/TVWorld/fountain",
+   "atlasSettings": null,
+   "name": "fountain",
+   "position": [-12, -1170],
+   "scale": [
+	1.15,
+	2.6
+],
+   "startingAnimation": "idle",
+   "zIndex": 3
+  },
+  {
+   "animations": [
+    {
+     "animType": null,
+     "assetPath": null,
+     "atlasSettings": null,
+     "frameRate": 4,
+     "looped": true,
+     "name": "idle",
+     "prefix": "mikelings vroom0"
+    }
+   ],
+   "assetPath": "stages/TVWorld/mikelings",
+   "atlasSettings": null,
+   "name": "guys",
+   "position": [-2763, -27],
+   "scale": 1,
+   "startingAnimation": "idle",
+   "zIndex": 10
+  },
+  {
+   "alpha": 0,
+   "assetPath": "stages/TVWorld/mike_lights",
+   "atlasSettings": null,
+   "name": "lights",
+   "position": [-401, -263],
+   "scale": 1.2,
+   "scroll": [0, 0],
+   "startingAnimation": "",
+   "zIndex": 1500
+  },
+  {
+   "assetPath": "#000000",
+   "atlasSettings": null,
+   "name": "blacksquare",
+   "position": [-490, -400],
+   "scale": 5000,
+   "scroll": [0, 0],
+   "startingAnimation": "",
+   "zIndex": 2000
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-400, -60],
+   "position": [1124.1, 964.2],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [390, -80],
+   "position": [222, 918],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [0, 0],
+   "position": [7456.5, 695],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.75
+}

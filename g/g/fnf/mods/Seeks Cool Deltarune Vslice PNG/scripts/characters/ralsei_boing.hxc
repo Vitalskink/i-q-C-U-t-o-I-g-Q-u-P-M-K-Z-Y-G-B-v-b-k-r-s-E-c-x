@@ -1,0 +1,54 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.play.GameOverSubState;
+import funkin.play.PauseSubState;
+import funkin.audio.FunkinSound;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.character.BaseCharacter;
+import StringTools;
+import flixel.FlxG;
+
+
+class RalseiBoingoCharacter extends MultiSparrowCharacter
+{
+
+  function new()
+  {
+    super('ralsei_boing');
+  }
+
+function onCreate(event:ScriptEvent) {
+  super.onCreate(event);
+
+  GameOverSubState.musicSuffix = '-delt';
+  GameOverSubState.blueBallSuffix = '-delt';
+
+  PauseSubState.musicSuffix = '-delt';
+ }
+
+  function onNoteHit(event:HitNoteScriptEvent)
+  {
+    if (event.note.noteData.kind == "gf-delt")
+    {
+    	return;
+    }
+
+    if (event.note.noteData.kind == "gf2")
+    {
+    	return;
+    }
+
+    super.onNoteHit(event);
+  }
+
+  function onNoteMiss(event)
+    {
+      return;
+    }
+
+  function onNoteHoldDrop(event)
+    {
+      return;
+    }
+}

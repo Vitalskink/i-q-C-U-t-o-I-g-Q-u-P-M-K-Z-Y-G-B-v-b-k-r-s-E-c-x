@@ -1,0 +1,23 @@
+{
+ "version": "1.0.2",
+ "name": "VS EVERYONE (All Stars)",
+  "props": [],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-80, -30],
+   "position": [3368, 866],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [20, -20],
+   "position": [335, 885],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [0, 0],
+   "position": [432, -2572],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 1
+}

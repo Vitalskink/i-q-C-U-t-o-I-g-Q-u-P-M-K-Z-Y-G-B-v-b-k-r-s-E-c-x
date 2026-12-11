@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "name": "Ralsei Neo",
+  "renderType": "multisparrow",
+  "assetPath": "characters/ralsei_neo",
+  "singTime": 6.0,
+  "flipX": false,
+  "healthIcon": {
+    "id": "ralsei",
+    "flipX": true
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "ralsei_neo idle0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "ralsei_neo left0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "ralsei_neo down0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singUP",
+      "prefix": "ralsei_neo up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "ralsei_neo right0",
+      "offsets": [ -3, -2 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "ralsei_neo left0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "ralsei_neo down0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "ralsei_neo up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 10
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "ralsei_neo right0",
+      "offsets": [ -3, -2 ],
+      "frameRate": 10
+    },
+    {
+      "name": "heal",
+      "prefix": "ralsei_neo heal0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 10
+    }
+  ]
+}

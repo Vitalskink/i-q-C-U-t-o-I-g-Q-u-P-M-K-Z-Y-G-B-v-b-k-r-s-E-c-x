@@ -1,0 +1,65 @@
+import funkin.audio.FunkinSound;
+import funkin.modding.module.Module;
+import funkin.play.PlayState;
+import funkin.Paths;
+import flixel.FlxG;
+
+class HurtMiss extends Module
+{
+    var targetSongs:Array<String> = ["clown-around-town", "hyperlink", "hyperlink-reloaded", "my-man", "proceed", "man", "in-my-way", "chips-ahoyeth", "astra-perambulis", "thrashed", "showstopping", "friend", "smile-award", "boingo-doo", "goner", "ragdoll-chaos", "all-stars-delt", "lore", "the-end"];
+
+    public function new()
+    {
+        super("HurtMiss");
+    }
+
+    function onNoteGhostMiss(event)
+    {
+        if (PlayState.instance == null || PlayState.instance.currentSong == null) return;
+        var songName = PlayState.instance.currentSong.id.toLowerCase();
+
+        if (targetSongs.contains(songName))
+        {
+            if (event.playSound) {
+                event.playSound = false; // Выключаем стандартный звук промаха FNF
+                FunkinSound.playOnce(Paths.soundRandom("hurt", 1, 3), FlxG.random.float(1, 1)); // Играем свой
+            }
+            super.onNoteGhostMiss(event);
+        }
+    }
+
+    function onNoteHoldDrop(event)
+    {
+        if (PlayState.instance == null || PlayState.instance.currentSong == null) return;
+        var songName = PlayState.instance.currentSong.id.toLowerCase();
+
+        if (targetSongs.contains(songName))
+        {
+            if (event.playSound) {
+                event.playSound = false; // Выключаем стандартный звук
+                FunkinSound.playOnce(Paths.soundRandom("hurt", 1, 3), FlxG.random.float(1, 1));
+            }
+            super.onNoteHoldDrop(event);
+        }
+    }
+
+    function onNoteMiss(event)
+    {
+        if (PlayState.instance == null || PlayState.instance.currentSong == null) return;
+        if (event.note.noteData.kind == "ad") return;
+        if (event.note.noteData.kind == "smile") return; // Пропускаем особые ноты, если нужно
+
+        var songName = PlayState.instance.currentSong.id.toLowerCase();
+
+        if (targetSongs.contains(songName))
+        {
+            if (event.playSound) {
+                event.playSound = false; // Выключаем стандартный звук
+                FunkinSound.playOnce(Paths.soundRandom("hurt", 1, 3), FlxG.random.float(1, 1));
+            }
+            super.onNoteMiss(event);
+        }
+    }
+}
+
+

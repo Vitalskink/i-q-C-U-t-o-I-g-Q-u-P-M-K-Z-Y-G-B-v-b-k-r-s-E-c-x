@@ -1,0 +1,79 @@
+import funkin.play.notes.notekind.NoteKind;
+import funkin.play.PlayState;
+import funkin.modding.module.Module;
+import flixel.FlxG;
+import funkin.Assets;
+import funkin.Paths;
+
+class GFDeltaruneNotes extends NoteKind
+{
+    public function new()
+    {
+        super('gf-delt');
+
+        this.noteKind = 'gf-delt';
+        this.description = 'Girlfriend Sing Notes for Deltarune';
+    }
+
+     function onCreate(e:Dynamic)
+    {
+        super.onCreate(e);
+
+        if (PlayState.instance == null) return;
+    }
+
+    function onDestroy(e:Dynamic)
+    {
+        super.onDestroy(e);
+    }
+
+      function onNoteIncoming(e:Dynamic)
+    {
+        super.onNoteIncoming(e);
+
+    }
+
+    function onUpdate(e:Dynamic)
+    {
+        super.onUpdate(e);
+
+        var ps = PlayState.instance;
+        if (ps == null || ps.currentStage == null || ps.playerStrumline == null)
+            return;
+
+        var gf = ps.currentStage.getGirlfriend();
+        if (gf == null || !gf.isSinging())
+            return;
+
+        for (holdNote in ps.playerStrumline.holdNotes.members)
+        {
+            if (holdNote == null || !holdNote.alive || holdNote.noteData == null)
+                continue;
+
+            if (holdNote.noteData.kind != "gf-delt")
+                continue;
+
+            if (
+                holdNote.hitNote
+                && !holdNote.missedNote
+                && holdNote.sustainLength > 0
+            )
+            {
+                gf.holdTimer = 0;
+                break;
+            }
+        }
+    }
+
+    function onNoteHit(e:Dynamic)
+    {
+        if (PlayState.instance == null) return;
+        if (e.note.noteData.kind != "gf-delt") return;
+
+        PlayState.instance.currentStage.getGirlfriend().holdTimer = 0;
+
+        PlayState.instance.currentStage.getGirlfriend().playSingAnimation(e.note.noteData.getDirection(), true);
+
+	super.onNoteHit(e);
+    }
+}

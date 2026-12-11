@@ -1,0 +1,38 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.modding.module.ModuleHandler;
+import funkin.audio.FunkinSound;
+import funkin.play.GameOverSubState;
+import funkin.play.PauseSubState;
+
+class BFDeltaruneCharacter extends MultiSparrowCharacter
+{
+  function new()
+  {
+    super('bf-deltarune');
+  }
+
+function onCreate(event:ScriptEvent) {
+  super.onCreate(event);
+
+  GameOverSubState.musicSuffix = '-delt';
+  GameOverSubState.blueBallSuffix = '-delt';
+
+  PauseSubState.musicSuffix = '-delt';
+ }
+
+ function onNoteHit(event:HitNoteScriptEvent)
+  {
+
+    if (event.note.noteData.kind == "shield")
+    {
+	      this.animation.play('singRIGHT', true); 
+        this.holdTimer = 0;
+
+        return;
+    }
+
+    super.onNoteHit(event);
+  }
+}

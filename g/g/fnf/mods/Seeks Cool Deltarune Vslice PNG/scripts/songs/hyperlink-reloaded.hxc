@@ -1,0 +1,74 @@
+import flixel.FlxG;
+import funkin.play.song.Song;
+import funkin.play.PlayState;
+import funkin.play.stage.Stage;
+import funkin.play.character.CharacterDataParser;
+import funkin.play.character.CharacterType;
+import funkin.play.character.BaseCharacter; // Добавлен обязательный импорт
+import funkin.data.stage.StageRegistry;
+
+class HyperlinkReloadedSong extends Song {
+
+    function new() {
+        super('hyperlink-reloaded');
+    }
+
+    override function onSongRetry(event) {
+        super.onSongRetry(event);
+        // Исправлено: добавлены скобки для вызова функции 
+        buildNewStage(); 
+    }
+
+    function buildNewStage() {
+        var state = PlayState.instance;
+        if (state.currentStage == null) return;
+
+        // Исправлено: получаем stageId из текущего чарта, как в manifest.hxc 
+        var stageId:String = state.currentChart.stage;
+
+        // Сохраняем персонажей перед очисткой [cite: 29, 30]
+        var bf:BaseCharacter = CharacterDataParser.fetchCharacter(state.currentStage.getBoyfriend()?.characterId);
+        var bfAnimation:String = state.currentStage.getBoyfriend().getCurrentAnimation();
+        var gf:BaseCharacter = CharacterDataParser.fetchCharacter(state.currentStage.getGirlfriend()?.characterId);
+        var dad:BaseCharacter = CharacterDataParser.fetchCharacter(state.currentStage.getDad()?.characterId);
+
+        // Полная очистка старой сцены [cite: 30, 31, 32]
+        state.remove(state.currentStage);
+        state.currentStage.kill();
+        for (sprite in state.currentStage.group) {
+            if (sprite != null) {
+                sprite.kill();
+                state.currentStage.group.remove(sprite);
+            }
+        }
+
+        state.currentStage = null;
+        // Теперь stageId определен и не вызовет ошибку [cite: 33, 62]
+        state.currentStage = StageRegistry.instance.fetchEntry(stageId);
+
+        if (state.currentStage != null) {
+            state.currentStage.revive();
+            state.resetCameraZoom(); // [cite: 34, 63]
+            state.currentStage.buildStage();
+            state.add(state.currentStage);
+        }
+
+        // Возвращаем персонажей на новую сцену [cite: 35, 36, 37, 38, 39, 40]
+        if (bf != null) {
+            if (state.currentStage.getBoyfriend() != null) state.currentStage.getBoyfriend().destroy();
+            state.currentStage.addCharacter(bf, CharacterType.BF);
+            state.currentStage.getBoyfriend().playAnimation(bfAnimation, false, true);
+        }
+        if (gf != null) {
+            if (state.currentStage.getGirlfriend() != null) state.currentStage.getGirlfriend().destroy();
+            state.currentStage.addCharacter(gf, CharacterType.GF);
+        }
+        if (dad != null) {
+            if (state.currentStage.getDad() != null) state.currentStage.getDad().destroy();
+            state.currentStage.addCharacter(dad, CharacterType.DAD);
+        }
+
+        state.currentStage.resetStage();
+        state.currentStage.refresh();
+    }
+}

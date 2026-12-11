@@ -1,0 +1,144 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+
+class NeoBitchCharacter extends MultiSparrowCharacter
+{
+	// Урон в секунду, пока длинная нота реально удерживается движком.
+	var holdDamagePerSecond:Float = 0.115;
+
+	// Отслеживаем только активные sustain'ы этого персонажа.
+	var activeDamageHolds = [];
+
+	var glitch:Bool = false;
+
+	function new() 
+        {
+		super('neo_bitch');
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		activeDamageHolds.resize(0);
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function onSongRetry(event):Void {
+		activeDamageHolds.resize(0);
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function playAnimation(name:String, restart:Bool, ignoreOther:Bool = false):Void
+	{
+		var animName = name;
+
+		if (glitch) {
+			var madAnim = animation.getByName(name + "-alt");
+			if (madAnim != null) 
+			{
+				animName = name + "-alt";
+			}
+		}
+
+		super.playAnimation(animName, restart, ignoreOther);
+
+		// ВКЛЮЧАЕМ holy при нужной анимации
+		if (name == "glitch")
+		{
+			setGlitch(true);
+		}
+
+		// ВЫКЛЮЧАЕМ holy при возврате к idle
+		if (name == "norm")
+		{
+			setGlitch(false);
+		}
+	     }
+
+	function onNoteHit(event:HitNoteScriptEvent):Void 
+	{
+		if (event != null
+			&& event.note != null
+			&& event.note.noteData != null
+			&& !event.note.noteData.getMustHitNote()
+			&& characterType == CharacterType.DAD)
+		{
+			// Старое поведение: обычное попадание снимает HP один раз.
+			if (PlayState.instance != null && PlayState.instance.health > 0.35)
+			{
+				PlayState.instance.health = PlayState.instance.health - 0.022;
+			}
+
+			// Если у этой ноты есть sustain, запоминаем именно его.
+			// Никаких проверок клавиатуры/тача: состояние hitNote/missedNote
+			// выставляет сам V-Slice и на ПК, и на телефоне.
+			if (event.note.holdNoteSprite != null)
+			{
+				activeDamageHolds.push(event.note.holdNoteSprite);
+			}
+		}
+
+		super.onNoteHit(event);
+	}
+
+	override function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+		var ps = PlayState.instance;
+		if (ps == null
+			|| characterType != CharacterType.DAD
+			|| ps.isGamePaused
+			|| activeDamageHolds.length == 0)
+		{
+			return;
+		}
+
+		var heldCount:Int = 0;
+		var i:Int = activeDamageHolds.length - 1;
+
+		// Обычно здесь 0-1 объект. Перебора всего holdNotes.members нет.
+		while (i >= 0)
+		{
+			var hold = activeDamageHolds[i];
+
+			if (hold == null
+				|| !hold.alive
+				|| hold.missedNote
+				|| hold.sustainLength <= 0)
+			{
+				activeDamageHolds.splice(i, 1);
+				i--;
+				continue;
+			}
+
+			// Урон идёт только пока V-Slice считает длинную ноту удерживаемой.
+			if (hold.hitNote)
+			{
+				heldCount++;
+			}
+
+			i--;
+		}
+
+		if (heldCount > 0 && ps.health > 0.35)
+		{
+			// event.elapsed => одинаковый урон при любом FPS.
+			ps.health = ps.health - holdDamagePerSecond * event.elapsed * heldCount;
+		}
+	}
+
+
+	function setGlitch(glitchbool:Bool):Void {
+		glitch = glitchbool;
+		idleSuffix = glitch ? "" : "";
+	}
+}

@@ -1,0 +1,99 @@
+{
+  "version": "1.0.0",
+  "name": "Susie",
+  "renderType": "multisparrow",
+  "assetPath": "characters/susie",
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "susie",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "susie idle0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "susie left0",
+      "offsets": [ 8, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "susie down0",
+      "offsets": [ 26, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "susie up0",
+      "offsets": [ -7, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "susie right0",
+      "offsets": [ 103, -0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "idle-alt",
+      "prefix": "susie idle-alt0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 15
+    },
+    {
+      "name": "singLEFT-alt",
+      "prefix": "susie left-alt0",
+      "offsets": [ 8, 1 ],
+      "frameRate": 15
+    },
+    {
+      "name": "singDOWN-alt",
+      "prefix": "susie down-alt0",
+      "offsets": [ 26, -1 ],
+      "frameRate": 15
+    },
+    {
+      "name": "singUP-alt",
+      "prefix": "susie up-alt0",
+      "offsets": [ -7, 1 ],
+      "frameRate": 15
+    },
+    {
+      "name": "singRIGHT-alt",
+      "prefix": "susie right-alt0",
+      "offsets": [ 103, -0 ],
+      "frameRate": 15
+    },
+    {
+      "name": "cheer",
+      "prefix": "susie idle-alt0",
+      "offsets": [ 0, 0 ],
+      "frameIndices": [ 0, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "argh",
+      "prefix": "susie idle0",
+      "offsets": [ 0, 0 ],
+      "frameIndices": [ 0, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "stop",
+      "prefix": "susie stop0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "atk",
+      "prefix": "susie atk0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    }
+  ]
+}

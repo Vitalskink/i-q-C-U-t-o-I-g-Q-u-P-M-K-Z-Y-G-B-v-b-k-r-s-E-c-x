@@ -1,0 +1,68 @@
+import funkin.modding.module.Module;
+import funkin.play.PlayState;
+import funkin.Paths;
+import funkin.audio.FunkinSound;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import flixel.util.FlxTimer;
+import funkin.play.notes.notekind.NoteKind;
+import funkin.Assets;
+
+class DarkNotes extends NoteKind
+{
+    // Shared prebuilt atlas and frame lists for this PlayState.
+    var prebuiltNoteOwner = null;
+    var prebuiltNoteTemplate:FlxSprite = null;
+    var prebuiltNoteFrames = null;
+    var darkHoldGraphic = null;
+    var directionAnimations:Array<String> = ['purpleScroll', 'blueScroll', 'greenScroll', 'redScroll'];
+
+    function ensureNoteTemplate():Void
+    {
+        var state = PlayState.instance;
+        if (prebuiltNoteOwner == state && prebuiltNoteTemplate != null) return;
+
+        prebuiltNoteOwner = state;
+        prebuiltNoteFrames = Paths.getSparrowAtlas('darkNotes');
+        darkHoldGraphic = Paths.image('DARKNOTE_hold_assets');
+        prebuiltNoteTemplate = new FlxSprite();
+        prebuiltNoteTemplate.frames = prebuiltNoteFrames;
+        prebuiltNoteTemplate.animation.addByPrefix('purpleScroll', 'purple0');
+        prebuiltNoteTemplate.animation.addByPrefix('blueScroll', 'blue0');
+        prebuiltNoteTemplate.animation.addByPrefix('greenScroll', 'green0');
+        prebuiltNoteTemplate.animation.addByPrefix('redScroll', 'red0');
+    }
+
+    public function new() { 
+        super("dark");
+
+        this.noteKind = 'dark';
+        this.description = 'Dark Goner Notes';
+    }
+
+    override function onNoteIncoming(event)
+    {
+            var note = event.note;
+            ensureNoteTemplate();
+            note.frames = prebuiltNoteFrames;
+            note.animation.copyFrom(prebuiltNoteTemplate.animation);
+            
+            var anims = directionAnimations;
+            if (note.direction >= 0 && note.direction < 4) {
+                note.animation.play(anims[note.direction]);
+            }
+            
+            note.scale.set(0.75, 0.75);
+            note.updateHitbox();
+
+            if (note.holdNoteSprite != null)
+            {
+                var hold = note.holdNoteSprite;
+
+                hold.loadGraphic(darkHoldGraphic);
+
+                hold.updateClipping();
+                hold.updateHitbox();
+            }
+    }
+}

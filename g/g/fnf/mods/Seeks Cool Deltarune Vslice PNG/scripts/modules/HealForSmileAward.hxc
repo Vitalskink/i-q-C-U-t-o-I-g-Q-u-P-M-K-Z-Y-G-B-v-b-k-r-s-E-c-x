@@ -1,0 +1,947 @@
+import funkin.modding.module.Module;
+import funkin.play.PlayState;
+import funkin.audio.FunkinSound;
+import funkin.Paths;
+
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.ui.FlxButton;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxColor;
+import flixel.math.FlxMath;
+import flixel.math.FlxRect;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+
+/**
+ * HealForHyperlink
+ *
+ * - Mana: 0..100%
+ * - Successful PLAYER note hits add mana.
+ * - Misses add nothing.
+ * - SPACE / mobile heal button spends 33 mana and heals the player.
+ * - Healing can be used infinitely as long as enough mana is earned.
+ * - Optional character animation is selected by character JSON id (characterId).
+ */
+class HealForSmileAward extends Module
+{
+    // ============================================================
+    // SONG / GAMEPLAY SETTINGS
+    // ============================================================
+
+    // ID папки/песни. Поменяй на ID новой песни.
+    var targetSong:String = "smile-award";
+
+    // Сколько маны даётся за одно успешное попадание игрока.
+    var manaGainPerHit:Float = 1.0;
+    var manaGainPerHitShield:Float = 8.0;
+
+    // Сколько маны в СЕКУНДУ даёт правильно удерживаемая длинная нота.
+    // Значение специально маленькое: sustain даёт приятный бонус,
+    // но основная мана всё ещё набирается обычными попаданиями.
+    var manaGainPerHoldSecond:Float = 2;
+
+    // Цена лечения. По ТЗ — 33%.
+    var manaHealCost:Float = 33.0;
+
+    // Размер лечения. В FNF максимум здоровья = 2.0.
+    // 0.5 = четверть полной полосы здоровья.
+    var healAmount:Float = 0.5;
+
+    // Скорость плавного набора маны.
+    // Чем больше число — тем быстрее жидкость догоняет реальное значение.
+    var manaFillSpeed:Float = 10.0;
+
+    // ============================================================
+    // CHARACTER ANIMATION SETTINGS
+    // ============================================================
+
+    // Имя JSON персонажа БЕЗ .json.
+    // Например: "bf", "pico", "spamton".
+    // Работает независимо от того, стоит он как BF / Dad / GF.
+    // Пустая строка = отключить анимацию персонажа.
+    var healCharacterId:String = "ralsei_smile";
+
+    // Имя анимации в JSON персонажа.
+    var healCharacterAnimation:String = "heal";
+
+    // force=true не даёт обычной idle/sing анимации сразу перебить лечение.
+    var forceHealAnimation:Bool = true;
+
+    // ============================================================
+    // SOUND SETTINGS
+    // ============================================================
+
+    var healSoundName:String = "heal"; // assets/sounds/heal.ogg
+    var soundVolume:Float = 1.0;
+
+    // ============================================================
+    // MANA BAR POSITION / SIZE
+    // ============================================================
+
+    // Полоска привязана к ПРАВОМУ краю экрана.
+    // manaBarRight = отступ от правого края.
+    var manaBarRight:Float = 45;
+    var manaBarY:Float = 140;
+
+    // Размер внутренней части колбы.
+    var manaBarWidth:Int = 86;
+    var manaBarHeight:Int = 300;
+
+    // Толщина винной рамки.
+    var manaBorderThickness:Int = 7;
+
+    // Нижний блок с процентом.
+    // На референсе он той же ширины, что и основная колба,
+    // но значение оставлено настраиваемым.
+    var manaBottomExtraWidth:Int = 0;
+    var manaBottomHeight:Int = 62;
+
+    // ============================================================
+    // MANA BAR COLORS
+    // ============================================================
+
+    // Цвета максимально близки к присланным референсам.
+    var manaBorderColor:FlxColor = 0xFF380915;
+    var manaBackgroundColor:FlxColor = 0xFF120307;
+
+    // Спокойное состояние набранной маны.
+    // Цвет больше НЕ зависит от процента.
+    var manaStableColor:FlxColor = 0xFFD08501;
+
+    // Пока мана набирается, жидкость яркая.
+    var manaGainColor:FlxColor = 0xFFFFB733;
+
+    // Тонкая светлая кромка при наборе.
+    var manaGainSurfaceColor:FlxColor = 0xFFFFD36A;
+    var manaSurfaceAlpha:Float = 1.0;
+    var manaSurfaceHeight:Int = 5;
+
+    // Во время расхода оставшаяся мана яркая,
+    // а потраченная часть отображается БЕЛЫМ.
+    var manaSpendRemainingColor:FlxColor = 0xFFFFB733;
+    var manaSpentColor:FlxColor = FlxColor.WHITE;
+
+    // Анимация расхода.
+    var spendDrainDuration:Float = 0.22;
+    var spendWhiteHold:Float = 0.10;
+    var spendWhiteClearDuration:Float = 0.28;
+
+    // ============================================================
+    // PERCENT TEXT SETTINGS
+    // ============================================================
+
+    var percentFontName:String = "spamton.ttf";
+    var percentFontSize:Int = 30;
+    var percentFontColor:FlxColor = FlxColor.WHITE;
+    var percentBorderSize:Float = 3;
+    var percentBorderColor:FlxColor = FlxColor.BLACK;
+
+    // ============================================================
+    // SPENT TEXT SETTINGS (-33%)
+    // ============================================================
+
+    var spentFontName:String = "spamton.ttf";
+    var spentFontSize:Int = 22;
+    var spentBorderSize:Float = 2;
+    var spentBorderColor:FlxColor = FlxColor.BLACK;
+    // На референсе расход показывается белой областью ВНУТРИ шкалы.
+    // Старую всплывающую надпись "-33%" оставил как опцию.
+    var showSpentText:Bool = true;
+    var spentTextDuration:Float = 0.65;
+    var spentTextRise:Float = 24;
+
+    // ============================================================
+    // MOBILE HEAL BUTTON
+    // ============================================================
+
+    var healButtonImage:String = "HealButton";
+    var healButtonScale:Float = 1.5;
+
+    // Отступы от правого нижнего края.
+    var mobileButtonRight:Float = 130;
+    var mobileButtonBottom:Float = 80;
+
+    // ============================================================
+    // RUNTIME
+    // ============================================================
+
+    // Главный gate модуля. На всех остальных песнях false.
+    // Благодаря этому onUpdate/onNoteHit делают только одну дешёвую проверку
+    // и вообще не трогают UI, strumline, звук или персонажей.
+    var activeForSong:Bool = false;
+
+    var mana:Float = 0.0;          // настоящее значение
+    var shownMana:Float = 0.0;     // визуально отображаемое значение
+
+    var manaFrame:FlxSprite;
+    var manaBackground:FlxSprite;
+    var manaFill:FlxSprite;
+    var manaSpentOverlay:FlxSprite;
+    var manaSurface:FlxSprite;
+
+    var bottomFrame:FlxSprite;
+    var bottomBackground:FlxSprite;
+    var manaPercentText:FlxText;
+    var spentText:FlxText;
+
+    var healButton:FlxButton;
+    var spentTween:FlxTween;
+
+    // PERFORMANCE: only sustains whose heads were actually hit are tracked.
+    // We never scan playerStrumline.holdNotes.members every frame anymore.
+    var activeHoldNotes = [];
+
+    // Reused clip rectangles: avoids per-frame FlxRect allocations / GC.
+    var fillClipRect:FlxRect = new FlxRect();
+    var spentClipRect:FlxRect = new FlxRect();
+
+    // Small UI caches.
+    var lastPercent:Int = -1;
+    var lastUIVisible:Bool = true;
+    var lastButtonReady:Bool = false;
+    var lastButtonVisible:Bool = true;
+    var lastFillColor:Int = -1;
+
+    var spendActive:Bool = false;
+    var spendElapsed:Float = 0.0;
+    var spendOldMana:Float = 0.0;
+    var spendNewMana:Float = 0.0;
+    var spendGhostTopMana:Float = 0.0;
+
+    function new()
+    {
+        super("HealForSmileAward", 1000, {state: PlayState});
+    }
+
+    // ============================================================
+    // HELPERS
+    // ============================================================
+
+    function isTargetSong():Bool
+    {
+        if (PlayState.instance == null || PlayState.instance.currentSong == null) return false;
+        return PlayState.instance.currentSong.id.toLowerCase() == targetSong.toLowerCase();
+    }
+
+    function clampMana(value:Float):Float
+    {
+        return Math.max(0.0, Math.min(100.0, value));
+    }
+
+    function clearObjectRefs():Void
+    {
+        manaFrame = null;
+        manaBackground = null;
+        manaFill = null;
+        manaSpentOverlay = null;
+        manaSurface = null;
+        bottomFrame = null;
+        bottomBackground = null;
+        manaPercentText = null;
+        spentText = null;
+        healButton = null;
+        spentTween = null;
+        activeHoldNotes.resize(0);
+
+        lastPercent = -1;
+        lastUIVisible = true;
+        lastButtonReady = false;
+        lastButtonVisible = true;
+        lastFillColor = -1;
+
+        spendActive = false;
+        spendElapsed = 0.0;
+    }
+
+    function resetMana():Void
+    {
+        mana = 0.0;
+        shownMana = 0.0;
+
+        spendActive = false;
+        spendElapsed = 0.0;
+        spendOldMana = 0.0;
+        spendNewMana = 0.0;
+        spendGhostTopMana = 0.0;
+        activeHoldNotes.resize(0);
+        lastPercent = -1;
+        lastFillColor = -1;
+
+        if (manaSpentOverlay != null)
+        {
+            manaSpentOverlay.visible = false;
+            manaSpentOverlay.clipRect = null;
+        }
+
+        if (spentTween != null)
+        {
+            spentTween.cancel();
+            spentTween = null;
+        }
+
+        if (spentText != null)
+        {
+            spentText.alpha = 0;
+        }
+
+        updateManaVisuals();
+    }
+
+    // ============================================================
+    // CREATE UI
+    // ============================================================
+
+    function createManaUI():Void
+    {
+        var ps = PlayState.instance;
+        if (ps == null) return;
+
+        // Основная рамка колбы.
+        // X рассчитывается от ПРАВОГО края для любого разрешения.
+        var outerBarWidth:Float = manaBarWidth + manaBorderThickness * 2;
+        var manaBarX:Float = FlxG.width - manaBarRight - outerBarWidth;
+
+        manaFrame = new FlxSprite(manaBarX, manaBarY);
+        manaFrame.makeGraphic(
+            manaBarWidth + manaBorderThickness * 2,
+            manaBarHeight + manaBorderThickness * 2,
+            manaBorderColor
+        );
+        manaFrame.cameras = [ps.camHUD];
+        ps.add(manaFrame);
+
+        // Пустая внутренняя часть.
+        manaBackground = new FlxSprite(
+            manaBarX + manaBorderThickness,
+            manaBarY + manaBorderThickness
+        );
+        manaBackground.makeGraphic(manaBarWidth, manaBarHeight, manaBackgroundColor);
+        manaBackground.cameras = [ps.camHUD];
+        ps.add(manaBackground);
+
+        // Жидкость. Она всегда полноразмерная, а видимая часть задаётся clipRect.
+        manaFill = new FlxSprite(manaBackground.x, manaBackground.y);
+        manaFill.makeGraphic(manaBarWidth, manaBarHeight, FlxColor.WHITE);
+        manaFill.cameras = [ps.camHUD];
+        ps.add(manaFill);
+
+        // Белая область потраченной маны.
+        manaSpentOverlay = new FlxSprite(manaBackground.x, manaBackground.y);
+        manaSpentOverlay.makeGraphic(manaBarWidth, manaBarHeight, FlxColor.WHITE);
+        manaSpentOverlay.color = manaSpentColor;
+        manaSpentOverlay.visible = false;
+        manaSpentOverlay.cameras = [ps.camHUD];
+        ps.add(manaSpentOverlay);
+
+        // Светлая поверхность жидкости при наборе.
+        manaSurface = new FlxSprite(manaBackground.x, manaBackground.y + manaBarHeight);
+        manaSurface.makeGraphic(manaBarWidth, manaSurfaceHeight, FlxColor.WHITE);
+        manaSurface.color = manaGainSurfaceColor;
+        manaSurface.alpha = manaSurfaceAlpha;
+        manaSurface.cameras = [ps.camHUD];
+        ps.add(manaSurface);
+
+        // Широкая нижняя часть.
+        var bottomWidth:Int = manaBarWidth + manaBottomExtraWidth;
+        var bottomX:Float = manaBarX
+            + (manaBarWidth + manaBorderThickness * 2) / 2
+            - (bottomWidth + manaBorderThickness * 2) / 2;
+        var bottomY:Float = manaBarY + manaBarHeight + manaBorderThickness;
+
+        bottomFrame = new FlxSprite(bottomX, bottomY);
+        bottomFrame.makeGraphic(
+            bottomWidth + manaBorderThickness * 2,
+            manaBottomHeight + manaBorderThickness * 2,
+            manaBorderColor
+        );
+        bottomFrame.cameras = [ps.camHUD];
+        ps.add(bottomFrame);
+
+        bottomBackground = new FlxSprite(
+            bottomX + manaBorderThickness,
+            bottomY + manaBorderThickness
+        );
+        bottomBackground.makeGraphic(bottomWidth, manaBottomHeight, manaBorderColor);
+        bottomBackground.cameras = [ps.camHUD];
+        ps.add(bottomBackground);
+
+        // Процент маны.
+        manaPercentText = new FlxText(
+            bottomBackground.x,
+            bottomBackground.y,
+            bottomWidth,
+            "0%"
+        );
+        manaPercentText.setFormat(
+            Paths.font(percentFontName),
+            percentFontSize,
+            percentFontColor,
+            "center",
+            FlxTextBorderStyle.OUTLINE,
+            percentBorderColor
+        );
+        manaPercentText.borderSize = percentBorderSize;
+        manaPercentText.y = bottomBackground.y
+            + (manaBottomHeight - manaPercentText.height) / 2;
+        manaPercentText.cameras = [ps.camHUD];
+        ps.add(manaPercentText);
+
+        // Don't create an unused FlxText when the optional popup is disabled.
+        if (showSpentText)
+        {
+            spentText = new FlxText(
+                manaBarX - 50,
+                manaBarY + manaBarHeight * 0.45,
+                manaBarWidth + 100,
+                ""
+            );
+            spentText.setFormat(
+                Paths.font(spentFontName),
+                spentFontSize,
+                FlxColor.WHITE,
+                "center",
+                FlxTextBorderStyle.OUTLINE,
+                spentBorderColor
+            );
+            spentText.borderSize = spentBorderSize;
+            spentText.alpha = 0;
+            spentText.cameras = [ps.camHUD];
+            ps.add(spentText);
+        }
+
+        updateManaVisuals();
+    }
+
+    function createMobileButton():Void
+    {
+        if (!FlxG.onMobile || PlayState.instance == null) return;
+
+        healButton = new FlxButton(0, 0, null, function()
+        {
+            attemptHeal();
+        });
+
+        healButton.loadGraphic(Paths.image(healButtonImage));
+        healButton.scale.set(healButtonScale, healButtonScale);
+        healButton.updateHitbox();
+
+        healButton.setPosition(
+            FlxG.width - mobileButtonRight - healButton.width,
+            FlxG.height - mobileButtonBottom - healButton.height
+        );
+
+        healButton.cameras = [PlayState.instance.camHUD];
+        PlayState.instance.add(healButton);
+
+        lastButtonVisible = true;
+        lastButtonReady = false;
+        healButton.alpha = 0.45;
+    }
+
+    // ============================================================
+    // MODULE EVENTS
+    // ============================================================
+
+    function onStateChangeEnd(event)
+    {
+        if (!(event.targetState is PlayState)) return;
+
+        // ВАЖНО: при входе в ЛЮБОЙ PlayState сначала полностью выключаем механику.
+        // Поэтому остаточное состояние от предыдущей песни сюда не протечёт.
+        activeForSong = false;
+        clearObjectRefs();
+
+        // Мана всегда начинает новый PlayState строго с нуля.
+        mana = 0.0;
+        shownMana = 0.0;
+        spendOldMana = 0.0;
+        spendNewMana = 0.0;
+        spendGhostTopMana = 0.0;
+        activeHoldNotes.resize(0);
+        lastPercent = -1;
+        lastFillColor = -1;
+        lastUIVisible = true;
+        lastButtonReady = false;
+        lastButtonVisible = true;
+
+        // Единственное место, где мы проверяем ID песни.
+        // На любой другой песне выходим ДО создания UI/кнопки и доступа к gameplay-объектам.
+        if (!isTargetSong()) return;
+        activeForSong = true;
+
+        createManaUI();
+        createMobileButton();
+
+        // Поднимаем UI поверх HUD.
+        if (PlayState.instance != null) PlayState.instance.refresh();
+    }
+
+    override function onSongRetry(event)
+    {
+        super.onSongRetry(event);
+
+        // Для чужих песен модуль ничего не делает.
+        if (!activeForSong) return;
+
+        // При retry гарантированно сбрасываем И реальную, И визуальную ману в 0%.
+        resetMana();
+    }
+
+    /**
+     * V-Slice отправляет onNoteHit и игроку, и противнику.
+     * Поэтому обязательно проверяем getStrumlineIndex() == 0 — это player strumline.
+     * Miss event сюда вообще не попадает, поэтому за промах мана не начисляется.
+     */
+    override function onNoteHit(event)
+    {
+        super.onNoteHit(event);
+
+        if (!activeForSong) return;
+        if (event == null || event.note == null || event.note.noteData == null) return;
+
+        // Только успешные попадания ИГРОКА.
+        if (event.note.noteData.getStrumlineIndex() != 0) return;
+
+        // Не начисляем ману за служебные / non-scoreable ноты.
+        if (!event.note.scoreable) return;
+
+        mana = clampMana(mana + manaGainPerHit);
+
+        if (event.note.noteData.kind == "shield")
+        {
+            mana = clampMana(mana + manaGainPerHitShield);
+        }
+
+        // Track only the sustain connected to this successful scoreable hit.
+        var hold = event.note.holdNoteSprite;
+        if (hold != null && hold.scoreable && hold.noteData != null
+            && hold.noteData.getStrumlineIndex() == 0)
+        {
+            activeHoldNotes.push(hold);
+        }
+    }
+
+    /**
+     * Начисляет очень небольшое количество маны за УСПЕШНО удерживаемые sustain-ноты.
+     *
+     * В V-Slice SustainTrail.hitNote == true означает, что игрок сейчас держит sustain.
+     * missedNote отсекает уже сорванные холды.
+     * scoreable=false полностью запрещает ману, как и для обычной NoteSprite.
+     *
+     * Итерируем members напрямую, без filter()/создания временных Array каждый кадр.
+     */
+    function addManaFromHeldNotes(elapsed:Float):Void
+    {
+        if (activeHoldNotes.length == 0 || mana >= 100.0 || elapsed <= 0.0) return;
+
+        var heldCount:Int = 0;
+        var i:Int = activeHoldNotes.length - 1;
+
+        // Usually 0-1 elements instead of the entire pooled sustain group.
+        while (i >= 0)
+        {
+            var hold = activeHoldNotes[i];
+
+            if (hold == null || !hold.alive || hold.missedNote || hold.sustainLength <= 0)
+            {
+                activeHoldNotes.splice(i, 1);
+                i--;
+                continue;
+            }
+
+            // Non-scoreable sustain NEVER gives mana.
+            if (!hold.scoreable || hold.noteData == null
+                || hold.noteData.getStrumlineIndex() != 0)
+            {
+                activeHoldNotes.splice(i, 1);
+                i--;
+                continue;
+            }
+
+            // Keep the reference until the engine marks it as actually held.
+            if (hold.hitNote) heldCount++;
+
+            i--;
+        }
+
+        if (heldCount > 0)
+        {
+            mana = clampMana(mana + manaGainPerHoldSecond * elapsed * heldCount);
+        }
+    }
+
+    override function onNoteHoldDrop(event)
+    {
+        super.onNoteHoldDrop(event);
+
+        if (!activeForSong || event == null || event.holdNote == null) return;
+
+        var i:Int = activeHoldNotes.length - 1;
+        while (i >= 0)
+        {
+            if (activeHoldNotes[i] == event.holdNote)
+            {
+                activeHoldNotes.splice(i, 1);
+                return;
+            }
+            i--;
+        }
+    }
+
+    function onUpdate(event)
+    {
+        // На других песнях это единственное действие модуля за кадр.
+        if (!activeForSong) return;
+
+        if (PlayState.instance == null || manaFill == null) return;
+        var ps = PlayState.instance;
+
+        // Ничего не начисляем, не анимируем и не принимаем heal input во время паузы.
+        if (ps.isGamePaused) return;
+
+        // Sustain-мана начисляется только во время нормального gameplay.
+        if (!ps.isInCutscene)
+        {
+            addManaFromHeldNotes(event.elapsed);
+        }
+
+        // ПК: пробел.
+        if (!FlxG.onMobile && FlxG.keys.justPressed.SPACE)
+        {
+            attemptHeal();
+        }
+
+        var manaVisualChanged:Bool = false;
+
+        if (spendActive)
+        {
+            updateSpendAnimation(event.elapsed);
+            manaVisualChanged = true;
+        }
+        else if (Math.abs(shownMana - mana) >= 0.01)
+        {
+            // Cheap smooth convergence; avoids Math.exp() every frame.
+            var lerpAmount:Float = manaFillSpeed * event.elapsed;
+            if (lerpAmount > 1.0) lerpAmount = 1.0;
+            shownMana += (mana - shownMana) * lerpAmount;
+
+            if (Math.abs(shownMana - mana) < 0.01) shownMana = mana;
+            manaVisualChanged = true;
+        }
+
+        // В полном покое не пересоздаём clipRect и не переписываем текст каждый кадр.
+        if (manaVisualChanged) updateManaVisuals();
+
+        // HUD / cutscene visibility.
+        var isVisible:Bool = !ps.isInCutscene
+            && ps.camHUD.alpha != 0
+            && ps.camHUD.visible;
+
+        if (isVisible != lastUIVisible)
+        {
+            lastUIVisible = isVisible;
+            setManaUIVisible(isVisible);
+        }
+
+        if (healButton != null)
+        {
+            if (isVisible != lastButtonVisible)
+            {
+                lastButtonVisible = isVisible;
+                healButton.visible = isVisible;
+            }
+
+            var healReady:Bool = mana >= manaHealCost && ps.health < 2.0;
+            if (healReady != lastButtonReady)
+            {
+                lastButtonReady = healReady;
+                healButton.alpha = healReady ? 1.0 : 0.45;
+            }
+        }
+    }
+
+    // ============================================================
+    // UI UPDATE
+    // ============================================================
+
+    function setManaUIVisible(value:Bool):Void
+    {
+        if (manaFrame != null) manaFrame.visible = value;
+        if (manaBackground != null) manaBackground.visible = value;
+        if (manaFill != null) manaFill.visible = value;
+        if (manaSpentOverlay != null) manaSpentOverlay.visible = value && spendActive && spendGhostTopMana > shownMana + 0.01;
+        if (manaSurface != null)
+        {
+            var gaining:Bool = !spendActive && shownMana < mana - 0.01;
+            manaSurface.visible = value && gaining && shownMana > 0.01;
+        }
+        if (bottomFrame != null) bottomFrame.visible = value;
+        if (bottomBackground != null) bottomBackground.visible = value;
+        if (manaPercentText != null) manaPercentText.visible = value;
+        if (spentText != null) spentText.visible = value;
+    }
+
+    function updateManaVisuals():Void
+    {
+        if (manaFill == null || manaBackground == null) return;
+
+        var visualMana:Float = clampMana(shownMana);
+        var ratio:Float = visualMana / 100.0;
+        var fillHeight:Float = manaBarHeight * ratio;
+
+        // Основная жидкость растёт снизу вверх.
+        if (ratio >= 0.9999)
+        {
+            if (manaFill.clipRect != null) manaFill.clipRect = null;
+        }
+        else
+        {
+            fillClipRect.x = 0;
+            fillClipRect.y = manaBarHeight - fillHeight;
+            fillClipRect.width = manaBarWidth;
+            fillClipRect.height = fillHeight;
+            manaFill.clipRect = fillClipRect;
+        }
+
+        var gaining:Bool = !spendActive && shownMana < mana - 0.01;
+
+        // Цвет не зависит от процента.
+        var wantedColor:Int = manaStableColor;
+        if (spendActive) wantedColor = manaSpendRemainingColor;
+        else if (gaining) wantedColor = manaGainColor;
+
+        if (wantedColor != lastFillColor)
+        {
+            lastFillColor = wantedColor;
+            manaFill.color = wantedColor;
+        }
+
+        // Светлая кромка только во время набора.
+        if (manaSurface != null)
+        {
+            manaSurface.visible = gaining && visualMana > 0.01;
+            manaSurface.x = manaBackground.x;
+            manaSurface.y = manaBackground.y
+                + manaBarHeight
+                - fillHeight
+                - manaSurfaceHeight / 2;
+        }
+
+        updateSpentOverlay();
+
+        // Текст показывает настоящее значение сразу.
+        // Например: было 62%, нажали лечение -> сразу 29%,
+        // а белая область визуально показывает потраченные 33%.
+        if (manaPercentText != null)
+        {
+            var percent:Int = Std.int(Math.round(clampMana(mana)));
+            if (percent != lastPercent)
+            {
+                lastPercent = percent;
+                manaPercentText.text = percent + "%";
+            }
+        }
+    }
+
+    function updateSpentOverlay():Void
+    {
+        if (manaSpentOverlay == null) return;
+
+        if (!spendActive)
+        {
+            manaSpentOverlay.visible = false;
+            manaSpentOverlay.clipRect = null;
+            return;
+        }
+
+        var bottomMana:Float = clampMana(shownMana);
+        var topMana:Float = clampMana(spendGhostTopMana);
+
+        if (topMana <= bottomMana + 0.01)
+        {
+            manaSpentOverlay.visible = false;
+            manaSpentOverlay.clipRect = null;
+            return;
+        }
+
+        var topY:Float = manaBarHeight * (1.0 - topMana / 100.0);
+        var bottomY:Float = manaBarHeight * (1.0 - bottomMana / 100.0);
+
+        manaSpentOverlay.visible = true;
+
+        spentClipRect.x = 0;
+        spentClipRect.y = topY;
+        spentClipRect.width = manaBarWidth;
+        spentClipRect.height = bottomY - topY;
+        manaSpentOverlay.clipRect = spentClipRect;
+    }
+
+    function updateSpendAnimation(elapsed:Float):Void
+    {
+        spendElapsed += elapsed;
+
+        // Фаза 1: оранжевая жидкость опускается,
+        // а белая область раскрывает потраченный кусок.
+        if (spendElapsed < spendDrainDuration)
+        {
+            var drainP:Float = spendElapsed / Math.max(0.001, spendDrainDuration);
+            drainP = FlxEase.quadOut(drainP);
+            shownMana = FlxMath.lerp(spendOldMana, spendNewMana, drainP);
+            spendGhostTopMana = spendOldMana;
+            return;
+        }
+
+        shownMana = spendNewMana;
+
+        // Небольшая пауза — белый кусок хорошо читается.
+        var clearStart:Float = spendDrainDuration + spendWhiteHold;
+        if (spendElapsed < clearStart)
+        {
+            spendGhostTopMana = spendOldMana;
+            return;
+        }
+
+        // Фаза 2: белая область схлопывается сверху вниз.
+        var clearTime:Float = spendElapsed - clearStart;
+        if (clearTime < spendWhiteClearDuration)
+        {
+            var clearP:Float = clearTime / Math.max(0.001, spendWhiteClearDuration);
+            clearP = FlxEase.quadIn(clearP);
+            spendGhostTopMana = FlxMath.lerp(spendOldMana, spendNewMana, clearP);
+            return;
+        }
+
+        spendGhostTopMana = spendNewMana;
+        spendActive = false;
+
+        if (manaSpentOverlay != null)
+        {
+            manaSpentOverlay.visible = false;
+            manaSpentOverlay.clipRect = null;
+        }
+
+        // Если во время расхода уже прилетели новые удачные ноты,
+        // после белой анимации обычный набор догонит актуальную mana.
+    }
+
+    override function onSongEnd(event)
+    {
+        // Teardown: don't touch PlayState/UI objects, just stop future work.
+        activeForSong = false;
+        activeHoldNotes.resize(0);
+    }
+
+    // ============================================================
+    // HEAL
+    // ============================================================
+
+    function attemptHeal():Void
+    {
+        if (!activeForSong) return;
+
+        var ps = PlayState.instance;
+        if (ps == null) return;
+        if (ps.isGamePaused || ps.isInCutscene) return;
+
+        // Нельзя тратить ману впустую при полном HP.
+        if (ps.health >= 2.0) return;
+
+        // Не хватает маны.
+        if (mana < manaHealCost) return;
+
+        var oldMana:Float = mana;
+        var newMana:Float = clampMana(oldMana - manaHealCost);
+        mana = newMana;
+
+        spendActive = true;
+        spendElapsed = 0.0;
+        spendOldMana = oldMana;
+        spendNewMana = newMana;
+        spendGhostTopMana = oldMana;
+
+        // Начинаем drain именно со старого реального значения.
+        shownMana = oldMana;
+
+        // Лечение.
+        ps.health += healAmount;
+        if (ps.health > 2.0) ps.health = 2.0;
+
+        // Звук.
+        FunkinSound.playOnce(Paths.sound(healSoundName), soundVolume);
+
+        // Необязательная старая всплывающая надпись.
+        // По умолчанию выключена: расход показывает белая область шкалы.
+        if (showSpentText) showSpentMana(manaHealCost);
+
+        // Анимация нужного персонажа, если он есть на сцене.
+        playHealCharacterAnimation();
+    }
+
+    function showSpentMana(amount:Float):Void
+    {
+        if (spentText == null) return;
+
+        if (spentTween != null)
+        {
+            spentTween.cancel();
+            spentTween = null;
+        }
+
+        spentText.text = "-" + Std.int(Math.round(amount)) + "%";
+        spentText.color = FlxColor.WHITE;
+        spentText.alpha = 1.0;
+        spentText.y = manaBarY + manaBarHeight * 0.45;
+
+        spentTween = FlxTween.tween(
+            spentText,
+            {
+                y: spentText.y - spentTextRise,
+                alpha: 0.0
+            },
+            spentTextDuration,
+            {
+                ease: FlxEase.quadOut,
+                onComplete: function(tween)
+                {
+                    spentTween = null;
+                }
+            }
+        );
+    }
+
+    function playHealCharacterAnimation():Void
+    {
+        if (healCharacterId == null || healCharacterId.length == 0) return;
+        if (PlayState.instance == null || PlayState.instance.currentStage == null) return;
+
+        var stage = PlayState.instance.currentStage;
+        var wantedId:String = healCharacterId.toLowerCase();
+
+        // Проверяем именно characterId — это ID JSON персонажа.
+        // Так не важно, находится персонаж в роли BF, Dad или GF.
+        var bf = stage.getBoyfriend();
+        if (bf != null && bf.characterId != null && bf.characterId.toLowerCase() == wantedId)
+        {
+            bf.tempVocals = forceHealAnimation;
+            bf.playAnimation(healCharacterAnimation, forceHealAnimation, forceHealAnimation);
+            return;
+        }
+
+        var dad = stage.getDad();
+        if (dad != null && dad.characterId != null && dad.characterId.toLowerCase() == wantedId)
+        {
+            dad.tempVocals = forceHealAnimation;
+            dad.playAnimation(healCharacterAnimation, forceHealAnimation, forceHealAnimation);
+            return;
+        }
+
+        var gf = stage.getGirlfriend();
+        if (gf != null && gf.characterId != null && gf.characterId.toLowerCase() == wantedId)
+        {
+            gf.tempVocals = forceHealAnimation;
+            gf.playAnimation(healCharacterAnimation, forceHealAnimation, forceHealAnimation);
+        }
+    }
+}

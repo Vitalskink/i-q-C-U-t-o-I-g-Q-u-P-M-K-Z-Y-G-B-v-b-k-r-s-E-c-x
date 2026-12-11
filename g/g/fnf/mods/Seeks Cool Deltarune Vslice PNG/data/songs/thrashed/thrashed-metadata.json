@@ -1,0 +1,40 @@
+{
+ "version": "2.2.4",
+ "songName": "Thrashed",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "offsets": { },
+  "playData": {
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "ralsei",
+      "girlfriend": "kris_gf",
+      "opponent": "soos",
+      "opponentVocals": [
+        "soos"
+      ],
+      "playerVocals": [
+        "ralsei"
+      ]
+    },
+    "stage": "field",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 5
+    },
+    "album": "delt",
+    "stickerPack": "field",
+    "previewEnd": 0.102268189541145
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 167,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

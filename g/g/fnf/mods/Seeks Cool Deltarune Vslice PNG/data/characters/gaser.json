@@ -1,0 +1,102 @@
+{
+  "version": "1.0.0",
+  "name": "Gaser",
+  "renderType": "multisparrow",
+  "assetPath": "characters/gaser",
+  "flipX": true,
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "gaster",
+    "flipX": false,
+    "scale": 0.85
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "gaser idle0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "gaser left0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "gaser down0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "gaser up0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "gaser right0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "gaser left0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "gaser down0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "gaser up0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "gaser right0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "boom boom0",
+      "name": "firstDeath",
+      "assetPath": "boom",
+      "frameRate": 12
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "boom boom0",
+      "name": "deathLoop",
+      "looped": true,
+      "frameIndices": [ 16 ],
+      "assetPath": "boom",
+      "frameRate": 12
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "boom boom0",
+      "name": "deathConfirm",
+      "assetPath": "boom",
+      "frameIndices": [ 16 ],
+      "frameRate": 12
+    }
+  ]
+}

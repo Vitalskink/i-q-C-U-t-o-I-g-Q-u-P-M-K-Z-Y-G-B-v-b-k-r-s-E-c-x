@@ -1,0 +1,54 @@
+{
+ "version": "2.2.4",
+ "songName": "Astra Perambulis STARWALKER",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "divisions": 96,
+ "looped": false,
+ "offsets": {
+  "instrumental": 0,
+  "altInstrumentals": {  },
+  "vocals": {  },
+  "altVocals": {  }
+ },
+  "playData": {
+    "songVariations": [],
+    "difficulties": [
+      "nightmare"
+    ],
+    "characters": {
+      "player": "bf-deltarune2",
+      "girlfriend": "",
+      "opponent": "starwalker",
+      "instrumental": "erect",
+      "altInstrumentals": [],
+      "opponentVocals": [
+        "starwalker"
+      ],
+      "playerVocals": [
+        "bf-deltarune2"
+      ]
+    },
+    "stage": "Stars",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "nightmare": 25
+    },
+    "album": "delt",
+    "stickerPack": "bef",
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.1",
+ "timeFormat": "ms",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 210,
+   "n": 4,
+   "d": 4,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

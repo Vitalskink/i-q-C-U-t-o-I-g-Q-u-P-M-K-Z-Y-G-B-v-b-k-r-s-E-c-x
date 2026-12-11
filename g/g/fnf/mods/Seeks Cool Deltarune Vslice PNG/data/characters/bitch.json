@@ -1,0 +1,81 @@
+{
+  "version": "1.0.0",
+  "name": "Bitch",
+  "renderType": "multisparrow",
+  "assetPath": "characters/spom",
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "neo",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "spom idle0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 24
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "spom left0",
+      "offsets": [ -4, 3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "spom down0",
+      "offsets": [ 2, -4 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "spom up0",
+      "offsets": [ -1, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "spom right0",
+      "offsets": [ 4, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT-alt",
+      "prefix": "spom left-alt0",
+      "offsets": [ -4, 3 ],
+      "frameRate": 15
+    },
+    {
+      "name": "singDOWN-alt",
+      "prefix": "spom down-alt0",
+      "offsets": [ 2, -4 ],
+      "frameRate": 15
+    },
+    {
+      "name": "singUP-alt",
+      "prefix": "spom up-alt0",
+      "offsets": [ -1, 1 ],
+      "frameRate": 15
+    },
+    {
+      "name": "singRIGHT-alt",
+      "prefix": "spom right-alt0",
+      "offsets": [ 4, -1 ],
+      "frameRate": 15
+    },
+    {
+      "name": "glitch",
+      "prefix": "spom idle0",
+      "offsets": [ 0, 0 ],
+      "frameIndices": [ 0, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "norm",
+      "prefix": "spom idle0",
+      "offsets": [ 0, 0 ],
+      "frameIndices": [ 0, 1 ],
+      "frameRate": 12
+    }
+  ]
+}

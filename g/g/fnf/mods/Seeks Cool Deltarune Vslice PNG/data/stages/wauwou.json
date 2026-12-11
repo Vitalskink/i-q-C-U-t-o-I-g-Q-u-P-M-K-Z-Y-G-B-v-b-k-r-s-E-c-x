@@ -1,0 +1,65 @@
+{
+ "version": "1.0.2",
+ "name": "Wauwou",
+ "props": [
+  {
+   "animations": [
+    {
+     "animType": null,
+     "assetPath": null,
+     "atlasSettings": null,
+     "looped": true,
+     "name": "idle",
+     "prefix": "ocean wobble0"
+    }
+   ],
+   "assetPath": "stages/Wauwou/ocean",
+   "atlasSettings": null,
+   "name": "bg",
+   "position": [-988, -730],
+   "scale": 2,
+   "startingAnimation": "idle",
+   "zIndex": 2
+  },
+  {
+   "alpha": 0,
+   "assetPath": "#000000",
+   "atlasSettings": null,
+   "name": "blacksquare",
+   "position": [-1265, -1641],
+   "scale": 5000,
+   "scroll": [0, 0],
+   "startingAnimation": "",
+   "zIndex": 10
+  },
+  {
+   "alpha": 0,
+   "assetPath": "#000000",
+   "atlasSettings": null,
+   "name": "blacksquare2",
+   "position": [-1252, -1628],
+   "scale": 5000,
+   "scroll": [0, 0],
+   "startingAnimation": "",
+   "zIndex": 1500
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-725, -34],
+   "position": [1808, 896],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [675, -30],
+   "position": [134, 900],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [0, 0],
+   "position": [751.5, -4813],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.5
+}

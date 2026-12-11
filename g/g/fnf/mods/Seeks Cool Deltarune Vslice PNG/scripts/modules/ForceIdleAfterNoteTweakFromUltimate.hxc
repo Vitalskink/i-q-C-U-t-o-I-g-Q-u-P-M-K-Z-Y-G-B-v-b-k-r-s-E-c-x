@@ -1,0 +1,494 @@
+import funkin.modding.module.Module;
+
+import funkin.play.PlayState;
+import funkin.play.character.BaseCharacter;
+import funkin.play.notes.notekind.NoteKindManager;
+
+import funkin.Conductor;
+import funkin.util.Constants;
+import StringTools;
+
+
+/**
+ * Removes V-Slice's default behavior where BF can stay forever in the last
+ * sing animation just because a note button / mobile hitbox is still held.
+ *
+ * A character is allowed to keep singing ONLY while a real sustain note
+ * on that character's strumline is currently active.
+ *
+ * Works for both BF and Dad.
+ */
+@:access(funkin.play.character.BaseCharacter)
+@:access(funkin.play.PlayState)
+class ForceIdleAfterNoteTweakFromUltimate extends Module
+{
+    // =========================================================
+    // SONGS
+    // =========================================================
+
+    var targetSongs:Array<String> = ["clown-around-town", "hyperlink", "hyperlink-reloaded", "my-man", "proceed", "man", "in-my-way", "chips-ahoyeth", "astra-perambulis", "thrashed", "showstopping", "friend", "smile-award", "boingo-doo", "goner", "ragdoll-chaos", "all-stars-delt", "lore", "the-end"];
+
+    var affectPlayer:Bool = true;
+    var affectOpponent:Bool = true;
+
+    // Note kinds that the MAIN characters should ignore.
+    //
+    // These DO NOT reset this module's sing timer, so a GF/extra-character
+    // note cannot keep BF/Dad stuck in the previous singing animation.
+    var ignoredPlayerNoteKinds:Array<String> = [
+        "gf2",
+        "gf-delt",
+        "ad",
+        "smile"
+    ];
+
+    var ignoredOpponentNoteKinds:Array<String> = [
+        "lanc"
+    ];
+
+
+    // =========================================================
+    // RUNTIME
+    // =========================================================
+
+    var playerSingTimer:Float = 0;
+    var opponentSingTimer:Float = 0;
+
+    var lastPlayState:Dynamic = null;
+
+
+        var cachedTargetPlayState:PlayState = null;
+    var cachedTargetSong:Bool = false;
+
+public function new()
+    {
+        super("ForceIdleAfterNoteTweakFromUltimate");
+    }
+
+
+    function isTargetSong(ps:PlayState):Bool
+    {
+        if (ps == null || ps.currentSong == null)
+            return false;
+
+        if (cachedTargetPlayState == ps)
+            return cachedTargetSong;
+
+        cachedTargetPlayState = ps;
+        cachedTargetSong = false;
+
+        var songName:String = ps.currentSong.id.toLowerCase();
+        for (song in targetSongs)
+        {
+            if (song != null && song.toLowerCase() == songName)
+            {
+                cachedTargetSong = true;
+                break;
+            }
+        }
+
+        return cachedTargetSong;
+    }
+
+
+    /**
+     * Returns true when this note should NOT count as a fresh singing note
+     * for the selected main character.
+     *
+     * Also respects V-Slice NoteKind.noanim automatically.
+     */
+    function shouldIgnoreNoteKind(kind:String, isPlayer:Bool):Bool
+    {
+        var checkKind:String = (kind == null) ? "" : kind.toLowerCase();
+        var list:Array<String> = isPlayer ? ignoredPlayerNoteKinds : ignoredOpponentNoteKinds;
+
+        for (ignored in list)
+        {
+            if (ignored != null && ignored.toLowerCase() == checkKind)
+                return true;
+        }
+
+        // V-Slice itself skips character animation for note kinds with noanim=true.
+        // Mirror that behavior so our timer is not reset either.
+        if (kind != null && kind != "")
+        {
+            var noteKind = NoteKindManager.getNoteKind(kind);
+
+            if (noteKind != null && noteKind.noanim)
+                return true;
+        }
+
+        return false;
+    }
+
+
+    function resetTimers():Void
+    {
+        playerSingTimer = 0;
+        opponentSingTimer = 0;
+    }
+
+
+    // =========================================================
+    // SUSTAIN CHECK
+    // =========================================================
+
+    /**
+     * Uses the actual SustainTrail state instead of keyboard/touch input.
+     *
+     * This is platform-independent:
+     * keyboard, controller and mobile hitbox all end up affecting the same
+     * hold-note objects in the strumline.
+     */
+    function hasActiveSustain(strumline:Dynamic, isPlayer:Bool):Bool
+    {
+        if (strumline == null || strumline.holdNotes == null)
+            return false;
+
+        for (holdNote in strumline.holdNotes.members)
+        {
+            if (holdNote == null)
+                continue;
+
+            if (!holdNote.alive)
+                continue;
+
+            if (holdNote.noteData == null)
+                continue;
+
+            // Pool members which aren't currently held are very common.
+            // Eliminate them before the more expensive kind lookup/string work.
+            if (!holdNote.hitNote || holdNote.missedNote || holdNote.sustainLength <= 0)
+                continue;
+
+            // Keep the original end-time rule, just run it for active holds.
+            if (Conductor.instance != null)
+            {
+                var sustainEnd:Float =
+                    holdNote.strumTime + holdNote.fullSustainLength;
+
+                if (Conductor.instance.songPosition >= sustainEnd)
+                    continue;
+            }
+
+            // GF, extra characters and noanim still never hold BF/Dad's pose.
+            var kind:String = holdNote.noteData.kind;
+            if (shouldIgnoreNoteKind(kind, isPlayer))
+                continue;
+
+            return true;
+        }
+
+        return false;
+    }
+
+
+    // =========================================================
+    // VANILLA-LIKE RELEASE
+    // =========================================================
+
+    /**
+     * Finishes singing the same way BaseCharacter normally does:
+     * singXXX-hold -> singXXX-end (if it exists) -> idle/dance.
+     *
+     * The only difference is that held input is NOT allowed to block this.
+     */
+    function stopSinging(character:BaseCharacter):Void
+    {
+        if (character == null || !character.isSinging())
+            return;
+
+        character.holdTimer = 0;
+
+        var currentAnimation:String = character.getCurrentAnimation();
+
+        if (currentAnimation == null)
+        {
+            character.dance(true);
+            return;
+        }
+
+        // Vanilla strips "-hold" before looking for "-end".
+        if (StringTools.endsWith(currentAnimation, Constants.ANIMATION_HOLD_SUFFIX))
+        {
+            currentAnimation = currentAnimation.substring(
+                0,
+                currentAnimation.length - Constants.ANIMATION_HOLD_SUFFIX.length
+            );
+        }
+
+        var endAnimation:String =
+            currentAnimation + Constants.ANIMATION_END_SUFFIX;
+
+        if (character.hasAnimation(endAnimation))
+        {
+            character.playAnimation(endAnimation);
+        }
+        else
+        {
+            character.dance(true);
+        }
+    }
+
+
+    /**
+     * Returns vanilla's normal sing duration for this exact character.
+     *
+     * BaseCharacter uses:
+     * singTimeSteps * stepLengthMs / 1000
+     *
+     * Miss animations normally last twice as long, so preserve that too.
+     */
+    function getSingTime(character:BaseCharacter):Float
+    {
+        if (character == null || Conductor.instance == null)
+            return 0;
+
+        var result:Float =
+            character.singTimeSteps
+            * (Conductor.instance.stepLengthMs / Constants.MS_PER_SEC);
+
+        var animation:String = character.getCurrentAnimation();
+
+        if (animation != null && StringTools.endsWith(animation, "miss"))
+            result *= 2;
+
+        return result;
+    }
+
+
+    function updateCharacter(
+        character:BaseCharacter,
+        activeSustain:Bool,
+        elapsed:Float,
+        isPlayer:Bool
+    ):Void
+    {
+        if (character == null)
+        {
+            if (isPlayer)
+                playerSingTimer = 0;
+            else
+                opponentSingTimer = 0;
+
+            return;
+        }
+
+        // Once the character is no longer singing, our timer is irrelevant.
+        if (!character.isSinging())
+        {
+            if (isPlayer)
+                playerSingTimer = 0;
+            else
+                opponentSingTimer = 0;
+
+            return;
+        }
+
+        // Real long note is still being held:
+        // behave like vanilla Dad and keep the sing pose alive.
+        if (activeSustain)
+        {
+            character.holdTimer = 0;
+
+            if (isPlayer)
+                playerSingTimer = 0;
+            else
+                opponentSingTimer = 0;
+
+            return;
+        }
+
+        // No real sustain exists anymore.
+        // From this point onward keyboard/touch being held is ignored.
+        if (isPlayer)
+        {
+            playerSingTimer += elapsed;
+
+            if (playerSingTimer >= getSingTime(character))
+            {
+                playerSingTimer = 0;
+                stopSinging(character);
+            }
+        }
+        else
+        {
+            opponentSingTimer += elapsed;
+
+            if (opponentSingTimer >= getSingTime(character))
+            {
+                opponentSingTimer = 0;
+                stopSinging(character);
+            }
+        }
+    }
+
+
+    // =========================================================
+    // NOTE EVENTS
+    // =========================================================
+
+    override function onNoteHit(event):Void
+    {
+        super.onNoteHit(event);
+
+        var ps = PlayState.instance;
+
+        if (!isTargetSong(ps))
+            return;
+
+        if (
+            event == null
+            || event.note == null
+            || event.note.noteData == null
+        )
+            return;
+
+        var data = event.note.noteData;
+        var kind:String = data.kind;
+
+        // Reset our timer ONLY if this note belongs to the main character.
+        // Custom GF/extra-character/noanim notes are ignored here.
+        if (data.getMustHitNote())
+        {
+            if (!shouldIgnoreNoteKind(kind, true))
+                playerSingTimer = 0;
+        }
+        else
+        {
+            if (!shouldIgnoreNoteKind(kind, false))
+                opponentSingTimer = 0;
+        }
+    }
+
+
+    override function onNoteMiss(event):Void
+    {
+        super.onNoteMiss(event);
+
+        var ps = PlayState.instance;
+
+        if (!isTargetSong(ps))
+            return;
+
+        if (
+            event == null
+            || event.note == null
+            || event.note.noteData == null
+        )
+            return;
+
+        // Same filter for misses: an ignored custom note must not extend
+        // the previous main-character sing/miss animation either.
+        var data = event.note.noteData;
+        var kind:String = data.kind;
+
+        if (data.getMustHitNote())
+        {
+            if (!shouldIgnoreNoteKind(kind, true))
+                playerSingTimer = 0;
+        }
+        else
+        {
+            if (!shouldIgnoreNoteKind(kind, false))
+                opponentSingTimer = 0;
+        }
+    }
+
+
+    // =========================================================
+    // UPDATE
+    // =========================================================
+
+    override function onUpdate(event):Void
+    {
+        super.onUpdate(event);
+
+        var ps:PlayState = PlayState.instance;
+
+        if (ps == null)
+        {
+            lastPlayState = null;
+            resetTimers();
+            return;
+        }
+
+        // Module objects can live across PlayState recreation.
+        if (lastPlayState != ps)
+        {
+            lastPlayState = ps;
+            resetTimers();
+        }
+
+        if (!isTargetSong(ps))
+        {
+            resetTimers();
+            return;
+        }
+
+        // PlayState intentionally keeps receiving update() while a substate
+        // (including PauseSubState) is open. Do NOT advance our timers there.
+        // We also deliberately do NOT reset the timers: after resume they
+        // continue from exactly where they were before pausing.
+        if (ps.isGamePaused)
+            return;
+
+        if (ps.currentStage == null)
+            return;
+
+        var player:BaseCharacter = ps.currentStage.getBoyfriend();
+        var opponent:BaseCharacter = ps.currentStage.getDad();
+
+        // Sustain pool scans are only relevant while that character is actually singing.
+        var playerHasSustain:Bool =
+            affectPlayer
+            && player != null
+            && player.isSinging()
+            && ps.playerStrumline != null
+            && hasActiveSustain(ps.playerStrumline, true);
+
+        var opponentHasSustain:Bool =
+            affectOpponent
+            && opponent != null
+            && opponent.isSinging()
+            && ps.opponentStrumline != null
+            && hasActiveSustain(ps.opponentStrumline, false);
+
+        if (affectPlayer)
+        {
+            updateCharacter(
+                player,
+                playerHasSustain,
+                event.elapsed,
+                true
+            );
+        }
+
+        if (affectOpponent)
+        {
+            updateCharacter(
+                opponent,
+                opponentHasSustain,
+                event.elapsed,
+                false
+            );
+        }
+    }
+
+
+    override function onSongRetry(event):Void
+    {
+        resetTimers();
+        lastPlayState = null;
+
+        super.onSongRetry(event);
+    }
+
+
+    override function onSongEnd(event):Void
+    {
+        resetTimers();
+
+        super.onSongEnd(event);
+    }
+}

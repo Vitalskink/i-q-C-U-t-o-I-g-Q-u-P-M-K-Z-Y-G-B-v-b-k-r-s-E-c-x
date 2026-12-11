@@ -1,0 +1,100 @@
+{
+  "version": "1.0.0",
+  "name": "Kris",
+  "renderType": "multisparrow",
+  "assetPath": "characters/kris",
+  "flipX": true,
+  "singTime": 6.0,
+  "scale": 1.1,
+  "healthIcon": {
+    "id": "kris",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "kris idle0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "kris left0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "kris down0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "kris up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "kris right0",
+      "offsets": [ -3, -2 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "kris left0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "kris down0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "kris up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "kris right0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 12
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul firstDeath0",
+      "name": "firstDeath",
+      "assetPath": "soul",
+      "frameRate": 9
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul deathLoop0",
+      "name": "deathLoop",
+      "looped": true,
+      "assetPath": "soul",
+      "frameRate": 9
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul deathConfirm0",
+      "name": "deathConfirm",
+      "assetPath": "soul",
+      "frameRate": 9
+    }
+  ]
+}

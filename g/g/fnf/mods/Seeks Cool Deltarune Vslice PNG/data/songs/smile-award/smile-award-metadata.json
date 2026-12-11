@@ -1,0 +1,43 @@
+{
+ "version": "2.2.4",
+ "songName": "Smile Award",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "offsets": { },
+  "playData": {
+    "songVariations": [
+      "erect"
+    ],
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "kris_aura",
+      "girlfriend": "ralsei_smile",
+      "opponent": "thesperus",
+      "opponentVocals": [
+        "Thesperus"
+      ],
+      "playerVocals": [
+        "Kris_smile"
+      ]
+    },
+    "stage": "sMILE",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 7
+    },
+    "album": "delt",
+    "stickerPack": "smile",
+    "previewEnd": 0
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 115,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

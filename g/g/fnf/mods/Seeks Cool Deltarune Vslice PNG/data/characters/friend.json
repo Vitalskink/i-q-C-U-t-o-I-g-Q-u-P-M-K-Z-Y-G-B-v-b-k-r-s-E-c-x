@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "name": "friend",
+  "renderType": "multisparrow",
+  "assetPath": "characters/friend",
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "no",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "friend idle0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "friend left0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "friend down0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "friend up0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "friend right0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    }
+  ]
+}

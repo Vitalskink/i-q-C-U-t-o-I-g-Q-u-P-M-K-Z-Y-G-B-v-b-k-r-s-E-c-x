@@ -1,0 +1,43 @@
+import funkin.util.FlxTweenUtil;
+import flixel.FlxG;
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+
+class SnowGraveStage extends Stage {
+
+    function new() {
+        super('SnowGrave');
+    }
+
+override function onCreate(event:ScriptEvent):Void
+	{
+		super.onCreate(event);
+
+		resetBlackBox();
+	}
+
+	function onCountdownStart(event:ScriptEvent):Void {
+        HPbarColor();
+    }
+
+	override function onSongRetry(event:ScriptEvent):Void {
+		super.onSongRetry(event);
+
+		resetBlackBox();
+	}
+
+	function resetBlackBox():Void
+	{
+		var blackSquare = getNamedProp('blacksquare');
+		blackSquare.alpha = 1;
+	}
+
+	function HPbarColor() 
+        { 
+        var opponentColor = 0xFF62C9FF; 
+        var playerColor = 0xFFE8E7AD; 
+         
+        PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+        PlayState.instance.healthBar.updateBar(); 
+        }
+}

@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "name": "Lancer [Sad]",
+  "renderType": "multisparrow",
+  "assetPath": "characters/lancer",
+  "flipX": true,
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "lancer-sad",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "lancer idle0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "lancer left0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "lancer down0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "lancer up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "lancer right0",
+      "offsets": [ -3, -2 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "lancer left0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "lancer down0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "lancer up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "lancer right0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 12
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul firstDeath0",
+      "name": "firstDeath",
+      "assetPath": "soul",
+      "frameRate": 9
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul deathLoop0",
+      "name": "deathLoop",
+      "looped": true,
+      "assetPath": "soul",
+      "frameRate": 9
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul deathConfirm0",
+      "name": "deathConfirm",
+      "assetPath": "soul",
+      "frameRate": 9
+    },
+    {
+      "name": "ouch",
+      "prefix": "lancer ouch0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "name": "Boyfriend [DELTARUNE2!!]",
+  "renderType": "multisparrow",
+  "assetPath": "characters/bef",
+  "flipX": true,
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "bf-delt",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "bef idle dance0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "bef NOTE LEFT0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "bef NOTE DOWN0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "bef NOTE UP0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "bef NOTE RIGHT0",
+      "offsets": [ -3, -2 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "bef NOTE LEFT MISS0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "bef NOTE DOWN MISS0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "bef NOTE UP MISS0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "bef NOTE RIGHT MISS0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 12
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "bef dies0",
+      "name": "firstDeath",
+      "assetPath": "soul",
+      "frameRate": 12
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "bef dead loop0",
+      "name": "deathLoop",
+      "looped": true,
+      "assetPath": "soul",
+      "frameRate": 12
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "bef dead confirmed0",
+      "name": "deathConfirm",
+      "assetPath": "soul",
+      "frameRate": 12
+    },
+    {
+      "name": "holy",
+      "prefix": "bef idle dance0",
+      "offsets": [ -5, 0 ],
+      "frameIndices": [ 0, 1 ],
+      "frameRate": 12
+    }
+  ]
+}

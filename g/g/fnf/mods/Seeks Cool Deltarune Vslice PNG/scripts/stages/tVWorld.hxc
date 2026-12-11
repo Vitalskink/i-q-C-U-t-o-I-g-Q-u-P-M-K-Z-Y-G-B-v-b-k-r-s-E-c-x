@@ -1,0 +1,77 @@
+import funkin.play.stage.Stage;
+import flixel.tweens.FlxTween;
+import funkin.play.PlayState;
+import funkin.util.FlxTweenUtil;
+import flixel.tweens.FlxEase;
+import flixel.FlxG;
+
+class TVWorldStage extends Stage {
+
+    function new() {
+        super('tVWorld');
+    }
+
+    // Срабатывает при начале отсчета (в том числе при рестарте)
+    function onCountdownStart(event:ScriptEvent):Void {
+        teleportObjects();
+        resetStage();
+
+        HPbarColor();
+    }
+
+    // Сброс при нажатии "Retry" в меню паузы
+    override function onSongRetry(event:ScriptEvent):Void {
+        super.onSongRetry(event);
+        teleportObjects();
+        resetStage();
+    }
+
+    function resetStage():Void {
+        var blackSquare = getNamedProp('blacksquare');
+        if (blackSquare != null) blackSquare.alpha = 1;
+
+        var lights = getNamedProp('lights');
+        if (lights != null) lights.alpha = 0.0001;
+    }
+
+    function teleportObjects():Void {
+        // Для каждого объекта: находим его, отменяем движение и ставим координаты
+        
+        var guys = getNamedProp('guys');
+        if (guys != null) {
+            FlxTween.cancelTweensOf(guys); // Останавливаем эвент, если он еще двигал объект 
+            guys.x = -2763; // ВПИШИ СЮДА СВОЙ X
+            guys.y = -27; // ВПИШИ СЮДА СВОЙ Y
+        }
+
+        var city1 = getNamedProp('city1');
+        if (city1 != null) {
+            FlxTween.cancelTweensOf(city1);
+            city1.x = -906; // ВПИШИ СВОЙ X
+            city1.y = -850; // ВПИШИ СВОЙ Y
+        }
+
+        var city2 = getNamedProp('city2');
+        if (city2 != null) {
+            FlxTween.cancelTweensOf(city2);
+            city2.x = -1034; // ВПИШИ СВОЙ X
+            city2.y = -817; // ВПИШИ СВОЙ Y
+        }
+
+	    var bg = getNamedProp('bg');
+        if (bg != null) {
+            FlxTween.cancelTweensOf(bg);
+            bg.x = -1328; // ВПИШИ СВОЙ X
+            bg.y = -1306; // ВПИШИ СВОЙ Y
+        }
+    }
+
+    function HPbarColor() 
+        { 
+        var opponentColor = 0xFF58566D; 
+        var playerColor = 0xFF4ADDFD; 
+         
+        PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+        PlayState.instance.healthBar.updateBar(); 
+        }
+}

@@ -1,0 +1,81 @@
+{
+  "version": "1.0.0",
+  "name": "Jaru",
+  "renderType": "multisparrow",
+  "assetPath": "characters/jaru",
+  "flipX": false,
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "no",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "jaru idle-alt0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "jaru left0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "jaru down0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "jaru up0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "jaru right0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "jaru left0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "jaru down0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "jaru up0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "jaru right0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "static",
+      "prefix": "jaru idle0",
+      "offsets": [ 0, 0 ],
+      "looped": true,
+      "frameRate": 12
+    },
+    {
+      "name": "ring",
+      "prefix": "jaru ring0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 19
+    }
+  ]
+}

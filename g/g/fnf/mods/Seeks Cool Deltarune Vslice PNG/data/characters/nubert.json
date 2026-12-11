@@ -1,0 +1,79 @@
+{
+  "version": "1.0.0",
+  "name": "Nubert",
+  "renderType": "multisparrow",
+  "assetPath": "characters/nubert",
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "no",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "nubert idle0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "nubert left0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "nubert down0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "nubert up0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "nubert right0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "idle-alt",
+      "prefix": "nubert idle-alt0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT-alt",
+      "prefix": "nubert left-alt0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN-alt",
+      "prefix": "nubert down-alt0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP-alt",
+      "prefix": "nubert up-alt0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT-alt",
+      "prefix": "nubert right-alt0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "cool",
+      "prefix": "nubert glasses0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    }
+  ]
+}

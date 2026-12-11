@@ -1,0 +1,54 @@
+{
+ "version": "2.2.4",
+ "songName": "HYPERLINK-Reloaded",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "divisions": 96,
+ "looped": false,
+ "offsets": {
+  "instrumental": 0,
+  "altInstrumentals": {  },
+  "vocals": {  },
+  "altVocals": {  }
+ },
+  "playData": {
+    "songVariations": [],
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "kris",
+      "girlfriend": "",
+      "opponent": "neo_FUCKING_bitch",
+      "instrumental": "",
+      "altInstrumentals": [],
+      "opponentVocals": [
+        "neo_FUCKING_bitch"
+      ],
+      "playerVocals": [
+        "kris"
+      ]
+    },
+    "stage": "Fountain",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 10
+    },
+    "album": "delt",
+    "stickerPack": "spamton-snowgrave",
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.1",
+ "timeFormat": "ms",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 150,
+   "n": 4,
+   "d": 4,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

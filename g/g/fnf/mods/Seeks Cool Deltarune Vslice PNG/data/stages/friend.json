@@ -1,0 +1,36 @@
+{
+ "version": "1.0.2",
+ "name": "friend",
+  "props": [
+    {
+      "danceEvery": 0,
+      "zIndex": 1500,
+      "position": [ -500, -400 ],
+      "scale": [ 5000, 5000 ],
+      "animType": "sparrow",
+      "name": "blacksquare",
+      "isPixel": false,
+      "assetPath": "#000000",
+      "scroll": [ 0, 0 ],
+      "animations": []
+    }
+  ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-80, -30],
+   "position": [3368, 866],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [20, -20],
+   "position": [335, 885],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [0, 0],
+   "position": [432, -2572],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.7
+}

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="soospixel.png">
+<SubTexture name="idle0001" x="0" y="40" width="44" height="37" frameX="-3" frameY="-7" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0001" x="0" y="40" width="44" height="37" frameX="-3" frameY="-7" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0002" x="84" y="0" width="45" height="36" frameX="-3" frameY="-11" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0003" x="0" y="0" width="42" height="40" frameX="-4" frameY="-1" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0004" x="42" y="0" width="42" height="39" frameX="-4" frameY="-6" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm-hold0001" x="42" y="0" width="42" height="39" frameX="-4" frameY="-6" frameWidth="50" frameHeight="50" />
+</TextureAtlas>

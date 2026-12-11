@@ -1,0 +1,39 @@
+{
+ "version": "2.2.4",
+ "songName": "Showstopping",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "offsets": { },
+  "playData": {
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "kris",
+      "opponent": "mike",
+      "opponentVocals": [
+        "mike"
+      ],
+      "playerVocals": [
+        "kris_p1"
+      ]
+    },
+    "stage": "tVWorld",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 5
+    },
+    "album": "delt",
+    "stickerPack": "tvtime",
+    "previewEnd": 0
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 145,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "version": "2.2.4",
+ "songName": "Ragdoll Chaos",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "offsets": { },
+  "playData": {
+    "songVariations": [
+      "erect"
+    ],
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "seam",
+      "opponent": "jevil",
+      "opponentVocals": [
+        "jevil"
+      ],
+      "playerVocals": [
+        "seam"
+      ]
+    },
+    "stage": "society",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 6
+    },
+    "album": "delt",
+    "stickerPack": "chaos",
+    "previewEnd": 0
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 180,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

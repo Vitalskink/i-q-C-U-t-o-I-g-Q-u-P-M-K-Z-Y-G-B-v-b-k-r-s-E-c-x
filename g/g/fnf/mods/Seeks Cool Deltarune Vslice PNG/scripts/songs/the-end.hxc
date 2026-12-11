@@ -1,0 +1,132 @@
+import flixel.FlxG;
+import funkin.play.song.Song;
+import funkin.play.PlayState;
+import funkin.Conductor;
+import funkin.play.stage.Stage;
+import funkin.play.character.CharacterDataParser;
+import funkin.play.character.CharacterType;
+import funkin.play.character.BaseCharacter;
+import funkin.data.stage.StageRegistry;
+import funkin.data.event.SongEventRegistry;
+
+class EndSong extends Song {
+
+    // Имена без .ttf.
+    var subtitleFontA:String = "spamton";
+    var subtitleFontB:String = "pixelated-wingdings";
+
+    // Последний Lyrics event из чарта.
+    // Именно его мы повторно вызываем раз в секунду,
+    // чтобы пересоздать текущий текст с новым шрифтом.
+    var lastLyricsEvent = null;
+
+    // Один шрифт выбирается на каждый 0.25 step песни.
+    var currentSubtitleFont:String = "spamton";
+    var lastQuarterStep:Int = -1;
+
+    function new() {
+        super('the-end');
+    }
+
+    function getQuarterStep():Int
+    {
+        if (Conductor.instance == null) return -1;
+
+        var songPos:Float = Conductor.instance.songPosition;
+        if (songPos < 0) return -1;
+
+        // getTimeInSteps() учитывает BPM и BPM changes.
+        //
+        // step * 4:
+        // 0.00 step -> bucket 0
+        // 0.25 step -> bucket 1
+        // 0.50 step -> bucket 2
+        // 0.75 step -> bucket 3
+        // 1.00 step -> bucket 4
+        return Math.floor(
+            Conductor.instance.getTimeInSteps(songPos) * 2
+        );
+    }
+
+    function rollFontForQuarterStep(quarterStep:Int):Void
+    {
+        if (quarterStep < 0) return;
+        if (quarterStep == lastQuarterStep) return;
+
+        lastQuarterStep = quarterStep;
+
+        currentSubtitleFont = FlxG.random.bool(30)
+            ? subtitleFontA
+            : subtitleFontB;
+    }
+
+    function applyCurrentFont(songEvent):Void
+    {
+        if (songEvent == null) return;
+
+        if (songEvent.value == null)
+            songEvent.value = {};
+
+        songEvent.value.font = currentSubtitleFont;
+        songEvent.value.font2nd = currentSubtitleFont;
+    }
+
+    function onSongEvent(event)
+    {
+        if (event == null || event.eventData == null) return;
+        if (event.eventData.eventKind != "extra-events-addLyricsEvent") return;
+
+        var quarterStep:Int = getQuarterStep();
+
+        // Выбираем шрифт для текущей четверти step.
+        rollFontForQuarterStep(quarterStep);
+
+        // Запоминаем ВЕСЬ последний event, а не только строку.
+        // Поэтому при повторном вызове сохраняются text, text2nd,
+        // цвета, размер, позиционирование, border и остальные настройки.
+        lastLyricsEvent = event.eventData;
+
+        // Обычный chart event сейчас сам вызовется после onSongEvent().
+        // Мы только подменяем ему шрифт перед его handleEvent().
+        applyCurrentFont(lastLyricsEvent);
+    }
+
+    function onUpdate(event)
+    {
+        if (lastLyricsEvent == null) return;
+
+        var quarterStep:Int = getQuarterStep();
+
+        if (quarterStep < 0 || quarterStep == lastQuarterStep)
+            return;
+
+        // Тайминг берётся из позиции песни, а не из количества кадров.
+        // Если FPS просел и мы перескочили несколько четвертей step,
+        // не пытаемся несколько раз пересоздавать один и тот же текст
+        // в одном кадре — сразу синхронизируемся с текущей четвертью.
+        rollFontForQuarterStep(quarterStep);
+        applyCurrentFont(lastLyricsEvent);
+
+        // Повторно вызываем последний Lyrics event, чтобы уже созданный
+        // FlxText реально пересоздался с новым шрифтом.
+        SongEventRegistry.handleEvent(lastLyricsEvent);
+    }
+
+    function onSongRetry(event)
+    {
+        lastLyricsEvent = null;
+        lastQuarterStep = -1;
+        currentSubtitleFont = subtitleFontA;
+    }
+
+    function onCountdownStart(event)
+    {
+        PlayState.instance.tweenCameraToPosition(
+            PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.x,
+            PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.y + 120,
+            0
+        );
+
+        PlayState.instance.tweenCameraZoom(1.5, 0);
+    }
+}

@@ -1,0 +1,238 @@
+import funkin.graphics.FunkinSprite;
+import funkin.play.event.SongEvent;
+import funkin.play.PlayState;
+import flixel.FlxG;
+
+class BitchEvent extends SongEvent
+{
+	var owner = null;
+
+	// Создаём ровно столько готовых спрайтов,
+	// сколько Bitch-событий реально есть в чарте.
+	var duckPool:Array<Dynamic> = [];
+	var nextDuck:Int = 0;
+
+	// Один шаблон: atlas + поиск prefix выполняются один раз до песни.
+	var duckTemplate:FunkinSprite = null;
+
+	public function new()
+	{
+		super("Bitch");
+	}
+
+	public override function onSongLoaded(event):Void
+	{
+		destroyPool();
+
+		owner = PlayState.instance;
+		nextDuck = 0;
+
+		if (owner == null || event == null || event.events == null) return;
+
+		var count:Int = 0;
+
+		// Сначала проверяем весь чарт.
+		for (chartEvent in event.events)
+		{
+			if (chartEvent != null && chartEvent.eventKind == "Bitch")
+			{
+				count++;
+			}
+		}
+
+		// В песне нет этого эвента -> вообще ничего не загружаем.
+		if (count == 0) return;
+
+		prepareTemplate();
+
+		// Все экземпляры создаются и "запекаются" заранее.
+		for (i in 0...count)
+		{
+			duckPool.push(createPreparedDuck());
+		}
+	}
+
+	function prepareTemplate():Void
+	{
+		if (duckTemplate != null) return;
+
+		duckTemplate = FunkinSprite.createSparrow(0, 0, "bitch");
+		duckTemplate.animation.addByPrefix("duckAnim", "bitch pop0", 24, false);
+		duckTemplate.visible = false;
+		duckTemplate.active = false;
+	}
+
+	function createPreparedDuck():FunkinSprite
+	{
+		var duck:FunkinSprite = new FunkinSprite();
+
+		// Уже готовые atlas frames + уже найденные кадры анимации.
+		duck.frames = duckTemplate.frames;
+		duck.animation.copyFrom(duckTemplate.animation);
+
+		if (!FlxG.onMobile)
+		{
+			duck.setGraphicSize(900, 900);
+		}
+		else
+		{
+			duck.setGraphicSize(1600, 1400);
+		}
+
+		duck.updateHitbox();
+
+		var duckX:Float = FlxG.width - duck.width;
+		var duckY:Float = FlxG.height - duck.height;
+
+		if (!FlxG.onMobile)
+		{
+			duckX += 60;
+			duckY -= 310;
+
+			duck.flipY = false;
+			duck.flipX = false;
+		}
+		else
+		{
+			duckX += 20;
+			duckY += 725;
+
+			duck.flipY = true;
+			duck.flipX = true;
+		}
+
+		duck.x = duckX;
+		duck.y = duckY;
+		duck.angle = 180;
+
+		if (owner != null)
+		{
+			duck.cameras = [owner.camCutscene];
+		}
+
+		duck.zIndex = 1500;
+		duck.visible = false;
+		duck.active = false;
+
+		// Callback тоже готов заранее.
+		duck.animation.finishCallback = function(animName:String)
+		{
+			if (animName != "duckAnim") return;
+
+			duck.visible = false;
+			duck.active = false;
+
+			if (owner != null)
+			{
+				owner.remove(duck, true);
+			}
+		};
+
+		return duck;
+	}
+
+	public override function handleEvent(data:SongEventData)
+	{
+		var ps = PlayState.instance;
+
+		if (ps == null || ps.currentStage == null || ps.playerStrumline == null)
+			return;
+
+		if (owner != ps)
+		{
+			destroyPool();
+			owner = ps;
+			nextDuck = 0;
+		}
+
+		// Нормальный путь: просто берём полностью готовый sprite.
+		// Fallback нужен только если эвент вызвали не из исходного чарта.
+		if (nextDuck >= duckPool.length)
+		{
+			prepareTemplate();
+			duckPool.push(createPreparedDuck());
+		}
+
+		var duck:FunkinSprite = duckPool[nextDuck];
+		nextDuck++;
+
+		duck.visible = true;
+		duck.active = true;
+
+		ps.add(duck);
+
+		// Сохраняем твоё старое поведение.
+		ps.currentStage.refresh();
+
+		duck.animation.play("duckAnim", true);
+	}
+
+	function resetPoolForRetry():Void
+	{
+		if (owner != null)
+		{
+			for (duck in duckPool)
+			{
+				if (duck == null) continue;
+
+				owner.remove(duck, true);
+				duck.visible = false;
+				duck.active = false;
+			}
+		}
+
+		nextDuck = 0;
+	}
+
+	function destroyPool():Void
+	{
+		if (owner != null)
+		{
+			for (duck in duckPool)
+			{
+				if (duck == null) continue;
+
+				owner.remove(duck, true);
+				duck.destroy();
+			}
+		}
+		else
+		{
+			for (duck in duckPool)
+			{
+				if (duck != null) duck.destroy();
+			}
+		}
+
+		duckPool = [];
+		nextDuck = 0;
+
+		if (duckTemplate != null)
+		{
+			duckTemplate.destroy();
+			duckTemplate = null;
+		}
+	}
+
+	public override function onSongRetry(event):Void
+	{
+		resetPoolForRetry();
+	}
+
+	public override function onSongEnd(event):Void
+	{
+		destroyPool();
+		owner = null;
+	}
+
+	public override function onDestroy(event):Void
+	{
+		destroyPool();
+		owner = null;
+	}
+
+	public function getTitle()
+	{
+		return "Rouxls Duck Pop Appearance";
+	}
+}

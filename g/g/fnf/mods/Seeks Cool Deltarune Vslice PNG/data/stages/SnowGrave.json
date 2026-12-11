@@ -1,0 +1,69 @@
+{
+ "version": "1.0.2",
+ "name": "SnowGrave",
+  "props": [
+    {
+      "danceEvery": 0,
+      "zIndex": 500,
+      "position": [ -500, -400 ],
+      "scale": [ 5000, 5000 ],
+      "animType": "sparrow",
+      "name": "blacksquare",
+      "isPixel": false,
+      "assetPath": "#000000",
+      "scroll": [ 0, 0 ],
+      "animations": []
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [],
+      "assetPath": "stages/SnowGrave/frozenChickenBG",
+      "atlasSettings": null,
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "bg",
+      "position": [ -510, -56 ],
+      "scale": 1,
+      "scroll": [ 1, 1 ],
+      "startingAnimation": "",
+      "zIndex": 0
+    }
+  ],
+ "characters": {
+  "bf": {
+   "alpha": 1,
+   "angle": 0,
+   "cameraOffsets": [440, -50],
+   "position": [424, 984],
+   "scale": 1,
+   "scroll": [1, 1],
+   "zIndex": 300
+  },
+  "dad": {
+   "alpha": 1,
+   "angle": 0,
+   "cameraOffsets": [320, 58],
+   "position": [1244, 976],
+   "scale": 1,
+   "scroll": [1, 1],
+   "zIndex": 200
+  },
+  "gf": {
+   "alpha": 1,
+   "angle": 0,
+   "cameraOffsets": [0, 0],
+   "position": [742, -1186],
+   "scale": 1,
+   "scroll": [1, 1],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.77,
+ "directory": "shared"
+}

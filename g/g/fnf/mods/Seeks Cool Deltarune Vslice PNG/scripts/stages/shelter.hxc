@@ -1,0 +1,284 @@
+import flixel.FlxSprite;
+import funkin.play.character.BaseCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+import funkin.data.character.CharacterDataParser;
+import flixel.FlxG;
+import funkin.Paths;
+import flixel.tweens.FlxTween;
+import funkin.util.FlxTweenUtil;
+import funkin.modding.module.Module;
+import funkin.graphics.FunkinSprite;
+
+class ShelterStage extends Stage {
+
+    var singDir = ["LEFT", "DOWN", "UP", "RIGHT"];
+    public var gf;
+
+    // ==============================
+    // FULLSCREEN ANIMATED STAGE PROP
+    // ==============================
+    //
+    // Поменяй эти 2 строки на свой atlas и prefix из XML.
+    var screenAnimAsset:String = "stages/Shelter/rain";
+    var screenAnimPrefix:String = "rain rain0";
+
+    var screenAnimFPS:Int = 24;
+    var screenAnimZIndex:Int = 1000;
+
+    public var screenAnim:FunkinSprite;
+
+    // Базовый scale при camGame.zoom == 1.
+    // Дальше мы только делим его на текущий zoom камеры.
+    var screenBaseScaleX:Float = 1.0;
+    var screenBaseScaleY:Float = 1.0;
+    var lastScreenZoom:Float = -1.0;
+
+    function new() {
+        super('shelter');
+    }
+
+	function onCountdownStart(event:ScriptEvent):Void {
+        HPbarColor();
+
+        PlayState.instance.healthBar.alpha = 1;
+        PlayState.instance.healthBarBG.alpha = 1;
+        PlayState.instance.scoreText.alpha = 1;
+        PlayState.instance.iconP1.alpha = 1;
+        PlayState.instance.iconP2.alpha = 1;
+
+        var gfog = PlayState.instance.currentStage.getGirlfriend();
+
+        if (gfog != null)
+        {
+            gfog.playAnimation("static", false);
+        }
+        
+        if (gf != null)
+        {
+            gf.playAnimation("static", false);
+        }
+
+        resetAll();
+    }
+
+    override function onSongRetry(event:ScriptEvent):Void {
+		super.onSongRetry(event);
+
+		resetAll();
+	}
+
+    override function buildStage() {
+        super.buildStage();
+
+        gf = CharacterDataParser.fetchCharacter('susie_gaster');
+        PlayState.instance.currentStage.addCharacter(gf, CharacterType.OTHER);
+        gf.zIndex = 250;
+	    gf.flipX = false;
+        gf.scrollFactor.set(1, 1);
+        gf.setPosition(1775 - gf.characterOrigin.x, 180 - gf.characterOrigin.y);
+
+        // ==========================================
+        // FULLSCREEN ANIMATED OBJECT
+        // ==========================================
+        screenAnim = FunkinSprite.createSparrow(
+            0,
+            0,
+            screenAnimAsset
+        );
+
+        screenAnim.animation.addByPrefix(
+            "idle",
+            screenAnimPrefix,
+            screenAnimFPS,
+            true
+        );
+
+        screenAnim.animation.play("idle");
+
+        // Объект не двигается вместе с миром/скроллом камеры.
+        screenAnim.scrollFactor.set(0, 0);
+        screenAnim.alpha = 0;
+
+        // Он всё ещё находится именно на игровой камере,
+        // поэтому визуально является частью сцены.
+        screenAnim.cameras = [PlayState.instance.camGame];
+
+        screenAnim.zIndex = screenAnimZIndex;
+
+        // Масштабируем от левого верхнего угла.
+        // Благодаря этому не нужен updateHitbox() каждый кадр при camera bop.
+        screenAnim.origin.set(0, 0);
+
+        // Нужен ненулевой размер кадра после загрузки atlas.
+        if (screenAnim.frameWidth > 0 && screenAnim.frameHeight > 0)
+        {
+            screenBaseScaleX = FlxG.width / screenAnim.frameWidth;
+            screenBaseScaleY = FlxG.height / screenAnim.frameHeight;
+        }
+
+        PlayState.instance.currentStage.add(screenAnim);
+
+        updateScreenAnim();
+
+        PlayState.instance.currentStage.refresh();
+    }
+
+    // Код анимаций и нот без изменений [cite: 20, 26]
+    public function GfSing(dir, miss, suffix) {
+        var missString = miss ? "miss" : "";
+        var suffixString = (suffix != null && suffix != "") ? "-" + suffix : "";
+        var anim = "sing" + singDir[dir] + missString + suffixString;
+        gf.animation.reset();
+        gf.playAnimation(anim, true, true);
+    }
+
+    override function onNoteHit(event) {
+        if (event.note.noteData.getMustHitNote()) { 
+            if (event.note.noteData.kind == "gf2") {
+                gf.holdTimer = 0;
+                GfSing(event.note.noteData.getDirection(), false, "");
+                return;
+            }
+        }
+        super.onNoteHit(event);
+    }
+
+    // Пересчитываем объект только когда реально изменился zoom.
+    // setGraphicSize()/updateHitbox() каждый кадр здесь НЕ используются.
+    override function onUpdate(event)
+    {
+        super.onUpdate(event);
+
+        if (screenAnim == null || PlayState.instance == null) return;
+
+        var cam = PlayState.instance.camGame;
+        if (cam == null) return;
+
+        if (cam.zoom != lastScreenZoom)
+        {
+            updateScreenAnim();
+        }
+
+        var ps = PlayState.instance;
+
+        if (ps == null || ps.playerStrumline == null || gf == null || !gf.isSinging())
+            return;
+
+        for (holdNote in ps.playerStrumline.holdNotes.members)
+        {
+            if (holdNote == null || !holdNote.alive || holdNote.noteData == null)
+                continue;
+
+            if (holdNote.noteData.kind != "gf2")
+                continue;
+
+            if (
+                holdNote.hitNote
+                && !holdNote.missedNote
+                && holdNote.sustainLength > 0
+                && gf.isSinging()
+            )
+            {
+                gf.holdTimer = 0;
+                break;
+            }
+        }
+    }
+
+    function onStepHit(event)
+    {
+        if (event.step == 1088)
+        {
+           screenAnim.alpha = 1;
+        }
+
+        if (event.step == 1302)
+        {
+            gf.canPlayOtherAnims = true;
+            gf.playAnimation("die", true, true);
+        }
+
+        if (event.step == 1314)
+        {
+            gf.canPlayOtherAnims = true;
+            gf.playAnimation("static", false);
+        }
+
+        if (event.step == 1472)
+        {
+           var bar =  PlayState.instance.healthBar;
+            var barbg = PlayState.instance.healthBarBG;
+            var score = PlayState.instance.scoreText;
+            var icon1 = PlayState.instance.iconP1;
+            var icon2 = PlayState.instance.iconP2;
+
+            FlxTween.tween(bar, {alpha: 0}, 1.5);
+            FlxTween.tween(barbg, {alpha: 0}, 1.5);
+            FlxTween.tween(score, {alpha: 0}, 1.5);
+            FlxTween.tween(icon1, {alpha: 0}, 1.5);
+            FlxTween.tween(icon2, {alpha: 0}, 1.5);
+        }
+    }
+
+    function updateScreenAnim():Void
+    {
+        if (screenAnim == null || PlayState.instance == null) return;
+
+        var cam = PlayState.instance.camGame;
+        if (cam == null) return;
+
+        var zoom:Float = cam.zoom;
+
+        if (zoom <= 0)
+            zoom = 1.0;
+
+        lastScreenZoom = zoom;
+
+        // Компенсируем camGame.zoom.
+        //
+        // В итоге на экране:
+        // frameWidth  * scale.x * zoom == FlxG.width
+        // frameHeight * scale.y * zoom == FlxG.height
+        screenAnim.scale.x = screenBaseScaleX / zoom;
+        screenAnim.scale.y = screenBaseScaleY / zoom;
+
+        // При scrollFactor 0 позиция камеры не влияет на объект.
+        // viewMargin компенсирует zoom, поэтому верхний левый угол
+        // объекта всегда остаётся в (0, 0) экрана.
+        screenAnim.x = cam.viewMarginX;
+        screenAnim.y = cam.viewMarginY;
+    }
+
+    function resetAll():Void
+	{
+		var black = getNamedProp('blacksquare');
+		black.alpha = 1;
+
+        var black2 = getNamedProp('blacksquare2');
+		black2.alpha = 0;
+
+        var bg = getNamedProp('bg');
+		bg.alpha = 1;
+
+        var trees = getNamedProp('trees');
+		trees.alpha = 1;
+
+        var bg2 = getNamedProp('bgalt');
+		bg2.alpha = 0;
+
+        screenAnim.alpha = 0;
+
+	}
+
+	function HPbarColor() 
+        {
+            var opponentColor = 0xFF000000; 
+            var playerColor = 0xFF34AFD1; 
+         
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+
+        }
+}

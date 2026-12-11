@@ -1,0 +1,39 @@
+{
+  "version": "2.2.4",
+  "songName": "Goner",
+  "artist": "Seek's Music and Stuff",
+  "charter": "Seek's Music and Stuff",
+  "offsets": {},
+  "playData": {
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "bf-deltarune_dark",
+      "opponent": "vessel",
+      "opponentVocals": [
+        "vessel"
+      ],
+      "playerVocals": [
+        "bef"
+      ]
+    },
+    "stage": "wauwou",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 6
+    },
+    "album": "delt",
+    "stickerPack": "dark",
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.6",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 155,
+      "bt": [ 4, 4, 4, 4 ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+ "version": "1.0.2",
+ "name": "Society",
+  "props": [
+    {
+      "assetPath": "stages/Society/society_bg",
+      "atlasSettings": null,
+      "name": "bg",
+      "position": [ -1936, -1106 ],
+      "scale": 2.5,
+      "scroll": [ 0, 0 ],
+      "startingAnimation": ""
+    },
+    {
+      "assetPath": "stages/Society/society_prison",
+      "atlasSettings": null,
+      "name": "door",
+      "position": [ -846, -558 ],
+      "scale": 1.75,
+      "startingAnimation": "",
+      "zIndex": 1
+    },
+    {
+      "assetPath": "stages/Society/society_floor",
+      "atlasSettings": null,
+      "name": "stairs",
+      "position": [ -980, -612 ],
+      "scale": 1.75,
+      "startingAnimation": "",
+      "zIndex": 2
+    },
+    {
+      "assetPath": "stages/Society/society_candles",
+      "atlasSettings": null,
+      "name": "candle",
+      "position": [ -1116, -680 ],
+      "scale": 1.75,
+      "startingAnimation": "",
+      "zIndex": 3
+    },
+    {
+      "alpha": 0,
+      "assetPath": "#000000",
+      "atlasSettings": null,
+      "name": "blacksquare",
+      "position": [ -1914, -1820 ],
+      "scale": 5000,
+      "scroll": [ 0, 0 ],
+      "startingAnimation": "",
+      "zIndex": 1500
+    }
+  ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-360, -110],
+   "position": [1158, 856],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [280, 60],
+   "position": [60, 504],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [0, 0],
+   "position": [739.5, -3474],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.6
+}

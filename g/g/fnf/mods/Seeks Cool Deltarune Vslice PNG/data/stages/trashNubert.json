@@ -1,0 +1,53 @@
+{
+ "version": "1.0.2",
+ "name": "TrashNubert",
+ "props": [
+  {
+   "assetPath": "stages/Trash/spongebob",
+   "atlasSettings": null,
+   "name": "bg",
+   "position": [-834, -324],
+   "scale": 1.25,
+   "startingAnimation": ""
+  },
+  {
+   "animations": [
+    {
+     "animType": null,
+     "assetPath": null,
+     "atlasSettings": null,
+     "frameRate": 12,
+     "looped": true,
+     "name": "idle",
+     "prefix": "starwalker idle0"
+    }
+   ],
+   "assetPath": "stages/Trash/starwalker",
+   "atlasSettings": null,
+   "flipX": true,
+   "name": "starwalker",
+   "position": [1651, 84],
+   "scale": 1,
+   "startingAnimation": "idle",
+   "zIndex": 4
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-400, 40],
+   "position": [972, 1004],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [480, -80],
+   "position": [-100, 1082],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [0, 0],
+   "position": [652, -2246],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.75
+}

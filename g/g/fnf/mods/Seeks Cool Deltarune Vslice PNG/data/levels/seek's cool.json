@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "name": "Seek's Cool Deltarune",
+  "titleAsset": "storymenu/titles/week1",
+  "songs": [ "in-my-way", "chips-ahoyeth", "showstopping", "ragdoll-chaos", "smile-award", "hyperlink", "hyperlink-reloaded", "all-stars-delt", "goner", "boingo-doo", "astra-perambulis", "thrashed", "clown-around-town", "my-man", "proceed", "lore", "the-end", "man", "friend" ],
+  "visible": false,
+  "props": [
+    {
+      "assetPath": "storymenu/props/gf",
+      "scale": 1.0,
+      "danceEvery": 2,
+      "offsets": [ -1000, -1000 ],
+      "animations": [
+        {
+          "name": "danceLeft",
+          "prefix": "idle0",
+          "frameIndices": [ 30, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 ]
+        },
+        {
+          "name": "danceRight",
+          "prefix": "idle0",
+          "frameIndices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "assetPath": "storymenu/props/bf",
+      "scale": 1.0,
+      "danceEvery": 2,
+      "offsets": [ -1000, -1000 ],
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "idle0",
+          "frameRate": 24
+        },
+        {
+          "name": "confirm",
+          "prefix": "confirm0",
+          "frameRate": 24
+        }
+      ]
+    }
+  ]
+}

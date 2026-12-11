@@ -1,0 +1,124 @@
+{
+ "version": "1.0.2",
+ "name": "Field",
+ "props": [
+  {
+    "assetPath": "stages/Field/lancerfloor",
+    "atlasSettings": null,
+    "name": "ground",
+    "position": [ -1260, -634 ],
+    "scale": [
+      1.75,
+      1.5
+    ],
+    "startingAnimation": "",
+    "zIndex": 20
+  },
+  {
+    "alpha": 0.5,
+    "assetPath": "stages/Field/lancertree",
+    "atlasSettings": null,
+    "name": "tree8",
+    "position": [ -2059, -545 ],
+    "scale": 1,
+    "scroll": [ 1.15, 1 ],
+    "startingAnimation": "",
+    "zIndex": 2
+  },
+  {
+   "alpha": 0.5,
+   "assetPath": "lancertree",
+   "atlasSettings": null,
+   "name": "tree7",
+   "position": [-31, -545],
+   "scale": 1,
+   "scroll": [1.15, 1],
+   "startingAnimation": "",
+   "zIndex": 3
+  },
+  {
+    "alpha": 0.5,
+    "assetPath": "stages/Field/lancertree",
+    "atlasSettings": null,
+    "name": "tree6",
+    "position": [ -1080, -545 ],
+    "scale": 1,
+    "scroll": [ 1.15, 1 ],
+    "startingAnimation": "",
+    "zIndex": 3
+  },
+  {
+    "assetPath": "stages/Field/lancertree",
+    "atlasSettings": null,
+    "flipX": true,
+    "name": "tree5",
+    "position": [ 1256, -570 ],
+    "scale": 1.15,
+    "scroll": [ 1.15, 1 ],
+    "startingAnimation": "",
+    "zIndex": 3
+  },
+  {
+    "assetPath": "stages/Field/lancertree",
+    "atlasSettings": null,
+    "flipX": true,
+    "name": "tree4",
+    "position": [ -2727, -586 ],
+    "scale": 1.15,
+    "scroll": [ 1.15, 1 ],
+    "startingAnimation": "",
+    "zIndex": 3
+  },
+  {
+    "assetPath": "stages/Field/lancertree",
+    "atlasSettings": null,
+    "name": "tree3",
+    "position": [ 266, -570 ],
+    "scale": 1.15,
+    "scroll": [ 1.15, 1 ],
+    "startingAnimation": "",
+    "zIndex": 4
+  },
+  {
+    "assetPath": "stages/Field/lancertree",
+    "atlasSettings": null,
+    "name": "tree2",
+    "position": [ -1730, -586 ],
+    "scale": 1.15,
+    "scroll": [ 1.15, 1 ],
+    "startingAnimation": "",
+    "zIndex": 4
+  },
+  {
+    "assetPath": "stages/Field/lancertree",
+    "atlasSettings": null,
+    "flipX": true,
+    "name": "tree1",
+    "position": [ -738, -592 ],
+    "scale": 1.15,
+    "scroll": [ 1.15, 1 ],
+    "startingAnimation": "",
+    "zIndex": 5
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [30, 60],
+   "position": [1193, 837],
+   "scale": 1.15,
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [100, 50],
+   "position": [430, 716],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [-440, 60],
+   "position": [1946, 838],
+   "scale": 1.15,
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.7
+}

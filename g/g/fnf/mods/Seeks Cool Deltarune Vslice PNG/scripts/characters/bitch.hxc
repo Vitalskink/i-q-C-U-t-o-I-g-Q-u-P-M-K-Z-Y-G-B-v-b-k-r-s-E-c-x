@@ -1,0 +1,60 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+
+class BitchCharacter extends MultiSparrowCharacter
+{
+	var glitch:Bool = false;
+
+	function new() 
+        {
+		super('bitch');
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function onSongRetry(event):Void {
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function playAnimation(name:String, restart:Bool, ignoreOther:Bool = false):Void
+	{
+		var animName = name;
+
+		if (glitch) {
+			var madAnim = animation.getByName(name + "-alt");
+			if (madAnim != null) 
+			{
+				animName = name + "-alt";
+			}
+		}
+
+		super.playAnimation(animName, restart, ignoreOther);
+
+		if (name == "glitch")
+		{
+			setGlitch(true);
+		}
+
+		if (name == "norm")
+		{
+			setGlitch(false);
+		}
+	     }
+
+	function setGlitch(glitchbool:Bool):Void {
+		glitch = glitchbool;
+		idleSuffix = glitch ? "" : "";
+	}
+}

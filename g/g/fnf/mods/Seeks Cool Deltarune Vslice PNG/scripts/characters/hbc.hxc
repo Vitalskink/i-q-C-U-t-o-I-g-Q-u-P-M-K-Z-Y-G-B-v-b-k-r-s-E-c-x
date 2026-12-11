@@ -1,0 +1,36 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.modding.module.ModuleHandler;
+import funkin.audio.FunkinSound;
+import funkin.play.GameOverSubState;
+import funkin.play.PauseSubState;
+
+class HBCCharacter extends MultiSparrowCharacter
+{
+
+  function new()
+  {
+    super('hbc');
+  }
+
+  function onNoteHit(event:HitNoteScriptEvent)
+  {
+    if (event.note.noteData.kind == "gf-delt")
+    {
+    	return;
+    }
+
+    super.onNoteHit(event);
+  }
+
+  function onNoteMiss(event)
+    {
+      return;
+    }
+
+  function onNoteHoldDrop(event)
+    {
+      return;
+    }
+}

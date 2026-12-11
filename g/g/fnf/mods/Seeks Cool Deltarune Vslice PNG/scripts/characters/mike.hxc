@@ -1,0 +1,99 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+
+class MikeCharacter extends MultiSparrowCharacter
+{
+
+	var holdDamagePerSecond:Float = 0.1;
+
+	var activeDamageHolds = [];
+
+ 	function new()
+  	{
+    	super('mike');
+  	}
+
+	override function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		activeDamageHolds.resize(0);
+	}
+
+	override function onSongRetry(event):Void {
+		activeDamageHolds.resize(0);
+	}
+
+	function onNoteHit(event:HitNoteScriptEvent):Void 
+	{
+		if (event != null
+			&& event.note != null
+			&& event.note.noteData != null
+			&& !event.note.noteData.getMustHitNote()
+			&& characterType == CharacterType.DAD)
+		{
+			// Старое поведение: обычное попадание снимает HP один раз.
+			if (PlayState.instance != null && PlayState.instance.health > 1)
+			{
+				PlayState.instance.health = PlayState.instance.health - 0.0125;
+			}
+
+			// Если у этой ноты есть sustain, запоминаем именно его.
+			// Никаких проверок клавиатуры/тача: состояние hitNote/missedNote
+			// выставляет сам V-Slice и на ПК, и на телефоне.
+			if (event.note.holdNoteSprite != null)
+			{
+				activeDamageHolds.push(event.note.holdNoteSprite);
+			}
+		}
+
+		super.onNoteHit(event);
+	}
+
+	override function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+		var ps = PlayState.instance;
+		if (ps == null
+			|| characterType != CharacterType.DAD
+			|| ps.isGamePaused
+			|| activeDamageHolds.length == 0)
+		{
+			return;
+		}
+
+		var heldCount:Int = 0;
+		var i:Int = activeDamageHolds.length - 1;
+
+		// Обычно здесь 0-1 объект. Перебора всего holdNotes.members нет.
+		while (i >= 0)
+		{
+			var hold = activeDamageHolds[i];
+
+			if (hold == null
+				|| !hold.alive
+				|| hold.missedNote
+				|| hold.sustainLength <= 0)
+			{
+				activeDamageHolds.splice(i, 1);
+				i--;
+				continue;
+			}
+
+			// Урон идёт только пока V-Slice считает длинную ноту удерживаемой.
+			if (hold.hitNote)
+			{
+				heldCount++;
+			}
+
+			i--;
+		}
+
+		if (heldCount > 0 && ps.health > 1)
+		{
+			// event.elapsed => одинаковый урон при любом FPS.
+			ps.health = ps.health - holdDamagePerSecond * event.elapsed * heldCount;
+		}
+	}
+}

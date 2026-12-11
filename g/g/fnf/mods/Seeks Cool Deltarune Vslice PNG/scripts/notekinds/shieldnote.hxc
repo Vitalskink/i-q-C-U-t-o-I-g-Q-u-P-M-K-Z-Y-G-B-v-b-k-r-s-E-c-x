@@ -1,0 +1,69 @@
+import funkin.audio.FunkinSound;
+import funkin.modding.module.Module;
+import funkin.play.PlayState;
+import funkin.Paths;
+import funkin.Preferences;
+import flixel.FlxG;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import funkin.play.notes.notekind.NoteKind;
+import funkin.Assets;
+import flixel.FlxSprite;
+
+class ShieldNotes extends NoteKind
+{
+    // Shared prebuilt atlas and frame lists for this PlayState.
+    var prebuiltNoteOwner = null;
+    var prebuiltNoteTemplate:FlxSprite = null;
+    var prebuiltNoteFrames = null;
+
+    function ensureNoteTemplate():Void
+    {
+        var state = PlayState.instance;
+        if (prebuiltNoteOwner == state && prebuiltNoteTemplate != null) return;
+
+        prebuiltNoteOwner = state;
+        prebuiltNoteFrames = Paths.getSparrowAtlas('shield_note');
+        prebuiltNoteTemplate = new FlxSprite();
+        prebuiltNoteTemplate.frames = prebuiltNoteFrames;
+        prebuiltNoteTemplate.animation.addByPrefix('purpleScroll', 'left');
+        prebuiltNoteTemplate.animation.addByPrefix('blueScroll', 'down');
+        prebuiltNoteTemplate.animation.addByPrefix('greenScroll', 'up');
+        prebuiltNoteTemplate.animation.addByPrefix('redScroll', 'right');
+    }
+
+    public function new() { 
+        super("shield");
+        
+        
+        this.noteKind = 'shield';
+        this.description = 'Shield note - will hurt if you miss it';
+    }
+
+    override function onNoteIncoming(event)
+    {
+            ensureNoteTemplate();
+            event.note.frames = prebuiltNoteFrames;
+            event.note.animation.copyFrom(prebuiltNoteTemplate.animation);
+
+            event.note.scale.set(0.75, 0.75);
+            event.note.updateHitbox();
+    }
+
+    override function onNoteHit(event)
+    {
+            FunkinSound.playOnce(Paths.sound('defend'), 0.7);
+
+            if (PlayState.instance.camHUD != null) {
+                PlayState.instance.camHUD.zoom += 0.15;
+                FlxTween.tween(PlayState.instance.camHUD, {zoom: 1.0}, 0.25, {ease: FlxEase.circOut});
+            }
+    }
+
+    override function onNoteMiss(event)
+    {
+            PlayState.instance.health -= 0.5;
+            FlxG.camera.shake(0.05, 0.5);
+            event.cancelEvent();
+    }
+}

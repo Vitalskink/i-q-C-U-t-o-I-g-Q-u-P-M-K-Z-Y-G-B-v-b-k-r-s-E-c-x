@@ -1,0 +1,90 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.modding.module.ModuleHandler;
+import funkin.audio.FunkinSound;
+import funkin.play.GameOverSubState;
+import funkin.play.PauseSubState;
+
+class BFDeltaruneDarkCharacter extends MultiSparrowCharacter
+{
+
+  var glitch:Bool = false;
+
+  function new()
+  {
+    super('bf-deltarune_dark');
+    glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+  }
+
+  override function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function onSongRetry(event):Void {
+		glitch = false;
+		idleSuffix = "";
+		shouldAlternate = false;
+	}
+
+	override function playAnimation(name:String, restart:Bool, ignoreOther:Bool = false):Void
+	{
+		var animName = name;
+
+		if (glitch) {
+			var madAnim = animation.getByName(name + "-alt");
+			if (madAnim != null) 
+			{
+				animName = name + "-alt";
+			}
+		}
+
+		super.playAnimation(animName, restart, ignoreOther);
+
+		// ВКЛЮЧАЕМ holy при нужной анимации
+		if (name == "dark")
+		{
+			setGlitch(true);
+		}
+
+		// ВЫКЛЮЧАЕМ holy при возврате к idle
+		if (name == "norm")
+		{
+			setGlitch(false);
+		}
+	     }
+
+function onCreate(event:ScriptEvent) {
+  super.onCreate(event);
+
+  GameOverSubState.musicSuffix = '-delt';
+  GameOverSubState.blueBallSuffix = '-delt';
+
+  PauseSubState.musicSuffix = '-delt';
+ }
+
+ function onNoteHit(event:HitNoteScriptEvent)
+  {
+
+    if (event.note.noteData.kind == "shield")
+    {
+	    this.animation.play('singRIGHT', true); 
+        this.holdTimer = 0;
+
+        return;
+    }
+
+    super.onNoteHit(event);
+  }
+
+  function setGlitch(glitchbool:Bool):Void {
+		glitch = glitchbool;
+		idleSuffix = glitch ? "" : "";
+	}
+}

@@ -1,0 +1,318 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+import funkin.Paths;
+import funkin.play.notes.Strumline;
+
+class EveryoneStage extends Stage {
+
+    // Mobile optimization: createFilledBar recreates FlxBar artwork.
+    // Only redo that work when the displayed icon or HP bar changes.
+    var cachedHPColorIcon:String = null;
+    var cachedHPColorBar = null;
+
+
+    var screenObject:FlxSprite;
+
+    // Дополнительный X-сдвиг для каждой opponent lane.
+    // На мобильном player strumline использует НЕравномерную раскладку:
+    // LEFT/DOWN и UP/RIGHT имеют дополнительный разрыв между собой.
+    var opponentLaneOffsetX:Array<Float> = [0.0, 0.0, 0.0, 0.0];
+
+    function new() {
+        super('everyone');
+    }
+
+    function onCreate(event:ScriptEvent):Void {
+        super.onCreate(event);
+
+        // Картинка объекта:
+        // assets/images/everyoneScreen.png
+        screenObject = new FlxSprite();
+        screenObject.loadGraphic(Paths.image('allstarbg'));
+
+        // Растягиваем ИМЕННО по ширине и высоте экрана,
+        // не сохраняя исходные пропорции картинки.
+        screenObject.scale.x = FlxG.width / screenObject.frameWidth;
+        screenObject.scale.y = FlxG.height / screenObject.frameHeight;
+        screenObject.updateHitbox();
+
+        // Центр экрана.
+        screenObject.x = (FlxG.width - screenObject.width) * 0.5;
+        screenObject.y = (FlxG.height - screenObject.height) * 0.5;
+
+        // Объект остаётся на camGame, но следует за движением камеры:
+        // камера может ездить по сцене, а объект останется на том же месте экрана.
+        screenObject.scrollFactor.set(0, 0);
+        screenObject.zIndex = 2500;
+        screenObject.cameras = [PlayState.instance.camGame];
+
+        add(screenObject);
+    }
+
+    function onCountdownStart(event:ScriptEvent):Void {
+        cachedHPColorIcon = null;
+        cachedHPColorBar = null;
+        HPbarColor();
+
+        var ps = PlayState.instance;
+        if (ps == null || ps.playerStrumline == null || ps.opponentStrumline == null) return;
+
+        if (!FlxG.onMobile) {
+            ps.playerStrumline.x = (FlxG.width / 2) - (ps.playerStrumline.width / 2);
+        } else {
+            // На телефоне opponent notes по умолчанию скрыты.
+            // Сначала используем твою уже существующую функцию.
+            showOpponentStrumline();
+        }
+
+        setupOpponentAttackStrumline();
+    }
+
+    function setupOpponentAttackStrumline()
+    {
+        var ps = PlayState.instance;
+        if (ps == null || ps.playerStrumline == null || ps.opponentStrumline == null) return;
+
+        var player = ps.playerStrumline;
+        var opponent = ps.opponentStrumline;
+
+        // Копируем реальный масштаб player strumline.
+        // На телефоне V-Slice меняет его отдельно.
+        opponent.strumlineScale.set(player.strumlineScale.x, player.strumlineScale.y);
+
+        // Копируем реальный spacing игрока.
+        // Считаем его по фактическому расстоянию между LEFT и DOWN,
+        // поэтому совпадение сохраняется и на ПК, и на телефоне.
+        var playerLeft = player.getByIndex(0);
+        var playerDown = player.getByIndex(1);
+
+        if (playerLeft != null && playerDown != null && player.strumlineScale.x != 0)
+        {
+            var spacingPixels:Float = playerDown.x - playerLeft.x;
+            var spacingScale:Float = spacingPixels / (Strumline.NOTE_SPACING * player.strumlineScale.x);
+            opponent.setNoteSpacing(spacingScale);
+        }
+
+        // Сначала ставим opponent strumline на базовую позицию player strumline.
+        opponent.x = player.x;
+        opponent.y = player.y;
+
+        // На мобильном у player strumline есть дополнительный внутренний X-offset.
+        // Выравниваем весь opponent strumline по LEFT-рецептору.
+        var opponentLeft = opponent.getByIndex(0);
+
+        if (playerLeft != null && opponentLeft != null)
+        {
+            opponent.x += playerLeft.x - opponentLeft.x;
+            opponent.y += playerLeft.y - opponentLeft.y;
+        }
+
+        // ВАЖНО:
+        // На телефоне player layout не является равномерным.
+        // LEFT -> DOWN идёт с обычным spacing, а между DOWN -> UP движок
+        // добавляет отдельный мобильный gap. Поэтому одним setNoteSpacing()
+        // невозможно совместить сразу все 4 дорожки.
+        //
+        // Кэшируем точную разницу для КАЖДОЙ lane отдельно.
+        for (i in 0...4)
+        {
+            var playerArrow = player.getByIndex(i);
+            var opponentArrow = opponent.getByIndex(i);
+
+            if (playerArrow != null && opponentArrow != null)
+            {
+                opponentLaneOffsetX[i] = playerArrow.x - opponentArrow.x;
+            }
+            else
+            {
+                opponentLaneOffsetX[i] = 0.0;
+            }
+        }
+
+        // Скрываем весь визуальный strumline врага,
+        // оставляя только летящие обычные ноты и hold notes.
+        for (obj in opponent.members)
+        {
+            if (obj == null) continue;
+            obj.visible = (obj == opponent.notes || obj == opponent.holdNotes);
+        }
+
+        // Явно включаем группы летящих нот.
+        // Это особенно нужно на мобильной раскладке.
+        opponent.notes.visible = true;
+        opponent.holdNotes.visible = true;
+    }
+
+    function onNoteIncoming(event)
+    {
+        if (event == null || event.note == null || event.note.noteData == null) return;
+
+        // Меняем только opponent notes.
+        if (!event.note.noteData.getMustHitNote())
+        {
+            var lane:Int = event.note.direction;
+
+            // Подгоняем каждую lane отдельно под реальную позицию
+            // соответствующей player-стрелки.
+            //
+            // На ПК эти значения обычно будут около нуля.
+            // На телефоне именно UP/RIGHT получают нужную дополнительную поправку.
+            if (lane >= 0 && lane < 4)
+            {
+                var laneOffset:Float = opponentLaneOffsetX[lane];
+
+                event.note.x += laneOffset;
+
+                if (event.note.holdNoteSprite != null)
+                {
+                    event.note.holdNoteSprite.x += laneOffset;
+                }
+            }
+
+            // Полупрозрачные tap notes.
+            event.note.alpha = 0.25;
+
+            // И полупрозрачные sustain tails.
+            if (event.note.holdNoteSprite != null)
+            {
+                event.note.holdNoteSprite.alpha = 0.25;
+            }
+        }
+    }
+
+    function onUpdate(event)
+    {
+        HPbarColor();
+    }
+
+    function showOpponentStrumline()
+    {
+        var opponentStrumline:FlxSprite = PlayState.instance.opponentStrumline;
+        if (opponentStrumline != null)
+        {
+        for (arrow in opponentStrumline.members)
+            {
+                arrow.visible = true;
+            }
+        }
+    }
+
+    override function onSongRetry(event):Void
+    {
+        cachedHPColorIcon = null;
+        cachedHPColorBar = null;
+        super.onSongRetry(event);
+    }
+
+    function HPbarColor() 
+    {
+        var colorPS = PlayState.instance;
+        if (colorPS == null || colorPS.healthBar == null || colorPS.iconP2 == null) return;
+        var newColorIcon:String = colorPS.iconP2.characterId;
+        if (cachedHPColorBar == colorPS.healthBar && cachedHPColorIcon == newColorIcon) return;
+        cachedHPColorBar = colorPS.healthBar;
+        cachedHPColorIcon = newColorIcon;
+ 
+
+        if (PlayState.instance.iconP2.characterId == "no") 
+        {
+            var opponentColor = 0xFF000000; 
+            var playerColor = 0xFF34AFD1; 
+
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+        }
+
+        if (PlayState.instance.iconP2.characterId == "kris") 
+        {
+            var opponentColor = 0xFF5EFAFF; 
+            var playerColor = 0xFF34AFD1; 
+
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+        }
+        
+        if (PlayState.instance.iconP2.characterId == "susie") 
+        {
+            var opponentColor = 0xFFCA47FF; 
+            var playerColor = 0xFF34AFD1; 
+
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+        }
+
+        if (PlayState.instance.iconP2.characterId == "lancer-sad") 
+        {
+            var opponentColor = 0xFF515CA6; 
+            var playerColor = 0xFF34AFD1; 
+
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+        }
+
+        if (PlayState.instance.iconP2.characterId == "ralsei") 
+        {
+            var opponentColor = 0xFF20A174; 
+            var playerColor = 0xFF34AFD1; 
+
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+        }
+
+        if (PlayState.instance.iconP2.characterId == "jevil") 
+        {
+            var opponentColor = 0xFF7B51D8; 
+            var playerColor = 0xFF34AFD1; 
+
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+        }
+
+        if (PlayState.instance.iconP2.characterId == "seam") 
+        {
+            var opponentColor = 0xFF7159A1; 
+            var playerColor = 0xFF34AFD1; 
+
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+        }
+
+        if (PlayState.instance.iconP2.characterId == "eth") 
+        {
+            var opponentColor = 0xFF2A4C9B; 
+            var playerColor = 0xFF34AFD1; 
+
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+        }
+
+        if (PlayState.instance.iconP2.characterId == "mike") 
+        {
+            var opponentColor = 0xFF58566D; 
+            var playerColor = 0xFF34AFD1; 
+
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+        }
+
+        if (PlayState.instance.iconP2.characterId == "thesperus") 
+        {
+            var opponentColor = 0xFFFE3857; 
+            var playerColor = 0xFF34AFD1; 
+
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+        }
+
+        if (PlayState.instance.iconP2.characterId == "neo") 
+        {
+            var opponentColor = 0xFFFFFFFF; 
+            var playerColor = 0xFF34AFD1; 
+
+            PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+            PlayState.instance.healthBar.updateBar();
+        }
+    }
+}

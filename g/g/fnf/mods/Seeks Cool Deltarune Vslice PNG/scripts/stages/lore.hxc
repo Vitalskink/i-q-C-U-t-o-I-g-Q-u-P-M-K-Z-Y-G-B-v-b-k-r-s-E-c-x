@@ -1,0 +1,32 @@
+import funkin.util.FlxTweenUtil;
+import flixel.FlxG;
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+
+class LoreStage extends Stage {
+
+    function new() {
+        super('lore');
+    }
+
+	function onCountdownStart(event:ScriptEvent):Void {
+
+        var gf = PlayState.instance.currentStage.getGirlfriend();
+
+        if (gf != null)
+        {
+            gf.playAnimation("static", false);
+        }
+
+        HPbarColor();
+    }
+
+	function HPbarColor() 
+        { 
+        var opponentColor = 0xFFA6BDBE; 
+        var playerColor = 0xFFA1A1A1; 
+         
+        PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+        PlayState.instance.healthBar.updateBar(); 
+        }
+}

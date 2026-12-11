@@ -1,0 +1,95 @@
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import funkin.Conductor;
+import funkin.play.PlayState;
+import funkin.play.event.ScriptedSongEvent;
+
+class UniversalTweenEvent extends ScriptedSongEvent {
+    static var DEFAULT_OPACITY:Float = 0.0;
+    static var DEFAULT_DURATION:Float = 4.0;
+
+    var alphaTweens:Array<FlxTween> = [];
+
+    public function new() {
+        // Название эвента в списке
+        super('UniversalTween');
+    }
+
+    public override function handleEvent(data):Void {
+        // Получаем имя объекта из данных эвента
+        var targetName:String = data.getString('targetName');
+        
+        if (PlayState.instance.currentStage == null || targetName == null)
+            return;
+
+        // Ищем объект по имени, которое вы вписали в редакторе
+        var targetObject = PlayState.instance.currentStage.getNamedProp(targetName);
+
+        if (targetObject == null) {
+            trace("Object not found: " + targetName);
+            return;
+        }
+
+        var opacity:Float = data.getFloat('opacity') ?? DEFAULT_OPACITY;
+        var duration:Float = data.getFloat('duration') ?? DEFAULT_DURATION;
+
+        if (duration <= 0.5) {
+            targetObject.alpha = opacity;
+            return;
+        }
+
+        var tween:FlxTween;
+
+        var durSeconds = Conductor.instance.stepLengthMs * duration / 1000;
+        tween = FlxTween.tween(targetObject, {alpha: opacity}, durSeconds, {
+            ease: FlxEase.linear,
+        });
+
+        alphaTweens.push(tween);
+    }
+
+    function onPause(event:PauseScriptEvent) {
+    for (tween in alphaTweens) {
+        if (tween != null) {
+            tween.active = false;
+        }
+    }
+}
+
+  function onResume(event:ScriptEvent) {
+    for (tween in alphaTweens) {
+        if (tween != null) {
+            tween.active = true;
+        }
+    }
+}
+
+    public override function getTitle():String {
+        return 'Universal Alpha Tween';
+    }
+
+    public override function getEventSchema() {
+        return ([
+            {
+                name: 'targetName',
+                title: 'Object Name',
+                defaultValue: '',
+                type: 'string' // Добавляем поле для ввода имени объекта
+            },
+            {
+                name: 'opacity',
+                title: 'Opacity Level',
+                defaultValue: 0.0,
+                step: 0.05,
+                type: 'float'
+            },
+            {
+                name: 'duration',
+                title: 'Duration (steps)',
+                defaultValue: 4.0,
+                step: 0.5,
+                type: 'float'
+            }
+        ]);
+    }
+}

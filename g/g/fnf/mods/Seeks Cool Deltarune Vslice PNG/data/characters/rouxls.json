@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "name": "Rouxls",
+  "renderType": "multisparrow",
+  "assetPath": "characters/rouxls",
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "eth",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "rouxls idle0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "rouxls left0",
+      "offsets": [ -4, 3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "rouxls down0",
+      "offsets": [ 2, -4 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "rouxls up0",
+      "offsets": [ -1, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "rouxls right0",
+      "offsets": [ 4, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "worms",
+      "prefix": "rouxls worms0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    }
+  ]
+}

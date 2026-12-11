@@ -1,0 +1,69 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.modding.module.ModuleHandler;
+import funkin.audio.FunkinSound;
+import flixel.FlxSprite;
+
+class StarwalkerCharacter extends MultiSparrowCharacter
+{
+
+  var holy:Bool = false;
+
+  function new()
+  {
+    super('starwalker');
+    holy = false;
+    idleSuffix = "";
+    shouldAlternate = false;
+  }
+
+override function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		holy = false;
+		idleSuffix = "";
+    		shouldAlternate = false;
+	}
+
+	override function onSongRetry(event):Void {
+		holy = false;
+		idleSuffix = "";
+    		shouldAlternate = false;
+	}
+
+ override function playAnimation(name:String, restart:Bool, ignoreOther:Bool = false):Void
+	{
+		var animName = name;
+
+		if (holy) {
+			var holyAnim = animation.getByName(name + "");
+			if (holyAnim != null) {
+				animName = name + "";
+			}
+		}
+
+		super.playAnimation(animName, restart, ignoreOther);
+
+		if (name == "holy"){
+			makeHoly(true);
+		}
+	}
+
+ override function onNoteHit(event:HitNoteScriptEvent):Void {
+    super.onNoteHit(event);
+
+    // Логика "душения": если персонаж — враг (DAD) и он в состоянии holy
+    if (holy && characterType == CharacterType.DAD) {
+        if (PlayState.instance != null && PlayState.instance.health > 0.1) {
+            // Отнимаем здоровье (0.01 = 1% от полоски, так как вся полоска = 2.0)
+            PlayState.instance.health -= 0.02; 
+        }
+    }
+  }
+
+ function makeHoly(holybool:Bool):Void {
+		holy = holybool;
+		idleSuffix = holy ? "" : "";
+    }
+}

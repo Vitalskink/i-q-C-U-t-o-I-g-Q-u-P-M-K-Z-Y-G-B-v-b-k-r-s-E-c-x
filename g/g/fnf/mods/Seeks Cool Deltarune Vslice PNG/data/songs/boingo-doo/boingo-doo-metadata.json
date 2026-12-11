@@ -1,0 +1,40 @@
+{
+ "version": "2.2.4",
+ "songName": "Boingo Doo",
+ "artist": "Seek's Music and Stuff",
+ "charter": "Seek's Music and Stuff",
+ "offsets": { },
+  "playData": {
+    "difficulties": [
+      "hard"
+    ],
+    "characters": {
+      "player": "ralsei_boing",
+      "girlfriend": "kris_gf",
+      "opponent": "skuntle",
+      "opponentVocals": [
+        "skuntle-bingoid"
+      ],
+      "playerVocals": [
+        "ralsei_boingo"
+      ]
+    },
+    "stage": "boing",
+    "noteStyle": "deltnocombo",
+    "ratings": {
+      "hard": 7
+    },
+    "album": "delt",
+    "stickerPack": "boing",
+    "previewEnd": 0
+  },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 185,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

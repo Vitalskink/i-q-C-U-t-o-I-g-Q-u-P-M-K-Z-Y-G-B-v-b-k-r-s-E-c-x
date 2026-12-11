@@ -1,0 +1,214 @@
+import funkin.modding.module.Module;
+import funkin.play.PlayState;
+import funkin.Paths;
+import funkin.audio.FunkinSound;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import flixel.util.FlxTimer;
+import funkin.play.notes.notekind.NoteKind;
+import funkin.Assets;
+
+class AdNotes extends NoteKind
+{
+    // Shared prebuilt atlas and frame lists for this PlayState.
+    var prebuiltNoteOwner = null;
+    var prebuiltNoteTemplate:FlxSprite = null;
+    var prebuiltNoteFrames = null;
+    var directionAnimations:Array<String> = ['purpleScroll', 'blueScroll', 'greenScroll', 'redScroll'];
+
+    function ensureNoteTemplate():Void
+    {
+        var state = PlayState.instance;
+        if (prebuiltNoteOwner == state && prebuiltNoteTemplate != null) return;
+
+        prebuiltNoteOwner = state;
+        prebuiltNoteFrames = Paths.getSparrowAtlas('spam');
+        prebuiltNoteTemplate = new FlxSprite();
+        prebuiltNoteTemplate.frames = prebuiltNoteFrames;
+        prebuiltNoteTemplate.animation.addByPrefix('purpleScroll', 'purple0');
+        prebuiltNoteTemplate.animation.addByPrefix('blueScroll', 'blue0');
+        prebuiltNoteTemplate.animation.addByPrefix('greenScroll', 'green0');
+        prebuiltNoteTemplate.animation.addByPrefix('redScroll', 'red0');
+    }
+
+    var adVisibleTime:Float = 1.0;
+    var adFadeTime:Float = 1.0;
+
+    public var activeAds = [];
+    var reusableAds = [];
+    var adsOwner = null;
+
+    function ensureAdOwner(ps):Void
+    {
+        if (adsOwner == ps) return;
+        // The old state destroys its attached sprites; only drop stale references.
+        adsOwner = ps;
+        activeAds.resize(0);
+        reusableAds.resize(0);
+    }
+
+
+    public var bannerPaths = [
+        "spam/Spam01", "spam/Spam02", "spam/Spam03", "spam/Spam04",
+        "spam/Spam05", "spam/Spam06", "spam/Spam07", "spam/Spam08",
+        "spam/Spam09", "spam/Spam10", "spam/Spam11", "spam/Spam12",
+        "spam/Spam13", "spam/Spam14", "spam/Spam15", "spam/Spam16",
+	"spam/Spam17", "spam/Spam18", "spam/Spam19", "spam/Spam20",
+    ];
+
+    public function new() { 
+        super("ad");
+        scoreable = false;
+
+        this.noteKind = 'ad';
+        this.description = 'Note with ad';
+    }
+
+    override function onNoteIncoming(event)
+    {
+            var note = event.note;
+            ensureNoteTemplate();
+            note.frames = prebuiltNoteFrames;
+            note.animation.copyFrom(prebuiltNoteTemplate.animation);
+            
+            var anims = directionAnimations;
+            if (note.direction >= 0 && note.direction < 4) {
+                note.animation.play(anims[note.direction]);
+            }
+            
+            note.scale.set(0.75, 0.75);
+            note.updateHitbox();
+    }
+
+    override function onNoteHit(event)
+    {
+
+	if (PlayState.instance.isBotPlayMode)
+	{
+            event.cancelEvent(); 
+            return; 
+        }
+
+            if (PlayState.instance == null) return;
+
+            // 1. ЗВУК И ЛЕЧЕНИЕ
+            FunkinSound.playOnce(Paths.sound('bigshot'), 0.7);
+            if (PlayState.instance.health < 2.0) {
+                PlayState.instance.health -= 0.015; 
+            }
+
+            var png = bannerPaths[FlxG.random.int(0, bannerPaths.length - 1)];
+            var ps = PlayState.instance;
+            ensureAdOwner(ps);
+            var img = Paths.image(png);
+            
+            if (img != null) {
+                var ad:FlxSprite = reusableAds.length > 0 ? reusableAds.pop() : new FlxSprite();
+                if (ad.graphic != img) ad.loadGraphic(img);
+                ad.alpha = 1.0;
+                ad.visible = true;
+                ad.active = true;
+                if (PlayState.instance.camCutscene != null) ad.cameras = [PlayState.instance.camCutscene];
+                ad.scrollFactor.set(0, 0);
+
+                // 2. УНИВЕРСАЛЬНАЯ ПОЗИЦИЯ
+                // Берем стрелки игрока напрямую. В V-Slice они всегда привязаны к тому, на чем играет человек.
+                var strums = PlayState.instance.playerStrums;
+                var startX = FlxG.width / 2;
+                var startY = FlxG.height / 2;
+
+                if (strums != null && strums.members[event.note.direction] != null) {
+                    var target = strums.members[event.note.direction];
+                    startX = target.x + (target.width / 2);
+                    startY = target.y + (target.height / 2);
+                }
+
+                // Устанавливаем спрайт по центру найденной стрелки
+                ad.x = startX - (ad.width / 2);
+                ad.y = startY - (ad.height / 2);
+
+                // РАЗБРОС
+                ad.x += FlxG.random.float(-300, 300);
+                ad.y += FlxG.random.float(-400, 150);
+
+                // 3. ПРОВЕРКА ГРАНИЦ ЭКРАНА (чтобы не уходило за край)
+                if (ad.x < 0) ad.x = 10;
+                if (ad.x > FlxG.width - ad.width) ad.x = FlxG.width - ad.width - 10;
+                if (ad.y < 0) ad.y = 10;
+                if (ad.y > FlxG.height - ad.height) ad.y = FlxG.height - ad.height - 10;
+
+                PlayState.instance.add(ad);
+
+                activeAds.push({ sprite: ad, elapsed: 0.0 });
+            }
+    }
+
+    override function onUpdate(event)
+    {
+        super.onUpdate(event);
+
+        var ps = PlayState.instance;
+        if (ps == null || ps.isGamePaused || activeAds.length == 0) return;
+        if (adsOwner != ps) { ensureAdOwner(ps); return; }
+
+        var i = activeAds.length - 1;
+        while (i >= 0)
+        {
+            var data = activeAds[i];
+            var ad = data.sprite;
+
+            if (ad == null || !ad.exists)
+            {
+                activeAds.splice(i, 1);
+                i--;
+                continue;
+            }
+
+            data.elapsed += event.elapsed;
+
+            // Первые 3 секунды окно полностью непрозрачное.
+            if (data.elapsed <= adVisibleTime)
+            {
+                ad.alpha = 1.0;
+            }
+            else
+            {
+                var progress = (data.elapsed - adVisibleTime) / adFadeTime;
+
+                if (progress >= 1.0)
+                {
+                    ps.remove(ad, true);
+                    ad.visible = false;
+                    ad.active = false;
+                    reusableAds.push(ad);
+                    activeAds.splice(i, 1);
+                    i--;
+                    continue;
+                }
+
+                var smooth = progress * progress * (3.0 - 2.0 * progress);
+                ad.alpha = 1.0 - smooth;
+            }
+
+            i--;
+        }
+    }
+
+    override function onNoteMiss(event)
+    {
+	    super.onNoteMiss( event );
+	    event.cancel();
+    }
+    override function onDestroy(event)
+    {
+        super.onDestroy(event);
+        // Pool sprites are not in the stage group: free them explicitly.
+        for (ad in reusableAds) { if (ad != null) ad.destroy(); }
+        reusableAds.resize(0);
+        activeAds.resize(0);
+        adsOwner = null;
+        prebuiltNoteOwner = null;
+        prebuiltNoteTemplate = null;
+        prebuiltNoteFrames = null;
+    }
+}

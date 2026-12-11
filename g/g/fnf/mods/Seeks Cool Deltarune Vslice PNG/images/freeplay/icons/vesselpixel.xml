@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="vesselpixel.png">
+<SubTexture name="idle0001" x="34" y="0" width="34" height="34" frameX="-6" frameY="-6" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0001" x="34" y="0" width="34" height="34" frameX="-6" frameY="-6" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0002" x="68" y="0" width="34" height="34" frameX="-6" frameY="-10" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0003" x="0" y="0" width="34" height="35" frameX="-6" frameY="-1" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm0004" x="0" y="35" width="34" height="34" frameX="-6" frameY="-6" frameWidth="50" frameHeight="50" />
+<SubTexture name="confirm-hold0001" x="0" y="35" width="34" height="34" frameX="-6" frameY="-6" frameWidth="50" frameHeight="50" />
+</TextureAtlas>

@@ -1,0 +1,35 @@
+{
+ "version": "1.0.2",
+ "name": "Trash",
+ "props": [
+  {
+   "assetPath": "stages/Trash/spongebob",
+   "atlasSettings": null,
+   "name": "bg",
+   "position": [-714, -230],
+   "scale": [
+	1.15,
+	1.1
+],
+   "startingAnimation": ""
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-330, 50],
+   "position": [926, 764],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [425, -70],
+   "position": [-32, 946],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [0, 0],
+   "position": [652, -2246],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.75
+}

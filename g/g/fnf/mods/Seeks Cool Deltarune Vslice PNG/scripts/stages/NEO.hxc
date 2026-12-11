@@ -1,0 +1,180 @@
+import flixel.FlxSprite;
+import funkin.play.character.BaseCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+import funkin.data.character.CharacterDataParser;
+import flixel.FlxG;
+import funkin.Paths;
+import flixel.addons.display.FlxBackdrop;
+import flixel.tweens.FlxTween;
+import funkin.util.FlxTweenUtil;
+import funkin.modding.module.Module;
+
+class NEOStage extends Stage {
+
+    // Mobile optimization: createFilledBar recreates FlxBar artwork.
+    // Only redo that work when the displayed icon or HP bar changes.
+    var cachedHPColorIcon:String = null;
+    var cachedHPColorBar = null;
+
+
+    var singDir = ["LEFT", "DOWN", "UP", "RIGHT"];
+    public var gf;
+
+    var cityBackdrop;
+    var amongusBackdrop;
+
+    function new() 
+    {
+        super('NEO');
+    }
+
+    function onCountdownStart(event:ScriptEvent):Void {
+        cachedHPColorIcon = null;
+        cachedHPColorBar = null;
+        HPbarColor();
+    }
+
+    override function buildStage() {
+        super.buildStage();
+
+        // Настройка Susie [cite: 7, 9]
+        gf = CharacterDataParser.fetchCharacter('susie_neo');
+        PlayState.instance.currentStage.addCharacter(gf, CharacterType.OTHER);
+        gf.zIndex = 100;
+	    gf.flipX = false;
+        gf.scrollFactor.set(1, 1);
+        gf.setPosition(1615 - gf.characterOrigin.x, 1055 - gf.characterOrigin.y);
+
+        // Настройка фона города [cite: 10, 13]
+        cityBackdrop = new FlxBackdrop(Paths.image('stages/NEO/neo_city'), 0x01);
+        cityBackdrop.setPosition(0, -425);
+        cityBackdrop.scale.set(1.4, 1.4);
+        cityBackdrop.updateHitbox();
+        cityBackdrop.scrollFactor.set(1.2, 1.2);
+        cityBackdrop.zIndex = 2;
+        cityBackdrop.velocity.x = 25;
+        add(cityBackdrop);
+
+        // Настройка амонгусов [cite: 14, 15]
+        amongusBackdrop = new FlxBackdrop(Paths.image('stages/NEO/neo_amongus'), 0x01);
+        amongusBackdrop.setPosition(0, -170);
+        amongusBackdrop.scale.set(1.3, 1.3); 
+        amongusBackdrop.updateHitbox();
+        amongusBackdrop.scrollFactor.set(1, 1);
+        amongusBackdrop.zIndex = 1;
+        amongusBackdrop.velocity.x = 25;
+        add(amongusBackdrop);
+
+        PlayState.instance.currentStage.refresh();
+    }
+
+    override function onCreate(event:ScriptEvent)
+	{
+		super.onCreate(event);
+
+		resetBlackBox();
+	}
+
+    override function onSongRetry(event:ScriptEvent) {
+        cachedHPColorIcon = null;
+        cachedHPColorBar = null;
+		super.onSongRetry(event);
+
+		resetBlackBox();
+	}
+
+    function onUpdate(event)
+    {
+        HPbarColor();
+
+        var ps = PlayState.instance;
+
+        if (ps == null || ps.playerStrumline == null || gf == null || !gf.isSinging())
+            return;
+
+        for (holdNote in ps.playerStrumline.holdNotes.members)
+        {
+            if (holdNote == null || !holdNote.alive || holdNote.noteData == null)
+                continue;
+
+            if (holdNote.noteData.kind != "gf2")
+                continue;
+
+            if (
+                holdNote.hitNote
+                && !holdNote.missedNote
+                && holdNote.sustainLength > 0
+                && gf.isSinging()
+            )
+            {
+                gf.holdTimer = 0;
+                break;
+            }
+        }
+    }
+
+    function resetBlackBox()
+	{
+		var blackSquare = getNamedProp('blacksquare');
+		blackSquare.alpha = 1;
+	}
+
+    // Код анимаций и нот без изменений [cite: 20, 26]
+    public function GfSing(dir, miss, suffix) {
+        var missString = miss ? "miss" : "";
+        var suffixString = (suffix != null && suffix != "") ? "-" + suffix : "";
+        var anim = "sing" + singDir[dir] + missString + suffixString;
+        gf.animation.reset();
+        gf.playAnimation(anim, true, true);
+    }
+
+    override function onNoteHit(event) {
+        if (event.note.noteData.getMustHitNote()) { 
+            if (event.note.noteData.kind == "gf2") {
+                gf.holdTimer = 0;
+                GfSing(event.note.noteData.getDirection(), false, "");
+                return;
+            }
+        }
+        super.onNoteHit(event);
+    }
+
+    function HPbarColor() 
+        {
+        var colorPS = PlayState.instance;
+        if (colorPS == null || colorPS.healthBar == null || colorPS.iconP1 == null) return;
+        var newColorIcon:String = colorPS.iconP1.characterId;
+        if (cachedHPColorBar == colorPS.healthBar && cachedHPColorIcon == newColorIcon) return;
+        cachedHPColorBar = colorPS.healthBar;
+        cachedHPColorIcon = newColorIcon;
+
+            if (PlayState.instance.iconP1.characterId == "kris") 
+            {
+                var opponentColor = 0xFFFFFFFF; 
+                var playerColor = 0xFF5EFAFF; 
+         
+                PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+                PlayState.instance.healthBar.updateBar();
+            }
+
+            if (PlayState.instance.iconP1.characterId == "ralsei") 
+            {
+                var opponentColor = 0xFFFFFFFF; 
+                var playerColor = 0xFF20A174; 
+         
+                PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+                PlayState.instance.healthBar.updateBar();
+            }
+
+            if (PlayState.instance.iconP1.characterId == "susie") 
+            {
+                var opponentColor = 0xFFFFFFFF; 
+                var playerColor = 0xFFCA47FF; 
+         
+                PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+                PlayState.instance.healthBar.updateBar();
+            }
+        }
+}

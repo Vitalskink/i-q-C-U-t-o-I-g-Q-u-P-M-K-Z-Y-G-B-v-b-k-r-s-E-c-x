@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "name": "Mike",
+  "renderType": "multisparrow",
+  "assetPath": "characters/mike",
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "mike",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "mike idle0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "mike left0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "mike down0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "mike up0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "mike right0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "ha",
+      "prefix": "mike laugh0",
+      "offsets": [ 0, 0 ],
+      "looped": true,
+      "frameRate": 12
+    },
+    {
+      "name": "mtt",
+      "prefix": "mike mtt0",
+      "offsets": [ 0, 0 ],
+      "looped": true,
+      "frameRate": 12
+    },
+    {
+      "name": "smile",
+      "prefix": "mike smile0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 12
+    }
+  ]
+}

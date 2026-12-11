@@ -1,0 +1,28 @@
+import flixel.FlxG;
+import funkin.play.PlayState;
+import funkin.play.song.Song;
+import funkin.modding.module.Module;
+
+class Proceed extends Song {
+
+function new() {
+        super('proceed');
+    }
+
+    function onUpdate(event) {
+
+        var playerStrumline = PlayState.instance.playerStrumline;
+        var opponentStrumline = PlayState.instance.opponentStrumline;
+
+        if (playerStrumline != null && opponentStrumline != null) {
+
+
+        if (!FlxG.onMobile) {
+			opponentStrumline.x = FlxG.width / 1.4 - opponentStrumline.width / 2;
+            playerStrumline.x = FlxG.width / 2.5 - playerStrumline.width / 1;
+		} else {
+			opponentStrumline.x = FlxG.width / 1.25 - opponentStrumline.width / 2;
+		}
+        }
+    }
+}

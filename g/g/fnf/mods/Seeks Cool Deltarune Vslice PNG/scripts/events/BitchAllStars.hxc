@@ -1,0 +1,301 @@
+import funkin.graphics.FunkinSprite;
+import funkin.play.event.SongEvent;
+import funkin.play.PlayState;
+import flixel.FlxG;
+
+class BitchAllStarsEvent extends SongEvent
+{
+	var owner = null;
+
+	// Один atlas/prefix-шаблон на всю песню.
+	var duckTemplate:FunkinSprite = null;
+
+	// По одной заранее подготовленной паре на каждый эвент в чарте.
+	var pairPool:Array<Dynamic> = [];
+	var nextPair:Int = 0;
+
+	public function new()
+	{
+		super("BitchAllStars");
+	}
+
+	public override function onSongLoaded(event):Void
+	{
+		destroyPool();
+
+		owner = PlayState.instance;
+		nextPair = 0;
+
+		if (owner == null || event == null || event.events == null) return;
+
+		var count:Int = 0;
+
+		for (chartEvent in event.events)
+		{
+			if (chartEvent != null && chartEvent.eventKind == "BitchAllStars")
+			{
+				count++;
+			}
+		}
+
+		// Ни одного BitchAllStars -> ничего не создаём.
+		if (count == 0) return;
+
+		prepareTemplate();
+
+		for (i in 0...count)
+		{
+			pairPool.push(createPreparedPair());
+		}
+	}
+
+	function prepareTemplate():Void
+	{
+		if (duckTemplate != null) return;
+
+		duckTemplate = FunkinSprite.createSparrow(0, 0, "bitch");
+		duckTemplate.animation.addByPrefix("duckAnim", "bitch pop0", 24, false);
+		duckTemplate.visible = false;
+		duckTemplate.active = false;
+	}
+
+	function createPreparedDuck():FunkinSprite
+	{
+		var duck:FunkinSprite = new FunkinSprite();
+
+		duck.frames = duckTemplate.frames;
+		duck.animation.copyFrom(duckTemplate.animation);
+
+		return duck;
+	}
+
+	function createPreparedPair():Dynamic
+	{
+		var isMobile:Bool = FlxG.onMobile;
+
+		var topDuck:FunkinSprite = createPreparedDuck();
+		var bottomDuck:FunkinSprite = createPreparedDuck();
+
+		if (!isMobile)
+		{
+			topDuck.setGraphicSize(900, 900);
+			bottomDuck.setGraphicSize(900, 900);
+		}
+		else
+		{
+			topDuck.setGraphicSize(1200, 1000);
+			bottomDuck.setGraphicSize(1200, 1000);
+		}
+
+		topDuck.updateHitbox();
+		bottomDuck.updateHitbox();
+
+		var duckX:Float;
+
+		if (!isMobile)
+		{
+			duckX = (FlxG.width - topDuck.width) * 0.5;
+		}
+		else
+		{
+			duckX = FlxG.width - topDuck.width - 155;
+		}
+
+		var topY:Float;
+		var bottomY:Float;
+
+		if (!isMobile)
+		{
+			topY = FlxG.height - topDuck.height - 310;
+			bottomY = FlxG.height - topY - bottomDuck.height;
+		}
+		else
+		{
+			bottomY = FlxG.height - bottomDuck.height + 520;
+			topY = FlxG.height - bottomY - topDuck.height;
+		}
+
+		topDuck.x = duckX;
+		topDuck.y = topY;
+		bottomDuck.x = duckX;
+		bottomDuck.y = bottomY;
+
+		topDuck.angle = 180;
+		topDuck.flipX = false;
+		topDuck.flipY = false;
+
+		bottomDuck.angle = 180;
+		bottomDuck.flipX = true;
+		bottomDuck.flipY = true;
+
+		if (owner != null)
+		{
+			topDuck.cameras = [owner.camCutscene];
+			bottomDuck.cameras = [owner.camCutscene];
+		}
+
+		topDuck.zIndex = 1500;
+		bottomDuck.zIndex = 1500;
+
+		topDuck.visible = false;
+		topDuck.active = false;
+		bottomDuck.visible = false;
+		bottomDuck.active = false;
+
+		topDuck.animation.finishCallback = function(animName:String)
+		{
+			if (animName != "duckAnim") return;
+
+			topDuck.visible = false;
+			topDuck.active = false;
+
+			if (owner != null)
+			{
+				owner.remove(topDuck, true);
+			}
+		};
+
+		bottomDuck.animation.finishCallback = function(animName:String)
+		{
+			if (animName != "duckAnim") return;
+
+			bottomDuck.visible = false;
+			bottomDuck.active = false;
+
+			if (owner != null)
+			{
+				owner.remove(bottomDuck, true);
+			}
+		};
+
+		return {
+			top: topDuck,
+			bottom: bottomDuck
+		};
+	}
+
+	public override function handleEvent(data:SongEventData)
+	{
+		var ps = PlayState.instance;
+
+		if (ps == null || ps.currentStage == null || ps.playerStrumline == null)
+			return;
+
+		if (owner != ps)
+		{
+			destroyPool();
+			owner = ps;
+			nextPair = 0;
+		}
+
+		if (nextPair >= pairPool.length)
+		{
+			prepareTemplate();
+			pairPool.push(createPreparedPair());
+		}
+
+		var pair = pairPool[nextPair];
+		nextPair++;
+
+		var topDuck:FunkinSprite = pair.top;
+		var bottomDuck:FunkinSprite = pair.bottom;
+
+		topDuck.visible = true;
+		topDuck.active = true;
+		bottomDuck.visible = true;
+		bottomDuck.active = true;
+
+		ps.add(topDuck);
+		ps.add(bottomDuck);
+
+		// Сохраняем твоё прежнее поведение.
+		ps.currentStage.refresh();
+
+		topDuck.animation.play("duckAnim", true);
+		bottomDuck.animation.play("duckAnim", true);
+	}
+
+	function resetPoolForRetry():Void
+	{
+		if (owner != null)
+		{
+			for (pair in pairPool)
+			{
+				if (pair == null) continue;
+
+				var topDuck = pair.top;
+				var bottomDuck = pair.bottom;
+
+				if (topDuck != null)
+				{
+					owner.remove(topDuck, true);
+					topDuck.visible = false;
+					topDuck.active = false;
+				}
+
+				if (bottomDuck != null)
+				{
+					owner.remove(bottomDuck, true);
+					bottomDuck.visible = false;
+					bottomDuck.active = false;
+				}
+			}
+		}
+
+		nextPair = 0;
+	}
+
+	function destroyPool():Void
+	{
+		for (pair in pairPool)
+		{
+			if (pair == null) continue;
+
+			var topDuck = pair.top;
+			var bottomDuck = pair.bottom;
+
+			if (topDuck != null)
+			{
+				if (owner != null) owner.remove(topDuck, true);
+				topDuck.destroy();
+			}
+
+			if (bottomDuck != null)
+			{
+				if (owner != null) owner.remove(bottomDuck, true);
+				bottomDuck.destroy();
+			}
+		}
+
+		pairPool = [];
+		nextPair = 0;
+
+		if (duckTemplate != null)
+		{
+			duckTemplate.destroy();
+			duckTemplate = null;
+		}
+	}
+
+	public override function onSongRetry(event):Void
+	{
+		resetPoolForRetry();
+	}
+
+	public override function onSongEnd(event):Void
+	{
+		destroyPool();
+		owner = null;
+	}
+
+	public override function onDestroy(event):Void
+	{
+		destroyPool();
+		owner = null;
+	}
+
+	public function getTitle()
+	{
+		return "Rouxls Duck Pop Appearance - All Stars version";
+	}
+}

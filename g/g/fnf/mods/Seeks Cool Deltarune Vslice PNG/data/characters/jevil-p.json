@@ -1,0 +1,112 @@
+{
+  "version": "1.0.0",
+  "name": "Jevil-P",
+  "renderType": "multisparrow",
+  "assetPath": "characters/jevil",
+  "singTime": 6.0,
+  "flipX": false,
+  "scale": 1,
+  "healthIcon": {
+    "id": "jevil",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "jevil dance idle0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "jevil right0",
+      "offsets": [ -3, -2 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "jevil down0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "jevil up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "jevil left0",
+      "offsets": [ -3, -2 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "jevil right0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "jevil down0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "jevil up0",
+      "offsets": [ -4, -3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "jevil left0",
+      "offsets": [ -3, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "laugh",
+      "prefix": "jevil laugh0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "name": "oh",
+      "prefix": "jevil oh0",
+      "offsets": [ -5, 0 ],
+      "frameRate": 12
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul firstDeath0",
+      "name": "firstDeath",
+      "assetPath": "soul",
+      "frameRate": 9
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul deathLoop0",
+      "name": "deathLoop",
+      "looped": true,
+      "assetPath": "soul",
+      "frameRate": 9
+    },
+    {
+      "offsets": [
+        -5,
+        0
+      ],
+      "prefix": "soul deathConfirm0",
+      "name": "deathConfirm",
+      "assetPath": "soul",
+      "frameRate": 9
+    }
+  ]
+}

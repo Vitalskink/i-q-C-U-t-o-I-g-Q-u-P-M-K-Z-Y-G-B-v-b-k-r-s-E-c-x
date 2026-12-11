@@ -1,0 +1,193 @@
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import funkin.Conductor;
+import funkin.play.PlayState;
+import funkin.play.event.ScriptedSongEvent;
+
+class UniversalRotateEvent extends ScriptedSongEvent {
+    // Храним только текущий tween для каждого объекта.
+    // Это позволяет очень дёшево ставить вращение на паузу/возобновлять его.
+    var trackedTargets:Array<Dynamic> = [];
+    var defaultAngles:Array<Float> = [];
+    var currentTweens:Array<FlxTween> = [];
+
+    public function new() {
+        super('UniversalRotate');
+    }
+
+    public override function handleEvent(data):Void {
+        var targetName = data.getString('targetName');
+
+        if (PlayState.instance == null || PlayState.instance.currentStage == null || targetName == null)
+            return;
+
+        var targetObject = PlayState.instance.currentStage.getNamedProp(targetName);
+
+        if (targetObject == null) {
+            trace("UniversalRotate: Object not found: " + targetName);
+            return;
+        }
+
+        // Запоминаем исходный angle объекта только при первом использовании.
+        // Именно к нему объект вернётся после Restart.
+        var targetIndex:Int = getTargetIndex(targetObject);
+
+        if (targetIndex == -1) {
+            targetIndex = trackedTargets.length;
+            trackedTargets.push(targetObject);
+            defaultAngles.push(targetObject.angle);
+            currentTweens.push(null);
+        }
+
+        var angle = data.getFloat('angle');
+        if (angle == null) angle = 360.0;
+
+        var duration = data.getFloat('duration');
+        if (duration == null) duration = 4.0;
+
+        var isLooping = data.getBool('isLooping');
+        if (isLooping == null) isLooping = false;
+
+        var speed = data.getFloat('speed');
+        if (speed == null) speed = 0;
+
+        // Отменяем прошлое вращение этого объекта.
+        // Сохраняем поведение исходного эвента.
+        FlxTween.cancelTweensOf(targetObject, ["angle"]);
+        currentTweens[targetIndex] = null;
+
+        if (isLooping) {
+            var finalDuration = duration;
+            var finalAngle = angle;
+
+            if (speed != 0) {
+                finalAngle = 360;
+                finalDuration = 360 / Math.abs(speed);
+                if (speed < 0) finalAngle = -360; 
+            }
+
+            var durSeconds = (Conductor.instance.stepLengthMs * finalDuration) / 1000;
+
+            // Бесконечное циклическое вращение.
+            currentTweens[targetIndex] = FlxTween.tween(
+                targetObject,
+                {angle: targetObject.angle + finalAngle},
+                durSeconds,
+                {
+                    ease: FlxEase.linear,
+                    type: 2 // FlxTween.LOOPING
+                }
+            );
+        } else {
+            // Обычный поворот до конкретного угла за указанное время.
+            if (duration <= 0.1) {
+                targetObject.angle = angle;
+            } else {
+                var durSeconds = (Conductor.instance.stepLengthMs * duration) / 1000;
+
+                currentTweens[targetIndex] = FlxTween.tween(
+                    targetObject,
+                    {angle: angle},
+                    durSeconds,
+                    {
+                        ease: FlxEase.linear,
+                        onComplete: function(tween:FlxTween) {
+                            // Не держим завершённый tween в списке.
+                            if (targetIndex < currentTweens.length && currentTweens[targetIndex] == tween) {
+                                currentTweens[targetIndex] = null;
+                            }
+                        }
+                    }
+                );
+            }
+        }
+    }
+
+    // Пауза игры -> замораживаем только tween'ы этого эвента.
+    public override function onPause(event):Void {
+        for (tween in currentTweens) {
+            if (tween != null) tween.active = false;
+        }
+    }
+
+    // Снятие с паузы -> продолжаем ровно с того же места.
+    public override function onResume(event):Void {
+        for (tween in currentTweens) {
+            if (tween != null) tween.active = true;
+        }
+    }
+
+    // Restart -> отменяем вращения и возвращаем каждый объект
+    // к angle, который был у него до первого срабатывания эвента.
+    public override function onSongRetry(event):Void {
+        resetAllTargets();
+    }
+
+    function getTargetIndex(target:Dynamic):Int {
+        for (i in 0...trackedTargets.length) {
+            if (trackedTargets[i] == target) return i;
+        }
+
+        return -1;
+    }
+
+    function resetAllTargets():Void {
+        for (i in 0...trackedTargets.length) {
+            var target = trackedTargets[i];
+
+            if (target == null) continue;
+
+            var tween = currentTweens[i];
+            if (tween != null) tween.cancel();
+
+            // На случай если angle также был захвачен старым tween'ом.
+            FlxTween.cancelTweensOf(target, ["angle"]);
+
+            target.angle = defaultAngles[i];
+        }
+
+        trackedTargets = [];
+        defaultAngles = [];
+        currentTweens = [];
+    }
+
+    public override function getTitle():String {
+        return 'Universal Rotate';
+    }
+
+    public override function getEventSchema() {
+        return [
+            {
+                name: 'targetName',
+                title: 'Object Name',
+                defaultValue: '',
+                type: 'string'
+            },
+            {
+                name: 'angle',
+                title: 'Target Angle (for non-loop)',
+                defaultValue: 360.0,
+                type: 'float'
+            },
+            {
+                name: 'speed',
+                title: 'Rotation Speed (deg/step)',
+                defaultValue: 10.0,
+                step: 1,
+                type: 'float'
+            },
+            {
+                name: 'duration',
+                title: 'Duration (steps, if speed=0)',
+                defaultValue: 4.0,
+                type: 'float'
+            },
+            {
+                name: 'isLooping',
+                title: 'Loop Forever?',
+                defaultValue: false,
+                type: 'bool'
+            }
+        ];
+    }
+}

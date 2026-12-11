@@ -1,0 +1,110 @@
+import flixel.FlxSprite;
+import funkin.play.character.BaseCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+import funkin.data.character.CharacterDataParser;
+import flixel.FlxG;
+import funkin.Paths;
+import flixel.tweens.FlxTween;
+import funkin.util.FlxTweenUtil;
+import funkin.modding.module.Module;
+
+class FieldStage extends Stage {
+
+    var singDir = ["LEFT", "DOWN", "UP", "RIGHT"];
+    public var lancer;
+
+    function new() 
+    {
+        super('field');
+    }
+
+    function onCountdownStart(event:ScriptEvent):Void {
+        HPbarColor();
+    }
+
+    override function buildStage() {
+        super.buildStage();
+
+        // Настройка Susie [cite: 7, 9]
+        lancer = CharacterDataParser.fetchCharacter('throsh');
+        PlayState.instance.currentStage.addCharacter(lancer, CharacterType.OTHER);
+        lancer.zIndex = 500;
+        lancer.danceEvery = 0.25;
+	    lancer.flipX = false;
+        lancer.scrollFactor.set(1, 1);
+        lancer.setPosition(-80 - lancer.characterOrigin.x, 855 - lancer.characterOrigin.y);
+
+        PlayState.instance.currentStage.refresh();
+    }
+
+    // Код анимаций и нот без изменений [cite: 20, 26]
+    public function LancerSing(dir, miss, suffix) {
+        var missString = miss ? "miss" : "";
+        var suffixString = (suffix != null && suffix != "") ? "-" + suffix : "";
+        var anim = "sing" + singDir[dir] + missString + suffixString;
+        lancer.animation.reset();
+        lancer.playAnimation(anim, true, true);
+    }
+
+    override function onNoteHit(event) {
+        if (!event.note.noteData.getMustHitNote()) { 
+            if (event.note.noteData.kind == "lanc") {
+                lancer.holdTimer = 0;
+                LancerSing(event.note.noteData.getDirection(), false, "");
+                return;
+            }
+        }
+        super.onNoteHit(event);
+
+    if (!event.note.noteData.getMustHitNote()) { 
+            if (event.note.noteData.kind == "sooslanc") {
+                lancer.holdTimer = 0;
+                LancerSing(event.note.noteData.getDirection(), false, "");
+                return;
+            }
+        }
+        super.onNoteHit(event);
+    }
+
+    function onUpdate(event)
+    {
+        var ps = PlayState.instance;
+
+        if (ps == null)
+            return;
+
+        if (ps.opponentStrumline == null || lancer == null || !lancer.isSinging())
+            return;
+
+        for (holdNote in ps.opponentStrumline.holdNotes.members)
+        {
+            if (holdNote == null || !holdNote.alive || holdNote.noteData == null)
+                continue;
+
+            if (holdNote.noteData.kind != "lanc" && holdNote.noteData.kind != "sooslanc")
+                continue;
+
+            if (
+                holdNote.hitNote
+                && !holdNote.missedNote
+                && holdNote.sustainLength > 0
+                && lancer.isSinging()
+            )
+            {
+                lancer.holdTimer = 0;
+                break;
+            }
+        }
+    }
+
+    function HPbarColor() 
+        { 
+        var opponentColor = 0xFFCA47FF; 
+        var playerColor = 0xFF20A174; 
+         
+        PlayState.instance.healthBar.createFilledBar(opponentColor, playerColor); 
+        PlayState.instance.healthBar.updateBar(); 
+        }
+}

@@ -1,0 +1,62 @@
+import funkin.modding.module.Module;
+import funkin.ui.title.TitleState;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import funkin.Paths;
+import funkin.ui.FullScreenScaleMode;
+
+class DeltaruneTitle extends Module
+{
+    var state2 = null;
+    var applied:Bool = false;
+
+    override function onStateChangeEnd(event)
+    {
+        super.onStateChangeEnd(event);
+        state2 = event.targetState;
+        applied = false;
+    }
+
+    override function onUpdate(event)
+    {
+        super.onUpdate(event);
+
+        if (!applied && Std.isOfType(state2, TitleState))
+        {
+            if (state2.skippedIntro)
+            {
+                applied = true;
+
+		trace("DELTARUNE TITLE APPLIED");
+
+           	if (state2.logo != null) state2.remove(state2.logo);
+            	if (state2.logoBl != null) state2.remove(state2.logoBl);
+          	if (state2.gfDance != null) state2.remove(state2.gfDance);
+           	if (state2.pressEnter != null) state2.remove(state2.pressEnter);
+           	if (state2.titleText != null) state2.remove(state2.titleText);
+           	if (state2.ngSpr != null) state2.remove(state2.ngSpr);
+
+                var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('DeltTitle/DeltBG'));
+		bg.scale.x = FlxG.width / bg.width;
+		bg.scale.y = FlxG.height / bg.height;
+		bg.x += 0;
+		bg.y += 0;
+		bg.updateHitbox();
+		bg.screenCenter();
+		bg.scrollFactor.set();
+                state2.add(bg);
+
+                var logo = new FlxSprite();
+                logo.frames = Paths.getSparrowAtlas("DeltTitle/logoDelt");
+                logo.animation.addByPrefix('idle', 'logo bumpin0', 24, true);
+		logo.animation.play('idle', true);
+		logo.screenCenter();
+                logo.x += 100;
+		logo.y -= 15;
+		logo.scale.set(0.8, 0.8);
+		logo.updateHitbox();
+                state2.add(logo);
+            }
+        }
+    }
+}

@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "name": "Starwalker",
+  "renderType": "multisparrow",
+  "assetPath": "characters/starwalker",
+  "singTime": 6.0,
+  "healthIcon": {
+    "id": "no",
+    "flipX": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "starwalker idle0",
+      "offsets": [ 0, 0 ],
+      "frameRate": 15
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "starwalker left0",
+      "offsets": [ -4, 3 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "starwalker down0",
+      "offsets": [ 2, -4 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singUP",
+      "prefix": "starwalker up0",
+      "offsets": [ -1, 1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "starwalker right0",
+      "offsets": [ 4, -1 ],
+      "frameRate": 12
+    },
+    {
+      "name": "holy",
+      "prefix": "spom idle0",
+      "offsets": [ 0, 0 ],
+      "frameIndices": [ 0, 1 ],
+      "frameRate": 12
+    }
+  ]
+}

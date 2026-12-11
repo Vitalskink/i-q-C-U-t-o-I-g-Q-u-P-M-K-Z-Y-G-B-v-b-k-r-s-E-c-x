@@ -1,0 +1,8 @@
+import funkin.play.notes.notekind.ScriptedNoteKind;
+
+class AltAnimationDeltaruneNote extends ScriptedNoteKind {
+  function new() {
+    super("alt-anim", "Alt Animation");
+    this.suffix = "alt";
+  }
+}

@@ -1,0 +1,107 @@
+{
+ "version": "1.0.2",
+ "name": "Fountain",
+ "props": [
+  {
+   "assetPath": "stages/Fountain/neobg",
+   "atlasSettings": null,
+   "name": "bg",
+   "position": [-1094, -696],
+   "scale": 1.6,
+   "startingAnimation": ""
+  },
+  {
+   "assetPath": "stages/Fountain/dangle",
+   "atlasSettings": null,
+   "name": "dangle",
+   "position": [-534, -492],
+   "scale": [
+	0.8,
+	1.45
+],
+   "startingAnimation": "",
+   "zIndex": 1
+  },
+  {
+   "animations": [
+    {
+     "animType": null,
+     "assetPath": null,
+     "atlasSettings": null,
+     "frameRate": 12,
+     "looped": true,
+     "name": "idle",
+     "prefix": "fountain loop0"
+    }
+   ],
+   "assetPath": "stages/Fountain/fountain",
+   "atlasSettings": null,
+   "name": "fountain",
+   "position": [340, -446],
+   "scale": [
+	1.05,
+	2.6
+],
+   "startingAnimation": "idle",
+   "zIndex": 2
+  },
+  {
+   "assetPath": "#000000",
+   "atlasSettings": null,
+   "name": "blacksquare",
+   "position": [-500, -400],
+   "scale": 5000,
+   "scroll": [0, 0],
+   "startingAnimation": "",
+   "zIndex": 499
+  },
+  {
+   "animations": [
+    {
+     "animType": null,
+     "assetPath": null,
+     "atlasSettings": null,
+     "frameRate": 12,
+     "looped": true,
+     "name": "idle",
+     "prefix": "ass idle0"
+    },
+    {
+     "animType": null,
+     "assetPath": null,
+     "atlasSettings": null,
+     "frameRate": 12,
+     "looped": true,
+     "name": "ass",
+     "prefix": "ass ass0"
+    }
+   ],
+   "assetPath": "stages/Fountain/ass",
+   "atlasSettings": null,
+   "name": "Spam",
+   "position": [-232, -236],
+   "scale": 1.5,
+   "scroll": [0, 0],
+   "startingAnimation": "idle",
+   "zIndex": 600
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-70, -100],
+   "position": [1430, 1050],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [130, -110],
+   "position": [202, 782],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [0, 0],
+   "position": [762, -2346],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 0.7
+}

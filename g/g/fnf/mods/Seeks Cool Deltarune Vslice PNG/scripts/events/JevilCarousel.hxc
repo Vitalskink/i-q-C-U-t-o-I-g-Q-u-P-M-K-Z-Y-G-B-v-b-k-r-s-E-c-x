@@ -1,0 +1,423 @@
+import funkin.play.PlayState;
+import funkin.play.event.ScriptedSongEvent;
+
+import funkin.data.event.SongEventSchema;
+import funkin.data.event.SongEventSchema.SongEventFieldType;
+import funkin.Paths;
+
+import flixel.FlxG;
+import flixel.FlxSprite;
+
+class JevilCarouselEvent extends ScriptedSongEvent
+{
+    var duckGraphicPath:String = "carousel";
+
+    // Загружается только если JevilCarousel реально присутствует в чарте.
+    var duckGraphic = null;
+
+    var owner = null;
+
+    // По одной заранее созданной паре на каждое событие.
+    var pairPool:Array<Dynamic> = [];
+    var nextPair:Int = 0;
+
+    // Только пары, которые прямо сейчас едут по экрану.
+    var activeParades:Array<Dynamic> = [];
+
+    public function new()
+    {
+        super("JevilCarousel");
+    }
+
+    public override function onCreate(event):Void
+    {
+        super.onCreate(event);
+
+        // Ничего тяжёлого здесь больше не грузим.
+        // SongEvent handler может существовать даже в песне без JevilCarousel.
+    }
+
+    public override function onSongLoaded(event):Void
+    {
+        destroyPool();
+
+        owner = PlayState.instance;
+        nextPair = 0;
+
+        if (owner == null || event == null || event.events == null) return;
+
+        var count:Int = 0;
+
+        for (chartEvent in event.events)
+        {
+            if (chartEvent != null && chartEvent.eventKind == "JevilCarousel")
+            {
+                count++;
+            }
+        }
+
+        // Эвента в песне нет -> PNG вообще не загружаем.
+        if (count == 0) return;
+
+        duckGraphic = Paths.image(duckGraphicPath);
+
+        // Объекты + loadGraphic выполняются заранее до начала песни.
+        for (i in 0...count)
+        {
+            pairPool.push(createPreparedPair());
+        }
+    }
+
+    function createPreparedPair():Dynamic
+    {
+        var topDuck = createDuckSprite(true, true);
+        var bottomDuck = createDuckSprite(false, false);
+
+        return {
+            top: topDuck,
+            bottom: bottomDuck,
+
+            elapsed: 0.0,
+            invDuration: 1.0,
+
+            topStartX: 0.0,
+            topDistance: 0.0,
+
+            bottomStartX: 0.0,
+            bottomDistance: 0.0,
+
+            active: false
+        };
+    }
+
+    function createDuckSprite(flipX:Bool, flipY:Bool):FlxSprite
+    {
+        var sprite = new FlxSprite();
+
+        sprite.loadGraphic(duckGraphic);
+        sprite.flipX = flipX;
+        sprite.flipY = flipY;
+        sprite.scrollFactor.set(0, 0);
+        sprite.antialiasing = true;
+
+        attachToCutscene(sprite);
+
+        sprite.visible = false;
+        sprite.active = false;
+
+        return sprite;
+    }
+
+    function attachToCutscene(sprite:FlxSprite):Void
+    {
+        if (sprite == null || owner == null) return;
+
+        if (owner.camCutscene != null)
+        {
+            sprite.cameras = [owner.camCutscene];
+        }
+        else if (owner.camHUD != null)
+        {
+            sprite.cameras = [owner.camHUD];
+        }
+    }
+
+    public override function handleEvent(data):Void
+    {
+        var ps = PlayState.instance;
+        if (ps == null) return;
+
+        if (owner != ps)
+        {
+            destroyPool();
+            owner = ps;
+            nextPair = 0;
+        }
+
+        // Fallback только для ручного/нестандартного вызова вне исходного чарта.
+        if (nextPair >= pairPool.length)
+        {
+            if (duckGraphic == null)
+            {
+                duckGraphic = Paths.image(duckGraphicPath);
+            }
+
+            pairPool.push(createPreparedPair());
+        }
+
+        var duration:Float = 6.0;
+        var scale:Float = 1.0;
+        var topOffset:Float = 0.0;
+        var bottomOffset:Float = 0.0;
+
+        if (data != null)
+        {
+            duration = data.getFloat("duration") ?? 6.0;
+            scale = data.getFloat("scale") ?? 1.0;
+            topOffset = data.getFloat("topOffset") ?? 0.0;
+            bottomOffset = data.getFloat("bottomOffset") ?? 0.0;
+        }
+
+        if (duration <= 0) duration = 0.01;
+        if (scale <= 0) scale = 0.01;
+
+        var parade = pairPool[nextPair];
+        nextPair++;
+
+        var topDuck:FlxSprite = parade.top;
+        var bottomDuck:FlxSprite = parade.bottom;
+
+        // Graphic уже загружен. В момент эвента остаются только дешёвые transform-настройки.
+        topDuck.scale.set(scale, scale);
+        bottomDuck.scale.set(scale, scale);
+
+        topDuck.updateHitbox();
+        bottomDuck.updateHitbox();
+
+        var topStartX:Float = FlxG.width;
+        var topEndX:Float = -topDuck.width;
+
+        var bottomStartX:Float = -bottomDuck.width;
+        var bottomEndX:Float = FlxG.width;
+
+        topDuck.x = topStartX;
+        topDuck.y = topOffset;
+
+        bottomDuck.x = bottomStartX;
+        bottomDuck.y = FlxG.height - bottomDuck.height - bottomOffset;
+
+        topDuck.visible = true;
+        topDuck.active = true;
+        bottomDuck.visible = true;
+        bottomDuck.active = true;
+
+        ps.add(topDuck);
+        ps.add(bottomDuck);
+
+        // Переиспользуем заранее созданный state-object.
+        parade.elapsed = 0.0;
+        parade.invDuration = 1.0 / duration;
+
+        parade.topStartX = topStartX;
+        parade.topDistance = topEndX - topStartX;
+
+        parade.bottomStartX = bottomStartX;
+        parade.bottomDistance = bottomEndX - bottomStartX;
+
+        parade.active = true;
+
+        activeParades.push(parade);
+    }
+
+    public override function onUpdate(event):Void
+    {
+        if (activeParades.length == 0) return;
+
+        var ps = PlayState.instance;
+        if (ps == null || ps != owner || ps.isGamePaused) return;
+
+        var elapsed:Float = event.elapsed;
+        var i:Int = activeParades.length - 1;
+
+        while (i >= 0)
+        {
+            var parade = activeParades[i];
+
+            if (parade == null || !parade.active)
+            {
+                removeActiveAt(i);
+                i--;
+                continue;
+            }
+
+            var topDuck:FlxSprite = parade.top;
+            var bottomDuck:FlxSprite = parade.bottom;
+
+            if (topDuck == null || bottomDuck == null)
+            {
+                removeActiveAt(i);
+                i--;
+                continue;
+            }
+
+            parade.elapsed += elapsed;
+
+            // Division каждый кадр больше нет.
+            var progress:Float = parade.elapsed * parade.invDuration;
+
+            if (progress >= 1.0)
+            {
+                topDuck.x = parade.topStartX + parade.topDistance;
+                bottomDuck.x = parade.bottomStartX + parade.bottomDistance;
+
+                finishParade(parade);
+                removeActiveAt(i);
+
+                i--;
+                continue;
+            }
+
+            if (progress < 0.0) progress = 0.0;
+
+            // easeOutCubic без Math.pow().
+            var inv:Float = 1.0 - progress;
+            var eased:Float = 1.0 - inv * inv * inv;
+
+            topDuck.x = parade.topStartX + parade.topDistance * eased;
+            bottomDuck.x = parade.bottomStartX + parade.bottomDistance * eased;
+
+            i--;
+        }
+    }
+
+    function finishParade(parade:Dynamic):Void
+    {
+        if (parade == null) return;
+
+        parade.active = false;
+
+        var topDuck = parade.top;
+        var bottomDuck = parade.bottom;
+
+        if (topDuck != null)
+        {
+            if (owner != null) owner.remove(topDuck, true);
+            topDuck.visible = false;
+            topDuck.active = false;
+        }
+
+        if (bottomDuck != null)
+        {
+            if (owner != null) owner.remove(bottomDuck, true);
+            bottomDuck.visible = false;
+            bottomDuck.active = false;
+        }
+    }
+
+    // Порядок activeParades не важен, поэтому swap-pop быстрее splice().
+    function removeActiveAt(index:Int):Void
+    {
+        var last:Int = activeParades.length - 1;
+
+        if (index < 0 || index > last) return;
+
+        if (index != last)
+        {
+            activeParades[index] = activeParades[last];
+        }
+
+        activeParades.pop();
+    }
+
+    function resetForRetry():Void
+    {
+        var i:Int = activeParades.length - 1;
+
+        while (i >= 0)
+        {
+            finishParade(activeParades[i]);
+            i--;
+        }
+
+        activeParades = [];
+        nextPair = 0;
+    }
+
+    function destroyPool():Void
+    {
+        resetForRetry();
+
+        for (pair in pairPool)
+        {
+            if (pair == null) continue;
+
+            var topDuck = pair.top;
+            var bottomDuck = pair.bottom;
+
+            if (topDuck != null)
+            {
+                if (owner != null) owner.remove(topDuck, true);
+                topDuck.destroy();
+            }
+
+            if (bottomDuck != null)
+            {
+                if (owner != null) owner.remove(bottomDuck, true);
+                bottomDuck.destroy();
+            }
+        }
+
+        pairPool = [];
+        nextPair = 0;
+        duckGraphic = null;
+    }
+
+    public override function onSongRetry(event):Void
+    {
+        resetForRetry();
+        owner = PlayState.instance;
+    }
+
+    public override function onSongEnd(event):Void
+    {
+        destroyPool();
+        owner = null;
+    }
+
+    public override function onDestroy(event):Void
+    {
+        destroyPool();
+        owner = null;
+    }
+
+    public override function getTitle():String
+    {
+        return "Jevil Carousel";
+    }
+
+    public override function getEventSchema():SongEventSchema
+    {
+        return new SongEventSchema([
+            {
+                name: "duration",
+                title: "Travel Duration",
+                type: SongEventFieldType.FLOAT,
+                defaultValue: 6.0,
+                min: 0.1,
+                max: 60.0,
+                step: 0.1,
+                units: "sec"
+            },
+            {
+                name: "scale",
+                title: "Duck Scale",
+                type: SongEventFieldType.FLOAT,
+                defaultValue: 1.0,
+                min: 0.1,
+                max: 5.0,
+                step: 0.05,
+                units: "x"
+            },
+            {
+                name: "topOffset",
+                title: "Top Y Offset",
+                type: SongEventFieldType.FLOAT,
+                defaultValue: 0.0,
+                min: -1000.0,
+                max: 1000.0,
+                step: 1.0,
+                units: "px"
+            },
+            {
+                name: "bottomOffset",
+                title: "Bottom Y Offset",
+                type: SongEventFieldType.FLOAT,
+                defaultValue: 0.0,
+                min: -1000.0,
+                max: 1000.0,
+                step: 1.0,
+                units: "px"
+            }
+        ]);
+    }
+}
