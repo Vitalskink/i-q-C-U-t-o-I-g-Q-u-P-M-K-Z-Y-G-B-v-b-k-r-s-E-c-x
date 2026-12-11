@@ -1,0 +1,81 @@
+package dipazio.hex.util;
+
+import funkin.util.ReflectUtil;
+import dipazio.hex.song.DpzHexSong;
+
+class DpzHexSignal implements IFlxDestroyable {
+    public var listeners:Array<Dynamic> = [];
+    public var argumentCount:Int = 0;
+    public var length(get, never):Int; // idk just in case
+    public function get_length():Int {
+        return listeners?.length ?? -1;
+    }
+
+    public function new(?count:Int = 0) {
+        this.argumentCount = count ?? 0;
+        listeners = [];
+    }
+
+    public function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzHexSignal<$type> ' + msg);
+    }
+
+    // Adds a listener
+    public function add(func:Dynamic):Void {
+        if (func == null) {
+            consoleMSG("WARNING: Attempted to add a null function", "Add");
+            return;
+        }
+        if (!listeners.contains(func)) {
+            listeners.push(func);
+            consoleMSG("Added func: " + func);
+        }
+        else consoleMSG("WARNING: Listener is already on this signal: " + func, "Add");
+    }
+
+    // Adds a listener which autodestroys after executing once
+    public function addOnce(func:Dynamic):Void {
+        if (func == null) return;
+
+        var wrapper:Dynamic = null;
+        wrapper = function(args:Array<Dynamic>) {
+            remove(wrapper);
+            func.apply(null, args);
+        }
+
+        add(wrapper);
+    }
+
+    // Removes a listener
+    public function remove(func:Dynamic):Void {
+        listeners.remove(func);
+    }
+
+    // Clears all
+    public function clear():Void {
+        listeners = [];
+    }
+
+    // Calls all the functions
+    public function dispatch(?arguments:Array<Dynamic> = []):Array<Dynamic> {
+        var args:Array<Dynamic> = arguments ?? [];
+        var returny:Array<Dynamic> = [];
+        var copy = listeners.copy(); // Avoiding modification while iterating
+        for (listener in copy) {
+            if (listener == null) continue;
+            switch (this.argumentCount) { // FKIN HATE THIS BUT I DON'T HAVE ANY OPTIONS
+                case 1: returny.push(listener(args[0]));
+                case 2: returny.push(listener(args[0], args[1]));
+                case 3: returny.push(listener(args[0], args[1], args[2]));
+                case 4: returny.push(listener(args[0], args[1], args[2], args[3]));
+                case 5: returny.push(listener(args[0], args[1], args[2], args[3], args[4]));
+                default: returny.push(listener());
+            }
+        }
+        return returny;
+    }
+
+    public function destroy():Void {
+        clear();
+    }
+}

@@ -1,0 +1,57 @@
+{
+  "version": "2.2.4",
+  "songName": "Gibberish Erect",
+  "artist": "WispMCYT",
+  "charter": "NonsensenH",
+  "looped": false,
+  "offsets": {
+    "instrumental": 0,
+    "altInstrumentals": {    },
+    "vocals": {    },
+    "altVocals": {    }
+  },
+  "playData": {
+    "album": "nonsensevol2",
+    "stickerPack": "bonus-weeknh",
+    "songVariations": [    ],
+    "difficulties": [
+      "nightmare"
+    ],
+    "characters": {
+      "player": "bf-nonsense",
+      "girlfriend": "gf-nonsense",
+      "opponent": "nonsense-god",
+      "instrumental": "erect",
+      "opponentVocals": [
+        "nonsense-god"
+      ],
+      "playerVocals": [
+        "bf-nonsense"
+      ]
+    },
+    "stage": "nonsenseRoomSpace",
+    "noteStyle": "funkin",
+    "ratings": {
+      "nightmare": 99
+    },
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.7.5",
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 215,
+      "n": 4,
+      "d": 4,
+      "bt": [
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}

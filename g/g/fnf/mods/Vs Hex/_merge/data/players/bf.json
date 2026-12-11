@@ -1,0 +1,17 @@
+[
+	{
+		"op": "add",
+		"path": "/ownedChars/-",
+		"value": "hex_bf-night"
+	},
+	{
+		"op": "add",
+		"path": "/ownedChars/-",
+		"value": "hex_bf-sunset"
+	},
+	{
+		"op": "add",
+		"path": "/ownedChars/-",
+		"value": "hex_bf-glitcher"
+	}
+]

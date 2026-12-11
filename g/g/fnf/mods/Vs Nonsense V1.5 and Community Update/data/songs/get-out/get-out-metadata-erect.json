@@ -1,0 +1,57 @@
+ {
+  "version": "2.2.4",
+  "songName": "Get Out Erect",
+  "artist": "HuncarrO5 & Amoniak",
+  "charter": "HuncarrO5 & Amoniak",
+  "looped": false,
+  "offsets": {
+    "instrumental": 0,
+    "altInstrumentals": {    },
+    "vocals": {    },
+    "altVocals": {    }
+  },
+  "playData": {
+    "album": "nonsensevol2",
+    "stickerPack": "bonus-weeknh",
+    "songVariations": [    ],
+    "difficulties": [
+      "nightmare"
+    ],
+    "characters": {
+      "player": "bf-nonsense",
+      "girlfriend": "gf-nonsense",
+      "opponent": "nonsense-blood",
+      "instrumental": "erect",
+      "opponentVocals": [
+        "dad"
+      ],
+      "playerVocals": [
+        "bf"
+      ]
+    },
+    "stage": "nonsenseRoomErect",
+    "noteStyle": "funkin",
+    "ratings": {
+      "nightmare": 10
+    },
+    "previewStart": 0,
+    "previewEnd": 0
+  },
+  "generatedBy": "Friday Night Funkin' - v0.7.5",
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 137,
+      "n": 4,
+      "d": 4,
+      "bt": [
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}

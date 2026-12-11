@@ -1,0 +1,114 @@
+package dipazio.hex.song;
+
+import dipazio.hex.song.DpzHexSong;
+import funkin.play.song.Song;
+import funkin.ui.freeplay.charselect.PlayableCharacter;
+import funkin.util.ReflectUtil;
+
+/**
+ * Class which allows a song variation to be changed for another one without reloading all the data
+ * NOTE: the songs MUST have the variation on the congVariatirons field on the song metadata!
+ */
+class DpzHexSwitchableSong extends DpzHexSong
+{
+    public var changeMap:Map = {};
+    public var invertMap:Map = {};
+
+    public function new(songID:String, ?params:Dynamic = {}, ?configuration:Dynamic = null) {
+        super(songID, params, configuration);
+    }
+
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzHexSwitchableSong<$type> ' + msg);
+    }
+
+////---- Variation switch
+    // Sets a newVariation on the changeMap
+    public function setSwitchVariant(variation:String, newVariation:String):Void {
+        /*changeMap?.set(variation, newVariation);
+        invertMap?.set(newVariation, variation);*/
+        ReflectUtil.setField(changeMap, variation, newVariation);
+        ReflectUtil.setField(invertMap, newVariation, variation);
+    }
+
+    // Just tries to get a newVariation from the changeMap
+    public function getSwitchVariant(variation:String):String {
+        //if (changeMap == []) changeMap = ["dpzUuuuuSecreeeeetttt" => "tttttteeescretfuckthis"];
+        //return changeMap?.get(variation);
+        return ReflectUtil.field(changeMap, variation);
+    }
+
+    // Gets the new variation or returns the arg variation if there's not one
+    public function getSwitchVariation(variation:String):String {
+        var switchy:String = getSwitchVariant(variation);
+        //consoleMSG("change for variation '" + variation + "': " + switchy);
+        return switchy ?? variation;
+    }
+
+    // Returns the original variation from a newVariation
+    // NOTE: It shouldn't be more than one newVariation for each variation
+    public function getDefaultVariation(newVariation:String):String {
+        var dummy = ReflectUtil.field(invertMap, newVariation);
+        return dummy ?? newVariation;
+    }
+
+    // Do we even use the changeMap?
+    public function allowSwitchVariation():Bool {
+        return false; // clearly you have to override this
+    }
+
+    //  BEHAVIOR VARIATION, not the switched one
+    // for example if it's switched from default to old, it should still eeturn old
+    override public function getCurrentVariation():String {
+        var variation:String = super.getCurrentVariation();
+        if (!allowSwitchVariation()) return variation;
+        else {
+            //consoleMSG("HAZY SONG, I REPEAT, HAZY SONG");
+            var dummy = getDefaultVariation(variation);
+            return dummy;
+        }
+    }
+
+    // The actual in-game variation
+    public function getVariation():String {
+        return super.getCurrentVariation();
+    }
+
+////---- Variation data
+    override public function startDialogue(?isEnd:Bool = false, ?customID:String = null, ?customVariation:String = null):Bool {
+        return super.startDialogue(isEnd, customID, customVariation ?? getCurrentVariation());
+    }
+
+    override public function getVariationsByCharacter(?char:PlayableCharacter):Array<String> {
+        var result = super.getVariationsByCharacter(char);
+        if (allowSwitchVariation()) {
+            for (i in 0...result.length)
+            result[i] = getSwitchVariation(result[i]);
+        }
+        return result;
+    }
+
+////---- Default
+    override public function onPause(event:PauseScriptEvent):Void {super.onPause(event);}
+    override public function onResume(event:ScriptEvent):Void {super.onResume(event);}
+    override public function onSongLoaded(event:SongLoadScriptEvent):Void {super.onSongLoaded(event);}
+    override public function onSongStart(event:ScriptEvent):Void {super.onSongStart(event);}
+    override public function onSongEnd(event:ScriptEvent):Void {super.onSongEnd(event);}
+    override public function onGameOver(event:ScriptEvent):Void {super.onGameOver(event);}
+    override public function onSongRetry(event:SongRetryEvent):Void {super.onSongRetry(event);}
+    override public function onNoteIncoming(event:NoteScriptEvent):Void {super.onNoteIncoming(event);}
+    override public function onNoteHit(event:HitNoteScriptEvent):Void {super.onNoteHit(event);}
+    override public function onNoteMiss(event:NoteScriptEvent):Void {super.onNoteMiss(event);}
+    override public function onNoteHoldDrop(event:HoldNoteScriptEvent):Void {super.onNoteHoldDrop(event);}
+    override public function onNoteGhostMiss(event:GhostMissNoteScriptEvent):Void {super.onNoteGhostMiss(event);}
+    override public function onSongEvent(event:SongEventScriptEvent):Void {super.onSongEvent(event);}
+    override public function onStepHit(event:SongTimeScriptEvent):Void {super.onStepHit(event);}
+    override public function onBeatHit(event:SongTimeScriptEvent):Void {super.onBeatHit(event);}
+    override public function onCountdownStart(event:CountdownScriptEvent):Void {super.onCountdownStart(event);}
+    override public function onCountdownStep(event:CountdownScriptEvent):Void {super.onCountdownStep(event);}
+    override public function onCountdownEnd(event:CountdownScriptEvent):Void {super.onCountdownEnd(event);}
+    override public function onScriptEvent(event:ScriptEvent):Void {super.onScriptEvent(event);}
+    override public function onCreate(event:ScriptEvent):Void {super.onCreate(event);}
+    override public function onDestroy(event:ScriptEvent):Void {super.onDestroy(event);}
+    override public function onUpdate(event:UpdateScriptEvent):Void {super.onUpdate(event);}
+}

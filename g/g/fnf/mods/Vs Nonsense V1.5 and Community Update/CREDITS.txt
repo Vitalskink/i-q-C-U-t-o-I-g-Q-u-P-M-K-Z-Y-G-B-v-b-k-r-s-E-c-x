@@ -1,0 +1,54 @@
+[Charters]
+-NonsenseNH
+-TheVoicingGuy
+-Mr. Tavish
+
+[Reoccurance]
+
+Erect:
+
+-HugeNate: Composer/Charter
+
+Pico:
+
+-AngelKireina: Composer
+
+[Baffled]
+
+Erect:
+
+-VRaiX: Composer
+-Wreckieboy: Charter
+
+Pico:
+
+-BreaverFNF
+
+[Contextual]
+
+Erect:
+
+-Lunarznova
+
+Pico:
+
+-DoubleM_Official
+
+[Gibberish]
+
+Erect:
+
+-WispMCYT
+
+[Get Out]
+
+-HuncarrO5
+-Amoniak
+
+[Custom Made]
+
+(Full Of Nonsense)
+-GlitchyDoodlez:Song
+
+(SketchHumor)
+-Trashy: Song Sprites

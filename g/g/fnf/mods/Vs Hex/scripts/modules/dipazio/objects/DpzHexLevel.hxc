@@ -1,0 +1,63 @@
+package dipazio.hex.level;
+
+import funkin.ui.story.Level;
+import funkin.save.Save;
+import funkin.ui.story.StoryMenuState;
+
+class DpzHexLevel extends Level
+{
+	public var freeplaySongs:Array<String> = []; // All the freeplay-only songs
+	public var freeplayUnlocked:Bool = false; // Wheter the freeplaySongs are available "without passing the week"
+	public var storymodeSongs:Array<String> = []; // All the freeplay forbidden songs
+
+	public function new(levelID:String) {
+		levelID = DpzHexGlobalsModule.sanitizeDataID(levelID);
+		super(levelID);
+		freeplaySongs = [];
+		storymodeSongs = [];
+		freeplayUnlocked = false;
+	}
+
+	// Lil' function to get the raw data songs, without any changes
+	public function getDataSongs():Array<String> {
+		return super.getSongs();
+	}
+
+	public function isStoryMode():Bool {
+		return Std.isOfType(FlxG.state, StoryMenuState);
+	}
+
+	public function isFreePlay():Bool { // bru-
+		return !Std.isOfType(FlxG.state, StoryMenuState);
+	}
+
+	override public function getSongs():Array<String> {
+		var daSongs:Array<String> = super.getSongs().copy();
+
+		if (isStoryMode())
+		{
+			for (sSong in storymodeSongs) daSongs.push(sSong);
+		} 
+		else if (isFreePlay() && ((freeplayUnlocked || Save.instance.hasBeatenLevel(id)) || (FlxG.onMobile)))
+		{
+			for (fSong in freeplaySongs) daSongs.push(fSong);
+		}
+
+		return daSongs; // If hasn't passed the week
+	}
+
+	// Function to get the raw song display names, without any changes
+	public function getDataSongDisplayNames(difficulty:String):Array<String> {
+		return super.getSongDisplayNames(difficulty);
+	}
+
+	override function getSongDisplayNames(difficulty:String):Array<String> {
+		var songList:Array<String> = getSongs() ?? [];
+		for (fSong in freeplaySongs) songList.remove(fSong); // Removing all possible freeplay only songs, just in case
+
+		var songNameList:Array<String> = songList.map(function(songId:String) {
+			return Level.getSongDisplayName(songId, difficulty);
+		});
+		return songNameList;
+	}
+}

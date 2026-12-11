@@ -1,0 +1,43 @@
+{
+  "title": "vs. Hex - V-Slice Port",
+  "id": "dpz_hex_port",
+  "description": "Port of the Hex mod for V-Slice/ Base Game! :D",
+  "author": "Dipazio",
+  "contributors": [
+    {
+      "name": "Dipazio",
+      "role": "Mod porter, director, coder, composer, artist, etc",
+      "url": "https://dipazio347.carrd.co/"
+    },
+    {
+      "name": "Kuro Yume",
+      "role": "R.A.M. Erect and Hello World Erect Instrumental Composer",
+      "url": "https://www.youtube.com/@Kuro_Yume11"
+    },
+    {
+      "name": "Xerion",
+      "role": "Encore Erect Composer and Charter",
+      "url": "http://www.youtube.com/@Xerion-dev"
+    },
+    {
+      "name": "Pink Lemonade",
+      "role": "Dunk Erect Song",
+      "url": "https://gamebanana.com/members/1798934"
+    },
+    {
+      "name": "ZachAttack945",
+      "role": "Glitcher Erect Song",
+      "url": "https://youtube.com/@zachatk945"
+    },
+    {
+      "name": "noelledotjpg",
+      "role": "Dunk (Pico Mix) Song",
+      "url": "https://www.youtube.com/@noelledotjpg"
+    }
+  ],
+  "homepage": "https://gamebanana.com/mods/647613",
+  "api_version": "0.8.6",
+  "beta": true,
+  "mod_version": "3.0.0",
+  "license": "Apache-2.0"
+}

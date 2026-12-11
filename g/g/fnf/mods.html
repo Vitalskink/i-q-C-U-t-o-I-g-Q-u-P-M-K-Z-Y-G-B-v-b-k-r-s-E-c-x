@@ -170,6 +170,32 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
   .toast.err { border-color: #7f1d1d; color: #fecaca; }
 
+  .modal {
+    position: fixed; inset: 0; z-index: 60; display: flex;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(3, 6, 12, .72);
+  }
+  .modal[hidden] { display: none; }
+  .modal-card {
+    width: min(560px, 100%); max-height: 90vh; overflow: auto;
+    background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 16px; padding: 22px 22px 18px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+  }
+  .modal-card h2 { margin: 0 0 6px; font-size: 18px; }
+  .modal-card p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+  .modal-card code { color: #c7d2fe; }
+  #betaText {
+    width: 100%; min-height: 190px; resize: vertical;
+    background: #0d1422; color: var(--text);
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  .modal-actions {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+    justify-content: flex-end;
+  }
+
   @media (max-width: 640px) {
     header, main, footer { padding-left: 16px; padding-right: 16px; }
     .grid { grid-template-columns: 1fr; }
@@ -212,12 +238,31 @@
   <footer>
     <div id="selInfo">No mods selected</div>
     <div class="foot-actions">
+      <button id="betaBtn" class="ghost" title="Choose which mods show the Beta badge">Beta list</button>
       <button id="refreshBtn" class="ghost" title="Re-read the mod list">Refresh</button>
       <button id="saveBtn" class="ghost" title="Download the selected mods into this browser so they play offline">Save offline</button>
       <button id="startBtn" class="start">Start &#9654;</button>
     </div>
   </footer>
 </div>
+
+<div id="betaModal" class="modal" hidden>
+  <div class="modal-card">
+    <h2>Beta list</h2>
+    <p>
+      One mod folder per line. Lines starting with <code>#</code> are ignored.
+      The blue <b>Beta</b> badge comes from <code>mods/beta.txt</code>.
+    </p>
+    <textarea id="betaText" spellcheck="false"></textarea>
+    <div class="modal-actions">
+      <button id="betaClose" class="ghost">Close</button>
+      <button id="betaReset" class="ghost" title="Ignore the saved copy and use mods/beta.txt again">Use shipped file</button>
+      <button id="betaDownload" title="Save this list as beta.txt, then put it in g/g/fnf/mods/">Download beta.txt</button>
+      <button id="betaSave" class="primary" title="Use this list in this browser right now">Save on this device</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script>
@@ -226,6 +271,7 @@
 
   var MODS_KEY = 'gamsFnfMods';
   var MANAGED_KEY = 'gamsFnfManaged';
+  var BETA_KEY = 'gamsFnfBetaList';
   var DB_NAME = 'gams-fnf-offline';
   var DB_STORE = 'zips';
   var WARNING = 'More than 1 mod can potentially cause bugs and/or crashes.';
@@ -240,6 +286,8 @@
     savedStale: new Set(),
     hosted: {},
     hostedVersion: null,
+    betaFile: new Set(),
+    betaOverride: null,
     loading: false,
     saving: false
   };
@@ -254,6 +302,9 @@
   var startBtn = document.getElementById('startBtn');
   var saveBtn = document.getElementById('saveBtn');
   var refreshBtn = document.getElementById('refreshBtn');
+  var betaBtn = document.getElementById('betaBtn');
+  var betaModal = document.getElementById('betaModal');
+  var betaText = document.getElementById('betaText');
   var toastTimer = null;
 
   function lsGet(key) {
@@ -271,6 +322,87 @@
   function persistLocal() {
     lsSet(MODS_KEY, JSON.stringify(Array.from(state.selected)));
     lsSet(MANAGED_KEY, '1');
+  }
+
+  /* ---- beta badge list ------------------------------------------------
+     The badge is controlled by mods/beta.txt, one mod folder per line.
+     A list saved in this browser overrides the shipped file so it can be
+     changed without editing the site; "Download beta.txt" writes the file
+     back out to put in the repo. */
+  function parseBetaList(text) {
+    var set = new Set();
+    String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).forEach(function (line) {
+      line = line.trim();
+      if (!line || line.charAt(0) === '#') return;
+      set.add(line);
+    });
+    return set;
+  }
+
+  function formatBetaList(set) {
+    return Array.from(set || []).sort(function (a, b) {
+      return a.localeCompare(b);
+    }).join('\n');
+  }
+
+  function readBetaOverride() {
+    var raw = lsGet(BETA_KEY);
+    if (!raw) return null;
+    try {
+      var value = JSON.parse(raw);
+      return Array.isArray(value) ? new Set(value.filter(Boolean)) : null;
+    } catch (e) { return null; }
+  }
+
+  function betaList() {
+    return state.betaOverride || state.betaFile;
+  }
+
+  function applyBeta() {
+    var list = betaList();
+    state.mods.forEach(function (mod) { mod.beta = list.has(mod.folder); });
+  }
+
+  function readBetaFile() {
+    var url;
+    try { url = new URL('mods/beta.txt', document.baseURI).href; }
+    catch (e) { url = 'mods/beta.txt'; }
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(parseBetaList);
+  }
+
+  function refreshBeta() {
+    state.betaOverride = readBetaOverride();
+    applyBeta();
+    render();
+  }
+
+  function openBetaEditor() {
+    betaText.value = formatBetaList(betaList());
+    betaModal.hidden = false;
+    betaText.focus();
+  }
+
+  function closeBetaEditor() {
+    betaModal.hidden = true;
+  }
+
+  function downloadBeta() {
+    var text = '# Friday Night Funkin\' \u2014 Beta mods\n' +
+      '# One mod folder per line. Lines starting with # are ignored.\n\n' +
+      betaText.value.replace(/\r\n/g, '\n').replace(/^\n+|\n+$/g, '') + '\n';
+    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'beta.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    toast('Put the downloaded beta.txt in g/g/fnf/mods/.');
   }
 
   function fmtBytes(n) {
@@ -468,8 +600,11 @@
       .then(function (map) { state.hosted = map; return true; })
       .catch(function () { state.hosted = {}; return false; });
     var listP = readManifest().catch(function () { return null; });
+    var betaP = readBetaFile()
+      .then(function (set) { state.betaFile = set; return true; })
+      .catch(function () { state.betaFile = new Set(); return false; });
 
-    return Promise.all([filesP, listP]).then(function (both) {
+    return Promise.all([filesP, listP, betaP]).then(function (both) {
       var filesOk = both[0];
       var mods = both[1];
 
@@ -493,6 +628,8 @@
       }
 
       state.mods = mods;
+      state.betaOverride = readBetaOverride();
+      applyBeta();
       state.selected = new Set(readSaved());
       if (filesOk) {
         setStatus('Ready', 'ok',
@@ -542,7 +679,7 @@
       var card = document.createElement('article');
       card.className = 'card' + (state.selected.has(mod.folder) ? ' on' : '');
 
-      /* Beta comes from "beta": true in the mod's _polymod_meta.json. */
+      /* Beta comes from the list in mods/beta.txt, not the mod metadata. */
       if (mod.beta) {
         var beta = document.createElement('span');
         beta.className = 'beta';
@@ -947,6 +1084,29 @@
     else saveOffline(list, 'Selection');
   });
   startBtn.addEventListener('click', startGame);
+
+  betaBtn.addEventListener('click', openBetaEditor);
+  document.getElementById('betaClose').addEventListener('click', closeBetaEditor);
+  document.getElementById('betaSave').addEventListener('click', function () {
+    var set = parseBetaList(betaText.value);
+    lsSet(BETA_KEY, JSON.stringify(Array.from(set)));
+    refreshBeta();
+    closeBetaEditor();
+    toast('Beta list saved on this device.');
+  });
+  document.getElementById('betaReset').addEventListener('click', function () {
+    try { localStorage.removeItem(BETA_KEY); } catch (e) { /* ignore */ }
+    refreshBeta();
+    closeBetaEditor();
+    toast('Using mods/beta.txt again.');
+  });
+  document.getElementById('betaDownload').addEventListener('click', downloadBeta);
+  betaModal.addEventListener('click', function (event) {
+    if (event.target === betaModal) closeBetaEditor();
+  });
+  document.addEventListener('keydown', function (event) {
+    if ((event.key === 'Escape' || event.keyCode === 27) && !betaModal.hidden) closeBetaEditor();
+  });
 
   load();
 })();

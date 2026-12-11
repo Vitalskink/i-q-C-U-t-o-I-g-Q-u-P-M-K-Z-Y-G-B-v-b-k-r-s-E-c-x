@@ -1,0 +1,72 @@
+package dipazio.hex.stage;
+
+import funkin.play.stage.Stage;
+import dipazio.hex.util.DpzHexSignal;
+
+// Fine, I'll do it by myself
+// Stupid lil Stage class to manage quality automatically
+class DpzHexStage extends Stage
+{
+    public var onRestart:DpzHexSignal; // ScriptEvent->Void , called on create and retry
+    public function new(stageID:String) {
+        stageID = DpzHexGlobalsModule.sanitizeDataID(stageID);
+        super(stageID);
+        onRestart = new DpzHexSignal(1);
+    }
+
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzHexStage<$type> ' + msg);
+    }
+
+    private function dispatchCustomEvent(evType:String, event:Dynamic):Void {
+        switch(evType) {
+            case "RESTART": onRestart?.dispatch([event]);
+            default: // nothing :o
+        }
+    }
+
+    override public function onCreate(event:ScriptEvent):Void {
+        super.onCreate(event);
+        dispatchCustomEvent("RESTART", event);
+    }
+
+    override public function onSongRetry(event:ScriptEvent):Void {
+        super.onSongRetry(event);
+        dispatchCustomEvent("RESTART", event);
+    }
+
+    override public function add(spr:FlxSprite):FlxSprite {
+        if (spr != null && spr?.antialiasing != false) spr.antialiasing = DpzOptionsModule.getAntialias();
+        return super.add(spr);
+	}
+
+////--- Fukin overriding functions so the game doesn't freak out
+    //override public function onCreate(event:ScriptEvent):Void {super.onCreate(event);}
+    override public function onDestroy(event:ScriptEvent):Void {super.onDestroy(event);}
+    override public function onStepHit(event:SongTimeScriptEvent):Void {super.onStepHit(event);}
+    override public function onBeatHit(event:SongTimeScriptEvent):Void {super.onBeatHit(event);}
+    override public function onUpdate(event:UpdateScriptEvent):Void {super.onUpdate(event);}
+    override public function onScriptEvent(event:ScriptEvent):Void {super.onScriptEvent(event);}
+    override public function onPause(event:PauseScriptEvent):Void {super.onPause(event);}
+    override public function onResume(event:ScriptEvent):Void {super.onResume(event);}
+    override public function onSongStart(event:ScriptEvent):Void {super.onSongStart(event);}
+    override public function onSongEnd(event:ScriptEvent):Void {super.onSongEnd(event);}
+    override public function onGameOver(event:ScriptEvent):Void {super.onGameOver(event);}
+    override public function onCountdownStart(event:CountdownScriptEvent):Void {super.onCountdownStart(event);}
+    override public function onCountdownStep(event:CountdownScriptEvent):Void {super.onCountdownStep(event);}
+    override public function onCountdownEnd(event:CountdownScriptEvent):Void {super.onCountdownEnd(event);}
+    override public function onNoteIncoming(event:NoteScriptEvent):Void {super.onNoteIncoming(event);}
+    override public function onNoteHit(event:HitNoteScriptEvent):Void {super.onNoteHit(event);}
+    override public function onNoteMiss(event:NoteScriptEvent):Void {super.onNoteMiss(event);}
+    override public function onNoteHoldDrop(event:HoldNoteScriptEvent):Void {super.onNoteHoldDrop(event);}
+    override public function onSongEvent(event:SongEventScriptEvent):Void {super.onSongEvent(event);}
+    override public function onNoteGhostMiss(event:GhostMissNoteScriptEvent):Void {super.onNoteGhostMiss(event);}
+    override public function onSongLoaded(event:SongLoadScriptEvent):Void {super.onSongLoaded(event);}
+
+    override public function getCharacter(id:String):BaseCharacter {return super.getCharacter(id);}
+    override public function getBoyfriend(pop:Bool = false):BaseCharacter {return super.getBoyfriend(pop);}
+    override public function getPlayer(pop:Bool = false):BaseCharacter {return super.getPlayer(pop);}
+    override public function getGirlfriend(pop:Bool = false):BaseCharacter {return super.getGirlfriend(pop);}
+    override public function getDad(pop:Bool = false):BaseCharacter {return super.getDad(pop);}
+    override public function getOpponent(pop:Bool = false):BaseCharacter {return super.getOpponent(pop);}
+}

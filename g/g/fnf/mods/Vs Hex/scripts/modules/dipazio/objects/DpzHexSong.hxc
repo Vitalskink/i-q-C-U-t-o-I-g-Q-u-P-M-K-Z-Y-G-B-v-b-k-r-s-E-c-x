@@ -1,0 +1,598 @@
+package dipazio.hex.song;
+
+import openfl.utils.Assets;
+import funkin.util.ReflectUtil;
+import funkin.data.dialogue.ConversationRegistry;
+import funkin.audio.FunkinSound;
+import funkin.play.PlayState;
+import funkin.play.PlayStatePlaylist;
+import funkin.play.song.Song;
+import funkin.play.cutscene.CutsceneType;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.PauseSubState;
+import dipazio.hex.util.DpzHexSignal; // Fkin overriding functions sometimes dont work, for some reason-
+import dipazio.hex.util.DpzHexCutsceneController;
+import dipazio.hex.util.DpzHexVideoSprite;
+import funkin.modding.events.ScriptEvent;
+import funkin.modding.events.PauseScriptEvent;
+
+import Date;
+import StringTools;
+
+class DpzHexSong extends Song
+{
+    public static var instance = null; // BRO WHAT-
+    public static final debugMode:Bool = false; // EXPERIMENTAL, it has bugs!
+    public var cutsceneVideo:DpzHexVideoSprite = null;
+    public var cutsceneController:DpzHexCutsceneController = null;
+    public var config(get, default):Dynamic = {};
+    public function get_config():Dynamic
+    {
+        if (this.config == null || ReflectUtil.fields(this.config).length == 0) this.config = DpzHexSong.getDefaultDpzData();
+        return this.config;
+    }
+    public var storyController(get, default):Dynamic = {};
+    public function get_storyController():Dynamic
+    {
+        if (this.storyController == null || ReflectUtil.fields(this.storyController).length == 0) this.storyController = DpzHexSong.getDefaultGetterData();
+        return this.storyController;
+    }
+    public var currentStoryStep:Int = -1;
+    public var finishedStartStory:Bool = false;
+    public var finishedEndStory:Bool = false;
+    public var cutscene:Bool->String->Bool = null; // MODIFY THIS TO ADD A CUTSCENE (ending, variation)->worked
+    public var skipCutscene:Bool->String->Void = null; // MODIFY THIS TO CHANGE THE BEHAVIOUR OF AN CUTSCENE END
+    public var cutsceneDataGetter:Bool->String->Dynamic = null;
+    public var currentStoryFormat:String = ""; // the current story format name, like cutscene, video or dialogue
+
+    // Ngl these are kind of stupid-
+    public var onRestart:DpzHexSignal; // ScriptEvent->Void , called on create and retry
+    public var onDialogueEnd:DpzHexSignal; // DialogueScriptEvent->Void , called when any dialogue ends, basically unused but here it is
+    public var onInitialDialogueEnd:DpzHexSignal; // DialogueScriptEvent->Void , called only when a song-starting dialogue ends
+    public var onFinalDialogueEnd:DpzHexSignal; // DialogueScriptEvent->Void , called only when a song-ending dialogue ends
+    public var onLocalVideoEnd:DpzHexSignal; // ScriptEvent->Void , called when the local video cutscene ends, if canceled the video won't continue the deletion
+    public var onCutsceneEnd:DpzHexSignal; // Bool(ending)->Variation->Bool(skipped)->Void , called when a vanilla cutscene ends
+    public var onSubStateOpen:DpzHexSignal; // (SubStateScriptEvent, ending)--> Void, ending means it's called by onSubStateOpenEnd
+    public var onSubStateClose:DpzHexSignal; // (SubStateScriptEvent, ending)-> Void, bruhx2-
+
+    public function new(songID:String, ?params:Dynamic = {}, ?configuration:Dynamic = null) {
+        super(songID, params); // what's params-
+        setUpCallers();
+        setUpHistoryUtils();
+        DpzHexGlobalsModule.applyFields(configuration, config);
+    }
+
+    private function setUpCallers():Void { // * Dies for stupidity
+        onRestart = new DpzHexSignal(1);
+        onRestart.add(function(event:ScriptEvent) {
+            currentStoryStep = -1;
+        });
+        onSubStateOpen = new DpzHexSignal(2);
+        onSubStateOpen.add(function(event:ScriptEvent, ending:Bool) {
+            if (ending && event.targetState != null && Std.isOfType(event.targetState, PauseSubState)) {
+                var pauseSubState:PauseSubState = event.targetState;
+                pauseSubState?.resetSelection();
+                if (this.cutsceneVideo != null) {
+                    DpzHexVideoSprite.pauseInstance();
+                    pauseSubState?.currentMenuEntries = DpzHexVideoSprite.getDpzPauseMenuEntries();
+                } else {
+                    //consoleMSG("FAILED ON SUBSTATE OPEN!", "SubState");
+                    pauseSubState?.chooseMenuEntries();
+                }
+                pauseSubState?.clearAndAddMenuEntries();
+                pauseSubState?.changeSelection();
+            }
+        });
+        onSubStateClose = new DpzHexSignal(2);
+        onDialogueEnd = new DpzHexSignal(1);
+        onInitialDialogueEnd = new DpzHexSignal(1);
+        onFinalDialogueEnd = new DpzHexSignal(1);
+        onLocalVideoEnd = new DpzHexSignal(1);
+        onCutsceneEnd = new DpzHexSignal(2);
+    }
+
+    private function setUpHistoryUtils():Void {
+        cutsceneController = null;
+        config = DpzHexSong.getDefaultDpzData();
+        storyController = DpzHexSong.getDefaultGetterData();
+        cutscene = null;
+        skipCutscene = null;
+        cutsceneDataGetter = null;
+        finishedStartStory = finishedEndStory = false;
+        currentStoryStep = -1;
+    }
+
+////--- Fukin overriding functions so the game doesn't freak out
+    public function dispatchCustomEvent(evType:String, event:Dynamic):Void {
+        switch(evType) {
+            case "RESTART": onRestart?.dispatch([event]);
+            case "DIALOGUE_END_STARTING": onInitialDialogueEnd?.dispatch([event]);
+            case "DIALOGUE_END_FINAL": onFinalDialogueEnd?.dispatch([event]);
+            case "DIALOGUE_END": onDialogueEnd?.dispatch([event]);
+            case "SUBSTATE_OPEN_BEGIN": onSubStateOpen?.dispatch([event, false]);
+            case "SUBSTATE_OPEN_END": onSubStateOpen?.dispatch([event, true]);
+            case "SUBSTATE_CLOSE_BEGIN": onSubStateClose?.dispatch([event, false]);
+            case "SUBSTATE_CLOSE_END": onSubStateClose?.dispatch([event, true]);
+            default: // nothing :o
+        }
+    }
+
+    override public function onPause(event:PauseScriptEvent):Void {super.onPause(event);}
+    override public function onResume(event:ScriptEvent):Void {super.onResume(event);}
+    override public function onSongLoaded(event:SongLoadScriptEvent):Void {super.onSongLoaded(event);}
+    override public function onSongStart(event:ScriptEvent):Void {super.onSongStart(event);}
+    //override public function onSongEnd(event:ScriptEvent):Void {super.onSongEnd(event);}
+    override public function onGameOver(event:ScriptEvent):Void {super.onGameOver(event);}
+    //override public function onSongRetry(event:SongRetryEvent):Void {super.onSongRetry(event);}
+    override public function onNoteIncoming(event:NoteScriptEvent):Void {super.onNoteIncoming(event);}
+    override public function onNoteHit(event:HitNoteScriptEvent):Void {super.onNoteHit(event);}
+    override public function onNoteMiss(event:NoteScriptEvent):Void {super.onNoteMiss(event);}
+    override public function onNoteHoldDrop(event:HoldNoteScriptEvent):Void {super.onNoteHoldDrop(event);}
+    override public function onNoteGhostMiss(event:GhostMissNoteScriptEvent):Void {super.onNoteGhostMiss(event);}
+    override public function onSongEvent(event:SongEventScriptEvent):Void {super.onSongEvent(event);}
+    override public function onStepHit(event:SongTimeScriptEvent):Void {super.onStepHit(event);}
+    override public function onBeatHit(event:SongTimeScriptEvent):Void {super.onBeatHit(event);}
+    //override public function onCountdownStart(event:CountdownScriptEvent):Void {super.onCountdownStart(event);}
+    override public function onCountdownStep(event:CountdownScriptEvent):Void {super.onCountdownStep(event);}
+    override public function onCountdownEnd(event:CountdownScriptEvent):Void {super.onCountdownEnd(event);}
+    //override public function onScriptEvent(event:ScriptEvent):Void {super.onScriptEvent(event);}
+    //override public function onCreate(event:ScriptEvent):Void {super.onCreate(event);}
+    //override public function onDestroy(event:ScriptEvent):Void {super.onDestroy(event);}
+    //override public function onUpdate(event:UpdateScriptEvent):Void {super.onUpdate(event);}
+
+    // Diplays the Discord Rich Presence
+    private function discordRPC() {
+        if (!config.discord.enabled || (config.discord.albumMod == null)|| FlxG.onMobile || (PlayState.instance?.currentChart?.album == null)) return;
+
+        var daTime = Date.now().getTime();
+        var daAlbum:String = PlayState.instance.currentChart.album;
+        var daIcon:String = null;
+
+        var dummyDad = PlayState.instance.currentStage.getDad();
+        var modLink:String = DpzHexGlobalsModule.getDiscordRPC(config.discord.albumMod);
+        if (modLink == null) {
+            consoleMSG("Null discord link: " + config.discord.albumMod, "DiscordRPC");
+            return;
+        }
+
+        if (dummyDad != null) daIcon = dummyDad._data?.healthIcon?.id;
+
+        if (daAlbum != null && daAlbum != "") PlayState.instance.discordRPCAlbum = modLink + "albums/" + daAlbum + ".png?raw=true?t=" + daTime;
+        if (daIcon != null && daIcon != "") PlayState.instance.discordRPCIcon = modLink + "icons/" + daIcon + ".png?raw=true?t=" + daTime;
+    }
+
+    // This doesn't seem to work here-
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzHexSong<$type> ' + msg);
+    }
+
+    override public function onUpdate(event:UpdateScriptEvent):Void {
+        super.onUpdate(event);
+        handleVideoKeys();
+        //if (!PlayState.instance?.members.contains(cutsceneVideo) && cutsceneVideo != null) PlayState.instance?.add(cutsceneVideo);
+        cutsceneController?.update(event.elapsed);
+        /*if (FlxG.keys.justPressed.T) {
+            consoleMSG("IN CUTSCENE: " + PlayState.instance?.isInCutscene, "TEST");
+            consoleMSG("FINISHED START: " + finishedStartStory, "TEST");
+        }*/
+        //cutsceneVideo?.onUpdate(event);
+    }
+
+    public function handleVideoKeys():Void
+    {
+        if (this.cutsceneVideo == null ) return;
+        if (PlayState.instance == null) return;
+        if (PlayState.instance.isGamePaused) return;
+        if (!PlayState.instance.isInCutscene || PlayState.instance.disableKeys) return;
+
+        var pauseButtonCheck:Bool = false;
+        var androidPause:Bool = false;
+
+        #if android
+        androidPause = FlxG.android.justPressed.BACK;
+        #end
+        #if mobile
+        pauseButtonCheck = TouchUtil.overlapsComplex(pauseButton);
+        #end
+
+        if ((PlayState.instance.controls.PAUSE_P || PlayState.instance.androidPause ||
+            PlayState.instance.pauseButtonCheck) && !PlayState.instance.justUnpaused) {
+            dispatchPauseEvent(false);
+        }
+    }
+
+
+    public function dispatchPauseEvent(lostFocus:Bool = false):Void {
+        consoleMSG("Attempting to open a custom pause: VideoCutscene", "SubState");
+        PlayState.instance?.preparePauseUI();
+
+        final event = new PauseScriptEvent(false);
+        PlayState.instance?.dispatchEvent(event);
+
+        if (!event.eventCanceled) {
+            PlayState.instance?.openPauseSubState(null, PlayState.instance?.camPause, lostFocus, () ->
+                {DpzHexVideoSprite.pauseInstance();});
+            /*if (PlayState.instance?.subState != null && Std.isOfType(PlayState.instance?.subState, PauseSubState)) {
+                PlayState.instance?.subState?.resetSelection();
+                PlayState.instance?.subState?.currentMenuEntries = DpzHexVideoSprite.getDpzPauseMenuEntries();
+                //consoleMSG("FAILED ON SUBSTATE OPEN!", "SubState");
+                //pauseSubState?.chooseMenuEntries();
+                PlayState.instance?.subState?.clearAndAddMenuEntries();
+                PlayState.instance?.subState?.changeSelection();
+                //PlayState.instance?.subState?.currentMenuEntries = DpzHexVideoSprite.getDpzPauseMenuEntries();
+            }*/
+        }
+    }
+
+    override public function onCreate(event:ScriptEvent):Void {
+        super.onCreate(event);
+        DpzHexSong.instance = this;
+        discordRPC();
+        currentStoryStep = -1;
+        finishedStartStory = finishedEndStory = false;
+        storyController.start.dialogue = storyController.start.video = storyController.start.cutscene = false;
+        dispatchCustomEvent("RESTART", event);
+    }
+
+    override public function onSongRetry(event:ScriptEvent):Void {
+        super.onSongRetry(event);
+        finishedStartStory = true;
+        storyController.start.dialogue = storyController.start.video = storyController.start.cutscene = true;
+        storyController.end.dialogue = storyController.end.video = storyController.end.cutscene = false;
+        dispatchCustomEvent("RESTART", event);
+    }
+
+    override function onCountdownStart(event:CountdownScriptEvent):Void {
+        if (!finishedStartStory) {
+            onStoryStep(false, event);
+            consoleMSG("Playing story step: " + currentStoryStep, "Countdown");
+            return;
+        } 
+
+        consoleMSG("Story finished", "Countdown");
+        PlayState.instance?.isInCutscene = false;
+        PlayState.instance?.mayPauseGame = true;
+        super.onCountdownStart(event);
+    }
+
+    override function onSongEnd(event:ScriptEvent):Void {
+        if (!finishedEndStory) {
+            onStoryStep(true, event);
+            consoleMSG("Playing story step: " + currentStoryStep, "SongEnd");
+            return;
+        } 
+
+        consoleMSG("Story finished", "SongEnd");
+        PlayState.instance?.isInCutscene = false;
+        PlayState.instance?.disableKeys = true;
+        PlayState.instance?.isSongEnd = true;
+        super.onSongEnd(event);
+    }
+
+    override public function onDestroy(event:ScriptEvent):Void {
+        super.onDestroy(event);
+        if (DpzHexSong.instance == this) DpzHexSong.instance = null;
+    }
+
+////--- Private helpers
+    // Gotcha!
+    override public function onScriptEvent(event:Dynamic):Void {
+        super.onScriptEvent(event);
+        if (event.type == "DIALOGUE_END") {
+            dispatchCustomEvent("DIALOGUE_END", event);
+            if (StringTools.endsWith(event.conversation.id, "-end")) dispatchCustomEvent("DIALOGUE_END_FINAL", event);
+        }
+    }
+
+    // Returns the cutsceneData by it's variation and ending
+    // NOTE: variation will ALWAYS be either "" or a lowercased str
+    public function getCutsceneData(end:Bool, variation:String):Dynamic {
+        if (this.cutsceneDataGetter != null) return cutsceneDataGetter(end, variation);
+        return DpzHexCutsceneController.getDefaultCutsceneData();
+    }
+
+    // Gets the default config structure
+    public static function getDefaultDpzData():Dynamic {
+        return {
+            start: {
+                format: "video-cutscene-dialogue", // Order of execution, PLEASE FOLLOW THIS
+                video: {
+                    local: {
+                        enabled: false, // Wether it uses this local cutsceneVideo or the global VideoCutscene
+                        fitWidth: false, // if the video fits the FlxG.width
+                        fitHeight: true // if the height fits the FlxG.height
+                    },
+                    customID: null, // A custom "song id" for the video, HEY! that doesn't replace the folder translations or the suffixes!
+                    enabled: false, // If the function should even start
+                    freeplay: false, // Allowing the DEFAULT VARIATION on freeplay, other variations are always allowed
+                    forbiddenVariants: [], // A list of all the variants we do not want to have (WITHOUT INITIAL -)
+                },
+                cutscene: {
+                    enabled: false,
+                    freeplay: false,
+                    forbiddenVariants: []
+                },
+                dialogue: {
+                    customID: null,
+                    enabled: false,
+                    freeplay: false,
+                    forbiddenVariants: []
+                }
+            },
+            end: {
+                format: "video-cutscene-dialogue",
+                video: {
+                    local: {
+                        enabled: false,
+                        fitWidth: false,
+                        fitHeight: true
+                    },
+                    customID: null,
+                    enabled: false,
+                    freeplay: false,
+                    forbiddenVariants: []
+                },
+                cutscene: {
+                    enabled: false,
+                    freeplay: false,
+                    forbiddenVariants: []
+                },
+                dialogue: {
+                    customID: null,
+                    enabled: false,
+                    freeplay: false,
+                    forbiddenVariants: []
+                }
+            },
+            discord: {
+                enabled: true,
+                albumMod: null // Lil' ID of the mod, should be on the globals for each mod
+            }
+        }
+    }
+
+    // Gets the default storyController structure
+    public static function getDefaultGetterData():Dynamic { // DO NOT DARE TO PUT A NULL HERE
+        return {
+            start: {
+                video: false,
+                cutscene: false,
+                dialogue: false
+            },
+            end: {
+                video: false,
+                cutscene: false,
+                dialogue: false
+            }
+        }
+    }
+
+////--- Cutscene executors
+    // Returns if the final step has ended the "story", literally makes the dialogue, video and cutscenes work
+    public function onStoryStep(ending:Bool, ?event:ScriptEvent = null):Bool {
+        final formatParts:Array<String> = (ending ? config.end.format : config.start.format).split("-");
+        final avoidExecution:Bool = ((!ending && finishedStartStory) || (ending && finishedEndStory));
+        if (!avoidExecution) currentStoryStep += 1;
+
+        if (avoidExecution || currentStoryStep < 0 || currentStoryStep >= formatParts.length)
+        {
+            consoleMSG("STEP OUT OF BOUNDS: " + currentStoryStep, "StoryStep");
+            if (avoidExecution) consoleMSG("AVOIDED START A FINISHED STORY", "StoryStep");
+
+            if (!ending) {
+                finishedStartStory = true;
+                PlayState.instance?.isInCutscene = !finishedStartStory;
+            } else {
+                finishedEndStory = true;
+                PlayState.instance?.isInCutscene = !finishedEndStory;
+            }
+            currentStoryFormat = "";
+            currentStoryStep = -1;
+            PlayState.instance?.mayPauseGame = true;
+            consoleMSG("In cutscene: " + PlayState.instance?.isInCutscene, "StoryStep");
+            return true;
+        }
+
+        var endsStory:Bool = false;
+        switch(formatParts[currentStoryStep])
+        {
+            case "cutscene":
+                if (startCutscene(ending)) currentStoryFormat = "cutscene";
+            case "dialogue":
+                if (startDialogue(ending)) currentStoryFormat = "dialogue";
+            case "video":
+                if (startVideo(ending)) {
+                    currentStoryFormat = "video";
+                    if (ending) {
+                        PlayState.instance?.camGame?.visible = false;
+                        PlayState.instance?.camHUD?.visible = false;
+                    }
+                }
+            default:
+                currentStoryFormat = "";
+                currentStoryStep = -1;
+                endsStory = true;
+        }
+        if (endsStory) {
+            if (ending) finishedEndStory = true;
+            else finishedStartStory = true;
+        }
+        else {
+            if (event != null) event.cancel();
+            if (ending) {
+                PlayState.instance?.isSongEnd = false;
+                PlayState.instance?.disableKeys = false;
+            }
+        }
+
+        PlayState.instance?.isInCutscene = !(ending ? finishedEndStory : finishedStartStory);
+        PlayState.instance?.mayPauseGame = true;
+        //consoleMSG("IS IN CUTSCENE: " + PlayState.instance?.isInCutscene, "StoryStep");
+        consoleMSG("In cutscene: " + PlayState.instance?.isInCutscene, "StoryStep");
+        consoleMSG("Finished " + (ending ? "Ending" : "Starting") + "Story: " + (ending ? finishedEndStory : finishedStartStory), "StoryStep");
+
+        return endsStory;
+    }
+
+    // Setted as a final callback when a conversation is initiated with startSong(), ends the song or starts the countdwn
+    public function onConversationComplete(?daEnd:Bool = null):Void {
+        var isEnd:Bool = daEnd ?? (StringTools.endsWith(PlayState.instance?.currentConversation?.id ?? "", "-end"));
+        PlayState.instance?.isInCutscene = false;
+        if (PlayState.instance?.currentConversation != null) {
+            PlayState.instance.currentConversation?.kill();
+            PlayState.instance.remove(PlayState.instance.currentConversation);
+            PlayState.instance.currentConversation = null;
+        }
+        endStory(isEnd);
+    }
+
+    // Validates a cutsene type, returns if it should be played
+    // getter defines if it only HAS to play it, without caring if it has been played or is charting
+    public function validateStory(type:String, isEnd:Bool = false, variation:String = "", ?getter:Bool = false):Bool {
+        var eval:Bool = getter ?? false;
+        if (!eval && PlayState.instance.isChartingMode) return false; // Not if charting
+        if (type == null || isEnd == null || variation == null) {
+            consoleMSG('NULL ON VALIDATION:[
+            \ntype: $type
+            \nisEnd: $isEnd
+            \nvariation: $variation\n]', "Story");
+            return false;
+        }
+
+        var field:Dynamic = ReflectUtil.getField((isEnd ? config.end : config.start), type);
+        var controller:Bool = ReflectUtil.getField((isEnd ? storyController.end : storyController.start), type);
+        if (!field.enabled || (!eval && controller)) return false; // If not dialogue or has been played
+        if (!DpzHexPlayStateModule.isDefaultVar(variation)) {
+            if (field.forbiddenVariants == null) return true;
+            return !field.forbiddenVariants.contains(variation);
+        }
+        if (!eval && DpzHexSong.debugMode) return true; // Yes if debugging
+        if (PlayStatePlaylist.isStoryMode ?? false) return true;
+        else return field.freeplay;
+    }
+
+    // Returns if the dialogue was loaded succesfully
+    public function startDialogue(?isEnd:Bool = false, ?customID:String = null, ?customVariation:String = null):Bool {
+        consoleMSG("CUSTOM VARIATION: " + customVariation);
+        var variation:String = customVariation ?? getCurrentVariation() ?? DpzHexPlayStateModule.curSongVar(); var end:Bool = isEnd ?? false;
+        consoleMSG("FINAL VARIATION: " + variation);
+        var _config:Dynamic = config.start.dialogue; if (end) _config = config.end.dialogue;
+        var dialoguePath:String = DpzHexCutsceneModule.getDialogue(customID ?? _config.customID ?? id, end, variation);
+        //consoleMSG(dialoguePath, "Dummy");
+        if (!validateStory("dialogue", end, variation) || ConversationRegistry.instance?.fetchEntry(dialoguePath) == null) {
+            consoleMSG("null dialogue, ending: " + end, "DIALOGUE");
+            consoleMSG("Got entry: " + (ConversationRegistry.instance?.fetchEntry(dialoguePath) != null));
+            consoleMSG("Validated: " + validateStory("dialogue", end, variation));
+            onConversationComplete(end); // If dialogue not allowed or just doesn't fkin exists
+            return false;
+        }
+        PlayState.instance?.startConversation(dialoguePath);
+        PlayState.instance?.currentConversation?.completeCallback = function() onConversationComplete(null);
+        (end ? storyController.end : storyController.start).dialogue = true;
+        return true;
+    }
+
+    // Returns if the cutscene was loaded succesfully
+    // FOR ADDING A CUTSCENE DO NOT OVERRIDE THIS, look out for the variable 'cutscene'
+    public function startCutscene(?isEnd:Bool = false):Bool {
+        var variation:String = getCurrentVariation() ?? DpzHexPlayStateModule.curSongVar(); var end:Bool = isEnd ?? false;
+        if (cutscene == null || !validateStory("cutscene", end, variation)) {
+            consoleMSG("null cutscene, ending: " + end, "CUTSCENE");
+            endStory(end);
+            return false;
+        }
+        else {
+            (end ? storyController.end : storyController.start).cutscene = true;
+            cutsceneController = new DpzHexCutsceneController(this);
+            cutsceneController?.start(end, variation, getCutsceneData(end, variation));
+            return cutscene(end, variation);
+        }
+    }
+
+    // Returns if the video was loaded succesfully
+    // PLEASE DON'T TOUCH THIS TOO MUCH, IT HAD A WEIRD ERROR AND IDK HOW TF I FIXED IT!
+    public function startVideo(?isEnd:Bool = false, ?customID:String = null):Bool {
+        var variation:String = getCurrentVariation() ?? DpzHexPlayStateModule.curSongVar(); var end:Bool = isEnd ?? false;
+        var _config:Dynamic = config.start.video; if (end) _config = config.end.video;
+        var videoPath = DpzHexCutsceneModule.getVideo(customID ?? _config.customID ?? id, end, variation);
+        if (!validateStory("video", end, variation) || !Assets.exists(videoPath)) {
+            consoleMSG("null video, ending: " + false, "VIDEO");
+            endStory(end);
+            return false;
+        }
+        PlayState.instance?.mayPauseGame = true;
+        (end ? storyController.end : storyController.start).video = true;
+
+        if (_config.local.enabled) playLocalVideo(videoPath, end);
+        else playGlobalVideo(videoPath, end);
+        return true;
+    }
+
+    // TODO: make this pausable and skippable
+    public function playLocalVideo(path:String, end:Bool):Void {
+        cutsceneVideo = new DpzHexVideoSprite();
+        if (cutsceneVideo?.bitmap == null) return endStory(end);
+
+        var _config:Dynamic = config.start.video.local;
+        if (end) _config = config.end.video.local;
+
+        cutsceneVideo?.onVideoStart?.add(() -> { // On loading
+			if (cutsceneVideo.bitmap != null && cutsceneVideo.bitmap.bitmapData != null) {
+				if (_config.fitWidth) cutsceneVideo?.setGraphicSize(FlxG.width, 0);
+                if (_config.fitHeight) cutsceneVideo?.setGraphicSize(0, FlxG.height);
+				cutsceneVideo?.updateHitbox();
+				cutsceneVideo?.screenCenter();
+			}
+		});
+        cutsceneVideo?.onVideoEnd?.add(() -> { // On finish
+            var event:ScriptEvent = new ScriptEvent("DPZ_VIDEO_END", true); // wait you could always do thi-?
+            this.onLocalVideoEnd?.dispatch(event);
+            if (!event.eventCanceled) { // idk, funny behaviour!
+                destroyLocalVideo(end, true);
+            }
+        });
+
+		PlayState.instance?.add(cutsceneVideo);
+
+        //cutsceneVideo?.load(path);
+        if (PlayState.instance?.camCutscene != null) cutsceneVideo?.cameras = [PlayState.instance.camCutscene];
+        cutsceneVideo?.playVid(path);
+    }
+
+    public function destroyLocalVideo(end:Bool, endsStory:Bool = false):Void {
+        PlayState.instance?.remove(cutsceneVideo);
+        cutsceneVideo?.destroy();
+        cutsceneVideo = null;
+        if (endsStory) endStory(end);
+    }
+
+    public function playGlobalVideo(id:String, end:Bool):Void {
+        VideoCutscene.play(id, (end ? CutsceneType.ENDING : CutsceneType.STARTING));
+    }
+
+    // Function that ends any part of the cutscenes
+    // For dialogue and GLOBAL VIDEO are automatic
+    // For cutscenes without time do "cutsceneController.finish()" or "cutsceneController.fadeOut()"
+    public function endStory(isEnd:Bool) {
+        if (isEnd) PlayState.instance?.endSong();
+        else PlayState.instance?.startCountdown();
+    }
+
+    // Stupid shortcut to skip the cutscene of a song, PLEASE DONT USE THIS!
+    public function cutsceneSkip(?isEnd:Bool = false, ?variation:String = ""):Bool {
+        if (skipCutscene != null) skipCutscene(isEnd, variation);
+    }
+
+////--- Scripting
+    // Literally sets a field, should be null safe!, the format is similar to the "import", mostly unused
+    // example: ("start.dialogue.enabled", true)
+    public function setConfigField(fieldPath:String, val:Dynamic) {
+        if (this.config == null) this.config = DpzHexSong.getDefaultDpzData();
+        DpzHexGlobalsModule.changeStructureValue(this.config, fieldPath, val);
+    }
+
+    // Returns the current variation, is MODIFIABLE so, yeah, funny shi-
+    public function getCurrentVariation():String {
+        return DpzHexPlayStateModule.curSongVarVanilla();
+    }
+}

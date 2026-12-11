@@ -1,0 +1,309 @@
+import flixel.FlxG;
+import funkin.save.Save;
+import funkin.ui.options.PreferencesMenu;
+import funkin.modding.module.Module;
+import funkin.ui.options.OptionsState;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import openfl.net.URLLoader;
+import openfl.net.URLRequest;
+import openfl.events.Event;
+import openfl.events.IOErrorEvent;
+import funkin.graphics.FunkinSprite;
+import funkin.util.SortUtil;
+import flixel.util.FlxSort;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.PlayState;
+import funkin.util.HapticUtil;
+import funkin.util.TouchUtil;
+import funkin.modding.events.ScriptEvent;
+import funkin.modding.events.DialogueScriptEvent;
+import funkin.audio.FunkinSound;  
+import funkin.util.ReflectUtil;
+import flixel.tweens.FlxTweenManager;
+import flixel.tweens.misc.VarTween;
+import flixel.tweens.misc.NumTween;
+import flixel.tweens.FlxTween;
+import funkin.ui.ButtonStyle;
+import funkin.ui.AtlasText;
+import flixel.input.keyboard.FlxKeyboard;
+import funkin.util.assets.FlxAnimationUtil;
+import openfl.ui.Keyboard;
+import funkin.ui.ButtonStyle;
+import funkin.ui.Prompt;
+import funkin.ui.TextMenuItem;
+import funkin.ui.options.ControlsMenu;
+import funkin.data.dialogue.ConversationRegistry;
+import funkin.util.InputUtil;
+import funkin.mobile.input.ControlsHandler;
+import funkin.play.stage.Bopper;
+import polymod.hscript.HScriptedClass;
+import StringTools;
+
+using StringTools;
+
+// My pretty system for dynamic options and shitty stuff!
+class DpzHexGlobalsModule extends Module {
+    public static final version:String = "1.1.0";
+    public static final DPZ_UNKNOWN_ID:String = "dpz_unknown";
+
+    public static var dpzDiscordRPCArray:Dynamic = {}; // Works as a Map<String, String> for the rich presence links
+
+	public function new() {
+		super('DpzHexGlobalsModule', 360);
+    }
+
+    // Just traces some formatted information
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzHexGlobalsModule<$type> ' + msg);
+    }
+
+    public static function setDiscordRPC(mod:String, link:String):Void
+    {
+        trace("<DpzHexGlobalsModule> setting Discord RPC link: " + mod + " --- " + link);
+        ReflectUtil.setField(dpzDiscordRPCArray, mod, link);
+    }
+
+    public static function getDiscordRPC(mod:String):String
+    {
+        trace("<DpzHexGlobalsModule> getting Discord RPC link: " + mod);
+        return ReflectUtil.getField(dpzDiscordRPCArray, mod);
+    }
+
+//////--- Global Helpers
+    // Creates a simple lil atlas bopper
+    public static function buildAtlasBopper(path:String, anims:Array<Dynamic>, ?sharedLib:Bool = true):Bopper {
+        var dummy:Bopper = new Bopper(0);
+        dummy.loadTextureAtlas(path, (sharedLib ? "shared" : ""));
+        FlxAnimationUtil.addTextureAtlasAnimations(dummy, anims);
+        for (anim in anims) {
+            if (anim.offsets == null) dummy.setAnimationOffsets(anim.name, 0, 0);
+            else dummy.setAnimationOffsets(anim.name, anim.offsets[0], anim.offsets[1]);
+        }
+
+        var animationNames:Array<String> = dummy.animation.getNameList();
+        consoleMSG('Successfully loaded ' + animationNames.length + 'animations for bopper with path: ' + path, "BuildBopper");
+        return dummy;
+    }
+
+    // Turns out you can have keys on mobile too so-; MIGHT get it wrong on iOS tho (not confirmed)
+    public static function hasKeyboard():Bool {
+        if (!FlxG.onMobile) return true;
+        else return (ControlsHandler.usingExternalInputDevice);
+    }
+
+    // Returns if the client swaped in any direction, who knows this might be useful
+    public static function hasSwiped():Bool {
+        return (FlxG.onMobile ? (SwipeUtil.swipeUp || SwipeUtil.swipeDown || SwipeUtil.swipeLeft || SwipeUtil.swipeRight) : false);
+    }
+
+    // Gets, uh, something? from an Url-
+    public function getFromURL(url:String, callback:String->Void, ?errorCallback:Void->Void = null):Void {
+        var loader = new URLLoader();
+        var _url:String = url;
+        var _callback = callback;
+        var _errorCallback = errorCallback;
+        trace("Attempting to get string from URL: " + _url);
+        loader.dataFormat = 1;
+        loader.addEventListener("complete", function(e:Event) {
+            if (_callback != null && loader.data != null) _callback(loader.data);
+            trace("Successfully loaded from url: " + _url);
+            if (loader.data == null || loader.data == "") trace("WARNING: Data from <" + _url + "> is null or empty!");
+        });
+        loader.addEventListener(IOErrorEvent.IO_ERROR, function(e) {
+            trace("IOError: " + e.text);
+            if (_errorCallback != null) _errorCallback();
+        });
+        loader.addEventListener("securityError", function(e) {
+            trace("Security Error: " + e.text);
+            if (_errorCallback != null) _errorCallback();
+        });
+        loader.load(new URLRequest(_url));
+    }
+
+    // Verifies if the key is equal to 0 (NONE-)
+    public static function isNoneKey(key:Int):Bool {
+        return (key == 0);
+    }
+
+    // Gets the display name from a key
+    public static function getNameFromKey(key:Int):String {
+        return InputUtil.getKeyName(key);
+    }
+
+////--- Sripting
+    // Returns if, uh, an object is scripted-
+    public static function isObjectScripted(obj:Dynamic):Bool {
+        if (obj == null) return false;
+        return (Std.isOfType(obj, HScriptedClass));
+    }
+
+    // Returns if an object has a field (variable or func, caution)
+    public static function hasScriptedField(obj:Dynamic, field:String):Bool {
+        if (DpzHexGlobalsModule.isEmptyString(field) || !isObjectScripted(obj)) return false;
+        return obj.scriptHas(field);
+    }
+
+    // Returns a Dynamic value if an obj has a script
+    public static function getScriptedField(obj:Dynamic, field:String):Dynamic {
+        if (!hasScriptedField(obj, field)) {
+            // consoleMSG("WARNING: couldn't get field '" + field + "' on an anonymus object", "Script");
+            return null;
+        }
+        return obj.scriptGet(field);
+    }
+
+    // Sets a script value, I think-
+    public static function setScriptedField(obj:Dynamic, field:String, value:String):Dynamic {
+        if (!hasScriptedField(obj, field)) {
+            consoleMSG("WARNING: couldn't set field '" + field + "' on an anonymus non-scripted object", "Script");
+            return null;
+        }
+        return obj.scriptSet(field, value);
+    }
+
+    // Calls a function on a scripted obj, idk if this would work xd
+    // If the function called has :Void, technically it should return null (I think)
+    public static function callScriptedFunction(obj:Dynamic, func:String, ?args:Array<Dynamic> = []):Dynamic {
+        if (!hasScriptedField(obj, func)) {
+            consoleMSG("WARNING: couldn't get function '" + func + "' on an anonymus object", "Script");
+            return null;
+        }
+        return obj.scriptCall(func, args);
+    }
+
+////--- Map Functions
+    public static function getMapKeys(map:Dynamic):Array<Dynamic> {
+        if (map == null) return [];
+        var keys = [for (key in map.keys()) key];
+        return keys;
+    }
+
+////--- String Functions
+    // Needs explanati-? oh wait this could be misinterpretad-
+    public static function sanitizeDataID(id:String):String {
+        if (!DpzHexGlobalsModule.isValidDataID(id)) return DpzHexGlobalsModule.DPZ_UNKNOWN_ID;
+        return id;
+    }
+
+    // Validates if a data id is valid for use!
+    public static function isValidDataID(id:String):Bool {
+        var lower:String = id?.toLowerCase();
+        return !isEmptyString(lower) && lower != "unknown";
+    }
+
+    // Returns if a string is nothing or is empty
+    public static function isEmptyString(str:String):Bool {
+        if (str == null) return true;
+        return !(str.length > 0);
+    }
+
+    // Returns if an array is nothing or is empty
+    public static function isEmptyArray(arr:Array<Dynamic>):Bool {
+        if (arr == null) return true;
+        return !(arr.length > 0);
+    }
+
+    // stoobid!
+    public static function removeSuffix(txt:String, suffix:String):String {
+        if (StringTools.endsWith(txt, suffix)) return txt.substr(0, txt.length - suffix.length);
+        return txt;
+    }
+
+////--- Structure Functions
+    // Validates if somehting is, well, a ""complex"" object
+    public static function isObject(value:Dynamic):Bool
+    {
+        return value != null && !Std.isOfType(value, String) && !Std.isOfType(value, Int)
+            && !Std.isOfType(value, Float) && !Std.isOfType(value, Bool)&& !Std.isOfType(value, Array);
+    }
+
+    // Returns if a structure is null or has no fields
+    public static function isEmptyStructure(struct:Dynamic):Bool {
+        if (struct == null) return true;
+        return (ReflectUtil.fields(struct).length == 0);
+    }
+
+    // Applies / Replaces all the fields from the source to the target
+    public static function applyFields(source:Dynamic, target:Dynamic):Void
+    {
+        if (source == null || target == null) return;
+
+        for (field in ReflectUtil.fields(source))
+        {
+            var sourceValue = ReflectUtil.field(source, field);
+            var targetValue = ReflectUtil.field(target, field);
+
+            // Recursion, yay!
+            if (DpzHexGlobalsModule.isObject(sourceValue) && DpzHexGlobalsModule.isObject(targetValue))
+            {
+                DpzHexGlobalsModule.applyFields(sourceValue, targetValue);
+            }
+            else
+            {
+                ReflectUtil.setField(target, field, sourceValue);
+            }
+        }
+    }
+
+    // Changes a value with a path in an "anonymous" structure, return if the change was succesful
+    // Example of the "path" argument: "data.dummy[2].luck"
+    public static function changeStructureValue(obj:Dynamic, path:String, value:Dynamic):Bool
+    {
+        if (obj == null || obj == {} || path == null || path.length <= 0) {
+            consoleMSG("Null object or path", "ChangeValue");
+            return false;
+        }
+
+        var parts:Array<String> = path.split(".");
+        var current:Dynamic = obj;
+        var walkedArgs:Array<String> = [];
+
+        for (i in 0...parts.length - 1)
+        {
+            var part:String = parts[i];
+            var name:String = part;
+            var index:Null<Int> = null;
+            var bracketStart = part.indexOf("["); // Detect array syntax: dummy[3]
+
+            if (bracketStart != -1) {
+                var bracketEnd = part.indexOf("]");
+                name = part.substr(0, bracketStart);
+                index = Std.parseInt(part.substr(bracketStart + 1, bracketEnd - bracketStart - 1));
+            }
+            walkedArgs.push(name);
+
+            if (!ReflectUtil.hasField(current, name)) {
+                consoleMSG('ERROR: field "${name}" does not exist in "${walkedArgs.join(".")}" on path: ${path}', "ChangeValue");
+                return false;
+            }
+
+            current = ReflectUtil.field(current, name);
+
+            if (index != null) {
+                if (!Std.isOfType(current, Array)) {
+                    consoleMSG('ERROR: "${walkedArgs.join(".")}" is not an Array on path: ${path}', "ChangeValue");
+                    return false;
+                }
+
+                var arr:Array<Dynamic> = current;
+                if (index < 0 || index >= arr.length) {
+                    consoleMSG('ERROR: index ${index} out of range in "${walkedArgs.join(".")} on path: ${path}', "ChangeValue");
+                    return false;
+                }
+
+                current = arr[index];
+                walkedArgs[walkedArgs.length - 1] += '[${index}]';
+            }
+
+            if (current == null) {
+                consoleMSG('ERROR: "${walkedArgs.join(".")}" is null on path: ${path}', "ChangeValue");
+                return false;
+            }
+        }
+
+        var last = parts[parts.length - 1];
+        ReflectUtil.setField(current, last, value);
+        return true;
+    }
+}

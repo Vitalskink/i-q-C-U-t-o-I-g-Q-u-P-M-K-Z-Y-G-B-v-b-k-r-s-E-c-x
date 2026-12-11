@@ -1,0 +1,24 @@
+{
+	"timeFormat": "ms",
+	"artist": "YingYang48",
+	"charter": "Unknown",
+	"playData": {
+		"songVariations": ["erect"],
+		"stage": "hexStage",
+		"noteStyle": "funkin",
+		"ratings": {
+			"easy": 2,
+			"hard": 3,
+			"normal": 2
+		},
+		"album": "hextravaganza",
+		"difficulties": ["easy", "normal", "hard"],
+		"characters": {"opponentVocals": ["hex"], "playerVocals": ["bf"], "girlfriend": "hex_gf-sunset", "opponent": "hex_hex-sunset", "player": "hex_bf-sunset"}
+	},
+	"songName": "R.A.M.",
+	"timeChanges": [
+		{"t": 0, "bpm": 120}
+	],
+	"generatedBy": "Psych Engine v1.0.3 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

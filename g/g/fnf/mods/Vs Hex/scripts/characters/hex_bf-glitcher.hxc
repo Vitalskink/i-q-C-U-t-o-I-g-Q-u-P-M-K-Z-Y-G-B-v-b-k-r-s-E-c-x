@@ -1,0 +1,67 @@
+package dipazio.hex.character;
+
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.util.HapticUtil;
+import funkin.play.character.BaseCharacter;
+import funkin.data.character.CharacterDataParser;
+
+using StringTools;
+
+class HexGlitcherBoyfriendCharacter extends MultiSparrowCharacter
+{
+  public var wireBF:BaseCharacter;
+
+  function new() {
+    super('hex_bf-glitcher');
+  }
+
+  function onCreate(event:ScriptEvent)
+  {
+    super.onCreate(event);
+
+    if (!this.debug)
+    {
+      wireBF = CharacterDataParser.fetchCharacter('hex_bf-wire');
+      if (wireBF == null) return; // should NOT happen but-
+      wireBF.zIndex = 150;
+      wireBF.flipX = false;
+      wireBF.antialiasing = this.antialiasing;
+
+      DpzHexPlayStateModule.getCurrentStage()?.add(wireBF);
+      DpzHexPlayStateModule.getCurrentStage()?.scriptGet("wireGroup")?.add(this.wireBF);
+      DpzHexPlayStateModule.getCurrentStage()?.refresh(); // Apply z-index.
+      wireBF.setPosition(this.x, this.y);
+    }
+  }
+
+  function onAnimationFrame(name:String, frameNumber:Int, frameIndex:Int)
+  {
+    super.onAnimationFrame(name, frameNumber, frameIndex);
+
+    if (!HapticUtil.hapticsAvailable) return;
+
+    // BF's mic drops.
+    if (name == 'firstDeath' && frameNumber == 27)
+    {
+      HapticUtil.vibrate(0, 0.1, 0.1, 1);
+    }
+
+    // BF's balls pulsating.
+    if (name == 'deathLoop' && (frameNumber == 0 || frameNumber == 18))
+    {
+      HapticUtil.vibrate(0, 0.1, 0.1, 1);
+    }
+  }
+
+  override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false)
+  {
+    super.playAnimation(name, restart, ignoreOther, reversed);
+
+    if (wireBF != null)
+    {
+      wireBF.antialiasing = this.antialiasing;
+      wireBF.playAnimation(name, restart, ignoreOther, reversed);
+      wireBF.setPosition(this.x, this.y);
+    }
+  }
+}

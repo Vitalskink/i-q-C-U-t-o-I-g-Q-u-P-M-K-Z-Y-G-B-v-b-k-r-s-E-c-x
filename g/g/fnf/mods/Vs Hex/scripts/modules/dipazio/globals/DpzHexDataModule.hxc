@@ -1,0 +1,85 @@
+import flixel.FlxG;
+import funkin.save.Save;
+import funkin.ui.options.PreferencesMenu;
+import funkin.modding.module.Module;
+import funkin.ui.options.OptionsState;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import openfl.net.URLLoader;
+import openfl.net.URLRequest;
+import openfl.events.Event;
+import openfl.events.IOErrorEvent;
+import funkin.graphics.FunkinSprite;
+import funkin.util.SortUtil;
+import flixel.util.FlxSort;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.PlayState;
+import funkin.util.HapticUtil;
+import funkin.util.TouchUtil;
+import funkin.modding.events.ScriptEvent;
+import funkin.modding.events.DialogueScriptEvent;
+import funkin.audio.FunkinSound;
+import funkin.util.ReflectUtil;
+import flixel.tweens.FlxTweenManager;
+import flixel.tweens.misc.VarTween;
+import flixel.tweens.misc.NumTween;
+import flixel.tweens.FlxTween;
+import funkin.ui.ButtonStyle;
+import funkin.ui.AtlasText;
+import flixel.input.keyboard.FlxKeyboard;
+import openfl.ui.Keyboard;
+import funkin.ui.ButtonStyle;
+import funkin.ui.Prompt;
+import funkin.ui.TextMenuItem;
+import funkin.ui.options.ControlsMenu;
+import funkin.data.dialogue.ConversationRegistry;
+import funkin.util.InputUtil;
+import funkin.mobile.input.ControlsHandler;
+import funkin.play.character.CharacterDataParser;
+import funkin.play.stage.StageProp;
+import StringTools;
+import funkin.data.stage.StageRegistry;
+
+using StringTools;
+
+// General Dipazio module for internal Data getters
+class DpzHexDataModule extends Module {
+	public function new() {
+		super('DpzHexDataModule', 360);
+    }
+
+    // Just traces some formatted information
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzHexDataModule<$type> ' + msg);
+    }
+
+    // Returns if a character exists on the characters list
+    public static function isCharacterListed(char:String):Bool {
+        return CharacterDataParser.listCharacterIds()?.contains(char) ?? false;
+    }
+
+    // Needs explanation?
+    public static function chartHasEvent(events:Array<Dynamic>, kind:String):Bool {
+        if (DpzHexGlobalsModule.isEmptyString(kind) || DpzHexGlobalsModule.isEmptyArray(events)) return false;
+        for (event in events) if (event.eventKind == kind) return true; // avoiding using .exists so we get a .00012% more performance!
+        return false;
+    }
+
+    public static function chartHasEvents(events:Array<Dynamic>, kinds:Array<String>):Bool {
+        if (DpzHexGlobalsModule.isEmptyArray(kinds) || DpzHexGlobalsModule.isEmptyArray(events)) return false;
+
+        for (event in events) {
+            if (kinds.contains(event.eventKind)) return true;
+        }
+
+        return false;
+    }
+
+    // prob returns null!
+    public static function getPropDataFromStage(propName:String, stageName:String):Dynamic { // StageDataProp
+        if (DpzHexGlobalsModule.isEmptyString(propName) || DpzHexGlobalsModule.isEmptyString(stageName)) return null;
+        var data = StageRegistry.instance.fetchEntry(stageName)?._data?.props; // StageData
+        if (data == null) return null;
+        return data.find(p -> p?.name == propName);
+    }
+}

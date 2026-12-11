@@ -1,0 +1,19 @@
+{
+  "title": "Vs Nonsense V1.5 + Community Update",
+  "description": "a reimagined version of the original Vs Nonsense mod, celebrating the mod's 4 year anniversary | Merged with the Community Update Expansion",
+  "contributors": [
+    {
+      "name": "NonsenseNH",
+      "role": "Artist, Programmer, Musician, Animator, Voice Actor, Director, Writer, Tester, Creator, Chef, Janitor, Security Guard, Doctor, Lawyer, Accountant, CEO, President, Vice President, Manager, Supervisor, Employee, Intern, Student, Teacher, Professor, Scientist, Engineer, Architect, Designer, Developer, Producer, Director, Editor, Cinematographer, Sound Designer, Composer, Lyricist, Choreographer, Performer, Waiter, Detective, Criminal, Forklift Certified, Approved by Phantom Arcade, Hello Community Game, PaperHatProjects, Nonsense, Whatever, Some random job, I ran out of things to put here",
+      "url": "https://www.youtube.com/@NonsenseNH"
+    },
+    {
+      "name": "Vitalskink",
+      "role": "Merged Mods, Cleaned up toilets",
+      "url": ""
+    }
+  ],
+  "api_version": "0.8.0",
+  "mod_version": "1.5.0",
+  "license": "Apache-2.0"
+}

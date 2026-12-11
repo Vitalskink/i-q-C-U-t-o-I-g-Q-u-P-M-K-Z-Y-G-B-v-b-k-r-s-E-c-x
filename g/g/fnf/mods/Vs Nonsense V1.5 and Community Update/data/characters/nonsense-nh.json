@@ -1,0 +1,110 @@
+{
+	"version": "1.0.0",
+	"renderType": "multisparrow",
+	"offsets": [
+		0,
+		-10
+	],
+	"danceEvery": 2,
+	"scale": 1.2,
+	"name": "Nonsense NH",
+	"cameraOffsets": [
+		-100,
+		0
+	],
+	"flipX": false,
+	"startingAnimation": "idle",
+	"isPixel": false,
+	"singTime": 8,
+	"healthIcon": {
+		"offsets": [
+			0,
+			0
+		],
+		"isPixel": false,
+		"scale": 1,
+		"flipX": false,
+		"id": "nh"
+	},
+	"assetPath": "NHsprite/NH",
+	"animations": [
+		{
+			"flipY": false,
+			"offsets": [
+				-59,
+				-6
+			],
+			"frameRate": 24,
+			"prefix": "laugh0",
+			"indices": [],
+			"name": "lmao",
+			"flipX": false,
+			"looped": true
+		},
+		{
+			"flipY": false,
+			"offsets": [
+				-1,
+				-4
+			],
+			"frameRate": 24,
+			"prefix": "left",
+			"indices": [],
+			"name": "singLEFT",
+			"flipX": false,
+			"looped": false
+		},
+		{
+			"flipY": false,
+			"offsets": [
+				-28,
+				15
+			],
+			"frameRate": 24,
+			"prefix": "up",
+			"indices": [],
+			"name": "singUP",
+			"flipX": false,
+			"looped": false
+		},
+		{
+			"flipY": false,
+			"offsets": [
+				-22,
+				-22
+			],
+			"frameRate": 24,
+			"prefix": "down",
+			"indices": [],
+			"name": "singDOWN",
+			"flipX": false,
+			"looped": false
+		},
+		{
+			"flipY": false,
+			"offsets": [
+				-70,
+				-4
+			],
+			"frameRate": 24,
+			"prefix": "right",
+			"indices": [],
+			"name": "singRIGHT",
+			"flipX": false,
+			"looped": false
+		},
+		{
+			"flipY": false,
+			"offsets": [
+				0,
+				0
+			],
+			"frameRate": 24,
+			"prefix": "idle",
+			"indices": [],
+			"name": "idle",
+			"flipX": false,
+			"looped": true
+		}
+	]
+}

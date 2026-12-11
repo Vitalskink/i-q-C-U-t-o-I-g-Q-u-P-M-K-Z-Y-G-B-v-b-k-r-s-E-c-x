@@ -1,0 +1,24 @@
+{
+	"timeFormat": "ms",
+	"artist": "YingYang48",
+	"charter": "Unknown",
+	"playData": {
+		"songVariations": ["erect"],
+		"stage": "hexStage",
+		"noteStyle": "funkin",
+		"ratings": {
+			"easy": 3,
+			"hard": 4,
+			"normal": 3
+		},
+		"album": "hextravaganza",
+		"difficulties": ["easy", "normal", "hard"],
+		"characters": {"opponentVocals": ["hex"], "playerVocals": ["bf"], "girlfriend": "hex_gf-glitcher", "opponent": "hex_hex-glitcher", "player": "hex_bf-glitcher"}
+	},
+	"songName": "Glitcher",
+	"timeChanges": [
+		{"t": 0, "bpm": 175}
+	],
+	"generatedBy": "Psych Engine v1.0.3 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

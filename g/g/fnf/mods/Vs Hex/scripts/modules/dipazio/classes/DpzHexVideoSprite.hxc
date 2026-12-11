@@ -1,0 +1,203 @@
+package dipazio.hex.util;
+
+#if html5
+import funkin.graphics.video.FlxVideo;
+#end
+#if hxvlc
+import funkin.graphics.video.FunkinVideoSprite;
+#end
+import dipazio.hex.util.DpzHexSignal;
+import funkin.play.PauseSubState;
+import funkin.graphics.FunkinSprite;
+import flixel.util.FlxColor;
+import funkin.play.PlayState;
+
+// Fkin ass class for a skippable video cuz the funkin pause is stupid!
+// Trying to make this compatible for html5 for no reason lol
+class DpzHexVideoSprite extends #if html5 FlxVideo #elseif hxvlc FunkinVideoSprite #else FlxSprite #end
+{
+    public var onVideoStart:DpzHexSignal = null;
+    public var onVideoEnd:DpzHexSignal = null;
+    public var blackScreen:FunkinSprite;
+
+    public function new(x:Float = 0, y:Float = 0, filePath:String = null) {
+        #if html5
+        super(null);
+        setHTML5Callback();
+        this.video?.x = x ?? 0;
+        this.video?.y = y ?? 0;
+        #elseif hxvlc
+        super(x, y);
+        loadVLC(filePath);
+        blackScreen = new FunkinSprite(-200, -200).makeSolidColor(FlxG.width * 1.5, FlxG.height * 1.5, FlxColor.BLACK);
+        blackScreen?.scrollFactor?.set(0, 0);
+        if (PlayState.instance != null /*&& !PlayState.instance?.members?.contains(blackScreen)*/) {
+            blackScreen?.cameras = [PlayState.instance.camCutscene];
+            PlayState.instance.add(blackScreen);
+        }
+        #else
+        super();
+        makeGraphic(FlxG.width, FlxG.height, 0xFF000000);
+        consoleMSG('WARNING: Somehow, DpzHexVideo playback is not supported on your platform');
+        #end
+
+        onVideoStart = new DpzHexSignal();
+        onVideoEnd = new DpzHexSignal();
+        if (filePath != null) playVid(filePath);
+    }
+
+    /**
+     * Pause menu entries for when the game is paused during a DpzHex video cutscene
+     * May cause troubles? Yeah!, idc? Yeah that too!
+     */
+    public static function getDpzPauseMenuEntries():Array<PauseMenuEntry>  
+    {  
+        return [  
+            {text: 'Resume', callback: DpzHexVideoSprite.resumeInstance},  
+            {text: 'Skip Cutscene', callback: DpzHexVideoSprite.skipInstance},  
+            {text: 'Restart Cutscene', callback: DpzHexVideoSprite.restartInstance},  
+            {text: 'Exit to Menu', callback: PauseSubState.quitToMenu}  
+        ];  
+    }
+
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzHexVideoSprite<$type> ' + msg);
+    }
+
+////--- Globals
+    public static function resumeInstance(state:PauseSubState):Void
+    {
+        PauseSubState.resume(state);
+        DpzHexSong.instance?.cutsceneVideo?.resumeVid();
+    }
+
+    public static function pauseInstance():Void
+    {
+        DpzHexSong.instance?.cutsceneVideo?.pauseVid();
+    }
+
+    public static function restartInstance(state:PauseSubState):Void
+    {
+        PauseSubState.restartVideoCutscene(state);
+        DpzHexSong.instance?.cutsceneVideo?.restartVid();
+    }
+
+    public static function skipInstance(state:PauseSubState):Void
+    {
+        DpzHexSong.instance?.cutsceneVideo?.finishVid();
+        PauseSubState.resume(state);
+    }
+
+////--- Helpers
+    public function dispatchStart():Void {
+        consoleMSG("Dispatched Start!");
+        onVideoStart?.dispatch();
+    }
+
+    public function dispatchEnd():Void {
+        consoleMSG("Dispatched End!");
+        onVideoEnd?.dispatch();
+    }
+
+    #if html5
+    function setHTML5Callback():Void
+    {
+        this.finishCallback = dispatchEnd;
+    }
+    #end
+
+    #if hxvlc
+    function loadVLC(filePath:String):Bool
+    {
+        if (filePath == null) return false;
+        var loaded:Bool = this.load(filePath);
+        if (!loaded || this.bitmap == null) return false;
+
+        if (!this.bitmap.onFormatSetup.has(dispatchStart)) 
+            this.bitmap.onFormatSetup.add(dispatchStart);
+        if (!this.bitmap.onEndReached.has(dispatchEnd)) 
+            this.bitmap.onEndReached.add(dispatchEnd);
+
+        return true;
+    }
+    #end
+
+////--- Public functions
+    public function playVid(filePath:String):Void
+    {
+        #if html5
+        this.netStream?.play(filePath);
+        dispatchStart();
+        this.onVideoStart?.dispatch();
+        #elseif hxvlc
+        if (loadVLC(filePath)) this.play();
+        #end
+    }
+
+    public function finishVid():Void
+    {
+        consoleMSG("Finished dpz video called", "Finish");
+        dispatchEnd(); // keep an eye on this bru
+        destroy();
+    }
+
+    public function restartVid():Void
+    {
+        #if html5
+        this.restartVideo();
+        #elseif hxvlc
+        this.bitmap?.time = 0;
+        #end
+
+        resumeVid();
+    }
+
+    public function pauseVid():Void
+    {
+        #if html5
+        this.pauseVideo();
+        #elseif hxvlc
+        this.pause();
+        #end
+    }
+    
+    public function resumeVid():Void
+    {
+        #if html5
+        this.resumeVideo();
+        #elseif hxvlc
+        this.resume();
+        #end
+    }
+    
+    public function stopVid():Void
+    {
+        #if html5
+        this.video?.stop();
+        #elseif hxvlc
+        this.stop();
+        #end
+    }
+
+    // Cleanup method to prevent memory leaks  
+    public function cleanup():Void {
+        stopVid();
+        blackScreen?.destroy();
+        blackScreen = null;
+        #if hxvlc
+        if (bitmap != null) {
+            bitmap.onEndReached?.removeAll();
+            bitmap.onFormatSetup?.removeAll();
+        }
+        #elseif html5
+        // idk-
+        #end
+    }
+
+    // Override destroy for proper cleanup  
+    override public function destroy():Void
+    {
+        cleanup();
+        super.destroy();
+    }
+}

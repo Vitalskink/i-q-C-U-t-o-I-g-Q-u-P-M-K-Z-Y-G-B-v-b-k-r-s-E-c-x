@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "name": "NONSENSE",
+  "titleAsset": "storymenu/titles/weeknh",
+  "visible": false,
+  "props": [],
+  "songs": ["sketchhumor", "full-of-nonsense"]
+}

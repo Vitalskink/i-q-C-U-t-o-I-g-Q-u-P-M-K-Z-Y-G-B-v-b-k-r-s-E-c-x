@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "name": "HEXPICABLE ALBUM",
+  "artists": [
+    "noelledotjpg"
+  ],
+  "albumArtAsset": "freeplay/albumRoll/hexpicable_album",
+  "albumTitleAsset": "freeplay/albumRoll/hexpicable-text",
+  "albumTitleOffsets": [-16, -10]
+}

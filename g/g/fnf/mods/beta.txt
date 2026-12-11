@@ -1,0 +1,9 @@
+# Friday Night Funkin' — Beta mods
+#
+# The mod menu shows a blue "Beta" badge for each folder listed here.
+# One mod folder per line, exactly as it is named inside mods/.
+# Delete a line to remove the badge; add a line to show it.
+# Blank lines and lines starting with # are ignored.
+
+Vs Whitty
+Vs Hex

@@ -1,0 +1,37 @@
+{
+  "props": [
+    {
+      "danceEvery": 0,
+      "zIndex": 0,
+      "position": [-500, -400],
+      "scale": [2600, 1380],
+      "animType": "sparrow",
+      "name": "blacksquare",
+      "isPixel": false,
+      "assetPath": "#FFFFFF",
+      "scroll": [0, 0],
+      "animations": []
+    }
+  ],
+  "cameraZoom": 0.7,
+  "version": "1.0.0",
+  "characters": {
+    "bf": {
+      "zIndex": 300,
+      "position": [1000, 900],
+      "cameraOffsets": [-300, -100]
+    },
+    "dad": {
+      "zIndex": 200,
+      "position": [150, 900],
+      "cameraOffsets": [350, -100]
+    },
+    "gf": {
+      "zIndex": -1,
+      "cameraOffsets": [0, 0],
+      "position": [0, 0]
+    }
+  },
+  "name": "Nonsense White BG",
+  "directory": "shared"
+}

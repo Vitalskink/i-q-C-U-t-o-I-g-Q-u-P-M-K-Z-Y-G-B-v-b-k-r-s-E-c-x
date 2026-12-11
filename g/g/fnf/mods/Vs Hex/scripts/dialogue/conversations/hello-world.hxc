@@ -1,0 +1,76 @@
+import flixel.FlxG;
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+import funkin.graphics.FunkinSprite;
+import flixel.math.FlxMath;
+import flixel.tweens.misc.VarTween;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import funkin.play.cutscene.dialogue.Conversation;
+import funkin.audio.FunkinSound;
+import funkin.modding.base.ScriptedFunkinSprite;
+import dipazio.hex.util.HexCutsceneSprite;
+
+class HelloWorldConversation extends Conversation {
+    var gfSound:FunkinSound;
+    var hexSound:FunkinSound;
+    var bfSound:FunkinSound;
+
+    var funkyImage:HexCutsceneSprite;
+    var imagesChange:Array<Int> = [3, 6, 8];
+
+    function new() {
+        super('hello-world');
+    }
+
+    override function onCreate(event:ScriptEvent):Void {
+        super.onCreate(event);
+
+        funkyImage = new HexCutsceneSprite();
+        funkyImage?.scriptCall("setUpSprite", ['hello-world']);
+        if (funkyImage != null) add(funkyImage); // just in case ig
+        refresh();
+
+        gfSound = FunkinSound.load(Paths.sound('hex/gf'), 0.6);
+        hexSound = FunkinSound.load(Paths.sound('hex/hx'), 0.6);
+        bfSound = FunkinSound.load(Paths.sound('hex/bf'), 0.6);
+    }
+
+    override function onDialogueLine(event:DialogueScriptEvent):Void {
+        super.onDialogueLine(event);
+
+        FunkinSound.playOnce(Paths.sound("clickText"), 0.6);
+        if (imagesChange.contains(currentDialogueEntry)) funkyImage?.scriptCall("advanceFrame");
+    }
+
+    override function startConversation():Void {
+        super.startConversation();
+        funkyImage?.scriptCall("restartFrame");
+    }
+
+    override function playSpeakerAnimation():Void {
+        super.playSpeakerAnimation();
+        var curAnim:String = currentSpeaker.animation.curAnim.name;
+        var dummySound;
+        switch(curAnim) {
+            case "hex", "mist":
+                dummySound = hexSound;
+            case "gf":
+                dummySound = gfSound;
+            default: // bf or whatever
+                dummySound = bfSound;
+        }
+
+        if (dummySound == null) return;
+        if(!currentDialogueBox.textDisplay.sounds.contains(dummySound)) currentDialogueBox.textDisplay.sounds = [dummySound];
+    }
+
+    override function onDestroy(event:ScriptEvent):Void {
+        if (funkyImage != null) {
+            funkyImage.destroy();
+            remove(funkyImage);
+            funkyImage = null;
+        }
+        super.onDestroy(event);
+    }
+}

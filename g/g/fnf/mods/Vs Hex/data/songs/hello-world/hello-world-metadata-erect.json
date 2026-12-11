@@ -1,0 +1,39 @@
+{
+	"timeFormat": "ms",
+	"artist": "Kuro Yume + Dipazio",
+	"charter": "Dipazio",
+	"playData": {
+		"stage": "hexStage",
+		"noteStyle": "funkin",
+		"ratings": {
+			"erect": 10,
+			"nightmare": 12
+		},
+		"album": "hexerectacle",
+		"difficulties": [
+			"erect",
+			"nightmare"
+		],
+		"characters": {
+			"opponentVocals": [
+				"hex"
+			],
+			"playerVocals": [
+				"bf"
+			],
+			"girlfriend": "hex_gf-night",
+			"opponent": "hex_hex-night",
+			"player": "hex_bf-night",
+			"instrumental": "erect"
+		}
+	},
+	"songName": "Hello World Erect",
+	"timeChanges": [
+		{
+			"t": 0,
+			"bpm": 156
+		}
+	],
+	"generatedBy": "Psych Engine v1.0.3 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

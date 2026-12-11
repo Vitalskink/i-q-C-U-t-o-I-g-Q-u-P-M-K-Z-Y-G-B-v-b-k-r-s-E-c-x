@@ -28,9 +28,22 @@ const MOD_SKIP = new Set(['__MACOSX', '.git', 'node_modules', '.DS_Store']);
    never touched; delete the folder name from this set to list it again. */
 const MOD_EXCLUDE = new Set(['IndieCross']);
 
-/* Mods that are still being tested keep the blue "Beta" badge even if their
-   metadata doesn't set "beta": true. Add or remove folder names here. */
-const BETA_OVERRIDES = new Set(['Vs Whitty']);
+const BETA_FILE = path.join(MODS_DIR, 'beta.txt');
+
+/* The blue "Beta" badge comes from mods/beta.txt, one mod folder per line.
+   Blank lines and lines starting with # are ignored, so the list can be
+   edited by hand without touching any mod's metadata. */
+function readBetaList() {
+  const set = new Set();
+  let text = '';
+  try { text = fs.readFileSync(BETA_FILE, 'utf8'); } catch { return set; }
+  text.replace(/^\uFEFF/, '').split(/\r?\n/).forEach((line) => {
+    line = line.trim();
+    if (!line || line.startsWith('#')) return;
+    set.add(line);
+  });
+  return set;
+}
 
 function collect(dir, rel, out) {
   for (const name of fs.readdirSync(dir)) {
@@ -67,6 +80,7 @@ if (!folders.length) {
 const hosted = { version: 2, mods: {} };
 const manifestMods = [];
 const fingerprint = crypto.createHash('sha1');
+const betaSet = readBetaList();
 
 for (const folder of folders) {
   const full = path.join(MODS_DIR, folder);
@@ -97,7 +111,7 @@ for (const folder of folders) {
     apiVersion: String(meta.api_version || ''),
     modVersion: String(meta.mod_version || ''),
     license: String(meta.license || ''),
-    beta: meta.beta === true || BETA_OVERRIDES.has(folder),
+    beta: betaSet.has(folder),
     hasIcon: fs.existsSync(path.join(full, '_polymod_icon.png')),
     bytes,
     files: files.length
@@ -109,6 +123,12 @@ for (const folder of folders) {
 }
 
 const generatedAt = new Date().toISOString();
+
+for (const name of betaSet) {
+  if (!folders.includes(name)) {
+    console.warn('beta.txt lists a mod folder that is not in this build: ' + name);
+  }
+}
 
 /* Changes whenever a mod file changes. Saved offline copies carry this value,
    so a rebuilt game can tell an old zip from a current one. */

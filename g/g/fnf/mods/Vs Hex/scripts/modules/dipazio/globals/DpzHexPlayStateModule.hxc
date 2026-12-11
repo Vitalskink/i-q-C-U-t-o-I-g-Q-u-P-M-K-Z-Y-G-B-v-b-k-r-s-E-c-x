@@ -1,0 +1,295 @@
+import flixel.FlxG;
+import funkin.save.Save;
+import funkin.ui.options.PreferencesMenu;
+import funkin.modding.module.Module;
+import funkin.ui.options.OptionsState;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import openfl.net.URLLoader;
+import openfl.net.URLRequest;
+import openfl.events.Event;
+import openfl.events.IOErrorEvent;
+import funkin.graphics.FunkinSprite;
+import funkin.util.SortUtil;
+import flixel.util.FlxSort;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.PlayState;
+import funkin.util.HapticUtil;
+import funkin.util.TouchUtil;
+import funkin.modding.events.ScriptEvent;
+import funkin.modding.events.DialogueScriptEvent;
+import funkin.audio.FunkinSound;  
+import funkin.util.ReflectUtil;
+import flixel.tweens.FlxTweenManager;
+import flixel.tweens.misc.VarTween;
+import flixel.tweens.misc.NumTween;
+import flixel.tweens.FlxTween;
+import funkin.ui.ButtonStyle;
+import funkin.ui.AtlasText;
+import flixel.input.keyboard.FlxKeyboard;
+import openfl.ui.Keyboard;
+import funkin.ui.ButtonStyle;
+import funkin.ui.Prompt;
+import funkin.ui.TextMenuItem;
+import funkin.ui.options.ControlsMenu;
+import funkin.data.dialogue.ConversationRegistry;
+import funkin.util.InputUtil;
+import funkin.mobile.input.ControlsHandler;
+import flixel.util.FlxTimerManager;
+import StringTools;
+import flixel.util.FlxTimer;
+import funkin.play.stage.Stage;
+import dipazio.hex.song.DpzHexSong;
+import funkin.play.song.Song;
+import funkin.Conductor;
+import flixel.util.FlxColor;
+import flixel.tweens.misc.ColorTween;
+
+using StringTools;
+
+// General Dipazio module for general PlayState functionalities
+class DpzHexPlayStateModule extends Module {
+    public static var tweenManager:FlxTweenManager = null; // Stuffy to prevent tweens not being paused or causing troubles
+    public static var timerManager:FlxTimerManager = null; // Stuffy to prevent timers not being paused or causing troubles
+
+	public function new() {
+		super('DpzHexPlayStateModule', 360);
+    }
+
+    // Just traces some formatted information
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzHexPlayStateModule<$type> ' + msg);
+    }
+
+    public static function dispatchDpzSongEvent(eventType:String, event:Dynamic):Void {
+        DpzHexSong.instance?.dispatchCustomEvent(eventType, event);
+    }
+
+    override public function onPause(event:PauseScriptEvent):Void {
+        super.onPause(event);
+        DpzHexPlayStateModule.tweens()?.active = false;
+        DpzHexPlayStateModule.timers()?.active = false;
+    }
+
+    override public function onResume(event:ScriptEvent):Void {
+        super.onResume(event);
+        DpzHexPlayStateModule.tweens()?.active = true;
+        DpzHexPlayStateModule.timers()?.active = true;
+    }
+
+    override public  function onGameOver(event:ScriptEvent):Void {
+        DpzHexPlayStateModule.destroyAllTweens();
+        DpzHexPlayStateModule.destroyAllTimers();
+        DpzHexPlayStateModule.tweens()?.active = false;
+        DpzHexPlayStateModule.timers()?.active = false;
+        super.onGameOver(event);
+    }
+
+    override public function onStateChangeBegin(event:StateChangeScriptEvent):Void {
+        DpzHexPlayStateModule.destroyAllTweens();
+        DpzHexPlayStateModule.destroyAllTimers();
+        super.onStateChangeBegin(event);
+        DpzHexSong.instance = null; // funi
+    }
+
+    public function onStateChangeEnd(event:StateChangeScriptEvent):Void {
+        super.onStateChangeEnd(event);
+    }
+
+    public function onSubStateOpenBegin(event:SubStateScriptEvent):Void {
+        dispatchDpzSongEvent("SUBSTATE_OPEN_BEGIN", event);
+        super.onSubStateOpenBegin(event);
+    }
+
+    public function onSubStateOpenEnd(event:SubStateScriptEvent):Void {
+        dispatchDpzSongEvent("SUBSTATE_OPEN_END", event);
+        super.onSubStateOpenEnd(event);
+    }
+
+    public function onSubStateCloseBegin(event:SubStateScriptEvent):Void {
+        dispatchDpzSongEvent("SUBSTATE_CLOSE_BEGIN", event);
+        super.onSubStateCloseBegin(event);
+    }
+
+    public function onSubStateCloseEnd(event:SubStateScriptEvent):Void {
+        dispatchDpzSongEvent("SUBSTATE_CLOSE_END", event);
+        super.onSubStateCloseEnd(event);
+    }
+
+    override public function onDestroy(event:ScriptEvent):Void {
+        DpzHexPlayStateModule.destroyAllTweens();
+        DpzHexPlayStateModule.destroyAllTimers();
+        super.onDestroy(event);
+        DpzHexPlayStateModule.tweens()?.active = true;
+        DpzHexPlayStateModule.timers()?.active = true;
+    }
+
+    override public function onSongStart(event:ScriptEvent):Void {
+        super.onSongStart(event);
+        DpzHexPlayStateModule.tweens()?.active = true;
+        DpzHexPlayStateModule.timers()?.active = true;
+    }
+
+    override public function onCountdownStart(event:CountdownScriptEvent):Void {
+        super.onCountdownStart(event);
+        DpzHexPlayStateModule.tweens()?.active = true;
+        DpzHexPlayStateModule.timers()?.active = true;
+    }
+
+    override public function onUpdate(event:UpdateScriptEvent):Void {
+        super.onUpdate(event);
+        if (DpzHexPlayStateModule.tweenManager != null && DpzHexPlayStateModule.tweenManager.active) DpzHexPlayStateModule.tweenManager.update(event.elapsed);
+        if (DpzHexPlayStateModule.timerManager != null && DpzHexPlayStateModule.timerManager.active) DpzHexPlayStateModule.timerManager.update(event.elapsed);
+	}
+
+    // Shakes cameras, yeah that's it-
+    public static function shakeCameras(gameVal:Float, hudVal:Float, duration:Float = 0.63):Void {
+        if (duration == null || duration <= 0) return;
+        if (gameVal != null) PlayState.instance?.camGame?.shake(gameVal, duration);
+        if (hudVal != null) PlayState.instance?.camHUD?.shake(hudVal, duration);
+    }
+
+    public static function stopShakingCameras(game:Bool = true, hud:Bool = true):Void {
+        if (game) PlayState.instance?.camGame?.stopShake();
+        if (hud) PlayState.instance?.camHUD?.stopShake();
+    }
+
+    // Believe it or not I always forget how to make one of these
+    public static function createSolidScreen(?color:FlxColor = null, ?camera:FlxCamera):FunkinSprite {
+        var bg:FunkinSprite = new FunkinSprite(0, 0).makeSolidColor(FlxG.width * 3, FlxG.height * 3, color ?? FlxColor.BLACK);
+		bg?.scrollFactor.set();
+		bg?.screenCenter();
+        if (camera != null) bg?.cameras = [camera];
+        return bg;
+    }
+
+////--- Global Tween/Timer Manager
+    // Creates a timer in the DpzHexManager
+    public static function timer(?time:Float = 0, ?onComplete:FlxTimer->Void = null):FlxTimer {
+		return new FlxTimer(DpzHexPlayStateModule.timerManager).start(time, onComplete);
+	}
+
+    // Cancels and Destroys every timer of the DpzHexManager without calling its onComplete
+    public static function destroyAllTimers():Void {
+        DpzHexPlayStateModule.timers().forEach((t)-> {DpzHexPlayStateModule.timers().remove(t); t?.cancel(); t?.destroy(); t = null;});
+        DpzHexPlayStateModule.timers().clear();
+    }
+
+    // Creates a tween in the DpzHexManager
+    public static function tween(Object:Dynamic, Values:Dynamic, ?Duration:Float = 1.0, ?Options:Dynamic):VarTween {
+		return DpzHexPlayStateModule.tweens().tween(Object, Values, Duration, Options);
+	}
+
+    // Creates a numTween in the DpzHexManager
+    public static function numTween(FromValue:Float, ToValue:Float, ?Duration:Float = 1.0, ?Options:Dynamic, ?TweenFunction:Float->Void):NumTween
+	{
+		return DpzHexPlayStateModule.tweens().num(FromValue, ToValue, Duration, Options, TweenFunction);
+	}
+
+    // Creates a colorTween in the DpzHexManager
+    public static function colorTween(?Sprite:Dynamic, Duration:Float = 1, FromColor:FlxColor, ToColor:FlxColor, ?Options:Dynamic):ColorTween
+    {
+		return DpzHexPlayStateModule.tweens().color(Sprite, Duration, FromColor, ToColor, Options);
+	}
+
+    // Cancels every tween related to the obj, the global or the DpzHexManager ones!
+    public static function cancelTweensOf(obj:Dynamic, ?fields:Array<String>):Void {
+        if (obj == null) return;
+        FlxTween.cancelTweensOf(obj, fields);
+        DpzHexPlayStateModule.tweens().cancelTweensOf(obj, fields);
+    }
+
+    // Cancels and Destroys every tween of the DpzHexManager
+    public static function destroyAllTweens():Void {
+        DpzHexPlayStateModule.tweens().forEach((t)-> {DpzHexPlayStateModule.tweens().remove(t); t?.cancel(); t?.destroy(); t = null;});
+        DpzHexPlayStateModule.tweens().clear();
+    }
+
+    // For some reason a static var can't have a getter? So let's use dis ones
+    public static function timers():FlxTimerManager {
+        if (DpzHexPlayStateModule.timerManager == null) DpzHexPlayStateModule.timerManager = new FlxTimerManager();
+        return DpzHexPlayStateModule.timerManager;
+    }
+
+    // Returns the global manager, if it's null, then creates it!
+    public static function tweens():FlxTweenManager {
+        if (DpzHexPlayStateModule.tweenManager == null) DpzHexPlayStateModule.tweenManager = new FlxTweenManager();
+        return DpzHexPlayStateModule.tweenManager;
+    }
+
+////--- Misc Getters
+    // Inserts steps, returns seconds (NOT ms); CAN RETURN NULL!
+    public static function getStepTimeInSeconds(stepTime:Float):Float {
+        if (stepTime == null || Conductor.instance == null) return null;
+        return Conductor.instance?.getStepTimeInMs(stepTime) / 1000;
+    }
+
+////--- PlayState Getters
+    // Gets the current stage, CAN RETURN NULL
+    public static function getCurrentStage():Stage {
+        if (PlayState.instance?.currentStage == null) {
+            consoleMSG("PlayState or currentStage Null!", "Stage");
+			return null;
+		}
+		return PlayState.instance.currentStage;
+    }
+
+    // Gets the current stage's ID on lowercase, NULL SAFE
+    public static function curStageID():String {
+        return DpzHexPlayStateModule.getCurrentStage()?.id?.toLowerCase() ?? "";
+	}
+
+    // Gets the current song, CAN RETURN NULL
+    public static function getCurrentSong():Song {
+        if (PlayState.instance?.currentSong == null) {
+            consoleMSG("PlayState or currentSong Null!", "Song");
+			return null;
+		}
+		return PlayState.instance.currentSong;
+    }
+
+    // Gets the current song's ID on lowercase, NULL SAFE
+    public static function curSongID():String {
+        return DpzHexPlayStateModule.getCurrentSong()?.id?.toLowerCase() ?? "";
+	}
+
+    // Gets the current song's variation on lowercase, NULL SAFE
+    // U probably want to use this on a DpzHexSong related thing
+    public static function curSongVar():String {
+        if (DpzHexSong.instance != null) {
+            consoleMSG("Getting custom variation...", "Variation");
+            return DpzHexSong.instance?.getCurrentVariation();
+        }
+        else return DpzHexPlayStateModule.curSongVarVanilla();
+	}
+
+    // Returns the base game variation, regardless the getCurrentVariation() of a DpzHexSong
+    // USE ON VANILLA FNF SONGS!
+    public static function curSongVarVanilla():String {
+        consoleMSG("Getting vanilla variation...", "Variation");
+        if (PlayState.instance?.currentVariation == null) {
+            consoleMSG("PlayState or currentVariation Null!", "Variation");
+			return "";
+		}
+		return PlayState.instance.currentVariation.toLowerCase() ?? "";
+    }
+
+    // Validates if the current variation is the default one, CAN RETURN A FALSE NEGATIVE IF THE VARIATION IS NULL; NULL SAFE
+    public static function isDefaultVar(?variation:String = null):Bool {
+        var vari:String = variation ?? DpzHexPlayStateModule.curSongVar();
+		return (vari == Constants.DEFAULT_VARIATION || DpzHexGlobalsModule.isEmptyString(vari));
+	}
+
+    // Validates if the current variation is related to pico, NULL SAFE
+    public static function isPico(?literal:Bool = false, ?evaluated:String = null):Bool {
+        var lit:Bool = literal ?? false;
+		var varia:String = (DpzHexGlobalsModule.isEmptyString(evaluated) ? DpzHexPlayStateModule.curSongVar() : evaluated);
+		return (lit ? varia == "pico" : StringTools.contains(varia, "pico"));
+	}
+
+    // Validates if the current variation is an erect variation, kinda stupid but shhh
+    public static function isErect(?evaluated:String = null):Bool {
+		var varia:String = (DpzHexGlobalsModule.isEmptyString(evaluated) ? DpzHexPlayStateModule.curSongVar() : evaluated);
+		return (varia == "erect");
+	}
+}

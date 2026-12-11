@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T02:18:21.809Z",
+  "generatedAt": "2026-12-11T01:53:44.756Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -25,8 +25,8 @@
       "license": "Apache-2.0",
       "beta": false,
       "hasIcon": true,
-      "bytes": 549316101,
-      "files": 1000
+      "bytes": 540475796,
+      "files": 992
     },
     {
       "folder": "Family Friendly",
@@ -66,6 +66,32 @@
       "hasIcon": true,
       "bytes": 3330480,
       "files": 30
+    },
+    {
+      "folder": "Vs Hex",
+      "title": "vs. Hex - V-Slice Port",
+      "author": "Dipazio",
+      "description": "Port of the Hex mod for V-Slice/ Base Game! :D",
+      "apiVersion": "0.8.6",
+      "modVersion": "3.0.0",
+      "license": "Apache-2.0",
+      "beta": true,
+      "hasIcon": true,
+      "bytes": 193814171,
+      "files": 196
+    },
+    {
+      "folder": "Vs Nonsense V1.5 and Community Update",
+      "title": "Vs Nonsense V1.5 + Community Update",
+      "author": "",
+      "description": "a reimagined version of the original Vs Nonsense mod, celebrating the mod's 4 year anniversary | Merged with the Community Update Expansion",
+      "apiVersion": "0.8.0",
+      "modVersion": "1.5.0",
+      "license": "Apache-2.0",
+      "beta": false,
+      "hasIcon": true,
+      "bytes": 204500921,
+      "files": 269
     },
     {
       "folder": "Vs Tricky",

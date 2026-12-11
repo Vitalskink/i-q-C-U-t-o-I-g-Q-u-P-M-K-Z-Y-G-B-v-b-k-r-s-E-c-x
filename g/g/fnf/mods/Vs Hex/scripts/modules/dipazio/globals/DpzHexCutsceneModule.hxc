@@ -1,0 +1,185 @@
+import flixel.FlxG;
+import funkin.save.Save;
+import funkin.ui.options.PreferencesMenu;
+import funkin.modding.module.Module;
+import funkin.ui.options.OptionsState;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import openfl.net.URLLoader;
+import openfl.net.URLRequest;
+import openfl.events.Event;
+import openfl.events.IOErrorEvent;
+import funkin.graphics.FunkinSprite;
+import funkin.util.SortUtil;
+import flixel.util.FlxSort;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.PlayState;
+import funkin.util.HapticUtil;
+import funkin.util.TouchUtil;
+import funkin.modding.events.ScriptEvent;
+import funkin.modding.events.DialogueScriptEvent;
+import funkin.audio.FunkinSound;
+import funkin.util.ReflectUtil;
+import flixel.tweens.FlxTweenManager;
+import flixel.tweens.misc.VarTween;
+import flixel.tweens.misc.NumTween;
+import flixel.tweens.FlxTween;
+import funkin.ui.ButtonStyle;
+import funkin.ui.AtlasText;
+import flixel.input.keyboard.FlxKeyboard;
+import openfl.ui.Keyboard;
+import funkin.ui.ButtonStyle;
+import funkin.ui.Prompt;
+import funkin.ui.TextMenuItem;
+import funkin.ui.options.ControlsMenu;
+import funkin.data.dialogue.ConversationRegistry;
+import funkin.util.InputUtil;
+import funkin.mobile.input.ControlsHandler;
+import StringTools;
+
+using StringTools;
+
+// General Dipazio module for Dialogue related functionalities
+class DpzHexCutsceneModule extends Module {
+    public static var dpzSoundSpeakersArray:Dynamic = {}; // Basically works as a Map<String, String>: <Obj, AudioPath>
+    public var speakerDefSound:FunkinSound;
+    public var speakerSound:FunkinSound;
+
+	public function new() {
+		super('DpzHexCutsceneModule', 360);
+    }
+
+    // Just traces some formatted information
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzHexCutsceneModule<$type> ' + msg);
+    }
+
+    override public function onScriptEvent(event:ScriptEvent):Void
+    {  
+        super.onScriptEvent(event);
+        if (event.type == "DIALOGUE_START") preloadSpeakersSounds(event);
+    }
+
+////--- Dialogue Sounds
+    // Preloads all the possible speakers sound of a dialogue, NOT PROVED NULL SAFE
+    public function preloadSpeakersSounds(event:DialogueScriptEvent):Void {
+        trace("Attempting to preload speakers sounds");
+        speakerDefSound = FunkinSound.load(Paths.sound('dipazio/pixelText'), 0.6); // To avoid problems
+        //if (ReflectUtil.fields(DpzHexCutsceneModule.dpzSoundSpeakersArray).length == 0 || event == null) return; //trace(dpzSoundSpeakersArray);
+        var conversation =event.conversation;
+        if (conversation?._data?.dialogue == null) return;  
+
+        var seen:Dynamic = {};
+
+        for (entry in conversation._data.dialogue) {
+            var speakerID:String = entry.speaker;
+            if (speakerID == null || ReflectUtil.hasField(seen, speakerID)) continue;
+
+            ReflectUtil.setField(seen, speakerID, true);
+
+            var soundKey:String = DpzHexCutsceneModule.getSpeakerAudio(speakerID);
+            if (soundKey == null) continue;
+
+            var path = Paths.sound(soundKey);
+            var msg:String = "Preloaded speaking sound for speaker";
+            if (Assets.exists(path)) FlxG.sound.cache(path);
+            else msg = "Speaking sound asset not found for speaker";
+
+            consoleMSG("Null speaking sound" + ' "${speakerID}": ${path}', 'PreloadAudio');
+        }
+    }
+
+    // Logic of loading a speaker sound, MUST BE USED ON SPEAKER CHARACTERS, NOT PROVED NULL SAFE
+    public function loadSpeakerAudio(?toDefaultSound:Bool = false):Void {
+        if (PlayState.instance?.currentConversation == null) return;
+
+        var speakerID:String = PlayState.instance.currentConversation.currentSpeaker.id;
+        if (speakerID == null) return; // idk just in case
+
+        var audio:String = DpzHexCutsceneModule.getSpeakerAudio(speakerID);
+
+        if (audio == null) {
+            consoleMSG("Null speaking sound", 'Audio:$speakerID');
+            if (speakerDefSound != null) PlayState.instance.currentConversation.currentDialogueBox.textDisplay.sounds = [speakerDefSound];
+            return;
+        } else {
+            loadSpeakerSound(audio, toDefaultSound);
+            if (speakerSound != null) PlayState.instance.currentConversation.currentDialogueBox.textDisplay.sounds = [speakerSound]; // has to be the full sound thing-
+        }
+    }
+
+    // Loads the sounds "speakerDefSound" or "speakerSound" depending on the toDefaultSound variable, NOT PROVED NULL SAFE
+    private function loadSpeakerSound(name:String, ?toDefaultSound:Bool = false):Void {
+        var failed:Bool = true;
+        if (name != null) {
+            if (toDefaultSound) {
+                speakerDefSound = FunkinSound.load(Paths.sound(name), 0.6);
+                if (speakerDefSound != null) failed = false;
+            } else {
+                speakerSound = FunkinSound.load(Paths.sound(name), 0.6);
+                if (speakerSound != null) failed = false;
+            }
+        }
+
+        if (failed) consoleMSG("Could not load sound: " + name, "SoundLoad");
+    }
+
+    // Array Setter
+    public static function setSpeakerAudio(objName:String, audioPath:String):Void {
+        consoleMSG("Setting speaker audio: " + objName, "Audio");
+        ReflectUtil.setField(dpzSoundSpeakersArray, objName, audioPath);
+    }
+
+    // Array Getter
+    public static function getSpeakerAudio(objName:String):String {
+        consoleMSG("Getting speaker audio: " + objName, "Audio");
+        return ReflectUtil.getField(dpzSoundSpeakersArray, objName);
+    }
+
+////--- Dialogue Getters
+    // Returns the dialogue name with the translation included, NOT PROVED NULL SAFE
+    // EXAMPLE: name = "carefree", lang = es, return "es/carefree"
+    // WARNING: EVEN IF IT DID NOT FOUND THE DIALOGUE, IT'S GONNA RETURN THE FORMATTED NAME
+    public static function getDialogueTranslation(name:String, ?lang:String = null):String {
+        var langKey:String = lang ?? DpzOptionsModule.getLanguageKey();
+        var dialogue:String = (langKey == "" ? name : '$langKey/$name');
+        if (ConversationRegistry.instance.fetchEntry(dialogue) == null) {
+            consoleMSG("WARNING Couldn't find " + DpzOptionsModule.getLanguageByKey() + " dialogue translation: " + dialogue, "Translation");
+            // dialogue = name; // It seems to be a bug with this for some reason, so let's just keep this commented alr-?
+        } else consoleMSG("Found " + DpzOptionsModule.getLanguageByKey() + " dialogue translation: " + dialogue, "Translation");
+
+        return dialogue;
+    }
+
+    public static function getVideoTranslation(name:String, ?lang:String = null):String {
+        var path:String = Paths.videos(name);
+        var langKey:String = lang ?? DpzOptionsModule.getLanguageKey();
+        var video:String = Paths.videos((langKey == "" ? name : '$langKey/$name'));
+        if (!Assets.exists(video)) {
+            consoleMSG("ERROR: Couldn't find " + DpzOptionsModule.getLanguageByKey(langKey) + " video translation: " + video, "Translation");
+            video = path;
+            consoleMSG("Returning: " + video, "Translation");
+        } else consoleMSG("Found " + DpzOptionsModule.getLanguageByKey(langKey) + " video translation: " + video, "Translation");
+
+        return video;
+    }
+
+    // Returns the general dialogue/video suffix, NULL SAFE
+    public static function getStorySuffix(isEnd:Bool, variation:String = ""):String {
+        return ((!DpzHexPlayStateModule.isDefaultVar(variation)) ? '-$variation' : "") + ((isEnd ?? false) ? "-end" : "");
+    }
+
+    // Returns a fixed dialogue path, WEIRD NULL SAFE
+    public static function getDialogue(dialogueID:String, ?isEnd:Bool = false, ?variation:String = ""):String {
+        if (dialogueID == null || dialogueID == "") return "";
+        var path:String = DpzHexCutsceneModule.getDialogueTranslation(dialogueID + DpzHexCutsceneModule.getStorySuffix(isEnd ?? false, variation));
+        consoleMSG("returning: " + path, "DIALOGUE");
+        return path;
+    }
+
+    // Returns a fixed video path, NULL SAFE
+    public static function getVideo(videoName:String, ?isEnd:Bool = false, ?variation:String = ""):String {
+        if (videoName == null || videoName == "") return "";
+        return DpzHexCutsceneModule.getVideoTranslation(videoName + DpzHexCutsceneModule.getStorySuffix(isEnd ?? false, variation ?? ""));
+    }
+}

@@ -1,0 +1,22 @@
+{
+	"timeFormat": "ms",
+	"artist": "ZachAttack945",
+	"charter": "Dipazio",
+	"playData": {
+		"stage": "hexStage",
+		"noteStyle": "funkin",
+		"ratings": {
+			"erect": 9,
+			"nightmare": 12
+		},
+		"album": "hexerectacle",
+		"difficulties": ["erect", "nightmare"],
+		"characters": {"opponentVocals": ["hex"], "playerVocals": ["bf"], "girlfriend": "hex_gf-glitcher", "opponent": "hex_hex-glitcher", "player": "hex_bf-glitcher", "instrumental": "erect"}
+	},
+	"songName": "Glitcher Erect",
+	"timeChanges": [
+		{"t": 0, "bpm": 175}
+	],
+	"generatedBy": "Psych Engine v1.0.3 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

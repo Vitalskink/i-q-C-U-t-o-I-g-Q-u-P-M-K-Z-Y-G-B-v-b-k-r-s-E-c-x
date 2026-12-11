@@ -1,0 +1,503 @@
+import flixel.FlxG;
+import funkin.save.Save;
+import funkin.ui.options.PreferencesMenu;
+import funkin.modding.module.Module;
+import funkin.ui.options.OptionsState;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import openfl.net.URLLoader;
+import openfl.net.URLRequest;
+import openfl.events.Event;
+import openfl.events.IOErrorEvent;
+import funkin.graphics.FunkinSprite;
+import funkin.util.SortUtil;
+import flixel.util.FlxSort;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.PlayState;
+import funkin.util.HapticUtil;
+import funkin.util.TouchUtil;
+import funkin.modding.events.ScriptEvent;
+import funkin.modding.events.DialogueScriptEvent;
+import funkin.audio.FunkinSound;  
+import funkin.util.ReflectUtil;
+import flixel.tweens.FlxTweenManager;
+import flixel.tweens.misc.VarTween;
+import flixel.tweens.misc.NumTween;
+import flixel.tweens.FlxTween;
+import funkin.ui.ButtonStyle;
+import funkin.ui.AtlasText;
+import flixel.input.keyboard.FlxKeyboard;
+import openfl.ui.Keyboard;
+import funkin.ui.ButtonStyle;
+import funkin.ui.Prompt;
+import funkin.ui.TextMenuItem;
+import funkin.ui.options.ControlsMenu;
+import funkin.data.dialogue.ConversationRegistry;
+import funkin.util.InputUtil;
+import funkin.mobile.input.ControlsHandler;
+import StringTools;
+
+using StringTools;
+
+// General Dipazio module that adds Options and controls stuff
+class DpzOptionsModule extends Module {
+    static final optionsID:String = "dipazio-mod";
+    static final optionsInfoURL:String = "https://raw.githubusercontent.com/mateo360p/FNF_General_Stuffy/refs/heads/main/available_mods";
+    static final failedWebLoad:String = "Couldn't load from web\n:(";
+
+    public static final NO_BOUND_TEXT:String = "---"; // Text when a control doesn't have a key linked
+    public static final DPZ_SAVE_KEY_LANG:String = "dipazioLang"; // Language getter 
+    public static final DPZ_SAVE_KEY_QUALITY:String = "dipazioQuality"; // Quality getter
+    public static final DPZ_SAVE_KEY_COMBOPOS:String = "dipazioComboPos"; // Stupid thing getter
+
+    public var infoBG:FunkinSprite;
+    public var infoText:FlxText;
+    public var infoImage:FlxSprite;
+
+    private var rebindPrompt:Prompt;
+    private var promptKey:Null<Int> = null;
+    private var controlID:Int = -1;
+    private var controlKey:String = null;
+
+    public static var dpzOptionsArray:Array<OptionsState->Void> = []; // Array of functions that add options
+
+	public function new() {
+		super('DpzOptionsModule', 360);
+
+        dpzOptionsArray.push(addLanguageOption);
+        dpzOptionsArray.push(addQualityOption);
+        dpzOptionsArray.push(addComboPosOption);
+
+        DpzOptionsModule.setDefaultSave(DpzOptionsModule.DPZ_SAVE_KEY_LANG, "en");
+        DpzOptionsModule.setDefaultSave(DpzOptionsModule.DPZ_SAVE_KEY_QUALITY, "high");
+        DpzOptionsModule.setDefaultSave(DpzOptionsModule.DPZ_SAVE_KEY_COMBOPOS, false);
+    }
+
+    override public function onCountdownStart(event:CountdownScriptEvent):Void
+    {
+        super.onCountdownStart(event);
+        if (DpzOptionsModule.getModOptions().get(DpzOptionsModule.DPZ_SAVE_KEY_COMBOPOS)) PlayState.instance?.comboPopUps?.offsets = [12, 320];
+    }
+
+    override public function onUpdate(event:UpdateScriptEvent):Void
+    {
+        super.onUpdate(event);
+        if (!Std.isOfType(FlxG.state, OptionsState)) return;
+
+        updateControlBinding();
+        if (OptionsState.instance.optionsCodex.currentName != optionsID) return;
+        if (FlxG.keys.justPressed.F1 || (FlxG.onMobile && touchedOptionsInfo())) // toggle info
+        {
+            loadOptionsInfo();
+            setExistOptionsInfo();
+        }
+	}
+
+    override public function onStateChangeEnd(event:StateChangeScriptEvent):Void
+    {
+        if (!Std.isOfType(event.targetState, OptionsState)) return;
+
+        createRebindPrompt();
+        addCategory(event.targetState);
+        createOptionsInfo(event.targetState);
+        for (op in dpzOptionsArray) op(event.targetState);
+
+        addOptionsVersionText(event.targetState);  
+    }
+
+    override public function onDestroy(event:ScriptEvent):Void
+    {
+        rebindPrompt?.destroy();
+        rebindPrompt = null;
+        super.onDestroy(event);
+    }
+
+    // Functionatily for rebinding DpzHexControls
+    private function updateControlBinding():Void {
+        if (rebindPrompt == null || !rebindPrompt.exists) return;
+
+        var key = FlxG.keys.firstJustReleased();
+        if (key == -1 || key == promptKey) return;
+
+        switch (key) {
+            case 27: // ESCAPE
+            case 8: bindKey(0); // BACKSPACE TO NONE
+            default: bindKey(key);
+        }
+
+        closeControlPrompt();
+    }
+
+    // Binds a key to the current selected controlKey, the bind arg is the FlxKeyCode of the key, DO NOT TRY TO USE THIS OUTSIDE THIS OPTIONS
+    private function bindKey(bind:Int):Void {
+        var controls:Page = getControlsPage(FlxG.state);
+        if (controls == null || controlKey == null || controlID == null) return;
+
+        var newBind:Int = bind;
+        var savedKeys:Array<Int> = DpzOptionsModule.getModOptions().get(controlKey);
+        var isNewNone:Bool = DpzHexGlobalsModule.isNoneKey(newBind);
+
+        savedKeys[controlID] = newBind;
+
+        var item:AtlasText = controls.controlGrid.selectedItem;
+        item.label.text = (isNewNone ? DpzOptionsModule.NO_BOUND_TEXT : DpzHexGlobalsModule.getNameFromKey(newBind)); // Name of the key or ---
+
+        if ((!isNewNone && DpzHexGlobalsModule.isNoneKey(savedKeys[0])) || (isNewNone && !DpzHexGlobalsModule.isNoneKey(savedKeys[1])))
+        {
+            savedKeys.reverse();
+            var newName:String = (DpzHexGlobalsModule.isNoneKey(savedKeys[0]) ? DpzOptionsModule.NO_BOUND_TEXT : DpzHexGlobalsModule.getNameFromKey(savedKeys[0]));
+            var selected:Int = controls.controlGrid.selectedIndex;
+            if (selected % 2 == 1) {
+                var leftItem:AtlasText = controls.controlGrid.members[selected - 1];
+                leftItem.label.text = newName;
+                item.label.text = DpzOptionsModule.NO_BOUND_TEXT;
+            } else {
+                var rightItem:AtlasText = controls.controlGrid.members[selected + 1];
+                rightItem.label.text = DpzOptionsModule.NO_BOUND_TEXT;
+                item.label.text = newName;
+            }
+        }
+        Save.instance.flush();
+    }
+
+////--- Options
+    // Returns my options page, or null-
+    public function getDpzPage(state:OptionsState):Dynamic {
+        return state?.optionsCodex?.pages?.get(optionsID);
+    }
+
+    // Returns the controls page, or null- :D
+    public function getControlsPage(state:OptionsState):Dynamic {
+        return state?.optionsCodex?.pages?.get("controls");
+    }
+
+    // Simple modOptions variable getter
+    public static function getModOptions():Dynamic {
+        return Save.instance?.modOptions ?? {}; // man idk alr?
+    }
+
+    // Sets a default save to prevent anything weird happening
+    public static function setDefaultSave(saveKey:String, value:Dynamic) {
+        if (saveKey == null || value == null) return;
+        if (!DpzOptionsModule.getModOptions().exists(saveKey)) DpzOptionsModule.getModOptions().set(saveKey, value);
+    }
+////--- Information
+    // Adds the current Dipazio's Options version, not the mod one!
+    private function addOptionsVersionText(state:OptionsState) {
+        if (getDpzPage(state) == null) return;
+
+        var versionText:FlxText = new FlxText(10, FlxG.height - 25, FlxG.width, "Dipazio's Options v" + DpzHexGlobalsModule.version, 16);
+        versionText.zIndex = 10000;
+        versionText.scrollFactor.set(0, 0);
+        versionText.setFormat("VCR OSD Mono", 16, 0xFFffffff, "left", FlxTextBorderStyle.OUTLINE, 0xFF000000);
+        getDpzPage(state).add(versionText);
+    }
+
+    // Creates the info showed when pressing F1
+    private function createOptionsInfo(state:OptionsState) {
+        infoBG = new FunkinSprite();
+        infoBG.makeSolidColor(FlxG.width - 20, FlxG.height - 20, 0xCDfafd6d);
+        infoBG.screenCenter(0x11);
+        infoBG.cameras = [getDpzPage(state).hudCamera];
+        getDpzPage(state).add(infoBG);
+
+        infoText = new FlxText(10, 10, FlxG.width - 40, DpzOptionsModule.failedWebLoad, 16);
+        infoText.scrollFactor.set(0, 0);
+        infoText.screenCenter(0x11);
+        infoText.setFormat("VCR OSD Mono", 48, 0xFFffffff, "center", FlxTextBorderStyle.SHADOW_XY(10, 5), 0xAD000000);
+        infoText.cameras = [getDpzPage(state).hudCamera];
+        getDpzPage(state).add(infoText);
+
+        infoImage = new FunkinSprite().loadTexture("dipazio/f1");
+        infoImage.scale.set(0.5, 0.5);
+        infoImage.updateHitbox();
+        infoImage.setPosition(FlxG.width - infoImage.width - 10, 10);
+        infoImage.cameras = [getDpzPage(state).hudCamera];
+        infoImage.alpha = 0.62;
+        getDpzPage(state).add(infoImage);
+
+        setExistOptionsInfo(false);
+        loadOptionsInfo();
+    }
+
+    // Literally it's name-
+    private function setExistOptionsInfo(?value:Bool = null) {
+        var vis:Bool = value ?? !infoBG.exists;
+        infoBG.exists = vis;
+        infoText.exists = vis;
+    }
+
+    private function touchedOptionsInfo():Bool {
+		if (infoImage == null) return false;
+		return (TouchUtil.overlapsComplex(infoImage) && TouchUtil.justPressed);
+	}
+
+    // Loads the informations about available Ports with support of this options
+    private function loadOptionsInfo():Void {
+        getFromURL(optionsInfoURL, function(text:String) {infoText.text = text;}, function() {infoText.text = DpzOptionsModule.failedWebLoad;});
+    }
+
+    // Adds the Dipazio options category
+	public function addCategory(state:FlxState) {
+        var codex = state.optionsCodex;
+		var dpzPrefs = codex.addPage(optionsID, new PreferencesMenu());
+		dpzPrefs.onExit.add(() -> {
+			codex.switchPage('options');
+		});
+
+		dpzPrefs.preferenceDesc = [];
+		dpzPrefs.items.clear();	
+		dpzPrefs.preferenceItems.clear();
+
+		var options = codex.pages.get('options');
+        var items = options.items;
+		var targetOption = items.getItem("PREFERENCES") ?? null; // the option before the dpz options
+		var dpzOption = options.createItem("Dipazio's Options", () -> {setExistOptionsInfo(false); codex.switchPage(optionsID); dpzPrefs.itemDesc.text = dpzPrefs.preferenceDesc[dpzPrefs.items.selectedIndex];});
+
+		if (targetOption != null)
+        {
+			items.members.remove(dpzOption);
+			items.members.insert(items.members.indexOf(targetOption) + 1, dpzOption);
+		}
+
+		for (i in 0...items.length) {
+			var item = items.members[i];
+			item.y = 100 * (i + 1);
+		}
+	}
+
+    private function createRebindPrompt():Void {
+        var controls:Page = getControlsPage(state);
+        if (controls == null) return;
+        //if (rebindPrompt != null) return; idk why it doesn't work with this but alr-
+
+        rebindPrompt = new Prompt("\nPress any key to rebind\n\n\nBackspace to unbind\n    Escape to cancel", ButtonStyle.None);
+        rebindPrompt.create();
+        rebindPrompt.createBgFromMargin(100, 0xFFfafd6d);
+        rebindPrompt.back.scrollFactor.set(0, 0);
+        rebindPrompt.exists = false;
+        controls.remove(rebindPrompt);
+        controls.add(rebindPrompt);
+    }
+
+    private function openControlPrompt(controlIndex:Int, saveKey:String):Void {
+        var controls:Page = getControlsPage(FlxG.state); // hmmmm yeah it is in a options state, right?
+        if (controls == null) return;
+        controlID = controlIndex;
+        controlKey = saveKey;
+
+        controls.controlGrid.enabled = false;
+        controls.canExit = false;
+        rebindPrompt.exists = true;
+
+        promptKey = FlxG.keys.firstJustPressed();
+    }
+
+    private function closeControlPrompt():Void {
+        var controls:Page = getControlsPage(FlxG.state);
+        if (controls == null) return;
+
+        rebindPrompt.exists = false;
+        controls.controlGrid.enabled = true;
+        controls.canExit = true;
+
+        promptKey = null;
+    }
+
+////--- Options Elements
+    // Helper function
+    private function getLastControlsY():Float {
+        var controls:Page = getControlsPage(state);
+        if (controls == null) {
+            trace("NULL CONTROLS, RETURNING 0 AT getLastControlsY");
+            return 0;
+        }
+
+        var lastLabelY:Float = controls.labels.members[controls.labels.members.length - 1].y; // why tf isn't a "getLast" function bru
+        var lastHeaderY:Float = controls.members[1].members[controls.members[1].members.length - 1].y; // headers, probably
+        return (lastLabelY > lastHeaderY ? lastLabelY : lastHeaderY); // stupid
+    }
+
+    public function addControlsHeader(state:OptionsState, title:String = "<Title>"):Void {
+		var controls:Page = getControlsPage(state);
+        if (controls == null) return;
+
+        var lastItemY:Float = getLastControlsY();
+        createRebindPrompt();
+        //controls.add(rebindPrompt);
+
+		lastItemY += 70;
+        controls.members[1].add(new AtlasText(0, lastItemY, title, "bold")).screenCenter(0x01); // this SHOULD be the headers
+    }
+
+    public function addControlBind(state:OptionsState, title:String = "<CONTROL>", saveKey:String) {
+		var controls:Page = getControlsPage(state);
+        if (controls == null) return;
+
+        var labels:FlxTypedGroup = controls.labels;
+        var lastItemY:Float = getLastControlsY();
+        lastItemY += 70;
+        createRebindPrompt();
+
+        var label = labels.add(new AtlasText(ControlsMenu.CONTROL_BASE_X, lastItemY, title, "bold"));
+        label.alpha = 0.6;
+
+		var savedKeys:Array<Int> = DpzOptionsModule.getModOptions().get(saveKey);
+        for (i in 0...savedKeys.length) {
+            var keyName:String = (DpzHexGlobalsModule.isNoneKey(savedKeys[i]) ? DpzOptionsModule.NO_BOUND_TEXT : DpzHexGlobalsModule.getNameFromKey(savedKeys[i]));
+
+            var item:TextMenuItem = new TextMenuItem(label.x + ControlsMenu.CONTROL_MARGIN_X + i * ControlsMenu.CONTROL_SPACING_X,
+                lastItemY, keyName, "default", () -> openControlPrompt(i, saveKey)
+            );
+            item.fireInstantly = true;
+            controls.controlGrid.addItem(item.name, item);
+        }
+
+        controls.controlGrid.onChange.removeAll();
+        controls.controlGrid.onChange.add(
+            (selected:TextMenuItem) -> {
+                controls.camFollow.y = selected.y;
+                labels.forEach((label:FlxSprite) -> label.alpha = 0.6);
+                labels.members[Std.int(controls.controlGrid.selectedIndex / 2)].alpha = 1.0;
+            }
+        );
+	}
+
+    public function addEnumOption(state:OptionsState, title:String = "<Preset>", desc:String = "<Desc>", enumArray:Array<Dynamic> = [], saveKey:String, defValue:String->String) {
+		if (getDpzPage(state) == null) return;
+
+        getDpzPage(state).createPrefItemEnum(
+            title, desc, enumArray,
+            (value:String, value2:String) -> {
+                DpzOptionsModule.getModOptions().set(saveKey, value2);
+                Save.instance.flush();
+            }, defValue(DpzOptionsModule.getModOptions().get(saveKey))
+        );
+	}
+
+    public function addOrderedEnumOption(state:OptionsState, title:String = "<Preset>", desc:String = "<Desc>", enumArray:Array<Dynamic> = [], order:Array<String>, saveKey:String, defValue:String->String) {
+		if (getDpzPage(state) == null) return;
+
+        addEnumOption(state, title, desc, enumArray, saveKey, defValue);
+
+        // ALL THIS SHIT TO MAKE AN ORDERED ENUM WTH
+        var optionItem = getDpzPage(state).items.getItem(title);
+        optionItem.keys = order;
+        for (i in 0...optionItem.keys.length) {
+            if (optionItem.keys[i] == defValue(DpzOptionsModule.getModOptions().get(saveKey))) optionItem.index = i;
+        }
+        optionItem.currentKey = optionItem.keys[optionItem.index];
+        optionItem.lefthandText.text = optionItem.currentKey;
+	}
+
+    public function addCheckBoxOption(state:OptionsState, title:String = "<Preset>", desc:String = "<Desc>", saveKey:String) {
+		if (getDpzPage(state) == null) return;
+
+        getDpzPage(state).createPrefItemCheckbox(
+            title, desc,
+            function(value:Bool) {
+                DpzOptionsModule.getModOptions().set(saveKey, value);
+                Save.instance.flush();
+            },
+            DpzOptionsModule.getModOptions().get(saveKey)
+        );
+	}
+
+////--- Default DpzHexOptions
+	public function addLanguageOption(state:OptionsState) {
+        addEnumOption(state, 'Language', "Changes the language used in Dipazio's mods.",
+            ["English" => "en", "Spanish" => "es", "Portuguese" => "pt"], DpzOptionsModule.DPZ_SAVE_KEY_LANG, DpzOptionsModule.getLanguageByKey);
+	}
+
+    public function addQualityOption(state:OptionsState) {
+        addOrderedEnumOption(state, 'Visuals quality', 
+            "Changes the quality and extra details, Low it's literally no detail or shaders and High is the maximum quality.",
+            ["Low" => "low", "High" => "high","Medium" => "medium"], ["Low", "Medium", "High"],
+            DpzOptionsModule.DPZ_SAVE_KEY_QUALITY, getQualityByKey);
+	}
+
+    public function addComboPosOption(state:OptionsState) {
+        addCheckBoxOption(state, "Reposition Combo",
+            "Repositions the pop-ups so they don't overlap the characters\nNOTE: It's global, it may interfere with another mods",
+            DpzOptionsModule.DPZ_SAVE_KEY_COMBOPOS);
+	}
+
+////--- Default DpzHexptions Getters
+    // Returns the display name of the language by its key, NULL SAFE
+	public static function getLanguageByKey(value:String = null):String {
+        var val:String = value ?? DpzOptionsModule.getLanguageKey();
+		return switch(val) {
+			case "en": "English";
+			case "es": "Spanish"; 
+            case "pt": "Portuguese"; 
+			default: "English"; // Fkin americ- oh wait english is the british lang too-, also Austral-
+		}
+	}
+
+    // Returns the current language's key, or just blank if english, NULL SAFE
+    public static function getLanguageKey():String {
+        var saved:String = DpzOptionsModule.getModOptions()?.get(DpzOptionsModule.DPZ_SAVE_KEY_LANG);
+        if (saved == null || saved == "en") return ""; // Empty is english
+        return saved;
+    }
+
+    // Returns the current language's suffix, or just blank if english, NULL SAFE
+    public static function getLanguageSuffix():String {
+        var langKey:String = DpzOptionsModule.getLanguageKey();
+        return (langKey == "" ? langKey : '-$langKey');
+    }
+
+    // NULL SAFE, ALMOST IRRELEVANT
+	public static function getQualityByKey(value:String):String {
+		return switch(value) {
+			case "low": "Low";
+			case "medium": "Medium";
+			default: "High"; // high and null-
+		}
+	}
+
+    // Returns the quality as an int (0: low, 1: medium, 2: high and any other), NULL SAFE
+    public static function getQualityInt(?value:String = null):Int {
+        var q:String = value ?? DpzOptionsModule.getModOptions().get(DpzOptionsModule.DPZ_SAVE_KEY_QUALITY);
+        return switch(q) {
+			case "low": 0;
+			case "medium": 1;
+			default: 2; // high and null-
+		}
+    }
+
+    // Validates if the saved quality level is greater than the arg level, NULL SAFE
+    public static function qualityLevel(minimalLevel:Int):Bool {
+        return DpzOptionsModule.getQualityInt() >= (minimalLevel ?? 0);
+    }
+
+    // Validates if the antialiasing should be active, NULL SAFE
+    public static function getAntialias():Bool {
+        return DpzOptionsModule.qualityLevel(1);
+    }
+
+    // Gets, uh, something? from an Url-
+    // DON'T TRY TO MAKE THIS STATIC unless you know what you are doing
+    public function getFromURL(url:String, callback:String->Void, ?errorCallback:Void->Void = null):Void {
+        var loader = new URLLoader();
+        var _url:String = url;
+        var _callback = callback;
+        var _errorCallback = errorCallback;
+        trace("Attempting to get string from URL: " + _url);
+        loader.dataFormat = 1;
+        loader.addEventListener("complete", function(e:Event) {
+            if (_callback != null && loader.data != null) _callback(loader.data);
+            trace("Successfully loaded from url: " + _url);
+            if (loader.data == null || loader.data == "") trace("WARNING: Data from <" + _url + "> is null or empty!");
+        });
+        loader.addEventListener(IOErrorEvent.IO_ERROR, function(e) {
+            trace("IOError: " + e.text);
+            if (_errorCallback != null) _errorCallback();
+        });
+        loader.addEventListener("securityError", function(e) {
+            trace("Security Error: " + e.text);
+            if (_errorCallback != null) _errorCallback();
+        });
+        loader.load(new URLRequest(_url));
+    }
+}

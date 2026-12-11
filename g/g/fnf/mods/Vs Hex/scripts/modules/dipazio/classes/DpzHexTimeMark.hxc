@@ -1,0 +1,65 @@
+package dipazio.hex.util;
+
+import dipazio.hex.util.DpzHexSignal;
+
+class DpzHexTimeMark extends DpzHexSignal {
+    /**
+     * If this timemark has dispatched `execute()` (or at least tried)
+     */
+    public var completed:Bool = false;
+    /**
+     * If this timemark has been canceled, mostly a dummy variable for later use
+     */
+    public var canceled:Bool = false;
+
+    /**
+     * Public time prepared for use
+     */
+    public var timemark(get, set):Float;
+    public function set_timemark(value:Float):Float
+    {
+        _timemark = value;
+        return this.sanitizeTime(_timemark);
+    }
+    public function get_timemark():Float
+    {
+        if (this.canceled) return -1;
+        return this.sanitizeTime(_timemark);
+    }
+
+    /**
+     * Actual time setted, used on the `timemark`'s get/set
+     */
+    public var _timemark:Float = -1;
+    /**
+     * lil helper to make sure a time is positive, 0 or -1, nothing else
+     */
+    private function sanitizeTime(value:Float):Float {
+        if (value == null || value < 0) return -1; // Kind of stupid but just in case
+        return value;
+    }
+
+    override public function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzHexTimeMark<$type> ' + msg);
+    }
+
+    public function new(?time:Float = 0) {
+        super(0);
+        this.completed = false;
+        this.canceled = false;
+        this.timemark = time;
+    }
+
+    public function execute():Void {
+        super.dispatch([]);
+    }
+
+    override public function destroy():Void {
+        cancel();
+        super.destroy();
+    }
+
+    public function cancel():Void {
+        this.canceled = true;
+    }
+}

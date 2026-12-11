@@ -1,0 +1,24 @@
+{
+	"timeFormat": "ms",
+	"artist": "noelledotjpg",
+	"charter": "Dipazio",
+	"playData": {
+		"songVariations": [],
+		"stage": "hexStage",
+		"noteStyle": "funkin",
+		"ratings": {
+			"easy": 1,
+			"hard": 3,
+			"normal": 2
+		},
+		"album": "hexpicable",
+		"difficulties": ["easy", "normal", "hard"],
+		"characters": {"opponentVocals": [], "playerVocals": [], "girlfriend": "nene", "opponent": "hex_hex", "player": "pico-playable", "instrumental": "pico"}
+	},
+	"songName": "Dunk (Pico Mix)",
+	"timeChanges": [
+		{"t": 0, "bpm": 95}
+	],
+	"generatedBy": "Psych Engine v1.0.3 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

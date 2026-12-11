@@ -1,0 +1,28 @@
+DO NOT DOWNLOAD THE STEMS/FLA ZIP IF YOU WANT THE MOD
+PLS DON'T BE AN IDIOT AND PLACE THE STEMS FOLDER TO THE MODS FOLDER
+
+    Download the latest base game version before downloading this
+
+    Download the one that says vs_nonsense_v15-zip_folder
+
+FOR PC:
+
+    Place the "mods" folder from the vs_nonsense_v15.zip to the FNF folder (make sure it's not the zip folder)
+
+    If you already have a "mods" folder ready, then just put the "Vs Nonsense V1.5" folder that's inside the vs_nonsense_v15 zip folder.zip in the mods folder (make sure it's      not the zip folder)
+
+    BOOM!!! DONE!!
+
+FOR MOBILE:
+
+    Download friday night funkin on mobile on the Playstore/Appstore
+
+    Open the FNF app and go to the options menu in the app
+
+    go to the "open data folder" option
+
+    Go to the zip folder of the Mod and Extract it
+
+    Drag and Drop the folder inside the "mods" folder to the data folder that you found
+
+    BOOM!!! DONE!!

@@ -1,0 +1,24 @@
+{
+	"timeFormat": "ms",
+	"artist": "YingYang48",
+	"charter": "Unknown",
+	"playData": {
+		"songVariations": ["pico", "erect"],
+		"stage": "hexStage",
+		"noteStyle": "funkin",
+		"ratings": {
+			"easy": 1,
+			"hard": 2,
+			"normal": 2
+		},
+		"album": "hextravaganza",
+		"difficulties": ["easy", "normal", "hard"],
+		"characters": {"opponentVocals": ["hex"], "playerVocals": ["bf"], "girlfriend": "gf", "opponent": "hex_hex", "player": "bf"}
+	},
+	"songName": "Dunk",
+	"timeChanges": [
+		{"t": 0, "bpm": 95}
+	],
+	"generatedBy": "Psych Engine v1.0.3 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

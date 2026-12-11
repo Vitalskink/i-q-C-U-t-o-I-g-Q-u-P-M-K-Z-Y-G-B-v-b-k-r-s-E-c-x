@@ -1,0 +1,29 @@
+package dipazio.hex.dialogue;
+
+import funkin.play.cutscene.dialogue.ConversationState;
+import funkin.play.cutscene.dialogue.DialogueBox;
+import funkin.modding.module.ModuleHandler;
+
+// This shouldn't even exist frrr
+// Fucking Crew what are u doin'-
+class DpzHexDialogueBox extends DialogueBox
+{
+	public function new(boxID:String) {
+		boxID = DpzHexGlobalsModule.sanitizeDataID(boxID);
+		super(boxID);
+		// Lil examples
+		// DpzHexGlobalsModule.setSpeakerAudio("whitty", 'talkWhitty/whittyTalk');
+		// DpzHexGlobalsModule.setSpeakerAudio("whitty-ballistic", 'talkWhitty/ballisticTalk');
+	}
+
+	override public public function setText(newText:String):Void {
+		ModuleHandler.getModule("DpzHexCutsceneModule")?.scriptCall("loadSpeakerAudio", [false]);
+		super.setText(newText);
+	}
+
+	// Default setter function
+	public function setSpeakerAudio(id:String, path:String):Void {
+		if (DpzHexGlobalsModule.isEmptyString(id) || DpzHexGlobalsModule.isEmptyString(path)) return;
+		DpzHexCutsceneModule.setSpeakerAudio(id, path);
+	}
+}

@@ -365,7 +365,7 @@
     },
     "FNF Spooky Mix": {
       "title": "FNF: SPOOKY MIX",
-      "bytes": 540475796.0,
+      "bytes": 540475796,
       "files": [
         {
           "path": "mods/FNF Spooky Mix/_merge/data/songs/2hot/2hot-metadata.json",
@@ -5191,6 +5191,1878 @@
         }
       ]
     },
+    "Vs Hex": {
+      "title": "vs. Hex - V-Slice Port",
+      "bytes": 193814171,
+      "files": [
+        {
+          "path": "mods/Vs Hex/_merge/data/players/bf.json",
+          "size": 247
+        },
+        {
+          "path": "mods/Vs Hex/_polymod_icon.png",
+          "size": 163319
+        },
+        {
+          "path": "mods/Vs Hex/_polymod_meta.json",
+          "size": 1213
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_bf-glitcher.json",
+          "size": 2936
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_bf-night.json",
+          "size": 2938
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_bf-sunset.json",
+          "size": 2940
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_bf-wire.json",
+          "size": 2933
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_gf-glitcher.json",
+          "size": 1926
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_gf-night.json",
+          "size": 1928
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_gf-sunset.json",
+          "size": 1930
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_hex-glitcher.json",
+          "size": 801
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_hex-night.json",
+          "size": 752
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_hex-sunset.json",
+          "size": 754
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_hex-wire.json",
+          "size": 798
+        },
+        {
+          "path": "mods/Vs Hex/data/characters/hex_hex.json",
+          "size": 738
+        },
+        {
+          "path": "mods/Vs Hex/data/dialogue/boxes/dpz_unknown.json",
+          "size": 664
+        },
+        {
+          "path": "mods/Vs Hex/data/dialogue/boxes/hex.json",
+          "size": 594
+        },
+        {
+          "path": "mods/Vs Hex/data/dialogue/conversations/dunk.json",
+          "size": 5466
+        },
+        {
+          "path": "mods/Vs Hex/data/dialogue/conversations/glitcher.json",
+          "size": 7699
+        },
+        {
+          "path": "mods/Vs Hex/data/dialogue/conversations/hello-world.json",
+          "size": 2752
+        },
+        {
+          "path": "mods/Vs Hex/data/dialogue/conversations/ram.json",
+          "size": 2593
+        },
+        {
+          "path": "mods/Vs Hex/data/dialogue/speakers/hex_player-tag.json",
+          "size": 504
+        },
+        {
+          "path": "mods/Vs Hex/data/dialogue/speakers/hex-tag.json",
+          "size": 505
+        },
+        {
+          "path": "mods/Vs Hex/data/levels/dpz_unknown.json",
+          "size": 188
+        },
+        {
+          "path": "mods/Vs Hex/data/levels/HexWeekX.json",
+          "size": 1819
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/dunk/dunk-chart-erect.json",
+          "size": 105909
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/dunk/dunk-chart-pico.json",
+          "size": 81578
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/dunk/dunk-chart.json",
+          "size": 82832
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/dunk/dunk-metadata-erect.json",
+          "size": 639
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/dunk/dunk-metadata-pico.json",
+          "size": 621
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/dunk/dunk-metadata.json",
+          "size": 598
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/encore/encore-chart-erect.json",
+          "size": 324244
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/encore/encore-chart.json",
+          "size": 129964
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/encore/encore-metadata-erect.json",
+          "size": 1336
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/encore/encore-metadata.json",
+          "size": 593
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/glitcher/glitcher-chart-erect.json",
+          "size": 233131
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/glitcher/glitcher-chart.json",
+          "size": 149749
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/glitcher/glitcher-metadata-erect.json",
+          "size": 619
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/glitcher/glitcher-metadata.json",
+          "size": 630
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/hello-world/hello-world-chart-erect.json",
+          "size": 117990
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/hello-world/hello-world-chart.json",
+          "size": 72924
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/hello-world/hello-world-metadata-erect.json",
+          "size": 680
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/hello-world/hello-world-metadata.json",
+          "size": 692
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/ram/ram-chart-erect.json",
+          "size": 135096
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/ram/ram-chart.json",
+          "size": 72858
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/ram/ram-metadata-erect.json",
+          "size": 678
+        },
+        {
+          "path": "mods/Vs Hex/data/songs/ram/ram-metadata.json",
+          "size": 622
+        },
+        {
+          "path": "mods/Vs Hex/data/stages/dpz_unknown.json",
+          "size": 434
+        },
+        {
+          "path": "mods/Vs Hex/data/stages/hexStage.json",
+          "size": 935
+        },
+        {
+          "path": "mods/Vs Hex/data/ui/freeplay/albums/hexerectacle.json",
+          "size": 297
+        },
+        {
+          "path": "mods/Vs Hex/data/ui/freeplay/albums/hexpicable.json",
+          "size": 254
+        },
+        {
+          "path": "mods/Vs Hex/data/ui/freeplay/albums/hextravaganza.json",
+          "size": 261
+        },
+        {
+          "path": "mods/Vs Hex/fonts/Gotham_Black_Regular.ttf",
+          "size": 65264
+        },
+        {
+          "path": "mods/Vs Hex/images/dialogue/hex/dialoguebox.png",
+          "size": 8830
+        },
+        {
+          "path": "mods/Vs Hex/images/dialogue/hex/dialoguebox.xml",
+          "size": 287
+        },
+        {
+          "path": "mods/Vs Hex/images/dialogue/hex/hex.png",
+          "size": 9782
+        },
+        {
+          "path": "mods/Vs Hex/images/dialogue/hex/hex.xml",
+          "size": 474
+        },
+        {
+          "path": "mods/Vs Hex/images/dialogue/hex/player.png",
+          "size": 14709
+        },
+        {
+          "path": "mods/Vs Hex/images/dialogue/hex/player.xml",
+          "size": 474
+        },
+        {
+          "path": "mods/Vs Hex/images/dipazio/f1.png",
+          "size": 4725
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/albumRoll/hexerectacle_album.png",
+          "size": 131160
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/albumRoll/hexerectacle-text.png",
+          "size": 19029
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/albumRoll/hexerectacle-text.xml",
+          "size": 1955
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/albumRoll/hexpicable_album.png",
+          "size": 255776
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/albumRoll/hexpicable-text.png",
+          "size": 16058
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/albumRoll/hexpicable-text.xml",
+          "size": 1929
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/albumRoll/hextravaganza_album.png",
+          "size": 475371
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/albumRoll/hextravaganza-text.png",
+          "size": 21981
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/albumRoll/hextravaganza-text.xml",
+          "size": 1970
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/icons/hex_hex-glitcherpixel.png",
+          "size": 1997
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/icons/hex_hex-glitcherpixel.xml",
+          "size": 868
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/icons/hex_hexpixel.png",
+          "size": 1815
+        },
+        {
+          "path": "mods/Vs Hex/images/freeplay/icons/hex_hexpixel.xml",
+          "size": 856
+        },
+        {
+          "path": "mods/Vs Hex/images/icons/icon-hex-infected.png",
+          "size": 13062
+        },
+        {
+          "path": "mods/Vs Hex/images/icons/icon-hex.png",
+          "size": 8258
+        },
+        {
+          "path": "mods/Vs Hex/images/storymenu/props/hex.png",
+          "size": 396785
+        },
+        {
+          "path": "mods/Vs Hex/images/storymenu/props/hex.xml",
+          "size": 1915
+        },
+        {
+          "path": "mods/Vs Hex/images/storymenu/titles/weekX.png",
+          "size": 4971
+        },
+        {
+          "path": "mods/Vs Hex/scripts/characters/hex_bf-glitcher.hxc",
+          "size": 1917
+        },
+        {
+          "path": "mods/Vs Hex/scripts/characters/hex_hex-glitcher.hxc",
+          "size": 1284
+        },
+        {
+          "path": "mods/Vs Hex/scripts/cutscene/HexCutsceneSprite.hxc",
+          "size": 1431
+        },
+        {
+          "path": "mods/Vs Hex/scripts/dialogue/conversations/dunk.hxc",
+          "size": 2490
+        },
+        {
+          "path": "mods/Vs Hex/scripts/dialogue/conversations/glitcher.hxc",
+          "size": 3312
+        },
+        {
+          "path": "mods/Vs Hex/scripts/dialogue/conversations/hello-world.hxc",
+          "size": 2518
+        },
+        {
+          "path": "mods/Vs Hex/scripts/dialogue/conversations/ram.hxc",
+          "size": 2492
+        },
+        {
+          "path": "mods/Vs Hex/scripts/levels/HexWeekX.hxc",
+          "size": 623
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/classes/DpzHexConductor.hxc",
+          "size": 6402
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/classes/DpzHexCutsceneController.hxc",
+          "size": 16290
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/classes/DpzHexSignal.hxc",
+          "size": 2639
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/classes/DpzHexTimeline.hxc",
+          "size": 6555
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/classes/DpzHexTimeMark.hxc",
+          "size": 1708
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/classes/DpzHexVideoSprite.hxc",
+          "size": 5796
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/globals/DpzHexCutsceneModule.hxc",
+          "size": 8583
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/globals/DpzHexDataModule.hxc",
+          "size": 3223
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/globals/DpzHexGlobalsModule.hxc",
+          "size": 12262
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/globals/DpzHexPlayStateModule.hxc",
+          "size": 12625
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/globals/DpzOptionsModule.hxc",
+          "size": 21102
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/objects/DpzHexDialogueBox.hxc",
+          "size": 1049
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/objects/DpzHexLevel.hxc",
+          "size": 2030
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/objects/DpzHexSong.hxc",
+          "size": 29163
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/objects/DpzHexStage.hxc",
+          "size": 4155
+        },
+        {
+          "path": "mods/Vs Hex/scripts/modules/dipazio/objects/DpzHexSwitchableSong.hxc",
+          "size": 5779
+        },
+        {
+          "path": "mods/Vs Hex/scripts/songs/dunk.hxc",
+          "size": 1592
+        },
+        {
+          "path": "mods/Vs Hex/scripts/songs/glitcher.hxc",
+          "size": 2309
+        },
+        {
+          "path": "mods/Vs Hex/scripts/songs/hello-world.hxc",
+          "size": 1586
+        },
+        {
+          "path": "mods/Vs Hex/scripts/songs/ram.hxc",
+          "size": 1547
+        },
+        {
+          "path": "mods/Vs Hex/scripts/stages/hexStage.hxc",
+          "size": 5094
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/BF_dark.png",
+          "size": 3565388
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/BF_dark.xml",
+          "size": 52040
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/BF_night.png",
+          "size": 4412305
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/BF_night.xml",
+          "size": 52041
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/BF_sunset.png",
+          "size": 4307252
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/BF_sunset.xml",
+          "size": 52047
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/BF_viral.png",
+          "size": 1271384
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/BF_viral.xml",
+          "size": 52078
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/GF_dark.png",
+          "size": 7706219
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/GF_dark.xml",
+          "size": 31207
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/GF_night.png",
+          "size": 8758449
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/GF_night.xml",
+          "size": 31207
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/GF_sunset.png",
+          "size": 9735064
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/GF_sunset.xml",
+          "size": 31207
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/hex_dark.png",
+          "size": 3439171
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/hex_dark.xml",
+          "size": 8662
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/hex_night.png",
+          "size": 1716895
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/hex_night.xml",
+          "size": 10693
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/hex_sunset.png",
+          "size": 1842405
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/hex_sunset.xml",
+          "size": 10694
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/hex_viral.png",
+          "size": 2200447
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/hex_viral.xml",
+          "size": 8663
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/hex.png",
+          "size": 1215304
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/characters/hexmod/hex.xml",
+          "size": 10687
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexCutscenes/default/dunk.png",
+          "size": 2262172
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexCutscenes/default/dunk.xml",
+          "size": 1019
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexCutscenes/default/glitcher.png",
+          "size": 5378556
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexCutscenes/default/glitcher.xml",
+          "size": 2150
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexCutscenes/default/hello-world.png",
+          "size": 1288055
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexCutscenes/default/hello-world.xml",
+          "size": 780
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexCutscenes/default/ram.png",
+          "size": 1176868
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexCutscenes/default/ram.xml",
+          "size": 613
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexStage/def.png",
+          "size": 539460
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexStage/glitcher.png",
+          "size": 389647
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexStage/night.png",
+          "size": 508127
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexStage/sunset.png",
+          "size": 444917
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexStage/unlockBG.png",
+          "size": 189278
+        },
+        {
+          "path": "mods/Vs Hex/shared/images/hexStage/wire.png",
+          "size": 94072
+        },
+        {
+          "path": "mods/Vs Hex/shared/music/hex_givinALittle.ogg",
+          "size": 1957064
+        },
+        {
+          "path": "mods/Vs Hex/shared/music/hex_hectic.ogg",
+          "size": 2914792
+        },
+        {
+          "path": "mods/Vs Hex/shared/sounds/dipazio/pixelText.ogg",
+          "size": 4567
+        },
+        {
+          "path": "mods/Vs Hex/songs/desktop.ini",
+          "size": 46
+        },
+        {
+          "path": "mods/Vs Hex/songs/dunk/Inst-erect.ogg",
+          "size": 5104412
+        },
+        {
+          "path": "mods/Vs Hex/songs/dunk/Inst-pico.ogg",
+          "size": 3974530
+        },
+        {
+          "path": "mods/Vs Hex/songs/dunk/Inst.ogg",
+          "size": 3724160
+        },
+        {
+          "path": "mods/Vs Hex/songs/dunk/Voices-bf-erect.ogg",
+          "size": 4610945
+        },
+        {
+          "path": "mods/Vs Hex/songs/dunk/Voices-bf.ogg",
+          "size": 1534746
+        },
+        {
+          "path": "mods/Vs Hex/songs/dunk/Voices-hex-erect.ogg",
+          "size": 4331465
+        },
+        {
+          "path": "mods/Vs Hex/songs/dunk/Voices-hex.ogg",
+          "size": 2842521
+        },
+        {
+          "path": "mods/Vs Hex/songs/encore/Inst-erect.ogg",
+          "size": 3372948
+        },
+        {
+          "path": "mods/Vs Hex/songs/encore/Inst.ogg",
+          "size": 4411033
+        },
+        {
+          "path": "mods/Vs Hex/songs/encore/Voices-bf-erect.ogg",
+          "size": 2991128
+        },
+        {
+          "path": "mods/Vs Hex/songs/encore/Voices-bf.ogg",
+          "size": 2566692
+        },
+        {
+          "path": "mods/Vs Hex/songs/encore/Voices-hex-erect.ogg",
+          "size": 2235805
+        },
+        {
+          "path": "mods/Vs Hex/songs/encore/Voices-hex.ogg",
+          "size": 3651217
+        },
+        {
+          "path": "mods/Vs Hex/songs/glitcher/Inst-erect.ogg",
+          "size": 6073203
+        },
+        {
+          "path": "mods/Vs Hex/songs/glitcher/Inst.ogg",
+          "size": 4025878
+        },
+        {
+          "path": "mods/Vs Hex/songs/glitcher/Voices-bf-erect.ogg",
+          "size": 5868390
+        },
+        {
+          "path": "mods/Vs Hex/songs/glitcher/Voices-bf.ogg",
+          "size": 2791473
+        },
+        {
+          "path": "mods/Vs Hex/songs/glitcher/Voices-hex-erect.ogg",
+          "size": 5873047
+        },
+        {
+          "path": "mods/Vs Hex/songs/glitcher/Voices-hex.ogg",
+          "size": 3694368
+        },
+        {
+          "path": "mods/Vs Hex/songs/hello-world/Inst-erect.ogg",
+          "size": 4106753
+        },
+        {
+          "path": "mods/Vs Hex/songs/hello-world/Inst.ogg",
+          "size": 3139082
+        },
+        {
+          "path": "mods/Vs Hex/songs/hello-world/Voices-bf-erect.ogg",
+          "size": 4041134
+        },
+        {
+          "path": "mods/Vs Hex/songs/hello-world/Voices-bf.ogg",
+          "size": 1836342
+        },
+        {
+          "path": "mods/Vs Hex/songs/hello-world/Voices-hex-erect.ogg",
+          "size": 4024328
+        },
+        {
+          "path": "mods/Vs Hex/songs/hello-world/Voices-hex.ogg",
+          "size": 2739826
+        },
+        {
+          "path": "mods/Vs Hex/songs/ram/Inst-erect.ogg",
+          "size": 5712832
+        },
+        {
+          "path": "mods/Vs Hex/songs/ram/Inst.ogg",
+          "size": 3107329
+        },
+        {
+          "path": "mods/Vs Hex/songs/ram/Voices-bf-erect.ogg",
+          "size": 5722945
+        },
+        {
+          "path": "mods/Vs Hex/songs/ram/Voices-bf.ogg",
+          "size": 2155155
+        },
+        {
+          "path": "mods/Vs Hex/songs/ram/Voices-hex-erect.ogg",
+          "size": 5682136
+        },
+        {
+          "path": "mods/Vs Hex/songs/ram/Voices-hex.ogg",
+          "size": 2538458
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/bf.ogg",
+          "size": 5383
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/bzzt.ogg",
+          "size": 79722
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/cl.ogg",
+          "size": 5595
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/click.ogg",
+          "size": 11449
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/dd.ogg",
+          "size": 6923
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/dialogue_music.ogg",
+          "size": 3872020
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/door.ogg",
+          "size": 20981
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/gf.ogg",
+          "size": 6062
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/glitch.ogg",
+          "size": 113225
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/hx.ogg",
+          "size": 6055
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/in.ogg",
+          "size": 5837
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/ir.ogg",
+          "size": 7225
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/knock.ogg",
+          "size": 65418
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/phone.ogg",
+          "size": 85698
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/pico.ogg",
+          "size": 5976
+        },
+        {
+          "path": "mods/Vs Hex/sounds/hex/sl.ogg",
+          "size": 5671
+        }
+      ]
+    },
+    "Vs Nonsense V1.5 and Community Update": {
+      "title": "Vs Nonsense V1.5 + Community Update",
+      "bytes": 204500921,
+      "files": [
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/_merge/data/players/pico.json",
+          "size": 72
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/_polymod_icon.png",
+          "size": 807187
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/_polymod_meta.json",
+          "size": 1123
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/CREDITS.txt",
+          "size": 482
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/characters/bf-nonsense.json",
+          "size": 6217
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/characters/gf-nonsense.json",
+          "size": 1858
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/characters/nene-nonsense.json",
+          "size": 2038
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/characters/nonsense-angry.json",
+          "size": 5298
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/characters/nonsense-blood.json",
+          "size": 2310
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/characters/nonsense-god.json",
+          "size": 1862
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/characters/nonsense-nh.json",
+          "size": 1527
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/characters/nonsense.json",
+          "size": 4109
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/characters/pico-nonsense.json",
+          "size": 7910
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/levels/weeknh.json",
+          "size": 1644
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/levels/weeknh2.json",
+          "size": 181
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/notestyles/this is just for gibberish.json",
+          "size": 5359
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/baffled/baffled-chart-erect.json",
+          "size": 309859
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/baffled/baffled-chart-pico.json",
+          "size": 68898
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/baffled/baffled-chart.json",
+          "size": 216287
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/baffled/baffled-metadata-erect.json",
+          "size": 1110
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/baffled/baffled-metadata-pico.json",
+          "size": 1121
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/baffled/baffled-metadata.json",
+          "size": 1112
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/contextual/contextual-chart-erect.json",
+          "size": 136255
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/contextual/contextual-chart-pico.json",
+          "size": 155380
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/contextual/contextual-chart.json",
+          "size": 128036
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/contextual/contextual-metadata-erect.json",
+          "size": 1139
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/contextual/contextual-metadata-pico.json",
+          "size": 1066
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/contextual/contextual-metadata.json",
+          "size": 1087
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/full-of-nonsense/full-of-nonsense-chart.json",
+          "size": 75775
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/full-of-nonsense/full-of-nonsense-metadata.json",
+          "size": 1053
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/get-out/get-out-chart-erect.json",
+          "size": 144615
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/get-out/get-out-chart.json",
+          "size": 105859
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/get-out/get-out-metadata-erect.json",
+          "size": 1080
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/get-out/get-out-metadata.json",
+          "size": 1109
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/gibberish/gibberish-chart-erect.json",
+          "size": 139147
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/gibberish/gibberish-chart.json",
+          "size": 104152
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/gibberish/gibberish-metadata-erect.json",
+          "size": 1077
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/gibberish/gibberish-metadata.json",
+          "size": 1061
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/reoccurance/reoccurance-chart-erect.json",
+          "size": 86968
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/reoccurance/reoccurance-chart-pico.json",
+          "size": 87629
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/reoccurance/reoccurance-chart.json",
+          "size": 64761
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/reoccurance/reoccurance-metadata-erect.json",
+          "size": 1114
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/reoccurance/reoccurance-metadata-pico.json",
+          "size": 1116
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/reoccurance/reoccurance-metadata.json",
+          "size": 1112
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/sketchhumor/sketchhumor-chart.json",
+          "size": 35213
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/songs/sketchhumor/sketchhumor-metadata.json",
+          "size": 1021
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/stages/nonsenseRoom.json",
+          "size": 2298
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/stages/nonsenseRoomErect.json",
+          "size": 1905
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/stages/nonsenseRoomSpace.json",
+          "size": 2196
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/stages/whiteVoidNH.json",
+          "size": 761
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/stickerpacks/bonus-weeknh.json",
+          "size": 1103
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/ui/freeplay/albums/nonsensevol1.json",
+          "size": 200
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/data/ui/freeplay/albums/nonsensevol2.json",
+          "size": 205
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/how to install community update.txt",
+          "size": 544
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/how to install.txt",
+          "size": 961
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/albumRoll/nonsensevol1-text.png",
+          "size": 25522
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/albumRoll/nonsensevol1-text.xml",
+          "size": 1048
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/albumRoll/nonsensevol1.png",
+          "size": 149279
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/albumRoll/nonsensevol2-text.png",
+          "size": 25522
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/albumRoll/nonsensevol2-text.xml",
+          "size": 1048
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/albumRoll/nonsensevol2.png",
+          "size": 136664
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/icons/nonsense-angrypixel.png",
+          "size": 2001
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/icons/nonsense-angrypixel.xml",
+          "size": 996
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/icons/nonsense-bloodpixel.png",
+          "size": 2001
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/icons/nonsense-bloodpixel.xml",
+          "size": 996
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/icons/nonsense-godpixel.png",
+          "size": 2001
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/icons/nonsense-godpixel.xml",
+          "size": 996
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/icons/nonsensepixel.png",
+          "size": 2001
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/freeplay/icons/nonsensepixel.xml",
+          "size": 996
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/icons/icon-nh.png",
+          "size": 47661
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/icons/icon-nonsense-god.png",
+          "size": 14157
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/icons/icon-nonsense.png",
+          "size": 22273
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/icons/thank you mr tavish.png",
+          "size": 20534
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/storymenu/props/nonsense.png",
+          "size": 361060
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/storymenu/props/nonsense.xml",
+          "size": 13750
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/images/storymenu/titles/weeknh.png",
+          "size": 15961
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/characters/bf-nonsense.hxc",
+          "size": 2282
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/characters/gf-nonsense.hxc",
+          "size": 1205
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/characters/nene-nonsense.hxc",
+          "size": 16913
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/characters/nonsense-angry.hxc",
+          "size": 1010
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/characters/nonsense-god.hxc",
+          "size": 1724
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/characters/nonsense.hxc",
+          "size": 975
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/events/BlackSquareEvent.hxc",
+          "size": 1837
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/events/FlashCamEvent.hxc",
+          "size": 1106
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/events/ShakeCamEvent.hxc",
+          "size": 1931
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/events/SkillCheckEvent.hxc",
+          "size": 4557
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/levels/weeknh.hxc",
+          "size": 3217
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/modules/NonsenseModules.hxc",
+          "size": 3269
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/songs/baffled.hxc",
+          "size": 2102
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/songs/contextual.hxc",
+          "size": 25322
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/songs/get-out.hxc",
+          "size": 4465
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/songs/gibberish.hxc",
+          "size": 6104
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/songs/reoccurance.hxc",
+          "size": 2066
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/stages/nonsenseRoom.hxc",
+          "size": 1624
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/stages/nonsenseRoomErect.hxc",
+          "size": 2277
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/scripts/stages/nonsenseRoomSpace.hxc",
+          "size": 2765
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/bg.png",
+          "size": 600070
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/blend.png",
+          "size": 305587
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/bottombg space.png",
+          "size": 220224
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/chair.png",
+          "size": 177508
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/bfEvents.png",
+          "size": 1133857
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/bfEvents.xml",
+          "size": 40857
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/BoyFriend_Death_Hand.png",
+          "size": 2005202
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/BoyFriend_Death_Hand.xml",
+          "size": 16092
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/contextual_responses.png",
+          "size": 1576013
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/contextual_responses.xml",
+          "size": 40056
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/GF_assets.png",
+          "size": 3658790
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/GF_assets.xml",
+          "size": 31346
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/gf_skillcheck.png",
+          "size": 1667298
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/gf_skillcheck.xml",
+          "size": 8754
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/god_glow.png",
+          "size": 56614
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/Nene_Accuracy.png",
+          "size": 898013
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/Nene_Accuracy.xml",
+          "size": 13752
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/Nene.png",
+          "size": 1832091
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/Nene.xml",
+          "size": 16173
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_angry.png",
+          "size": 604082
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_angry.xml",
+          "size": 9602
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_blood.png",
+          "size": 629036
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_blood.xml",
+          "size": 10795
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_didntwesangthis.png",
+          "size": 1519291
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_didntwesangthis.xml",
+          "size": 20555
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_event_contextual.png",
+          "size": 755771
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_event_contextual.xml",
+          "size": 12079
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_events.png",
+          "size": 285311
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_events.xml",
+          "size": 10844
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_god_events.png",
+          "size": 1020090
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_god_events.xml",
+          "size": 3376
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_god.png",
+          "size": 113012
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_god.xml",
+          "size": 967
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_mad.png",
+          "size": 437191
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_mad.xml",
+          "size": 6746
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_sweat.png",
+          "size": 704743
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense_sweat.xml",
+          "size": 10549
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense.png",
+          "size": 616350
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsense.xml",
+          "size": 10333
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsensebloodEvents.png",
+          "size": 643950
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/nonsensebloodEvents.xml",
+          "size": 14439
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/Pico_Basic.png",
+          "size": 317733
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/Pico_Basic.xml",
+          "size": 11533
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/pico_nonsense_event_assets.png",
+          "size": 464207
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/pico_nonsense_event_assets.xml",
+          "size": 9876
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/Pico_Playable.png",
+          "size": 310448
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/characters/Pico_Playable.xml",
+          "size": 14988
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/dev_car.png",
+          "size": 68651
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/dev_car.xml",
+          "size": 420
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/fakeResultScreen/bf/Animation.json",
+          "size": 43454
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/fakeResultScreen/bf/spritemap1.json",
+          "size": 2330
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/fakeResultScreen/bf/spritemap1.png",
+          "size": 154203
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/fakeResultScreen/gf/Animation.json",
+          "size": 14473
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/fakeResultScreen/gf/spritemap1.json",
+          "size": 1122
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/fakeResultScreen/gf/spritemap1.png",
+          "size": 47207
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/grass.png",
+          "size": 23100
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/NHsprite/NH.png",
+          "size": 423477
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/NHsprite/NH.xml",
+          "size": 6761
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/outside_dark.png",
+          "size": 23049
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/sky and city dark.png",
+          "size": 79914
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/sky and city.png",
+          "size": 79319
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/space.png",
+          "size": 45988
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/topBGspca.png",
+          "size": 342102
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/bagelSticker1.png",
+          "size": 57794
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/bagelSticker2.png",
+          "size": 54387
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/bfSticker1.png",
+          "size": 28856
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/crappybirdSticker1.png",
+          "size": 41149
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/danSticker1.png",
+          "size": 27577
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/danSticker2.png",
+          "size": 30440
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/doublebarrelsniperSticker1.png",
+          "size": 40872
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/gokuSticker1.png",
+          "size": 7272
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/kickingballsSticker1.png",
+          "size": 21433
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/kickingballsSticker2.png",
+          "size": 20572
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/minglebarfSticker1.png",
+          "size": 35583
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/miscSticker1.png",
+          "size": 26448
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/nonsenseSticker1.png",
+          "size": 34629
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/nonsenseSticker2.png",
+          "size": 34566
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/nonsenseSticker3.png",
+          "size": 43725
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/nonsensicaSticker1.png",
+          "size": 57999
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/images/transitionSwag/sticker_set_nonsense/sethSticker1.png",
+          "size": 38122
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Gameover-1.ogg",
+          "size": 96520
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Gameover-10.ogg",
+          "size": 157025
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Gameover-2.ogg",
+          "size": 89938
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Gameover-3.ogg",
+          "size": 222529
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Gameover-4.ogg",
+          "size": 78373
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Gameover-5.ogg",
+          "size": 97424
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Gameover-6.ogg",
+          "size": 53879
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Gameover-7.ogg",
+          "size": 156859
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Gameover-8.ogg",
+          "size": 63116
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Gameover-9.ogg",
+          "size": 64720
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Interupt-1.ogg",
+          "size": 67781
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Interupt-2.ogg",
+          "size": 77209
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Interupt-3.ogg",
+          "size": 74348
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Interupt-4.ogg",
+          "size": 46536
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Interupt-5.ogg",
+          "size": 46461
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Interupt-6.ogg",
+          "size": 58879
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/deathQuotesNonsense/Interupt-7.ogg",
+          "size": 42081
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/fard.ogg",
+          "size": 18719
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/HoldupNotdead.ogg",
+          "size": 48755
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/shared/sounds/null.ogg",
+          "size": 4168
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/baffled/Inst-erect.ogg",
+          "size": 1927964
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/baffled/Inst-pico.ogg",
+          "size": 2528933
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/baffled/Inst.ogg",
+          "size": 4101161
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/baffled/Voices-bf-erect.ogg",
+          "size": 1643481
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/baffled/Voices-bf.ogg",
+          "size": 4081674
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/baffled/Voices-nonsense-erect.ogg",
+          "size": 1475214
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/baffled/Voices-nonsense-pico.ogg",
+          "size": 2533645
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/baffled/Voices-nonsense.ogg",
+          "size": 3884631
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/baffled/Voices-pico-pico.ogg",
+          "size": 2546643
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Inst-erect.ogg",
+          "size": 5899555
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Inst-pico.ogg",
+          "size": 3753111
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Inst.ogg",
+          "size": 5163816
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Voices-bf-nonsense-erect.ogg",
+          "size": 5820892
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Voices-bf.ogg",
+          "size": 4062070
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Voices-chatter-bad-pico.ogg",
+          "size": 151395
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Voices-chatter-bad.ogg",
+          "size": 201831
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Voices-chatter-good-pico.ogg",
+          "size": 139512
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Voices-chatter-good.ogg",
+          "size": 193673
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Voices-nonsense-angry-erect.ogg",
+          "size": 5857153
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Voices-nonsense-angry-pico.ogg",
+          "size": 3398291
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Voices-nonsense-angry.ogg",
+          "size": 3964569
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/contextual/Voices-pico-playable-pico.ogg",
+          "size": 3579919
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/full-of-nonsense/Inst.ogg",
+          "size": 2918081
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/full-of-nonsense/Voices-nonsense.ogg",
+          "size": 2870615
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/get-out/Inst-erect.ogg",
+          "size": 3421042
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/get-out/Inst.ogg",
+          "size": 4289114
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/get-out/Voices-bf-nonsense-erect.ogg",
+          "size": 3370379
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/get-out/Voices-bf-nonsense.ogg",
+          "size": 3973666
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/get-out/Voices-chatter-bad-erect.ogg",
+          "size": 101896
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/get-out/Voices-chatter-bad.ogg",
+          "size": 83079
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/get-out/Voices-chatter-good-erect.ogg",
+          "size": 86392
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/get-out/Voices-chatter-good.ogg",
+          "size": 68089
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/get-out/Voices-nonsense-erect.ogg",
+          "size": 3377055
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/get-out/Voices-nonsense.ogg",
+          "size": 3551006
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/gibberish/Inst-erect.ogg",
+          "size": 1928276
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/gibberish/Inst.ogg",
+          "size": 973398
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/gibberish/Voices-bf-nonsense-erect.ogg",
+          "size": 1916069
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/gibberish/Voices-bf.ogg",
+          "size": 23407
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/gibberish/Voices-nonsense-god-erect.ogg",
+          "size": 1852654
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/gibberish/Voices-nonsense.ogg",
+          "size": 924205
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/reoccurance/Inst-erect.ogg",
+          "size": 5317001
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/reoccurance/Inst-pico.ogg",
+          "size": 6407902
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/reoccurance/Inst.ogg",
+          "size": 3512398
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/reoccurance/Voices-bf-erect.ogg",
+          "size": 5322286
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/reoccurance/Voices-bf-pico.ogg",
+          "size": 6427233
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/reoccurance/Voices-bf.ogg",
+          "size": 2549742
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/reoccurance/Voices-nonsense-erect.ogg",
+          "size": 5305837
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/reoccurance/Voices-nonsense-pico.ogg",
+          "size": 6299126
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/reoccurance/Voices-nonsense.ogg",
+          "size": 2369829
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/sketchhumor/Inst.ogg",
+          "size": 1348772
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/songs/sketchhumor/Voices-dad.ogg",
+          "size": 1337428
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/baffled-bad.mp4",
+          "size": 1898837
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/baffled-good.mp4",
+          "size": 1660404
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/contextual-after.mp4",
+          "size": 1166625
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/contextual-bad.mp4",
+          "size": 2332469
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/contextual-good.mp4",
+          "size": 2532407
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/credits-bad.mp4",
+          "size": 589030
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/credits-good.mp4",
+          "size": 586511
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/get-out-ending-bad.mp4",
+          "size": 2448956
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/get-out-ending-good.mp4",
+          "size": 2412847
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/get-out.mp4",
+          "size": 1976629
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/gibberish-bad.mp4",
+          "size": 2506329
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/gibberish-good.mp4",
+          "size": 2429437
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/videos/videos/reoccurance.mp4",
+          "size": 2028415
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/weeknh/abused.jpg",
+          "size": 34280
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/weeknh/address me - Kacper Bartkowski.jpg",
+          "size": 88957
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/weeknh/buttnaked.png",
+          "size": 40748
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/weeknh/logoVsNonsense.png",
+          "size": 158941
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/weeknh/sayonara.png",
+          "size": 55583
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/weeknh/seth.png",
+          "size": 169729
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/weeknh/speakerchan.png",
+          "size": 61415
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/weeknh/spunlde.png",
+          "size": 399271
+        },
+        {
+          "path": "mods/Vs Nonsense V1.5 and Community Update/weeknh/squirrel.png",
+          "size": 31703
+        }
+      ]
+    },
     "Vs Tricky": {
       "title": "Vs Tricky",
       "bytes": 155058781,
@@ -7620,6 +9492,6 @@
       ]
     }
   },
-  "contentHash": "0e4154d35b6a41995256d6fdbd0b10a0ee1e9b23",
-  "generatedAt": "2026-12-09T19:36:55.6215979-06:00"
+  "contentHash": "fa46c62af86639c23f2064b4b65974e4aeecfd10",
+  "generatedAt": "2026-12-11T01:53:44.756Z"
 }
