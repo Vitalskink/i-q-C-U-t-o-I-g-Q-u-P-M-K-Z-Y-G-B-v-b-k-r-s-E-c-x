@@ -13,6 +13,8 @@
  *
  * Funkin.js keeps its Haxe classes inside a closure; globalThis.__hx is the
  * class map the engine itself uses for late patches, so look them up there.
+ * The engine registers its classes while the page loads, which can finish
+ * after this file runs, so keep trying until openfl.net.NetStream exists.
  */
 (function () {
   'use strict';
@@ -23,9 +25,6 @@
     var classes = (typeof globalThis !== 'undefined' && globalThis.__hx) || window.__hx;
     return classes ? classes[name] : null;
   }
-
-  var NetStream = hx('openfl.net.NetStream');
-  if (!NetStream || !NetStream.prototype || typeof NetStream.prototype.play !== 'function') return;
 
   var MIME = {
     mp4: 'video/mp4',
@@ -91,28 +90,69 @@
     return null;
   }
 
-  var play = NetStream.prototype.play;
-  NetStream.prototype.play = function (url) {
-    var blobUrl = null;
-    try { blobUrl = modVideoUrl(url); } catch (e) { blobUrl = null; }
-    if (blobUrl) {
-      try {
-        if (this.__gamsVideoUrl) URL.revokeObjectURL(this.__gamsVideoUrl);
-      } catch (e) { /* ignore */ }
-      this.__gamsVideoUrl = blobUrl;
-      return play.call(this, blobUrl);
-    }
-    return play.apply(this, arguments);
-  };
-
-  var close = NetStream.prototype.close;
-  NetStream.prototype.close = function () {
-    try {
-      if (this.__gamsVideoUrl) {
-        URL.revokeObjectURL(this.__gamsVideoUrl);
-        this.__gamsVideoUrl = null;
+  /* VideoCutscene.play() refuses to start a video unless Assets.exists() says
+     the "videos:..." id is there. Mod videos resolve fine under the bare path
+     (assets/videos/videos/x.mp4) but not with the library prefix, so the check
+     fails and the cutscene is skipped before NetStream is ever called. Accept
+     the prefixed id when the bare path resolves. */
+  function hasVideoAsset(Assets) {
+    if (!Assets || Assets.exists.__gamsPatched) return;
+    var exists = Assets.exists;
+    var patched = function (id, type, allowCompressedTextures) {
+      var result = false;
+      try { result = exists.apply(this, arguments); } catch (e) { result = false; }
+      if (result) return true;
+      if (typeof id === 'string' && id.indexOf('videos:') === 0) {
+        try {
+          if (exists.call(this, id.slice(id.indexOf(':') + 1), type, allowCompressedTextures)) return true;
+        } catch (e) { /* ignore */ }
       }
-    } catch (e) { /* ignore */ }
-    return close.apply(this, arguments);
-  };
+      return result;
+    };
+    patched.__gamsPatched = true;
+    Assets.exists = patched;
+  }
+
+  function install() {
+    var NetStream = hx('openfl.net.NetStream');
+    if (!NetStream || !NetStream.prototype || typeof NetStream.prototype.play !== 'function') return false;
+    hasVideoAsset(hx('openfl.utils.Assets'));
+    if (NetStream.prototype.play.__gamsPatched) return true;
+
+    var play = NetStream.prototype.play;
+    var patched = function (url) {
+      var blobUrl = null;
+      try { blobUrl = modVideoUrl(url); } catch (e) { blobUrl = null; }
+      if (blobUrl) {
+        try {
+          if (this.__gamsVideoUrl) URL.revokeObjectURL(this.__gamsVideoUrl);
+        } catch (e) { /* ignore */ }
+        this.__gamsVideoUrl = blobUrl;
+        return play.call(this, blobUrl);
+      }
+      return play.apply(this, arguments);
+    };
+    patched.__gamsPatched = true;
+    NetStream.prototype.play = patched;
+
+    var close = NetStream.prototype.close;
+    NetStream.prototype.close = function () {
+      try {
+        if (this.__gamsVideoUrl) {
+          URL.revokeObjectURL(this.__gamsVideoUrl);
+          this.__gamsVideoUrl = null;
+        }
+      } catch (e) { /* ignore */ }
+      return close.apply(this, arguments);
+    };
+    return true;
+  }
+
+  if (!install()) {
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (install() || tries > 1200) clearInterval(timer);
+    }, 50);
+  }
 })();
