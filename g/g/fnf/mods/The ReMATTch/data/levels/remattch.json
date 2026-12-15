@@ -1,0 +1,12 @@
+{
+  "version": "1.0.2",
+  "name": "The ReMATTch",
+  "titleAsset": "storymenu/titles/remattch",
+  "props": [],
+  "visible": true,
+  "songs": [
+    "boxing-match",
+    "ballin"
+  ],
+  "background": "#0A0A12"
+}

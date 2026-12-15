@@ -1,0 +1,12 @@
+{
+  "title": "The ReMATTch",
+  "description": "V-Slice port of The ReMATTch (Boxing Match + Ballin).",
+  "contributors": [
+    {
+      "name": "The ReMATTch Team"
+    }
+  ],
+  "api_version": "0.8.4",
+  "mod_version": "1.0.0",
+  "license": "CC-BY-4.0"
+}

@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "name": "ReMATTch",
+  "artists": ["Chino"],
+  "albumArtAsset": "freeplay/albumRoll/ReMATTch",
+  "albumTitleAsset": "freeplay/albumRoll/ReMATTch-text",
+  "albumTitleOffsets": [8, 0]
+}

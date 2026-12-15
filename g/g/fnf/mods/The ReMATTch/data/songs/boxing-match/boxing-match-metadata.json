@@ -1,0 +1,40 @@
+{
+ "version": "2.2.4",
+ "songName": "Boxing Match",
+ "artist": "The ReMATTch",
+ "charter": "The ReMATTch Team",
+ "offsets": { },
+ "playData": {
+  "difficulties": [
+   "normal",
+   "hard"
+  ],
+  "characters": {
+   "player": "bf",
+   "girlfriend": "gf",
+   "opponent": "matt",
+   "opponentVocals": [
+    "dad"
+   ],
+   "playerVocals": [
+    "bf"
+   ]
+  },
+  "stage": "remattch",
+  "noteStyle": "funkin",
+  "album": "ReMATTch",
+  "ratings": {
+   "normal": 11,
+   "hard": 13
+  }
+ },
+ "generatedBy": "Friday Night Funkin' - v0.8.4",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 339,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

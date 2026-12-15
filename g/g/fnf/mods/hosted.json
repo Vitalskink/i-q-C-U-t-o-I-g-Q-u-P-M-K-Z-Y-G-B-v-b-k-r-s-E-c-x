@@ -7697,6 +7697,752 @@
         }
       ]
     },
+    "The ReMATTch": {
+      "title": "The ReMATTch",
+      "bytes": 444944805,
+      "files": [
+        {
+          "path": "mods/The ReMATTch/_polymod_meta.json",
+          "size": 253
+        },
+        {
+          "path": "mods/The ReMATTch/data/characters/bluematt.json",
+          "size": 1453
+        },
+        {
+          "path": "mods/The ReMATTch/data/characters/matt.json",
+          "size": 1298
+        },
+        {
+          "path": "mods/The ReMATTch/data/characters/mattandbluematt.json",
+          "size": 1542
+        },
+        {
+          "path": "mods/The ReMATTch/data/levels/remattch.json",
+          "size": 208
+        },
+        {
+          "path": "mods/The ReMATTch/data/notestyles/remattch-base.json",
+          "size": 6618
+        },
+        {
+          "path": "mods/The ReMATTch/data/notestyles/remattch-blue-kill.json",
+          "size": 6606
+        },
+        {
+          "path": "mods/The ReMATTch/data/notestyles/remattch-blue-normal.json",
+          "size": 6616
+        },
+        {
+          "path": "mods/The ReMATTch/data/notestyles/remattch-blue-serious.json",
+          "size": 6618
+        },
+        {
+          "path": "mods/The ReMATTch/data/notestyles/remattch-orange-normal.json",
+          "size": 6620
+        },
+        {
+          "path": "mods/The ReMATTch/data/notestyles/remattch-orange-serious.json",
+          "size": 6622
+        },
+        {
+          "path": "mods/The ReMATTch/data/notestyles/remattch-white-normal.json",
+          "size": 6618
+        },
+        {
+          "path": "mods/The ReMATTch/data/songs/ballin/ballin-chart.json",
+          "size": 492735
+        },
+        {
+          "path": "mods/The ReMATTch/data/songs/ballin/ballin-metadata.json",
+          "size": 846
+        },
+        {
+          "path": "mods/The ReMATTch/data/songs/boxing-match/boxing-match-chart.json",
+          "size": 112845
+        },
+        {
+          "path": "mods/The ReMATTch/data/songs/boxing-match/boxing-match-metadata.json",
+          "size": 617
+        },
+        {
+          "path": "mods/The ReMATTch/data/stages/remattch.json",
+          "size": 626
+        },
+        {
+          "path": "mods/The ReMATTch/data/ui/freeplay/albums/ReMATTch.json",
+          "size": 217
+        },
+        {
+          "path": "mods/The ReMATTch/images/freeplay/albumRoll/maxresdefault.png",
+          "size": 170238
+        },
+        {
+          "path": "mods/The ReMATTch/images/freeplay/albumRoll/ReMATTch-text.xml",
+          "size": 1703
+        },
+        {
+          "path": "mods/The ReMATTch/images/freeplay/albumRoll/ReMATTch.png",
+          "size": 164945
+        },
+        {
+          "path": "mods/The ReMATTch/images/freeplay/albumRoll/ReMATTch.xml",
+          "size": 1679
+        },
+        {
+          "path": "mods/The ReMATTch/images/freeplay/ballin.png",
+          "size": 544269
+        },
+        {
+          "path": "mods/The ReMATTch/images/freeplay/boxing-match.png",
+          "size": 579068
+        },
+        {
+          "path": "mods/The ReMATTch/images/freeplay/icons/bluemattpixel.png",
+          "size": 913
+        },
+        {
+          "path": "mods/The ReMATTch/images/freeplay/icons/mattandbluemattpixel.png",
+          "size": 1141
+        },
+        {
+          "path": "mods/The ReMATTch/images/freeplay/icons/mattpixel.png",
+          "size": 653
+        },
+        {
+          "path": "mods/The ReMATTch/images/icons/icon-bf.png",
+          "size": 14607
+        },
+        {
+          "path": "mods/The ReMATTch/images/icons/icon-matt.png",
+          "size": 10465
+        },
+        {
+          "path": "mods/The ReMATTch/images/storymenu/titles/remattch.png",
+          "size": 226514
+        },
+        {
+          "path": "mods/The ReMATTch/scripts/notekinds/remattch.hxc",
+          "size": 1732
+        },
+        {
+          "path": "mods/The ReMATTch/scripts/songs/ballin.hxc",
+          "size": 9506
+        },
+        {
+          "path": "mods/The ReMATTch/scripts/songs/boxing-match.hxc",
+          "size": 9062
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/0.png",
+          "size": 108
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/0.xml",
+          "size": 42763
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/ahhh.png",
+          "size": 3915345
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/ahhh.xml",
+          "size": 13014
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/battlefieldBFAnims.png",
+          "size": 7685102
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/battlefieldBFAnims.xml",
+          "size": 33537
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/BattlefieldGAMEOVER.png",
+          "size": 6339710
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/BattlefieldGAMEOVER.xml",
+          "size": 30138
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/bfBattlefield.png",
+          "size": 736080
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/bfBattlefield.xml",
+          "size": 14259
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/bfGameover.png",
+          "size": 8159738
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/bfGameover.xml",
+          "size": 24372
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/bluematt.png",
+          "size": 2139958
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/bluematt.xml",
+          "size": 25667
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/boxing_bf_dead_l_bozo.png",
+          "size": 1087957
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/boxing_bf_dead_l_bozo.xml",
+          "size": 23197
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/boxing_bf.png",
+          "size": 2198229
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/boxing_bf.xml",
+          "size": 29030
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/Boxing_Matt.png",
+          "size": 2045849
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/Boxing_Matt.xml",
+          "size": 16538
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/BOYFRIENDMII.png",
+          "size": 3422475
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/BOYFRIENDMII.xml",
+          "size": 53542
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/burg.png",
+          "size": 414503
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/burg.xml",
+          "size": 8455
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/corr-transition.png",
+          "size": 507286
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/corr-transition.xml",
+          "size": 5081
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/corrupted_2P.png",
+          "size": 293934
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/corrupted_2P.xml",
+          "size": 8834
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/corrupted_Matt_P2.png",
+          "size": 500999
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/corrupted_Matt_P2.xml",
+          "size": 16727
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/darnellmii-dead.png",
+          "size": 2201416
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/darnellmii-dead.xml",
+          "size": 14330
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/darnellmii.png",
+          "size": 726140
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/darnellmii.xml",
+          "size": 23582
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/eteled.png",
+          "size": 1044567
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/eteled.xml",
+          "size": 8060
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/fisticuffsmatt.png",
+          "size": 447019
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/fisticuffsmatt.xml",
+          "size": 9919
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/GF_MII_assets.png",
+          "size": 1373678
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/GF_MII_assets.xml",
+          "size": 10665
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/GFREVOLUTION.png",
+          "size": 403344
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/GFREVOLUTION.xml",
+          "size": 6782
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/godmatt2.png",
+          "size": 214777
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/godmatt2.xml",
+          "size": 10426
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/hex-gameover.png",
+          "size": 1488315
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/hex-gameover.xml",
+          "size": 37296
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/hex-normal.png",
+          "size": 3698399
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/hex-normal.xml",
+          "size": 24947
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/impost2.png",
+          "size": 7464491
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/impost2.xml",
+          "size": 50044
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/KarateSketchy.png",
+          "size": 9495128
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/KarateSketchy.xml",
+          "size": 30337
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/matt_assets.png",
+          "size": 561256
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/matt_assets.xml",
+          "size": 10165
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/matt_assetsOLD.png",
+          "size": 384034
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/matt_assetsOLD.xml",
+          "size": 9052
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/matt-player.png",
+          "size": 2902711
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/matt-player.xml",
+          "size": 37125
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/mattangry.png",
+          "size": 333557
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/mattangry.xml",
+          "size": 8260
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/mattogus.png",
+          "size": 796026
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/mattogus.xml",
+          "size": 11318
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/mii_brawler.png",
+          "size": 775311
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/mii_brawler.xml",
+          "size": 11056
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/miigunner.png",
+          "size": 464821
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/miigunner.xml",
+          "size": 7307
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/neneneeNEW.png",
+          "size": 674020
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/neneneeNEW.xml",
+          "size": 3689
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/NightmareMatt.png",
+          "size": 1944905
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/NightmareMatt.xml",
+          "size": 13060
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/nikki.png",
+          "size": 572693
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/nikki.xml",
+          "size": 8757
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/nikku.png",
+          "size": 1326724
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/nikku.xml",
+          "size": 8362
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/PH1corrupted.png",
+          "size": 773233
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/PH1corrupted.xml",
+          "size": 11082
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/PICO_WII_assets_V6.png",
+          "size": 795790
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/PICO_WII_assets_V6.xml",
+          "size": 16712
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/piico-dead.png",
+          "size": 639454
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/piico-dead.xml",
+          "size": 7991
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/piitaah.png",
+          "size": 1562165
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/piitaah.xml",
+          "size": 4951
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/playableskarlet.png",
+          "size": 1322968
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/playableskarlet.xml",
+          "size": 11625
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/revgameover.png",
+          "size": 2735996
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/revgameover.xml",
+          "size": 26962
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/shimmer.png",
+          "size": 334508
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/shimmer.xml",
+          "size": 5606
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/Spongebob_mii.png",
+          "size": 978498
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/Spongebob_mii.xml",
+          "size": 9190
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/sportsbf.png",
+          "size": 1363669
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/sportsbf.xml",
+          "size": 42763
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/sportsgf.png",
+          "size": 1035717
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/sportsgf.xml",
+          "size": 15212
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/SwapBF.png",
+          "size": 584073
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/SwapBF.xml",
+          "size": 15161
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/swapBFDead.png",
+          "size": 78660
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/swapBFDead.xml",
+          "size": 9841
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/SwapGF.png",
+          "size": 681843
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/SwapGF.xml",
+          "size": 6255
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/swordfighter.png",
+          "size": 642121
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/swordfighter.xml",
+          "size": 9785
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/vsmattredshag.png",
+          "size": 1617430
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/vsmattredshag.xml",
+          "size": 18614
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/vsmattredshagdead.png",
+          "size": 1240692
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/vsmattredshagdead.xml",
+          "size": 3696
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/vsmattshaggy.png",
+          "size": 1743361
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/vsmattshaggy.xml",
+          "size": 17887
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/WGBF.png",
+          "size": 876186
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/WGBF.xml",
+          "size": 18270
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wgbfgameover.png",
+          "size": 1686910
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wgbfgameover.xml",
+          "size": 11069
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wggf.png",
+          "size": 410607
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wggf.xml",
+          "size": 4303
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/WhiteGlovesMattRemake.png",
+          "size": 418057
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/WhiteGlovesMattRemake.xml",
+          "size": 10506
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wii_fit_trainer.png",
+          "size": 1174573
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wii_fit_trainer.xml",
+          "size": 11370
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wiibf.png",
+          "size": 734076
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wiibf.xml",
+          "size": 12842
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/WIIK_Z_MATT.png",
+          "size": 1087753
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/WIIK_Z_MATT.xml",
+          "size": 10345
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wiikzGAMEOVER.png",
+          "size": 448064
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wiikzGAMEOVER.xml",
+          "size": 8801
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wiimat.png",
+          "size": 442128
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/characters/wiimat.xml",
+          "size": 7285
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-base.png",
+          "size": 653659
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-base.xml",
+          "size": 4969
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-blue-kill.png",
+          "size": 43600
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-blue-kill.xml",
+          "size": 503
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-blue-normal.png",
+          "size": 8767
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-blue-normal.xml",
+          "size": 503
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-blue-serious.png",
+          "size": 37614
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-blue-serious.xml",
+          "size": 503
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-orange-normal.png",
+          "size": 8971
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-orange-normal.xml",
+          "size": 503
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-orange-serious.png",
+          "size": 36481
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-orange-serious.xml",
+          "size": 503
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-white-normal.png",
+          "size": 9016
+        },
+        {
+          "path": "mods/The ReMATTch/shared/images/notestyles/remattch-white-normal.xml",
+          "size": 503
+        },
+        {
+          "path": "mods/The ReMATTch/songs/ballin/Inst.ogg",
+          "size": 4083004
+        },
+        {
+          "path": "mods/The ReMATTch/songs/boxing-match/Inst.ogg",
+          "size": 1091485
+        },
+        {
+          "path": "mods/The ReMATTch/sounds/dodge.ogg",
+          "size": 14278
+        },
+        {
+          "path": "mods/The ReMATTch/sounds/missnote1.ogg",
+          "size": 10400
+        },
+        {
+          "path": "mods/The ReMATTch/sounds/missnote2.ogg",
+          "size": 11644
+        },
+        {
+          "path": "mods/The ReMATTch/sounds/missnote3.ogg",
+          "size": 12857
+        },
+        {
+          "path": "mods/The ReMATTch/sounds/punch.ogg",
+          "size": 9086
+        },
+        {
+          "path": "mods/The ReMATTch/videos/videos/first_cinema.mp4",
+          "size": 14262018
+        },
+        {
+          "path": "mods/The ReMATTch/videos/videos/primer_nivel.mp4",
+          "size": 58517740
+        },
+        {
+          "path": "mods/The ReMATTch/videos/videos/segunda_cinematica.mp4",
+          "size": 102976717
+        },
+        {
+          "path": "mods/The ReMATTch/videos/videos/segundo_nivel.mp4",
+          "size": 71569102
+        },
+        {
+          "path": "mods/The ReMATTch/videos/videos/vs_matt_last_video.mp4",
+          "size": 84007972
+        }
+      ]
+    },
     "Vs Hex": {
       "title": "vs. Hex - V-Slice Port",
       "bytes": 193814171,
@@ -11998,6 +12744,6 @@
       ]
     }
   },
-  "contentHash": "696e173c03ded2edada3344c3ef6a2ff0eed7b19",
-  "generatedAt": "2026-12-12T02:35:51.970Z"
+  "contentHash": "07a88547c9a4d58b8a30b2d2f009186ee96cab21",
+  "generatedAt": "2026-12-15T13:14:58.155Z"
 }

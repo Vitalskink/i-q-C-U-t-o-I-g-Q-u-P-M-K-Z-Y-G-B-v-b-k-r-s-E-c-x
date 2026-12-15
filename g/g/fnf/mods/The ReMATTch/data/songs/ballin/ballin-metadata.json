@@ -1,0 +1,58 @@
+{
+ "version": "2.2.4",
+ "songName": "Ballin",
+ "artist": "The ReMATTch",
+ "charter": "The ReMATTch Team",
+ "offsets": { },
+ "playData": {
+  "difficulties": [
+   "normal",
+   "hard"
+  ],
+  "characters": {
+   "player": "bf",
+   "girlfriend": "gf",
+   "opponent": "mattandbluematt",
+   "opponentVocals": [
+    "dad"
+   ],
+   "playerVocals": [
+    "bf"
+   ]
+  },
+  "stage": "remattch",
+  "noteStyle": "funkin",
+  "album": "ReMATTch",
+  "ratings": {
+   "normal": 12,
+   "hard": 15
+  }
+ },
+ "generatedBy": "Friday Night Funkin' - v0.8.4",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 150,
+   "bt": [4, 4, 4, 4]
+  },
+  {
+   "t": 70400,
+   "b": 176,
+   "bpm": 300,
+   "bt": [4, 4, 4, 4]
+  },
+  {
+   "t": 176000,
+   "b": 704,
+   "bpm": 160,
+   "bt": [4, 4, 4, 4]
+  },
+  {
+   "t": 282500,
+   "b": 988,
+   "bpm": 300,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

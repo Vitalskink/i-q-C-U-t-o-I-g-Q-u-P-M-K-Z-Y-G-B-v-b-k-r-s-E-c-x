@@ -1,0 +1,80 @@
+import funkin.play.notes.notekind.NoteKind;
+
+class RemattchBlueNormalNoteKind extends NoteKind
+{
+  public function new()
+  {
+    super("Blue Normal Punch", "Blue Normal Punch (The ReMATTch)", "remattch-blue-normal");
+  }
+}
+
+class RemattchBlueSeriousNoteKind extends NoteKind
+{
+  public function new()
+  {
+    super("Blue Serious Punch", "Blue Serious Punch (The ReMATTch)", "remattch-blue-serious");
+  }
+}
+
+class RemattchKillBlueNoteKind extends NoteKind
+{
+  public function new()
+  {
+    super("Kill Blue", "Kill Blue (The ReMATTch)", "remattch-blue-kill");
+  }
+}
+
+class RemattchFakeKillBlueNoteKind extends NoteKind
+{
+  public function new()
+  {
+    super("Fake Kill Blue", "Fake Kill Blue (The ReMATTch)", "remattch-blue-kill");
+    scoreable = false;
+  }
+
+  public override function onNoteMiss(event:NoteScriptEvent):Void
+  {
+    event.note.visible = false;
+    event.cancel();
+  }
+}
+
+class RemattchOrangeNormalNoteKind extends NoteKind
+{
+  public function new()
+  {
+    super("Orange Normal Punch", "Orange Normal Punch (The ReMATTch)", "remattch-orange-normal");
+  }
+}
+
+class RemattchOrangeSeriousNoteKind extends NoteKind
+{
+  public function new()
+  {
+    super("Orange Serious Punch", "Orange Serious Punch (The ReMATTch)", "remattch-orange-serious");
+  }
+}
+
+class RemattchWhiteNormalNoteKind extends NoteKind
+{
+  public function new()
+  {
+    super("White Normal Punch", "White Normal Punch (The ReMATTch)", "remattch-white-normal");
+  }
+}
+
+class RemattchLeftNoteKind extends NoteKind
+{
+  public function new()
+  {
+    super("left", "Left (The ReMATTch)", "remattch-base");
+  }
+}
+
+class RemattchRightNoteKind extends NoteKind
+{
+  public function new()
+  {
+    super("right", "Right (The ReMATTch)", "remattch-base");
+  }
+}

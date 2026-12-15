@@ -1,0 +1,104 @@
+{
+	"version": "1.0.0",
+	"renderType": "sparrow",
+	"offsets": [
+		0,
+		0
+	],
+	"danceEvery": 1,
+	"scale": 1,
+	"name": "Matt And Blue Matt",
+	"cameraOffsets": [
+		0,
+		0
+	],
+	"flipX": false,
+	"singTime": 6.1,
+	"startingAnimation": "idle",
+	"isPixel": false,
+	"assetPath": "characters/mattandbluematt",
+	"healthIcon": {
+		"isPixel": false,
+		"offsets": [
+			0,
+			0
+		],
+		"scale": 1,
+		"id": "mattandbluematt",
+		"flipX": false
+	},
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "mattandbluemattidle",
+			"name": "idle",
+			"looped": false,
+			"flipX": false
+		},
+		{
+			"offsets": [
+				133,
+				-68
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "mattandbluemattleft",
+			"name": "singLEFT",
+			"looped": false,
+			"flipX": false
+		},
+		{
+			"offsets": [
+				12,
+				-99
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "mattandbluemattdown",
+			"name": "singDOWN",
+			"looped": false,
+			"flipX": false
+		},
+		{
+			"offsets": [
+				65,
+				12
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "mattandbluemattup",
+			"name": "singUP",
+			"looped": false,
+			"flipX": false
+		},
+		{
+			"offsets": [
+				116,
+				-59
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "mattandbluemattright",
+			"name": "singRIGHT",
+			"looped": false,
+			"flipX": false
+		},
+		{
+			"offsets": [
+				81,
+				-5
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "mattandbluemattmicthrow",
+			"name": "micThrow",
+			"looped": false,
+			"flipX": false
+		}
+	]
+}

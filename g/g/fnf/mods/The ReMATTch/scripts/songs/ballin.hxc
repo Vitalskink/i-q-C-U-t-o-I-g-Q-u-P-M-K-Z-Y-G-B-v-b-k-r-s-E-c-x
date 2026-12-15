@@ -1,0 +1,381 @@
+import funkin.play.song.Song;
+import funkin.play.PlayState;
+import funkin.play.PlayStatePlaylist;
+import funkin.play.Countdown;
+import funkin.Conductor;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+import funkin.graphics.video.FlxVideo;
+import funkin.audio.FunkinSound;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+
+/**
+ * Ballin - V-Slice port of the Psych Engine stage script.
+ *
+ * Fullscreen gameplay video background, opponent note health drain,
+ * the SPACE dodge mechanic, and the story-mode intro/outro cutscenes.
+ */
+class BallinSong extends Song
+{
+  var bgVideo:FlxVideo;
+  var hpText:FlxText;
+  var warningText:FlxText;
+
+  var playedCutscene:Bool = false;
+  var endCutscene:Bool = false;
+
+  var currentStep:Int = 0;
+  var spaceActive:Bool = false;
+  var spaceTimer:Float = 0.0;
+  var spaceTimeLimit:Float = 0.8;
+  var spaceSteps:Array<Int> = [200, 206, 212, 221, 278, 285, 882, 1008, 2940, 2979, 2990, 3079, 3296, 3465, 3626];
+  var spaceIndex:Int = 0;
+
+  var lastHealthPercent:Int = -1;
+
+  var drainPerNote:Float = 0.00805;
+  var drainSustainMultiplier:Float = 0.35;
+  var drainMinHealth:Float = 0.05;
+
+  var punchKinds:Array<String> = [
+    "Blue Normal Punch", "Blue Serious Punch", "Kill Blue", "Orange Normal Punch",
+    "Orange Serious Punch", "White Normal Punch"
+  ];
+
+  public function new()
+  {
+    super('ballin');
+  }
+
+  public override function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+    playedCutscene = false;
+    endCutscene = false;
+    currentStep = 0;
+    spaceActive = false;
+    spaceTimer = 0.0;
+    spaceIndex = 0;
+    lastHealthPercent = -1;
+  }
+
+  public override function onSongRetry(event:ScriptEvent):Void
+  {
+    super.onSongRetry(event);
+    playedCutscene = true;
+    endCutscene = false;
+
+    // The PlayState is reused when retrying, so the whole gameplay state has to
+    // be reset manually or the dodge prompts never trigger again.
+    currentStep = 0;
+    spaceActive = false;
+    spaceTimer = 0.0;
+    spaceIndex = 0;
+    lastHealthPercent = -1;
+
+    destroyHudText();
+    cleanupVideo();
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+
+    if (!PlayStatePlaylist.isStoryMode) playedCutscene = true;
+
+    if (!playedCutscene)
+    {
+      playedCutscene = true;
+      event.cancel();
+      VideoCutscene.play(Paths.videos('segunda_cinematica.mp4'), CutsceneType.STARTING);
+      return;
+    }
+
+    // No 3-2-1 countdown for this song: cancel it and jump straight into the song.
+    event.cancel();
+    skipCountdownNow();
+  }
+
+  function skipCountdownNow():Void
+  {
+    var ps = PlayState.instance;
+    if (ps == null) return;
+
+    // Mimic a running countdown, then fast-forward it so PlayState calls startSong()
+    // on the next frame. Without this the song would never actually begin.
+    ps.isInCountdown = true;
+
+    var dyn:Dynamic = ps;
+    dyn.isInCutscene = false;
+
+    Conductor.instance.update(Conductor.instance.beatLengthMs * -5);
+    Countdown.skipCountdown();
+  }
+
+  public override function onSongStart(event:ScriptEvent):Void
+  {
+    super.onSongStart(event);
+
+    PlayState.instance.cameraBopIntensity = 1.0;
+    PlayState.instance.cameraBopMultiplier = 1.0;
+
+    hideCharacters();
+    hideHud();
+    createHudText();
+    startBgVideo('segundo_nivel.mp4');
+  }
+
+  public override function onSongEnd(event:ScriptEvent):Void
+  {
+    super.onSongEnd(event);
+    cleanupVideo();
+    destroyHudText();
+
+    if (!PlayStatePlaylist.isStoryMode) endCutscene = true;
+
+    if (!endCutscene)
+    {
+      endCutscene = true;
+
+      // Black backdrop so the results screen doesn't peek through the video.
+      var bg = new FlxSprite(-100, -100);
+      bg.makeGraphic(2000, 2500, 0xFF000000);
+      bg.cameras = [PlayState.instance.camHUD];
+      bg.zIndex = 1000000;
+      PlayState.instance.add(bg);
+      PlayState.instance.refresh();
+
+      event.cancel();
+      VideoCutscene.play(Paths.videos('vs_matt_last_video.mp4'), CutsceneType.ENDING);
+    }
+    else
+    {
+      endCutscene = false;
+    }
+  }
+
+  public override function onDestroy(event:ScriptEvent):Void
+  {
+    super.onDestroy(event);
+    cleanupVideo();
+    destroyHudText();
+  }
+
+  public override function onPause(event:PauseScriptEvent):Void
+  {
+    super.onPause(event);
+    if (bgVideo != null) bgVideo.pauseVideo();
+  }
+
+  public override function onResume(event:ScriptEvent):Void
+  {
+    super.onResume(event);
+    if (bgVideo != null) bgVideo.resumeVideo();
+  }
+
+  function hideCharacters():Void
+  {
+    var ps = PlayState.instance;
+    if (ps == null || ps.currentStage == null) return;
+
+    var bf = ps.currentStage.getBoyfriend();
+    if (bf != null) bf.visible = false;
+
+    var dad = ps.currentStage.getDad();
+    if (dad != null) dad.visible = false;
+
+    var gf = ps.currentStage.getGirlfriend();
+    if (gf != null) gf.visible = false;
+  }
+
+  function hideHud():Void
+  {
+    var ps = PlayState.instance;
+    if (ps == null) return;
+
+    if (ps.healthBarBG != null) ps.healthBarBG.visible = false;
+    if (ps.healthBar != null) ps.healthBar.visible = false;
+    if (ps.iconP1 != null) ps.iconP1.visible = false;
+    if (ps.iconP2 != null) ps.iconP2.visible = false;
+
+    var dyn:Dynamic = ps;
+    if (dyn.scoreText != null) dyn.scoreText.visible = false;
+  }
+
+  function createHudText():Void
+  {
+    var ps = PlayState.instance;
+
+    hpText = new FlxText(FlxG.width - 340, 16, 300, '50', 40);
+    hpText.setFormat(null, 40, 0xFFFFFFFF, 'right');
+    hpText.cameras = [ps.camHUD];
+    hpText.zIndex = 950;
+    ps.add(hpText);
+
+    warningText = new FlxText((FlxG.width - 700) / 2, FlxG.height / 2 - 40, 700, '¡PRESIONA ESPACIO!', 48);
+    warningText.setFormat(null, 48, 0xFFFF3030, 'center');
+    warningText.cameras = [ps.camHUD];
+    warningText.zIndex = 950;
+    warningText.visible = false;
+    ps.add(warningText);
+
+    ps.refresh();
+  }
+
+  function destroyHudText():Void
+  {
+    var ps = PlayState.instance;
+
+    if (hpText != null)
+    {
+      if (ps != null) ps.remove(hpText, true);
+      hpText.destroy();
+      hpText = null;
+    }
+
+    if (warningText != null)
+    {
+      if (ps != null) ps.remove(warningText, true);
+      warningText.destroy();
+      warningText = null;
+    }
+  }
+
+  function startBgVideo(name:String):Void
+  {
+    if (bgVideo != null) return;
+
+    var ps = PlayState.instance;
+
+    bgVideo = new FlxVideo(Paths.stripLibrary(Paths.videos(name)));
+    bgVideo.cameras = [ps.camHUD];
+    bgVideo.zIndex = -1000;
+    bgVideo.scrollFactor.set(0, 0);
+    bgVideo.x = 0;
+    bgVideo.y = 0;
+
+    ps.add(bgVideo);
+    ps.refresh();
+  }
+
+  function cleanupVideo():Void
+  {
+    if (bgVideo == null) return;
+
+    var ps = PlayState.instance;
+    bgVideo.finishCallback = null;
+    if (ps != null) ps.remove(bgVideo);
+    bgVideo.destroy();
+    bgVideo = null;
+  }
+
+  function startSpaceCheck():Void
+  {
+    spaceActive = true;
+    spaceTimer = 0.0;
+    if (warningText != null) warningText.visible = true;
+    FunkinSound.playOnce(Paths.sound('dodge'), 0.8);
+  }
+
+  function stopSpaceCheck():Void
+  {
+    spaceActive = false;
+    spaceTimer = 0.0;
+    if (warningText != null) warningText.visible = false;
+  }
+
+  public override function onStepHit(event:SongTimeScriptEvent):Void
+  {
+    super.onStepHit(event);
+    currentStep = event.step;
+
+    while (spaceIndex < spaceSteps.length && event.step >= spaceSteps[spaceIndex])
+    {
+      startSpaceCheck();
+      spaceIndex++;
+    }
+  }
+
+  public override function onUpdate(event:UpdateScriptEvent):Void
+  {
+    super.onUpdate(event);
+
+    if (spaceActive)
+    {
+      if (FlxG.keys.justPressed.SPACE)
+      {
+        stopSpaceCheck();
+      }
+      else
+      {
+        spaceTimer += event.elapsed;
+        if (spaceTimer >= spaceTimeLimit)
+        {
+          stopSpaceCheck();
+          var h:Float = PlayState.instance.health;
+          if (h < 1.0) PlayState.instance.health = 0.0;
+          else PlayState.instance.health = h - 1.0;
+        }
+      }
+    }
+
+    updateHpText();
+  }
+
+  function updateHpText():Void
+  {
+    if (hpText == null) return;
+
+    var percent:Int = Math.floor(PlayState.instance.health * 50 + 0.5);
+    if (percent < 0) percent = 0;
+    if (percent > 100) percent = 100;
+
+    if (percent != lastHealthPercent)
+    {
+      lastHealthPercent = percent;
+      hpText.text = Std.string(percent);
+    }
+  }
+
+  public override function onNoteHit(event:HitNoteScriptEvent):Void
+  {
+    super.onNoteHit(event);
+
+    var note = event.note;
+    if (note == null || note.noteData == null) return;
+
+    var kind = note.noteData.kind;
+    if (kind != null && punchKinds.contains(kind) && note.noteData.length <= 0)
+    {
+      FunkinSound.playOnce(Paths.sound('punch'), 0.4);
+    }
+
+    // Every opponent note chips at the player's health.
+    if (note.noteData.getStrumlineIndex() == 1)
+    {
+      var drain:Float = drainPerNote;
+      if (note.noteData.length > 0) drain *= drainSustainMultiplier;
+
+      var h:Float = PlayState.instance.health;
+      var next:Float = h - drain;
+      if (next < drainMinHealth) next = drainMinHealth;
+      PlayState.instance.health = next;
+    }
+  }
+
+  public override function onNoteMiss(event:NoteScriptEvent):Void
+  {
+    super.onNoteMiss(event);
+
+    var note = event.note;
+    if (note == null || note.noteData == null) return;
+
+    var kind = note.noteData.kind;
+    if (kind != null && punchKinds.contains(kind))
+    {
+      event.healthChange = -0.6667;
+    }
+  }
+}

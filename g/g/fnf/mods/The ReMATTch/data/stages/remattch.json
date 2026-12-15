@@ -1,0 +1,45 @@
+{
+  "version": "1.0.2",
+  "name": "The ReMATTch",
+  "props": [],
+  "characters": {
+    "bf": {
+      "zIndex": 0,
+      "scale": 1,
+      "position": [
+        0,
+        0
+      ],
+      "cameraOffsets": [
+        -100,
+        -100
+      ]
+    },
+    "dad": {
+      "zIndex": 0,
+      "scale": 1,
+      "position": [
+        0,
+        0
+      ],
+      "cameraOffsets": [
+        100,
+        -100
+      ]
+    },
+    "gf": {
+      "zIndex": 0,
+      "scale": 1,
+      "position": [
+        0,
+        0
+      ],
+      "cameraOffsets": [
+        0,
+        0
+      ]
+    }
+  },
+  "cameraZoom": 1.0,
+  "directory": "shared"
+}

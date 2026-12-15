@@ -1,0 +1,104 @@
+{
+	"version": "1.0.0",
+	"renderType": "sparrow",
+	"offsets": [
+		0,
+		0
+	],
+	"danceEvery": 1,
+	"scale": 1,
+	"name": "Blue Matt",
+	"cameraOffsets": [
+		0,
+		0
+	],
+	"flipX": false,
+	"singTime": 6.1,
+	"startingAnimation": "idle",
+	"isPixel": false,
+	"assetPath": "characters/bluematt",
+	"healthIcon": {
+		"isPixel": false,
+		"offsets": [
+			0,
+			0
+		],
+		"scale": 1,
+		"id": "bluematt",
+		"flipX": false
+	},
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "blueidle",
+			"name": "idle",
+			"looped": false,
+			"flipX": false
+		},
+		{
+			"offsets": [
+				133,
+				-68
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "blueleft",
+			"name": "singLEFT",
+			"looped": false,
+			"flipX": false
+		},
+		{
+			"offsets": [
+				12,
+				-99
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "bluedown",
+			"name": "singDOWN",
+			"looped": false,
+			"flipX": false
+		},
+		{
+			"offsets": [
+				65,
+				12
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "blueup",
+			"name": "singUP",
+			"looped": false,
+			"flipX": false
+		},
+		{
+			"offsets": [
+				116,
+				-59
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "blueright",
+			"name": "singRIGHT",
+			"looped": false,
+			"flipX": false
+		},
+		{
+			"offsets": [
+				81,
+				-5
+			],
+			"flipY": false,
+			"frameRate": 24,
+			"prefix": "micthrowblue",
+			"name": "micThrow",
+			"looped": false,
+			"flipX": false
+		}
+	]
+}
