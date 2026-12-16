@@ -25,7 +25,15 @@ class BallinSong extends Song
 {
   var bgVideo:FlxVideo;
   var hpText:FlxText;
-  var videoSyncDone:Bool = false;
+  // Loading gate: the song is held until the video is ready.
+  var waitingForVideo:Bool = false;
+  var loadTime:Float = 0.0;
+  var readyTime:Float = 0.0;
+  var videoPrimed:Bool = false;
+  var loadingBg:FlxSprite;
+  var loadingText:FlxText;
+  var syncTimer:Float = 0.0;
+  var lastVideoTime:Float = -1.0;
 
   var playedCutscene:Bool = false;
   var endCutscene:Bool = false;
@@ -93,6 +101,9 @@ class BallinSong extends Song
   public override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
+    waitingForVideo = false;
+    loadingBg = null;
+    loadingText = null;
     playedCutscene = false;
     endCutscene = false;
     currentStep = 0;
@@ -101,7 +112,6 @@ class BallinSong extends Song
     spaceTimer = 0.0;
     spaceIndex = 0;
     lastHealthPercent = -1;
-    videoSyncDone = false;
   }
 
   public override function onSongRetry(event:ScriptEvent):Void
@@ -122,6 +132,8 @@ class BallinSong extends Song
     resetStrumChoreography();
 
     destroyHudText();
+    waitingForVideo = false;
+    hideLoading();
     cleanupVideo();
   }
 
@@ -139,9 +151,10 @@ class BallinSong extends Song
       return;
     }
 
-    // No 3-2-1 countdown for this song: cancel it and jump straight into the song.
+    // No 3-2-1 countdown for this song: cancel it, load the video, and only
+    // start the song once the video is ready.
     event.cancel();
-    skipCountdownNow();
+    if (!waitingForVideo) beginLoading();
   }
 
   function skipCountdownNow():Void
@@ -171,7 +184,8 @@ class BallinSong extends Song
     hideHud();
     createHudText();
     setupStrumChoreography();
-    startBgVideo('segundo_nivel.mp4');
+    if (bgVideo == null) startBgVideo('segundo_nivel.mp4');
+    else bgVideo.resumeVideo();
   }
 
   public override function onSongEnd(event:ScriptEvent):Void
@@ -290,10 +304,95 @@ class BallinSong extends Song
     bgVideo.scrollFactor.set(0, 0);
     bgVideo.x = 0;
     bgVideo.y = 0;
-    videoSyncDone = false;
 
     ps.add(bgVideo);
     ps.refresh();
+  }
+
+  function beginLoading():Void
+  {
+    var ps = PlayState.instance;
+    if (ps == null) return;
+
+    // Keeps PlayState from advancing the song while we wait.
+    ps.isInCountdown = false;
+    var dyn:Dynamic = ps;
+    dyn.isInCutscene = false;
+    Conductor.instance.update(Conductor.instance.beatLengthMs * -5);
+
+    waitingForVideo = true;
+    videoPrimed = false;
+    loadTime = 0.0;
+    readyTime = 0.0;
+
+    cleanupVideo();
+    startBgVideo('segundo_nivel.mp4');
+
+    loadingBg = new FlxSprite(-100, -100);
+    loadingBg.makeGraphic(FlxG.width + 200, FlxG.height + 200, 0xFF000000);
+    loadingBg.cameras = [ps.camHUD];
+    loadingBg.zIndex = 100000;
+    ps.add(loadingBg);
+
+    loadingText = new FlxText(0, FlxG.height / 2 - 20, FlxG.width, 'Loading...', 32);
+    loadingText.setFormat(null, 32, 0xFFFFFFFF, 'center');
+    loadingText.cameras = [ps.camHUD];
+    loadingText.zIndex = 100001;
+    ps.add(loadingText);
+
+    ps.camHUD.visible = true;
+    ps.refresh();
+  }
+
+  function hideLoading():Void
+  {
+    var ps = PlayState.instance;
+    if (loadingBg != null)
+    {
+      if (ps != null) ps.remove(loadingBg, true);
+      loadingBg.destroy();
+      loadingBg = null;
+    }
+    if (loadingText != null)
+    {
+      if (ps != null) ps.remove(loadingText, true);
+      loadingText.destroy();
+      loadingText = null;
+    }
+  }
+
+  /** The game's video stream. Its time is in seconds. */
+  function videoStream():Dynamic
+  {
+    if (bgVideo == null) return null;
+    var video:Dynamic = bgVideo;
+    return video.netStream;
+  }
+
+  function updateLoading(elapsed:Float):Void
+  {
+    if (!waitingForVideo) return;
+    loadTime += elapsed;
+
+    var stream:Dynamic = videoStream();
+    // Once it really plays, freeze it on the first frame.
+    if (!videoPrimed && stream != null && stream.time > 0)
+    {
+      bgVideo.pauseVideo();
+      stream.seek(0);
+      videoPrimed = true;
+    }
+    // Give the browser a moment to get back to the start.
+    if (videoPrimed) readyTime += elapsed;
+
+    // After 30 seconds start anyway, so the song can never get stuck.
+    if (readyTime < 1.0 && loadTime < 30) return;
+
+    waitingForVideo = false;
+    syncTimer = 0.0;
+    lastVideoTime = -1.0;
+    hideLoading();
+    skipCountdownNow();
   }
 
   function cleanupVideo():Void
@@ -305,30 +404,36 @@ class BallinSong extends Song
     if (ps != null) ps.remove(bgVideo);
     bgVideo.destroy();
     bgVideo = null;
-    videoSyncDone = false;
   }
 
   /**
-   * The browser takes a moment to load the file, so the video can start a little
-   * after the song. Once playback actually begins, seek it to the current song
-   * position once so both stay in sync.
+   * Keeps the video on the song by jumping to the song position if the two
+   * drift apart.
    */
-  function trySyncVideo():Void
+  function trySyncVideo(elapsed:Float):Void
   {
-    if (videoSyncDone || bgVideo == null) return;
+    if (waitingForVideo) return;
+    var stream:Dynamic = videoStream();
+    if (stream == null) return;
 
-    var video:Dynamic = bgVideo;
-    var stream:Dynamic = video.netStream;
-    // The stream time stays at 0 until the video is really playing.
-    if (stream == null || !(stream.time > 0)) return;
+    syncTimer -= elapsed;
 
-    var songPos:Float = Conductor.instance.songPosition;
-    if (songPos < 200) return;
+    // The browser only refreshes the time a few times per second, so compare
+    // right when it changes. It doesn't change while paused or after the end.
+    var videoTime:Float = stream.time;
+    if (videoTime == lastVideoTime) return;
+    lastVideoTime = videoTime;
 
-    // NetStream works in seconds, songPosition in milliseconds.
-    stream.seek(songPos / 1000);
+    if (syncTimer > 0) return;
 
-    videoSyncDone = true;
+    var songPos:Float = Conductor.instance.songPosition / 1000;
+    if (songPos < 0.2) return;
+
+    if (Math.abs(songPos - videoTime) > 0.3)
+    {
+      stream.seek(songPos + 0.1);
+      syncTimer = 3.0; // don't jump again while the browser catches up
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -688,7 +793,8 @@ class BallinSong extends Song
   {
     super.onUpdate(event);
 
-    trySyncVideo();
+    updateLoading(event.elapsed);
+    trySyncVideo(event.elapsed);
     updateStrums(event.elapsed);
     hideJudgements();
 

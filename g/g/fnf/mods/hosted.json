@@ -7699,7 +7699,7 @@
     },
     "The ReMATTch": {
       "title": "The ReMATTch",
-      "bytes": 444957369,
+      "bytes": 444963060,
       "files": [
         {
           "path": "mods/The ReMATTch/_polymod_meta.json",
@@ -7827,11 +7827,11 @@
         },
         {
           "path": "mods/The ReMATTch/scripts/songs/ballin.hxc",
-          "size": 19517
+          "size": 22363
         },
         {
           "path": "mods/The ReMATTch/scripts/songs/boxing-match.hxc",
-          "size": 11615
+          "size": 14460
         },
         {
           "path": "mods/The ReMATTch/shared/images/characters/0.png",
@@ -12744,6 +12744,6 @@
       ]
     }
   },
-  "contentHash": "bf9286aa854d23073248df084ad33634cd14647d",
-  "generatedAt": "2026-12-16T12:51:24.053Z"
+  "contentHash": "d7da94ef0ecc78666405e68e2440a83f94ae1dac",
+  "generatedAt": "2026-12-16T13:47:43.833Z"
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T12:51:24.053Z",
+  "generatedAt": "2026-12-16T13:47:43.833Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -90,7 +90,7 @@
       "license": "CC-BY-4.0",
       "beta": false,
       "hasIcon": false,
-      "bytes": 444957369,
+      "bytes": 444963060,
       "files": 185
     },
     {
