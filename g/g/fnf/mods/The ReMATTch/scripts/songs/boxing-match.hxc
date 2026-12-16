@@ -3,6 +3,7 @@ import funkin.play.PlayState;
 import funkin.play.PlayStatePlaylist;
 import funkin.play.Countdown;
 import funkin.Conductor;
+import funkin.play.notes.Strumline;
 import funkin.play.cutscene.VideoCutscene;
 import funkin.play.cutscene.CutsceneType;
 import funkin.graphics.video.FlxVideo;
@@ -10,6 +11,8 @@ import funkin.audio.FunkinSound;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.text.FlxText;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
 
 /**
  * Boxing Match - V-Slice port of the Psych Engine stage script.
@@ -22,12 +25,13 @@ class BoxingMatchSong extends Song
 {
   var bgVideo:FlxVideo;
   var hpText:FlxText;
-  var warningText:FlxText;
+  var videoSyncDone:Bool = false;
 
   var playedCutscene:Bool = false;
   var endCutscene:Bool = false;
 
   var currentStep:Int = 0;
+  var firedSteps:Array<Int> = [];
   var spaceActive:Bool = false;
   var spaceTimer:Float = 0.0;
   var spaceTimeLimit:Float = 1.0;
@@ -57,10 +61,12 @@ class BoxingMatchSong extends Song
     playedCutscene = false;
     endCutscene = false;
     currentStep = 0;
+    firedSteps = [];
     spaceActive = false;
     spaceTimer = 0.0;
     spaceIndex = 0;
     lastHealthPercent = -1;
+    videoSyncDone = false;
   }
 
   public override function onSongRetry(event:ScriptEvent):Void
@@ -72,6 +78,7 @@ class BoxingMatchSong extends Song
     // be reset manually or the dodge prompts never trigger again.
     endCutscene = false;
     currentStep = 0;
+    firedSteps = [];
     spaceActive = false;
     spaceTimer = 0.0;
     spaceIndex = 0;
@@ -126,6 +133,7 @@ class BoxingMatchSong extends Song
     hideCharacters();
     hideHud();
     createHudText();
+    hideStrumlines();
     startBgVideo('primer_nivel.mp4');
   }
 
@@ -194,13 +202,6 @@ class BoxingMatchSong extends Song
     hpText.zIndex = 950;
     ps.add(hpText);
 
-    warningText = new FlxText((FlxG.width - 700) / 2, FlxG.height / 2 - 40, 700, '¡PRESIONA ESPACIO!', 48);
-    warningText.setFormat(null, 48, 0xFFFF3030, 'center');
-    warningText.cameras = [ps.camHUD];
-    warningText.zIndex = 950;
-    warningText.visible = false;
-    ps.add(warningText);
-
     ps.refresh();
   }
 
@@ -214,13 +215,6 @@ class BoxingMatchSong extends Song
       hpText.destroy();
       hpText = null;
     }
-
-    if (warningText != null)
-    {
-      if (ps != null) ps.remove(warningText, true);
-      warningText.destroy();
-      warningText = null;
-    }
   }
 
   function startBgVideo(name:String):Void
@@ -229,12 +223,15 @@ class BoxingMatchSong extends Song
 
     var ps = PlayState.instance;
 
+    // FlxVideo is the video player of the web (HTML5) build. It starts playing
+    // on its own and already fills the screen.
     bgVideo = new FlxVideo(Paths.stripLibrary(Paths.videos(name)));
     bgVideo.cameras = [ps.camHUD];
     bgVideo.zIndex = -1000;
     bgVideo.scrollFactor.set(0, 0);
     bgVideo.x = 0;
     bgVideo.y = 0;
+    videoSyncDone = false;
 
     ps.add(bgVideo);
     ps.refresh();
@@ -249,13 +246,97 @@ class BoxingMatchSong extends Song
     if (ps != null) ps.remove(bgVideo);
     bgVideo.destroy();
     bgVideo = null;
+    videoSyncDone = false;
+  }
+
+  /**
+   * The browser takes a moment to load the file, so the video can start a little
+   * after the song. Once playback actually begins, seek it to the current song
+   * position once so both stay in sync.
+   */
+  function trySyncVideo():Void
+  {
+    if (videoSyncDone || bgVideo == null) return;
+
+    var video:Dynamic = bgVideo;
+    var stream:Dynamic = video.netStream;
+    // The stream time stays at 0 until the video is really playing.
+    if (stream == null || !(stream.time > 0)) return;
+
+    var songPos:Float = Conductor.instance.songPosition;
+    if (songPos < 200) return;
+
+    // NetStream works in seconds, songPosition in milliseconds.
+    stream.seek(songPos / 1000);
+
+    videoSyncDone = true;
+  }
+
+  // -------------------------------------------------------------------------
+  // Strumline helpers
+  // -------------------------------------------------------------------------
+
+  function setStrumAlpha(line:Strumline, value:Float):Void
+  {
+    if (line == null || line.strumlineNotes == null) return;
+
+    for (arrow in line.strumlineNotes.members)
+    {
+      if (arrow == null) continue;
+      FlxTween.cancelTweensOf(arrow);
+      arrow.alpha = value;
+    }
+  }
+
+  function fadeStrumline(line:Strumline, target:Float, duration:Float):Void
+  {
+    if (line == null || line.strumlineNotes == null) return;
+
+    for (arrow in line.strumlineNotes.members)
+    {
+      if (arrow == null) continue;
+      FlxTween.cancelTweensOf(arrow);
+      FlxTween.tween(arrow, {alpha: target}, duration, {ease: FlxEase.sineOut});
+    }
+  }
+
+  /** The original stage keeps both strumlines invisible until their notes start. */
+  function hideStrumlines():Void
+  {
+    var ps = PlayState.instance;
+    if (ps == null) return;
+
+    setStrumAlpha(ps.playerStrumline, 0.0);
+    setStrumAlpha(ps.opponentStrumline, 0.0);
+  }
+
+  function hideJudgements():Void
+  {
+    var ps = PlayState.instance;
+    if (ps == null) return;
+
+    var pops = ps.comboPopUps;
+    if (pops == null || pops.members == null) return;
+
+    // Rating popups are created with zIndex 1000, combo digits are not.
+    for (pop in pops.members)
+    {
+      if (pop != null && pop.zIndex >= 1000) pop.visible = false;
+    }
+  }
+
+  function hitStep(step:Int):Bool
+  {
+    if (currentStep < step) return false;
+    if (firedSteps.indexOf(step) >= 0) return false;
+    firedSteps.push(step);
+    return true;
   }
 
   function startSpaceCheck():Void
   {
     spaceActive = true;
     spaceTimer = 0.0;
-    if (warningText != null) warningText.visible = true;
     FunkinSound.playOnce(Paths.sound('dodge'), 0.8);
   }
 
@@ -263,7 +344,6 @@ class BoxingMatchSong extends Song
   {
     spaceActive = false;
     spaceTimer = 0.0;
-    if (warningText != null) warningText.visible = false;
   }
 
   public override function onStepHit(event:SongTimeScriptEvent):Void
@@ -276,11 +356,21 @@ class BoxingMatchSong extends Song
       startSpaceCheck();
       spaceIndex++;
     }
+
+    var ps = PlayState.instance;
+    if (ps == null) return;
+
+    // The arrows fade in when their notes start, like in the original stage.
+    if (hitStep(160)) fadeStrumline(ps.opponentStrumline, 1.0, 1.0);
+    if (hitStep(192)) fadeStrumline(ps.playerStrumline, 1.0, 1.0);
   }
 
   public override function onUpdate(event:UpdateScriptEvent):Void
   {
     super.onUpdate(event);
+
+    trySyncVideo();
+    hideJudgements();
 
     if (spaceActive)
     {

@@ -3,6 +3,7 @@ import funkin.play.PlayState;
 import funkin.play.PlayStatePlaylist;
 import funkin.play.Countdown;
 import funkin.Conductor;
+import funkin.play.notes.Strumline;
 import funkin.play.cutscene.VideoCutscene;
 import funkin.play.cutscene.CutsceneType;
 import funkin.graphics.video.FlxVideo;
@@ -10,23 +11,27 @@ import funkin.audio.FunkinSound;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.text.FlxText;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
 
 /**
  * Ballin - V-Slice port of the Psych Engine stage script.
  *
  * Fullscreen gameplay video background, opponent note health drain,
- * the SPACE dodge mechanic, and the story-mode intro/outro cutscenes.
+ * the SPACE dodge mechanic, the story-mode intro/outro cutscenes and the
+ * strumline choreography (swaps + floating arrows) from the original stage.
  */
 class BallinSong extends Song
 {
   var bgVideo:FlxVideo;
   var hpText:FlxText;
-  var warningText:FlxText;
+  var videoSyncDone:Bool = false;
 
   var playedCutscene:Bool = false;
   var endCutscene:Bool = false;
 
   var currentStep:Int = 0;
+  var firedSteps:Array<Int> = [];
   var spaceActive:Bool = false;
   var spaceTimer:Float = 0.0;
   var spaceTimeLimit:Float = 0.8;
@@ -44,6 +49,42 @@ class BallinSong extends Song
     "Orange Serious Punch", "White Normal Punch"
   ];
 
+  // ---------------------------------------------------------------------
+  // Strumline choreography (ported from the original stages/segundo.lua)
+  // ---------------------------------------------------------------------
+  var strumHomesCaptured:Bool = false;
+  var playerHomeX:Float = 0.0;
+  var playerHomeY:Float = 0.0;
+  var oppHomeX:Float = 0.0;
+  var oppHomeY:Float = 0.0;
+
+  var strumAnimTime:Float = 0.0;
+  var floatOpp:Bool = false;
+  var floatPlayer:Bool = false;
+  var floatAmpScale:Float = 1.0;
+  var floatAmpFrom:Float = 1.0;
+  var floatAmpTo:Float = 1.0;
+  var floatAmpDur:Float = 0.0;
+  var floatAmpTimer:Float = 0.0;
+  var floatAmpTweening:Bool = false;
+  var shakeOppUntil:Float = 0.0;
+  var shakePlayerUntil:Float = 0.0;
+
+  var playerX:Float = 0.0;
+  var oppX:Float = 0.0;
+
+  var playerMoveFrom:Float = 0.0;
+  var playerMoveTo:Float = 0.0;
+  var playerMoveDur:Float = 0.001;
+  var playerMoveTimer:Float = 0.0;
+  var playerMoving:Bool = false;
+
+  var oppMoveFrom:Float = 0.0;
+  var oppMoveTo:Float = 0.0;
+  var oppMoveDur:Float = 0.001;
+  var oppMoveTimer:Float = 0.0;
+  var oppMoving:Bool = false;
+
   public function new()
   {
     super('ballin');
@@ -55,10 +96,12 @@ class BallinSong extends Song
     playedCutscene = false;
     endCutscene = false;
     currentStep = 0;
+    firedSteps = [];
     spaceActive = false;
     spaceTimer = 0.0;
     spaceIndex = 0;
     lastHealthPercent = -1;
+    videoSyncDone = false;
   }
 
   public override function onSongRetry(event:ScriptEvent):Void
@@ -70,10 +113,13 @@ class BallinSong extends Song
     // The PlayState is reused when retrying, so the whole gameplay state has to
     // be reset manually or the dodge prompts never trigger again.
     currentStep = 0;
+    firedSteps = [];
     spaceActive = false;
     spaceTimer = 0.0;
     spaceIndex = 0;
     lastHealthPercent = -1;
+
+    resetStrumChoreography();
 
     destroyHudText();
     cleanupVideo();
@@ -124,6 +170,7 @@ class BallinSong extends Song
     hideCharacters();
     hideHud();
     createHudText();
+    setupStrumChoreography();
     startBgVideo('segundo_nivel.mp4');
   }
 
@@ -214,13 +261,6 @@ class BallinSong extends Song
     hpText.zIndex = 950;
     ps.add(hpText);
 
-    warningText = new FlxText((FlxG.width - 700) / 2, FlxG.height / 2 - 40, 700, '¡PRESIONA ESPACIO!', 48);
-    warningText.setFormat(null, 48, 0xFFFF3030, 'center');
-    warningText.cameras = [ps.camHUD];
-    warningText.zIndex = 950;
-    warningText.visible = false;
-    ps.add(warningText);
-
     ps.refresh();
   }
 
@@ -234,13 +274,6 @@ class BallinSong extends Song
       hpText.destroy();
       hpText = null;
     }
-
-    if (warningText != null)
-    {
-      if (ps != null) ps.remove(warningText, true);
-      warningText.destroy();
-      warningText = null;
-    }
   }
 
   function startBgVideo(name:String):Void
@@ -249,12 +282,15 @@ class BallinSong extends Song
 
     var ps = PlayState.instance;
 
+    // FlxVideo is the video player of the web (HTML5) build. It starts playing
+    // on its own and already fills the screen.
     bgVideo = new FlxVideo(Paths.stripLibrary(Paths.videos(name)));
     bgVideo.cameras = [ps.camHUD];
     bgVideo.zIndex = -1000;
     bgVideo.scrollFactor.set(0, 0);
     bgVideo.x = 0;
     bgVideo.y = 0;
+    videoSyncDone = false;
 
     ps.add(bgVideo);
     ps.refresh();
@@ -269,13 +305,253 @@ class BallinSong extends Song
     if (ps != null) ps.remove(bgVideo);
     bgVideo.destroy();
     bgVideo = null;
+    videoSyncDone = false;
+  }
+
+  /**
+   * The browser takes a moment to load the file, so the video can start a little
+   * after the song. Once playback actually begins, seek it to the current song
+   * position once so both stay in sync.
+   */
+  function trySyncVideo():Void
+  {
+    if (videoSyncDone || bgVideo == null) return;
+
+    var video:Dynamic = bgVideo;
+    var stream:Dynamic = video.netStream;
+    // The stream time stays at 0 until the video is really playing.
+    if (stream == null || !(stream.time > 0)) return;
+
+    var songPos:Float = Conductor.instance.songPosition;
+    if (songPos < 200) return;
+
+    // NetStream works in seconds, songPosition in milliseconds.
+    stream.seek(songPos / 1000);
+
+    videoSyncDone = true;
+  }
+
+  // -------------------------------------------------------------------------
+  // Strumline choreography
+  // -------------------------------------------------------------------------
+
+  function setupStrumChoreography():Void
+  {
+    var ps = PlayState.instance;
+    if (ps == null || ps.playerStrumline == null || ps.opponentStrumline == null) return;
+
+    if (!strumHomesCaptured)
+    {
+      playerHomeX = ps.playerStrumline.x;
+      playerHomeY = ps.playerStrumline.y;
+      oppHomeX = ps.opponentStrumline.x;
+      oppHomeY = ps.opponentStrumline.y;
+      strumHomesCaptured = true;
+    }
+
+    playerX = playerHomeX;
+    oppX = oppHomeX;
+    playerMoving = false;
+    oppMoving = false;
+    floatOpp = false;
+    floatPlayer = false;
+    floatAmpScale = 1.0;
+    floatAmpTweening = false;
+    shakeOppUntil = 0.0;
+    shakePlayerUntil = 0.0;
+    strumAnimTime = 0.0;
+
+    ps.playerStrumline.x = playerX;
+    ps.playerStrumline.y = playerHomeY;
+    ps.opponentStrumline.x = oppX;
+    ps.opponentStrumline.y = oppHomeY;
+
+    setStrumAlpha(ps.playerStrumline, 1.0);
+    setStrumAlpha(ps.opponentStrumline, 1.0);
+  }
+
+  function resetStrumChoreography():Void
+  {
+    if (!strumHomesCaptured) return;
+    setupStrumChoreography();
+  }
+
+  function setStrumAlpha(line:Strumline, value:Float):Void
+  {
+    if (line == null || line.strumlineNotes == null) return;
+
+    for (arrow in line.strumlineNotes.members)
+    {
+      if (arrow == null) continue;
+      FlxTween.cancelTweensOf(arrow);
+      arrow.alpha = value;
+    }
+  }
+
+  function movePlayerTo(targetX:Float, duration:Float):Void
+  {
+    playerMoveFrom = playerX;
+    playerMoveTo = targetX;
+    playerMoveDur = Math.max(duration, 0.001);
+    playerMoveTimer = 0.0;
+    playerMoving = true;
+  }
+
+  function moveOpponentTo(targetX:Float, duration:Float):Void
+  {
+    oppMoveFrom = oppX;
+    oppMoveTo = targetX;
+    oppMoveDur = Math.max(duration, 0.001);
+    oppMoveTimer = 0.0;
+    oppMoving = true;
+  }
+
+  function swapStrums(duration:Float):Void
+  {
+    movePlayerTo(oppHomeX, duration);
+    moveOpponentTo(playerHomeX, duration);
+  }
+
+  function unswapStrums(duration:Float):Void
+  {
+    movePlayerTo(playerHomeX, duration);
+    moveOpponentTo(oppHomeX, duration);
+  }
+
+  function moveStrumsToMiddle(duration:Float):Void
+  {
+    var ps = PlayState.instance;
+    if (ps == null || ps.playerStrumline == null) return;
+
+    var width:Float = ps.playerStrumline.width;
+    var centerX:Float = (FlxG.width - width) / 2;
+    movePlayerTo(centerX, duration);
+    moveOpponentTo(centerX - width - 30, duration);
+  }
+
+  function startAmpTween(target:Float, duration:Float):Void
+  {
+    floatAmpFrom = floatAmpScale;
+    floatAmpTo = target;
+    floatAmpDur = Math.max(duration, 0.001);
+    floatAmpTimer = 0.0;
+    floatAmpTweening = true;
+  }
+
+  function smoothStep(p:Float):Float
+  {
+    return -(Math.cos(Math.PI * p) - 1) / 2;
+  }
+
+  function hitStep(step:Int):Bool
+  {
+    if (currentStep < step) return false;
+    if (firedSteps.indexOf(step) >= 0) return false;
+    firedSteps.push(step);
+    return true;
+  }
+
+  function updateStrums(elapsed:Float):Void
+  {
+    var ps = PlayState.instance;
+    if (ps == null || ps.playerStrumline == null || ps.opponentStrumline == null || !strumHomesCaptured) return;
+
+    strumAnimTime += elapsed;
+
+    if (floatAmpTweening)
+    {
+      floatAmpTimer += elapsed;
+      var p:Float = floatAmpTimer / floatAmpDur;
+      if (p >= 1.0)
+      {
+        p = 1.0;
+        floatAmpTweening = false;
+      }
+      floatAmpScale = floatAmpFrom + (floatAmpTo - floatAmpFrom) * p;
+    }
+
+    if (playerMoving)
+    {
+      playerMoveTimer += elapsed;
+      var p:Float = playerMoveTimer / playerMoveDur;
+      if (p >= 1.0)
+      {
+        p = 1.0;
+        playerMoving = false;
+      }
+      playerX = playerMoveFrom + (playerMoveTo - playerMoveFrom) * smoothStep(p);
+    }
+
+    if (oppMoving)
+    {
+      oppMoveTimer += elapsed;
+      var p:Float = oppMoveTimer / oppMoveDur;
+      if (p >= 1.0)
+      {
+        p = 1.0;
+        oppMoving = false;
+      }
+      oppX = oppMoveFrom + (oppMoveTo - oppMoveFrom) * smoothStep(p);
+    }
+
+    var pOffX:Float = 0.0;
+    var pOffY:Float = 0.0;
+    var oOffX:Float = 0.0;
+    var oOffY:Float = 0.0;
+
+    if (floatPlayer)
+    {
+      if (strumAnimTime < shakePlayerUntil)
+      {
+        pOffX = FlxG.random.float(-10, 10);
+        pOffY = FlxG.random.float(-10, 10);
+      }
+      else
+      {
+        pOffX = Math.sin(strumAnimTime * 2.4) * 5.0 * floatAmpScale;
+        pOffY = Math.cos(strumAnimTime * 3.1 + 0.6) * 7.0 * floatAmpScale;
+      }
+    }
+
+    if (floatOpp)
+    {
+      if (strumAnimTime < shakeOppUntil)
+      {
+        oOffX = FlxG.random.float(-10, 10);
+        oOffY = FlxG.random.float(-10, 10);
+      }
+      else
+      {
+        oOffX = Math.sin(strumAnimTime * 2.6 + 1.3) * 5.0 * floatAmpScale;
+        oOffY = Math.cos(strumAnimTime * 2.9 + 1.9) * 7.0 * floatAmpScale;
+      }
+    }
+
+    ps.playerStrumline.x = playerX + pOffX;
+    ps.playerStrumline.y = playerHomeY + pOffY;
+    ps.opponentStrumline.x = oppX + oOffX;
+    ps.opponentStrumline.y = oppHomeY + oOffY;
+  }
+
+  function hideJudgements():Void
+  {
+    var ps = PlayState.instance;
+    if (ps == null) return;
+
+    var pops = ps.comboPopUps;
+    if (pops == null || pops.members == null) return;
+
+    // Rating popups are created with zIndex 1000, combo digits are not.
+    for (pop in pops.members)
+    {
+      if (pop != null && pop.zIndex >= 1000) pop.visible = false;
+    }
   }
 
   function startSpaceCheck():Void
   {
     spaceActive = true;
     spaceTimer = 0.0;
-    if (warningText != null) warningText.visible = true;
     FunkinSound.playOnce(Paths.sound('dodge'), 0.8);
   }
 
@@ -283,7 +559,6 @@ class BallinSong extends Song
   {
     spaceActive = false;
     spaceTimer = 0.0;
-    if (warningText != null) warningText.visible = false;
   }
 
   public override function onStepHit(event:SongTimeScriptEvent):Void
@@ -296,11 +571,126 @@ class BallinSong extends Song
       startSpaceCheck();
       spaceIndex++;
     }
+
+    // Swap the two strumlines, then swap them back.
+    if (hitStep(386)) swapStrums(0.6);
+    if (hitStep(653)) unswapStrums(1.0);
+
+    // Start the floating / shaking arrows.
+    if (hitStep(767))
+    {
+      floatOpp = true;
+      shakeOppUntil = strumAnimTime + 0.18;
+    }
+    if (hitStep(964))
+    {
+      floatPlayer = true;
+      shakePlayerUntil = strumAnimTime + 0.18;
+    }
+
+    // Brief blackout of the arrows.
+    if (hitStep(1133))
+    {
+      var ps = PlayState.instance;
+      if (ps != null)
+      {
+        setStrumAlpha(ps.playerStrumline, 0.0);
+        setStrumAlpha(ps.opponentStrumline, 0.0);
+      }
+    }
+    if (hitStep(1150))
+    {
+      var ps = PlayState.instance;
+      if (ps != null)
+      {
+        setStrumAlpha(ps.playerStrumline, 1.0);
+        setStrumAlpha(ps.opponentStrumline, 1.0);
+      }
+    }
+
+    // Phase 2: everything snaps back to the default layout, no floating.
+    if (hitStep(1870))
+    {
+      floatOpp = false;
+      floatPlayer = false;
+      floatAmpScale = 1.0;
+      floatAmpTweening = false;
+      playerMoving = false;
+      oppMoving = false;
+      playerX = playerHomeX;
+      oppX = oppHomeX;
+    }
+
+    if (hitStep(2126))
+    {
+      floatOpp = true;
+      floatPlayer = true;
+      shakeOppUntil = strumAnimTime + 0.18;
+      shakePlayerUntil = strumAnimTime + 0.18;
+    }
+
+    // Second swap with a stronger float.
+    if (hitStep(2134))
+    {
+      swapStrums(0.5);
+      startAmpTween(2.0, 0.5);
+    }
+
+    // Chorus: both strumlines meet in the middle.
+    if (hitStep(2558)) moveStrumsToMiddle(0.5);
+    if (hitStep(2574))
+    {
+      var ps = PlayState.instance;
+      if (ps != null)
+      {
+        setStrumAlpha(ps.playerStrumline, 0.5);
+        setStrumAlpha(ps.opponentStrumline, 0.5);
+      }
+    }
+
+    // Restore the default layout.
+    if (hitStep(2864))
+    {
+      unswapStrums(0.5);
+      floatOpp = false;
+      floatPlayer = false;
+      floatAmpScale = 1.0;
+      floatAmpTweening = false;
+      var ps = PlayState.instance;
+      if (ps != null)
+      {
+        setStrumAlpha(ps.playerStrumline, 1.0);
+        setStrumAlpha(ps.opponentStrumline, 1.0);
+      }
+    }
+
+    // Phase 3: opponent fades away, player moves to the middle.
+    if (hitStep(3791))
+    {
+      var ps = PlayState.instance;
+      if (ps != null) setStrumAlpha(ps.opponentStrumline, 0.0);
+    }
+    if (hitStep(3810))
+    {
+      moveStrumsToMiddle(1.0);
+      startAmpTween(2.5, 1.0);
+      floatOpp = false;
+      floatPlayer = true;
+    }
+    if (hitStep(3952))
+    {
+      var ps = PlayState.instance;
+      if (ps != null) setStrumAlpha(ps.opponentStrumline, 0.0);
+    }
   }
 
   public override function onUpdate(event:UpdateScriptEvent):Void
   {
     super.onUpdate(event);
+
+    trySyncVideo();
+    updateStrums(event.elapsed);
+    hideJudgements();
 
     if (spaceActive)
     {

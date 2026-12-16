@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T13:14:58.155Z",
+  "generatedAt": "2026-12-16T12:51:24.053Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -86,11 +86,11 @@
       "author": "",
       "description": "V-Slice port of The ReMATTch (Boxing Match + Ballin).",
       "apiVersion": "0.8.4",
-      "modVersion": "1.0.0",
+      "modVersion": "2.0.0",
       "license": "CC-BY-4.0",
       "beta": false,
       "hasIcon": false,
-      "bytes": 444944805,
+      "bytes": 444957369,
       "files": 185
     },
     {
