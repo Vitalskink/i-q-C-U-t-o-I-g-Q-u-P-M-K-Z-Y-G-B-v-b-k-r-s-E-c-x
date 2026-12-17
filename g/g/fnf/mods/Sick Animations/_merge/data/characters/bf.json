@@ -1,0 +1,54 @@
+[
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "singLEFT-alt",
+      "prefix": "bfWhittyAltLeft",
+      "assetPath": "shared:characters/bfSickAlts",
+      "offsets": [
+        46,
+        2
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "singDOWN-alt",
+      "prefix": "bfWhittyAltDown",
+      "assetPath": "shared:characters/bfSickAlts",
+      "offsets": [
+        46,
+        2
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "singUP-alt",
+      "prefix": "bfWhittyAltUp",
+      "assetPath": "shared:characters/bfSickAlts",
+      "offsets": [
+        46,
+        2
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "singRIGHT-alt",
+      "prefix": "bfWhittyAltRight",
+      "assetPath": "shared:characters/bfSickAlts",
+      "offsets": [
+        46,
+        2
+      ]
+    }
+  }
+]

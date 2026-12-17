@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T13:47:43.833Z",
+  "generatedAt": "2026-12-17T00:54:58.277Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -79,6 +79,19 @@
       "hasIcon": true,
       "bytes": 3330480,
       "files": 30
+    },
+    {
+      "folder": "Sick Animations",
+      "title": "BF & Pico Sick Alts",
+      "author": "",
+      "description": "BF and Pico use their regular sing animations, and switch to the matching alt animation when a note is rated Sick.",
+      "apiVersion": "0.8.4",
+      "modVersion": "1.2.0",
+      "license": "Apache 2.0",
+      "beta": false,
+      "hasIcon": false,
+      "bytes": 1990625,
+      "files": 10
     },
     {
       "folder": "The ReMATTch",

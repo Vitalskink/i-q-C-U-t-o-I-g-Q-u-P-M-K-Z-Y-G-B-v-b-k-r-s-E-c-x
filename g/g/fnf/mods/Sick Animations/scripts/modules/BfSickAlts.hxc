@@ -1,0 +1,92 @@
+import flixel.FlxG;
+import funkin.modding.module.Module;
+import funkin.play.PlayState;
+import funkin.save.Save;
+import funkin.ui.options.OptionsState;
+
+class BfSickAlts extends Module
+{
+  public function new()
+  {
+    super('BfSickAlts');
+  }
+
+  override function onNoteHit(event:HitNoteScriptEvent)
+  {
+    super.onNoteHit(event);
+    if (event.eventCanceled || !event.note.noteData.getMustHitNote()) return;
+
+    // Only normal and "alt" notes. Hey, cheer, noanim, etc. behave as usual.
+    var kind = event.note.noteData.kind;
+    if (kind != null && kind != '' && kind != 'alt') return;
+
+    var bf = PlayState.instance?.currentStage?.getBoyfriend();
+    if (bf == null) return;
+
+    // "bf" is whoever is in the player slot, so this covers Pico too.
+    var isBf:Bool = bf.characterId == 'bf' || bf.characterId == 'bf-whitty';
+    var isPico:Bool = bf.characterId == 'pico-playable' || bf.characterId == 'pico-whitty';
+    if (!isBf && !isPico) return;
+
+    var direction:Int = event.note.noteData.getDirection();
+    var anim:String = 'sing' + ['LEFT', 'DOWN', 'UP', 'RIGHT'][direction];
+
+    // Characters receive the note hit AFTER modules, and would overwrite our animation.
+    // So wait until the end of this frame's update, then play the one we want.
+    FlxG.signals.postUpdate.addOnce(function()
+    {
+      if (event.eventCanceled || PlayState.instance?.currentStage?.getBoyfriend() != bf) return;
+
+      var wanted:String = anim;
+      var who:String = getWho();
+      var enabled:Bool = who == 'Both' || (who == 'BF' && isBf) || (who == 'Pico' && isPico);
+      if (enabled && event.judgement == 'sick' && bf.hasAnimation(anim + '-alt') && FlxG.random.bool(getChance())) wanted = anim + '-alt';
+
+      bf.playAnimation(wanted, true);
+      bf.holdTimer = 0;
+    });
+  }
+
+  // Adds the settings to Options > Preferences.
+  override function onStateChangeEnd(event:StateChangeScriptEvent)
+  {
+    super.onStateChangeEnd(event);
+    if (!(event.targetState is OptionsState)) return;
+
+    var preferences = event.targetState.optionsCodex.pages.get('preferences');
+    if (preferences == null) return;
+
+    // name, description, on change, formatter, current value, min, max, step, decimals
+    preferences.createPrefItemNumber('Alt Anim Chance', 'How often a Sick rating plays an alt animation.', function(value:Float):Void
+    {
+      saveOptions(Std.int(value), getWho());
+    }, function(value:Float):String
+    {
+      return Std.int(value) + '%';
+    }, getChance(), 0, 100, 1, 0);
+
+    // name, description, choices, on change, current choice
+    preferences.createPrefItemEnum('Alt Anim User', 'Which characters can play alt animations.', ['Both' => 'Both', 'BF' => 'BF', 'Pico' => 'Pico'],
+      function(key:String, value:String):Void
+      {
+        saveOptions(getChance(), value);
+      }, getWho());
+  }
+
+  function getChance():Int
+  {
+    var saved = Save.instance.getModOptions('bf-sick-alts')?.chance;
+    return saved == null ? 100 : saved;
+  }
+
+  function getWho():String
+  {
+    var saved = Save.instance.getModOptions('bf-sick-alts')?.who;
+    return saved == null ? 'Both' : saved;
+  }
+
+  function saveOptions(chance:Int, who:String):Void
+  {
+    Save.instance.setModOptions('bf-sick-alts', {chance: chance, who: who});
+  }
+}

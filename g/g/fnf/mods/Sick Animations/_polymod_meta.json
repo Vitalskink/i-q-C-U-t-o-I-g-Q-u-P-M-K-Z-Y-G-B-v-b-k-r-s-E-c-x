@@ -1,0 +1,13 @@
+{
+  "title": "BF & Pico Sick Alts",
+  "description": "BF and Pico use their regular sing animations, and switch to the matching alt animation when a note is rated Sick.",
+  "contributors": [
+    {
+      "name": "V.S. Whitty: X-PANSION team",
+      "role": "Original BF and Pico alt sprites"
+    }
+  ],
+  "api_version": "0.8.4",
+  "mod_version": "1.2.0",
+  "license": "Apache 2.0"
+}

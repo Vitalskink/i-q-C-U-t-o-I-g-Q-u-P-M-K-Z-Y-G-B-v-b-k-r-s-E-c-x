@@ -1,0 +1,66 @@
+[
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "singLEFT-alt",
+      "prefix": "PicoWhittyAltLeft",
+      "assetPath": "shared:characters/picoSickAlts",
+      "offsets": [
+        210,
+        8
+      ],
+      "atlasSettings": {
+        "swfMode": false
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "singDOWN-alt",
+      "prefix": "PicoWhittyAltDown",
+      "assetPath": "shared:characters/picoSickAlts",
+      "offsets": [
+        210,
+        8
+      ],
+      "atlasSettings": {
+        "swfMode": false
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "singUP-alt",
+      "prefix": "PicoWhittyAltUp",
+      "assetPath": "shared:characters/picoSickAlts",
+      "offsets": [
+        210,
+        8
+      ],
+      "atlasSettings": {
+        "swfMode": false
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "singRIGHT-alt",
+      "prefix": "PicoWhittyAltRight",
+      "assetPath": "shared:characters/picoSickAlts",
+      "offsets": [
+        210,
+        8
+      ],
+      "atlasSettings": {
+        "swfMode": false
+      }
+    }
+  }
+]

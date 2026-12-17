@@ -7697,6 +7697,52 @@
         }
       ]
     },
+    "Sick Animations": {
+      "title": "BF & Pico Sick Alts",
+      "bytes": 1990625,
+      "files": [
+        {
+          "path": "mods/Sick Animations/_merge/data/characters/bf.json",
+          "size": 964
+        },
+        {
+          "path": "mods/Sick Animations/_merge/data/characters/pico-playable.json",
+          "size": 1220
+        },
+        {
+          "path": "mods/Sick Animations/_polymod_meta.json",
+          "size": 381
+        },
+        {
+          "path": "mods/Sick Animations/scripts/modules/BfSickAlts.hxc",
+          "size": 3261
+        },
+        {
+          "path": "mods/Sick Animations/shared/images/characters/bfSickAlts/Animation.json",
+          "size": 14573
+        },
+        {
+          "path": "mods/Sick Animations/shared/images/characters/bfSickAlts/spritemap1.json",
+          "size": 1952
+        },
+        {
+          "path": "mods/Sick Animations/shared/images/characters/bfSickAlts/spritemap1.png",
+          "size": 186729
+        },
+        {
+          "path": "mods/Sick Animations/shared/images/characters/picoSickAlts/Animation.json",
+          "size": 138608
+        },
+        {
+          "path": "mods/Sick Animations/shared/images/characters/picoSickAlts/spritemap1.json",
+          "size": 10412
+        },
+        {
+          "path": "mods/Sick Animations/shared/images/characters/picoSickAlts/spritemap1.png",
+          "size": 1632525
+        }
+      ]
+    },
     "The ReMATTch": {
       "title": "The ReMATTch",
       "bytes": 444963060,
@@ -12744,6 +12790,6 @@
       ]
     }
   },
-  "contentHash": "d7da94ef0ecc78666405e68e2440a83f94ae1dac",
-  "generatedAt": "2026-12-16T13:47:43.833Z"
+  "contentHash": "4aaff8638491ea19228b9f5abccfb62e63c347f6",
+  "generatedAt": "2026-12-17T00:54:58.277Z"
 }
