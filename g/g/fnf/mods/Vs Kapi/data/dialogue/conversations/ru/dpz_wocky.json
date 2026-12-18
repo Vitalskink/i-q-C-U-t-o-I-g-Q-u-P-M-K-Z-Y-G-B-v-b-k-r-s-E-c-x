@@ -1,0 +1,79 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": true
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Йоу! Давно не виделись!!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "wap",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Привел свою новую девчульку на свиданку?"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Ага", ", как тебе?"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "wap",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Она явно не для тебя, бро..."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Она идеальна для кого-то типа меня!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "wave",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Покажи мне на что способен!"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "what",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["...Серьёзно Герфленд?"]
+        }
+    ]
+}

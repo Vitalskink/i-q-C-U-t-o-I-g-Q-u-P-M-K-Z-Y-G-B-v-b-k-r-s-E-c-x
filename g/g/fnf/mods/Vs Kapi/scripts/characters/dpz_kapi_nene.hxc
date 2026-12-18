@@ -1,0 +1,10 @@
+package dipazio.kapi.character;
+
+import funkin.play.character.NeneBaseCharacter;
+
+class DpzKapiKapiNeneCharacter extends NeneBaseCharacter
+{
+    function new() {
+        super('dpz_kapi_nene');
+    }
+}

@@ -1,0 +1,55 @@
+package dipazio.kapi.song;
+
+import funkin.play.PlayState;
+import dipazio.kapi.song.DpzKapiKapiSong;
+import flixel.tweens.FlxEase;
+
+class DpzKapiKapiHairballSong extends DpzKapiKapiSong {
+    public function new() {
+        super('dpz_hairball', null,
+        {
+            start: {
+                cutscene: {
+                    enabled: true,
+                    forbiddenVariants: ["erect"]
+                },
+                dialogue: {
+                    enabled: true,
+                    forbiddenVariants: ["erect"]
+                }
+            },
+            discord: {
+                enabled: true,
+                albumMod: "Kapi"
+            }
+        });
+        cutscene = startDpzKapiCutscene;
+    }
+
+    function startDpzKapiCutscene(isEnd:Bool) {
+        var kapi = PlayState.instance.currentStage.getDad();
+        if (kapi?.animation == null) {
+            PlayState.instance.isInCutscene = false;
+            PlayState.instance.mayPauseGame = true;
+            return;
+        }
+
+        final kapiCamX = kapi?.cameraFocusPoint?.x ?? 0;
+        final kapiCamY = kapi?.cameraFocusPoint?.y ?? 0;
+        PlayState.instance.tweenCameraZoom(1.2, 0, false);
+        PlayState.instance.cameraFollowPoint.setPosition(kapiCamX + 80, kapiCamY); // giving a little "tween" effect
+        PlayState.instance.tweenCameraToFollowPoint(0);
+        PlayState.instance.tweenCameraZoom(1, 3, false, FlxEase.quadInOut);
+        PlayState.instance.camHUD.visible = false;
+
+        kapi.playAnimation("ddrStomp", true);
+        DpzKapiGlobalsModule.playSound("dpz/kapi/brokenpad");
+        kapi.animation.onFinish.add(onDpzKapiStopCringe);
+    }
+
+    function onDpzKapiStopCringe(name:String) {
+        if (name != "ddrStomp") return;
+        PlayState.instance.currentStage.getDad().animation.onFinish.remove(onDpzKapiStopCringe);
+        this.cutsceneController?.finish();
+    }
+}

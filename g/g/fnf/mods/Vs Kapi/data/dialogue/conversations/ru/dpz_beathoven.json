@@ -1,0 +1,71 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": true
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Не плохо для кота!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Я же тебе говорил, БФ."]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "what",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Это же ничего не значит-"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Рил.", " Погнали дальше."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Не надейся, что это будет легко..."]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["бип ди боп *жетско обосрал*"]
+        }
+    ]
+}

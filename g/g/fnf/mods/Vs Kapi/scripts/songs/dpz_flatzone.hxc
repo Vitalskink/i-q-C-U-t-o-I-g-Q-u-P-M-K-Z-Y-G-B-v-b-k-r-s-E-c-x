@@ -1,0 +1,15 @@
+package dipazio.kapi.song;
+
+import dipazio.kapi.song.DpzKapiKapiSong;
+
+class DpzKapiKapiFlatzoneSong extends DpzKapiKapiSong {
+    public function new() {
+        super('dpz_flatzone', null,
+        {
+            discord: {
+                enabled: true,
+                albumMod: "Kapi"
+            }
+        });
+    }
+}

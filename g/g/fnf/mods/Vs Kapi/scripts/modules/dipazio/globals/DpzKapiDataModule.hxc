@@ -1,0 +1,97 @@
+import flixel.FlxG;
+import funkin.save.Save;
+import funkin.ui.options.PreferencesMenu;
+import funkin.modding.module.Module;
+import funkin.ui.options.OptionsState;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import openfl.net.URLLoader;
+import openfl.net.URLRequest;
+import openfl.events.Event;
+import openfl.events.IOErrorEvent;
+import funkin.graphics.FunkinSprite;
+import funkin.util.SortUtil;
+import flixel.util.FlxSort;
+import funkin.modding.module.ModuleHandler;
+import funkin.play.PlayState;
+import funkin.util.HapticUtil;
+import funkin.util.TouchUtil;
+import funkin.modding.events.ScriptEvent;
+import funkin.modding.events.DialogueScriptEvent;
+import funkin.audio.FunkinSound;
+import funkin.util.ReflectUtil;
+import flixel.tweens.FlxTweenManager;
+import flixel.tweens.misc.VarTween;
+import flixel.tweens.misc.NumTween;
+import flixel.tweens.FlxTween;
+import funkin.ui.ButtonStyle;
+import funkin.ui.AtlasText;
+import flixel.input.keyboard.FlxKeyboard;
+import openfl.ui.Keyboard;
+import funkin.ui.ButtonStyle;
+import funkin.ui.Prompt;
+import funkin.ui.TextMenuItem;
+import funkin.ui.options.ControlsMenu;
+import funkin.data.dialogue.ConversationRegistry;
+import funkin.util.InputUtil;
+import funkin.mobile.input.ControlsHandler;
+import funkin.play.character.CharacterDataParser;
+import funkin.play.stage.StageProp;
+import StringTools;
+import funkin.data.stage.StageRegistry;
+
+using StringTools;
+
+// General Dipazio module for internal Data getters
+class DpzKapiDataModule {
+    // Just traces some formatted information
+    public static function consoleMSG(msg:Dynamic, type:String = ""):Void {
+        trace('DpzKapiDataModule<$type> ' + msg);
+    }
+
+    // Returns if a character exists on the characters list
+    public static function isCharacterListed(char:String):Bool {
+        return CharacterDataParser.listCharacterIds()?.contains(char) ?? false;
+    }
+
+    // Needs explanation?
+    public static function chartHasEvent(events:Array<Dynamic>, kind:String):Bool {
+        if (DpzKapiGlobalsModule.isEmptyString(kind) || DpzKapiGlobalsModule.isEmptyArray(events)) return false;
+        for (event in events) if (event.eventKind == kind) return true; // avoiding using .exists so we get a .00012% more performance!
+        return false;
+    }
+
+    public static function chartHasEvents(events:Array<Dynamic>, kinds:Array<String>):Bool {
+        if (DpzKapiGlobalsModule.isEmptyArray(kinds) || DpzKapiGlobalsModule.isEmptyArray(events)) return false;
+        for (event in events) {if (kinds.contains(event.eventKind)) return true;}
+        return false;
+    }
+
+    // Tries to get a prop data from a stage id, prob returns null!
+    public static function getPropDataFromStage(propName:String, stageName:String):Dynamic { // StageDataProp
+        if (DpzKapiGlobalsModule.isEmptyString(propName) || DpzKapiGlobalsModule.isEmptyString(stageName)) return null;
+        var data = StageRegistry.instance.fetchEntry(stageName)?._data?.props; // StageData
+        if (data == null) return null;
+        return data.find(p -> p?.name == propName);
+    }
+
+    // Copies the values from the base Difficulty to the newy Difficulty
+    public static function copyDifficulty(base:SongDifficulty, newy:SongDifficulty):Dynamic {
+        newy.songName = base.songName;
+        newy.songArtist = base.songArtist;
+        newy.charter = base.charter;
+        newy.timeFormat = base.timeFormat;
+        newy.divisions = base.divisions;
+        newy.timeChanges = base.timeChanges;
+        newy.looped = base.looped;
+        newy.generatedBy = base.generatedBy;
+        newy.offsets = base.offsets;
+        newy.difficultyRating = base.difficultyRating;
+        newy.album = base.album;
+        newy.stickerPack = base.stickerPack;
+        newy.stage = base.stage;
+        newy.noteStyle = base.noteStyle;
+        newy.characters = base.characters;
+        return newy;
+    }
+}

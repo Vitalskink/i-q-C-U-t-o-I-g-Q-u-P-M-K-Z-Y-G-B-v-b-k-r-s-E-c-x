@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "name": "ARCADE SHOWDOWN ANIVERSARY OST ALBUM",
+  "artists": ["PaperKitty"],
+  "albumArtAsset": "dpz/kapi/album/arcadeShowdown2_album",
+  "albumTitleAsset": "dpz/kapi/album/arcadeShowdown2-text",
+  "albumTitleOffsets": [-26, -20],
+  "albumOSTName": "VS KAPI OST",
+  "discordRPCImage": "https://github.com/mateo360p/FNF_General_Stuffy/blob/main/discordRPC/album/kapi/base/ost2.jpg?raw=true"
+}

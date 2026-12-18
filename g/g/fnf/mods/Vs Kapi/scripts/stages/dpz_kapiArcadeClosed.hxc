@@ -1,0 +1,21 @@
+package dipazio.kapi.stage;
+
+import dipazio.kapi.stage.DpzKapiStage;
+
+class DpzKapiKapiArcadeClosedStage extends DpzKapiStage
+{
+    var lightsCount:Int = 3;
+    function new(stageID:String) {
+        if (!DpzKapiGlobalsModule.isValidDataID(stageID)) stageID = "dpz_kapiArcadeClosed";
+        super(stageID);
+    }
+
+    override function onBeatHit(event:SongTimeScriptEvent):Void {
+        super.onBeatHit(event);
+        getNamedProp('lights')?.playAnimation("idle" + FlxG.random.int(1, lightsCount ?? 3), true);
+    }
+
+    override function add(spr:FlxSprite):FlxSprite {
+        return super.add(spr);
+    }
+}

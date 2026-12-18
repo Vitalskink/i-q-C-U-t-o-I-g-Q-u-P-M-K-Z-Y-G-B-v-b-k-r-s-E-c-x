@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "name": "VS. KAPI WEEK 1 - ARCADE SHOWDOWN ALBUM",
+  "artists": ["PaperKitty", "Mike Geno"],
+  "albumArtAsset": "dpz/kapi/album/arcadeShowdown_album",
+  "albumTitleAsset": "dpz/kapi/album/arcadeShowdown-text",
+  "albumTitleOffsets": [-10, -20],
+  "albumOSTName": "VS KAPI OST",
+  "discordRPCImage": "https://github.com/mateo360p/FNF_General_Stuffy/blob/main/discordRPC/album/kapi/base/ost1.jpg?raw=true"
+}

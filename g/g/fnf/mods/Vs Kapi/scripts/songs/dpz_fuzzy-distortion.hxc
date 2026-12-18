@@ -1,0 +1,21 @@
+package dipazio.kapi.song;
+
+import dipazio.kapi.song.DpzKapiKapiSong;
+
+class DpzKapiKapiFuzzyDistortionSong extends DpzKapiKapiSong {
+    public function new() {
+        super('dpz_fuzzy-distortion', null,
+        {
+            end: {
+                dialogue: {
+                    enabled: true,
+                    freeplay: true
+                }
+            },
+            discord: {
+                enabled: true,
+                albumMod: "Kapi"
+            }
+        });
+    }
+}

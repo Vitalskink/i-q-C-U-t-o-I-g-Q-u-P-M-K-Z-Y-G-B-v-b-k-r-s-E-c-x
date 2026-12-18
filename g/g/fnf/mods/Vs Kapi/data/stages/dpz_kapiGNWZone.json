@@ -1,0 +1,40 @@
+{
+	"cameraZoom": 0.9,
+	"props": [
+		{
+			"assetPath": "dpz/kapi/stage/flat",
+			"zIndex": 10,
+			"danceEvery": 0,
+			"position": [
+				-640,
+				-205
+			],
+			"animType": "sparrow",
+			"flipX": false,
+			"name": "BG",
+			"flipY": false,
+			"isPixel": false,
+			"scroll": [0.9, 0.9],
+			"animations": []
+		}
+	],
+	"version": "1.0.0",
+	"characters": {
+		"bf": {
+			"zIndex": 250,
+			"position": [800, 870],
+			"cameraOffsets": [-120, -100]
+		},
+		"gf": {
+			"zIndex": 150,
+			"position": [550, 790],
+			"cameraOffsets": [0, 0]
+		},
+		"dad": {
+			"zIndex": 200,
+			"position": [200, 870],
+			"cameraOffsets": [150, -100]
+		}
+	},
+	"name": "Flatzone"
+}

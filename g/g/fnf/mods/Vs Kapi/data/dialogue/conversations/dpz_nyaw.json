@@ -1,0 +1,103 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(My dance-pad took quite the damage.)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(I should probably cool down a little...)"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "laugh",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["This is entertaining!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(There's a lot more people...)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(And the arcade is closing soon...)"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["How about one more song, Kapi?"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Uh", ", alright!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Hopefully I can impress her this time.)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Let's settle this"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["No holding back."]
+        }
+    ]
+}

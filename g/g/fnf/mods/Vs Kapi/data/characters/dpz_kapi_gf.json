@@ -1,0 +1,32 @@
+{
+	"version": "1.0.0",
+	"name": "Girlfriend [Arcade Showdown]",
+	"renderType": "multianimateatlas",
+	"assetPath": "dpz/kapi/character/gf_kapi",
+	"startingAnimation": "danceRight",
+	"offsets": [-12, 4],
+	"cameraOffsets": [12, 8],
+	"animations": [
+		{
+			"name": "danceLeft",
+			"prefix": "Dance Left"
+		},
+		{
+			"name": "danceRight",
+			"prefix": "Dance Right"
+		},
+		{
+			"name": "cheer",
+			"prefix": "Cheer"
+		},
+		{
+			"name": "combo50",
+			"prefix": "Cheer"
+		},
+		{
+			"name": "drop70",
+			"prefix": "Crying",
+			"frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+		}
+	]
+}

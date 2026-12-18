@@ -1,0 +1,20 @@
+package dipazio.kapi.stickers;
+
+import funkin.ui.transition.stickers.StickerPack;
+
+class DpzKapiKapiDefaultStickerPack extends StickerPack {
+    public function new(stickersID:String) {
+        if (!DpzKapiGlobalsModule.isValidDataID(stickersID)) stickersID = "dpz_kapi-default";
+        super(stickersID);
+    }
+
+    override public function getRandomStickerPath(last:Bool):String {
+        if (last) {
+            if (FlxG.random.bool(5)) { // On the last stickers, there's a 5% chance that the lil secret appears
+                DpzKapiGlobalsModule.getModOptions().set(DpzKapiKapiModule.DPZ_SAVE_KEY_KAPI_SECRET_STICKERS, true);
+                return "dpz/kapi/stickerpack/picodrewthisbtw";
+            }
+        }
+        return super.getRandomStickerPath(last);
+    }
+}

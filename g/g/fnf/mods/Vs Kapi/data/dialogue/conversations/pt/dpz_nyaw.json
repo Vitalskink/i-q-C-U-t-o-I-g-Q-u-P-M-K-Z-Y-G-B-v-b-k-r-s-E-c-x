@@ -1,0 +1,103 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Meu dance-pad meio que deu ruim.)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Talvez eu devia pegar mais leve...)"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "laugh",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Isso ta divertido!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Tem muito mais gente...)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(E o arcade ja vai fechar...)"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Que acha de mais uma musica, Kapi?"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Uh", ", bora!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Com sorte dessa vez eu impressiono ela.)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Vamos acabar com isso"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Sem segurar nada."]
+        }
+    ]
+}

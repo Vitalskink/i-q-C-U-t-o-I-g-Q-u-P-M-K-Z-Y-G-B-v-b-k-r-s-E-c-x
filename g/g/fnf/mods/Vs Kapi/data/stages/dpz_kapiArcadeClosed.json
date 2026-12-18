@@ -1,0 +1,130 @@
+{
+	"cameraZoom": 0.9,
+	"props": [
+		{
+			"assetPath": "dpz/kapi/stage/sunset/BG-closed",
+			"zIndex": 10,
+			"danceEvery": 0,
+			"position": [-640, -205],
+			"animType": "sparrow",
+			"flipX": false,
+			"name": "BG",
+			"flipY": false,
+			"isPixel": false,
+			"scroll": [0.9, 0.9],
+			"animations": []
+		},
+		{
+			"startingAnimation": "idle",
+			"assetPath": "dpz/kapi/stage/lights",
+			"zIndex": 20,
+			"danceEvery": 3,
+			"position": [-640, -205],
+			"animType": "sparrow",
+			"flipX": false,
+			"name": "lights",
+			"flipY": false,
+			"isPixel": false,
+			"scroll": [0.9, 0.9],
+			"animations": [
+				{
+					"offsets": [0, 0],
+					"prefix": "idle1",
+					"name": "idle1",
+					"looped": false,
+					"frameRate": 0
+				},
+				{
+					"offsets": [0, 0],
+					"prefix": "idle2",
+					"name": "idle2",
+					"looped": false,
+					"frameRate": 0
+				},
+				{
+					"offsets": [0, 0],
+					"prefix": "idle3",
+					"name": "idle3",
+					"looped": false,
+					"frameRate": 0
+				}
+			]
+		},
+		{
+			"danceEvery": 2,
+			"assetPath": "dpz/kapi/stage/sunset/randoms",
+			"zIndex": 20,
+			"position": [-640, -200],
+			"animType": "sparrow",
+			"startingAnimation": "idle",
+			"name": "BGrandoms",
+			"isPixel": false,
+			"scroll": [0.9, 0.9],
+			"animations": [
+				{
+					"offsets": [0, 0],
+					"flipY": false,
+					"frameRate": 24,
+					"prefix": "Randoms bop",
+					"flipX": false,
+					"name": "idle"
+				}
+			]
+		},
+		{
+			"danceEvery": 0,
+			"assetPath": "dpz/kapi/stage/front",
+			"zIndex": 40,
+			"position": [-670, 615],
+			"scale": [1.1, 1.1],
+			"animType": "sparrow",
+			"flipX": false,
+			"name": "front",
+			"flipY": false,
+			"isPixel": false,
+			"alpha": 1,
+			"animations": []
+		},
+		{
+			"danceEvery": 1,
+			"zIndex": 300,
+			"position": [-680, -240],
+			"scale": [1, 1],
+			"animType": "sparrow",
+			"startingAnimation": "idle",
+			"name": "FGrandoms",
+			"isPixel": false,
+			"assetPath": "dpz/kapi/stage/sunset/FG",
+			"scroll": [0.9, 0.9],
+			"animations": [
+				{
+					"offsets": [0, 0],
+					"flipY": false,
+					"frameRate": 28,
+					"prefix": "Randoms bop",
+					"flipX": false,
+					"name": "idle"
+				}
+			]
+		}
+	],
+	"version": "1.0.0",
+	"characters": {
+		"bf": {
+			"zIndex": 250,
+			"position": [950, 860],
+			"cameraOffsets": [-120, -100]
+		},
+		"gf": {
+			"zIndex": 150,
+			"position": [720, 790],
+			"cameraOffsets": [-50, 50]
+		},
+		"dad": {
+			"zIndex": 200,
+			"position": [330, 870],
+			"cameraOffsets": [150, -100]
+		}
+	},
+	"name": "Kapi Arcade (Closed)"
+}

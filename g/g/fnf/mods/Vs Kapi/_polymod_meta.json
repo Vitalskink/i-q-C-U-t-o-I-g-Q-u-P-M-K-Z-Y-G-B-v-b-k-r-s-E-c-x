@@ -1,0 +1,31 @@
+{
+  "title": "vs. Kapi - V-Slice Port [4.0.0]",
+  "id": "dpz_kapi_port",
+  "description": "An accurate port of the Kapi Mod created by PaperKitty for V-Slice/ Base Game!",
+  "author": "Dipazio",
+  "contributors": [
+    {
+      "name": "Dipazio",
+      "role": "Mod porter, coder, composer, etc",
+      "url": "http://www.youtube.com/@dipazio347"
+    },
+    {
+      "name": "SurgeSPB + MightBeJM",
+      "role": "Nyaw Erect Song",
+      "url": "https://gamebanana.com/mods/460603"
+    },
+    {
+      "name": "Angel_810298",
+      "role": "Kapi stickers artist",
+      "url": "https://gamebanana.com/members/5444762"
+    },
+    {
+      "name": "eggsinashell",
+      "role": "Hairball (Pico Mix) helper charter",
+      "url": "https://gamebanana.com/members/5444762"
+    }
+  ],
+  "api_version": "0.8.6",
+  "mod_version": "4.0.0",
+  "license": "Apache-2.0"
+}

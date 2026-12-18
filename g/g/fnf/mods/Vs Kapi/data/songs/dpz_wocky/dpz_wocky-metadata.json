@@ -1,0 +1,26 @@
+{
+	"timeFormat": "ms",
+	"artist": "PaperKitty",
+	"charter": "Dipazio",
+	"playData": {
+		"discordRPCImage": "https://github.com/mateo360p/FNF_General_Stuffy/blob/main/discordRPC/icon/kapi/kapi.png?raw=true",
+		"stickerPack": "dpz_kapi-default",
+		"stage": "dpz_kapiArcade",
+		"noteStyle": "dpz_kapi1",
+		"songVariations": ["pico"],
+		"ratings": {
+			"easy": 3,
+			"hard": 4,
+			"normal": 4
+		},
+		"album": "dpz_arcadeShowdown",
+		"difficulties": ["easy", "normal", "hard"],
+		"characters": {"girlfriend": "dpz_kapi_gf", "opponent": "dpz_kapi", "player": "dpz_kapi_bf", "opponentVocals": ["kapi"], "playerVocals": ["bf"]}
+	},
+	"songName": "Wocky",
+	"timeChanges": [
+		{"t": 0, "bpm": 174}
+	],
+	"generatedBy": "Psych Engine v1.0.3 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

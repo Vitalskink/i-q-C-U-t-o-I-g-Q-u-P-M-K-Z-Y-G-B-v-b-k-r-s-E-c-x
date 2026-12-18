@@ -1,0 +1,21 @@
+package dipazio.kapi.stage;
+
+import dipazio.kapi.stage.DpzKapiKapiArcadeClosedStage;
+import funkin.play.PlayState;
+
+class DpzKapiKapiArcadeStage extends DpzKapiKapiArcadeClosedStage
+{
+    function new() {
+        super('dpz_kapiArcade');
+    }
+
+    override function onCreate(event:ScriptEvent):Void {
+        super.onCreate(event);
+        switch ((PlayState.instance?.currentSong?.id ?? '').toLowerCase()) {
+            case "dpz_wocky":
+                getNamedProp('lilguys')?.kill();
+                getNamedProp('lilguys')?.visible = false;
+            default:
+        }
+    }
+}

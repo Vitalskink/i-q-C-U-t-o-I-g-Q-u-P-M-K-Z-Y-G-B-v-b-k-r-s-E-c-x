@@ -1,0 +1,71 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": true
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Nada mal pra um gato!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Viu o que eu te falei, BF?"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "what",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Isso literalmente nao significa nada-"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Claro.", " Melhor a gente continuar."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Nem espera que eu pegue leve..."]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["beep di bop *xingando ate a alma dele*"]
+        }
+    ]
+}

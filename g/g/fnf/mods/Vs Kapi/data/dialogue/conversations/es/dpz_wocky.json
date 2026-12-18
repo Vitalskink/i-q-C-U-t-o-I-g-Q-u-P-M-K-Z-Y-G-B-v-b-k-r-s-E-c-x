@@ -1,0 +1,79 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": true
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Bro! Tanto tiempo de no verte!!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "wap",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["LLevando a tu nueva chica a una cita?"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Si", ", que tiene?"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "wap",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Ella esta muy fuera de tu liga bro..."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Ella seria perfecta para alguien como yo!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "wave",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Entonces muestrame lo que tienes!"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "what",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["...Enserio Girlfriend?"]
+        }
+    ]
+}

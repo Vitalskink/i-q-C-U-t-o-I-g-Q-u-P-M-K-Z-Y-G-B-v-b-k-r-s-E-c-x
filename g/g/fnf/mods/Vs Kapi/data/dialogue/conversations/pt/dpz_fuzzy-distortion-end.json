@@ -1,0 +1,159 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Ja ta ficando muito tarde", ", vamos pra casa Boyfriend."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["M-Mas. ESPERA!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["???"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["E-Eu ganhei!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Do que voce ta falando"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["..."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Eu venci ele", ", eu ganhei!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["E-E voce tem que sair comigo!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Uh...", " voce nao ganhou dele."]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["E a gente so tava se divertindo."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Que-"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Voce achou mesmo que eu ia largar meu namorado por um maluco qualquer?"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Beep. *Nao entendeu nada*"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Vamos, Boyfriend."]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "wave",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Tchau!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["MAS , ESPERA VOLTA!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["..."]
+        }
+    ]
+}

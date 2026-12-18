@@ -1,0 +1,28 @@
+package dipazio.kapi.stage;
+
+import dipazio.kapi.stage.DpzKapiKapiArcadeClosedStage;
+import flixel.util.FlxColor;
+
+class DpzKapiKapiArcadeNewStage extends DpzKapiKapiArcadeClosedStage
+{
+    function new() {
+        super('dpz_kapiArcadeNew');
+        onRestart.add(function(event) {
+            kapiAltBG(false);
+        });
+        lightsCount = 5;
+    }
+
+    public function kapiAltBG(value:Bool = true):Void {
+        (value ? getNamedProp('BG-dark')?.revive() : getNamedProp('BG-dark')?.kill());
+        (!value ? getNamedProp('BG')?.revive() : getNamedProp('BG')?.kill());
+        getNamedProp('BG-dark')?.visible = value;
+        getNamedProp('BG')?.visible = !value;
+
+        var daCol:FlxColor = value ? 0xFF876a73 : FlxColor.WHITE;
+        getBoyfriend()?.color = daCol;
+        getDad()?.color = daCol;
+        getGirlfriend()?.color = daCol;
+        getNamedProp('front')?.color = daCol;
+    }
+}

@@ -1,0 +1,112 @@
+package dipazio.kapi.song;
+
+import funkin.play.PlayState;
+import dipazio.kapi.song.DpzKapiSong;
+import funkin.graphics.FunkinSprite;
+import funkin.play.CountdownStep;
+import flixel.tweens.FlxEase;
+import funkin.Conductor;
+
+class DpzKapiKapiSong extends DpzKapiSong {
+    var playedSound:Bool = false;
+    var trafficSprite:FunkinSprite;
+
+    public function new(songID:String, ?params:Dynamic = {}, ?configuration:Dynamic = null) {
+        super(songID, params, configuration);
+        onRestart?.add(kapiRestart);
+    }
+
+    function cacheSplash():Void {
+        final week2Songs:Array<String> = ["meowgen", "scratch-post"]; // So I STILL need to automatize this-
+        var daNum:Int = 1; // stupid
+        if (week2Songs.contains(this.id)) daNum = 2;
+        DpzKapiGlobalsModule.cacheTexture("dpz/kapi/notestyle/week" + daNum + "/noteSplashes");
+    }
+
+    override function onCreate(event:ScriptEvent):Void {
+        cacheSplash();
+        trafficSprite = new FunkinSprite().loadSparrow("dpz/kapi/notestyle/kapicountdown");
+        final fps:Int = 20;
+        trafficSprite.animation.addByPrefix('start', 'start', fps, false);
+        trafficSprite.animation.addByIndices('start-hold', 'start', [2], null, fps, false);
+        trafficSprite.animation.addByPrefix('three', 'step1', fps, false);
+        trafficSprite.animation.addByPrefix('two', 'step2', fps, false);
+        trafficSprite.animation.addByPrefix('one', 'step3', fps, false);
+        trafficSprite.animation.addByPrefix('go', 'go', fps, false);
+        trafficSprite.screenCenter();
+        trafficSprite.cameras = [PlayState.instance.camHUD];
+        trafficSprite.scrollFactor.set(0, 0);
+        PlayState.instance?.add(trafficSprite);
+        super.onCreate(event);
+        trafficSprite?.alpha = 0;
+    }
+
+    override function onCountdownStart(event:CountdownScriptEvent):Void {
+        super.onCountdownStart(event);
+        if (event?.eventCanceled || playedSound) return;
+        event?.cancel();
+        trafficSprite?.alpha = 1;
+        playedSound = true;
+        DpzKapiPlayStateModule.timer(0.35, function(t) {
+            PlayState.instance?.startCountdown();
+        });
+        DpzKapiGlobalsModule.playSound("gameplay/countdown/kapi/startSong", 0.8);
+    }
+
+    override public function onCountdownStep(event:CountdownScriptEvent):Void {
+        super.onCountdownStep(event);
+        var anim:String = "";
+        switch(event.step) {
+            case CountdownStep.THREE: anim = "three";
+            case CountdownStep.TWO: anim = "two";
+            case CountdownStep.ONE: anim = "one";
+            default: anim = "go";
+        }
+        trafficSprite?.animation?.play(anim, true);
+    }
+
+    override public function onCountdownEnd(event:CountdownScriptEvent):Void {
+        super.onCountdownEnd(event);
+        DpzKapiPlayStateModule.tween(trafficSprite, {alpha: 0}, Conductor.instance.beatLengthMs / 1000, {
+            ease: FlxEase.cubeInOut,
+            onComplete: function(twn) {
+                DpzKapiPlayStateModule.cancelTweensOf(trafficSprite);
+                trafficSprite?.kill();
+            }
+        });
+    }
+
+    public function kapiRestart(event:ScriptEvent):Void {
+        playedSound = false;
+        DpzKapiPlayStateModule.cancelTweensOf(trafficSprite);
+        trafficSprite?.revive();
+        trafficSprite.animation.play("start", false);
+        trafficSprite?.alpha = 1;
+        trafficSprite?.screenCenter();
+        trafficSprite?.x += 120;
+        trafficSprite?.y -= 50;
+    }
+
+    override function onDestroy(event):Void {
+        super.onDestroy(event);
+        trafficSprite?.destroy();
+    }
+
+    ////--- Fuck polymod, again
+    override public function onPause(event:PauseScriptEvent):Void {super.onPause(event);}
+    override public function onResume(event:ScriptEvent):Void {super.onResume(event);}
+    override public function onSongLoaded(event:SongLoadScriptEvent):Void {super.onSongLoaded(event);}
+    override public function onSongStart(event:ScriptEvent):Void {super.onSongStart(event);}
+    override public function onSongEnd(event:ScriptEvent):Void {super.onSongEnd(event);}
+    override public function onGameOver(event:ScriptEvent):Void {super.onGameOver(event);}
+    override public function onSongRetry(event:SongRetryEvent):Void {super.onSongRetry(event);}
+    override public function onNoteIncoming(event:NoteScriptEvent):Void {super.onNoteIncoming(event);}
+    override public function onNoteHit(event:HitNoteScriptEvent):Void {super.onNoteHit(event);}
+    override public function onNoteMiss(event:NoteScriptEvent):Void {super.onNoteMiss(event);}
+    override public function onNoteHoldDrop(event:HoldNoteScriptEvent):Void {super.onNoteHoldDrop(event);}
+    override public function onNoteGhostMiss(event:GhostMissNoteScriptEvent):Void {super.onNoteGhostMiss(event);}
+    override public function onSongEvent(event:SongEventScriptEvent):Void {super.onSongEvent(event);}
+    override public function onStepHit(event:SongTimeScriptEvent):Void {super.onStepHit(event);}
+    override public function onBeatHit(event:SongTimeScriptEvent):Void {super.onBeatHit(event);}
+    override public function onUpdate(event:UpdateScriptEvent):Void {super.onUpdate(event);}
+}

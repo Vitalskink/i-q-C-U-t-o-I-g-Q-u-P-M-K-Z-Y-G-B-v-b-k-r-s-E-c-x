@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T00:54:58.277Z",
+  "generatedAt": "2026-12-18T01:38:22.524Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -118,6 +118,19 @@
       "hasIcon": true,
       "bytes": 193814171,
       "files": 196
+    },
+    {
+      "folder": "Vs Kapi",
+      "title": "vs. Kapi - V-Slice Port [4.0.0]",
+      "author": "Dipazio",
+      "description": "An accurate port of the Kapi Mod created by PaperKitty for V-Slice/ Base Game!",
+      "apiVersion": "0.8.6",
+      "modVersion": "4.0.0",
+      "license": "Apache-2.0",
+      "beta": true,
+      "hasIcon": true,
+      "bytes": 175400778,
+      "files": 339
     },
     {
       "folder": "Vs Nonsense V1.5 and Community Update",

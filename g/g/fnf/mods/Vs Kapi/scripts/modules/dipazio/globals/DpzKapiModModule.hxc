@@ -1,0 +1,45 @@
+package dipazio.kapi.module;
+
+import funkin.modding.module.Module;
+import funkin.ui.options.OptionsState;
+import funkin.modding.module.ModuleHandler;
+import dipazio.kapi.util.DpzKapiOptionPack;
+
+// Base Modding Module to add dpzOptions easily
+class DpzKapiModModule extends Module {
+    public static final DEFAULT_DPZ_MOD_MODULE_ID:String = "DpzKapiModModule";
+    public var optionsPacks:Array<Dynamic> = [];
+
+	public function new(?id:String, ?prior:Int) { // NEEDS TO LOAD BEFORE DPZOPTIONS
+		super(id ?? DpzKapiModModule.DEFAULT_DPZ_MOD_MODULE_ID, prior ?? DpzKapiOptionsModule.OPTIONS_MODULE_PRIORITY - 1);
+    }
+
+    override public function onStateChangeEnd(event:StateChangeScriptEvent):Void {
+        super.onStateChangeEnd(event);
+        callOptionsDefaultValues();
+        if (!DpzKapiGlobalsModule.isStateOptions(event.targetState)) return;
+        prepareOptionsToState();
+    }
+
+    // Base Options register
+    public function setOptions(id:String, funcs:Array<Dynamic>, defValues:Array<Array<Dynamic>> = []):Void {
+        if (DpzKapiGlobalsModule.isEmptyString(id) || funcs == null) return null;
+        final packy:Dynamic = new DpzKapiOptionPack(id, funcs, this);
+        for (d in defValues) packy?.setDefaultValue(d[0], d[1]);
+        optionsPacks?.push(packy);
+    }
+
+    // Options Defaults
+    public function callOptionsDefaultValues():Void {
+        if (DpzKapiGlobalsModule.isEmptyArray(optionsPacks)) return;
+        for (pack in optionsPacks) pack?.callDefaults();
+    }
+
+    // Lil' helper
+    public function prepareOptionsToState():Void {
+        if (DpzKapiGlobalsModule.isEmptyArray(optionsPacks)) return;
+        for (pack in optionsPacks) {
+            DpzKapiGlobalsModule.getOptionsModule()?.setOptionPack(pack);
+        }
+    }
+}

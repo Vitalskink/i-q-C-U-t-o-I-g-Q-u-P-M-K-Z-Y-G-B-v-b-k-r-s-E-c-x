@@ -1,0 +1,159 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Уже поздно", ", пойдем домой, Бойфренд."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Н-но. ПОДОЖДИТЕ!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["???"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Я-я победил!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["О чом ты"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["..."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Я поюедил его", ", Я победил!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Т-ты должна пойти со мной!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Эм...", " ты не победил его."]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Мы ведь просто веселились."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Чо-"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Ты реально думал, что я брошу своего парня ради какого-то незнакомца?"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Бип. *Не догоняю*"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Пойдем, Бойфренд."]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "wave",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Пока!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["НО , СТОЙ,ВЕРНИСЬ!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["..."]
+        }
+    ]
+}

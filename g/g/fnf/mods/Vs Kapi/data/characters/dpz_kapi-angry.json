@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "danceEvery": 1,
+  "startingAnimation": "idle",
+  "name": "Kapi (Angry) [Arcade Showdown]",
+  "renderType": "multisparrow",
+  "assetPath": "dpz/kapi/character/kapi/KAPI_ANGRY",
+  "offsets": [
+    10,
+    130
+  ],
+  "cameraOffsets": [
+    0,
+    120
+  ],
+  "scale": 1,
+  "singTime": 6.1,
+  "isPixel": false,
+  "flipX": false,
+  "healthIcon": {
+    "id": "dpz_kapi-angry",
+    "isPixel": false,
+    "flipX": false,
+    "scale": 1,
+    "offsets": [
+      0,
+      0
+    ]
+  },
+  "animations": [
+    {
+      "name": "singLEFT",
+      "prefix": "Kapi Angry Left",
+      "offsets": [
+        -9,
+        10
+      ],
+      "frameRate": 24
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Kapi Angry Down",
+      "offsets": [
+        0,
+        -30
+      ],
+      "frameRate": 24
+    },
+    {
+      "name": "singUP",
+      "prefix": "Kapi Angry Up",
+      "offsets": [
+        -6,
+        50
+      ],
+      "frameRate": 24
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Kapi Angry Right",
+      "offsets": [
+        0,
+        27
+      ],
+      "frameRate": 24
+    },
+    {
+      "name": "idle",
+      "prefix": "Kapi Angry Idle",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24
+    },
+    {
+      "name": "ddrStomp",
+      "prefix": "Kapi Angry Stomp",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24
+    },
+    {
+      "name": "Meow!",
+      "prefix": "Kapi Angry Meow",
+      "assetPath": "dpz/kapi/character/kapi/KAPI_ANGRY_EXTRA",
+      "offsets": [
+        160,
+        -220
+      ],
+      "frameRate": 24
+    },
+    {
+      "name": "Bruh.",
+      "prefix": "Kapi Angry Stare",
+      "assetPath": "dpz/kapi/character/kapi/KAPI_ANGRY_EXTRA",
+      "offsets": [
+        0,
+        -1
+      ],
+      "frameRate": 24
+    }
+  ]
+}

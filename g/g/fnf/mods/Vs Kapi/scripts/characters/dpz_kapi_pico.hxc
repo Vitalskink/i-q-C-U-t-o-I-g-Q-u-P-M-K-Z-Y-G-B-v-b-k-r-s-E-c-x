@@ -1,0 +1,30 @@
+package dipazio.kapi.character;
+
+import funkin.play.character.PicoPlayerBaseCharacter;
+import funkin.graphics.FunkinSprite;
+
+class DpzKapiKapiPicoCharacter extends PicoPlayerBaseCharacter
+{
+    override function get_CACHE_IMAGE_PATHS():Array<String> {
+        return ["characters/kapi/neneKapiKnifeToss"];
+    }
+
+    override function get_CACHE_SOUND_PATHS():Array<String> {
+        return [];
+    }
+
+    function new() {
+        super('dpz_kapi_pico');
+    }
+
+    override function createDeathSprites():Void {
+        final gf:Dynamic = currentStage?.getGirlfriend();
+        if (deathSpriteNene != null && !deathSpriteNene.alive) deathSpriteNene.revive();
+        deathSpriteNene = FunkinSprite.createSparrow(0, 0, "characters/kapi/neneKapiKnifeToss");
+        deathSpriteNene.x = gf.originalPosition.x + 120;
+        deathSpriteNene.y = gf.originalPosition.y;
+        deathSpriteNene.zIndex = this.zIndex - 5;
+        deathSpriteNene.animation.addByPrefix('throw', "knife toss0", 24, false);
+        deathSpriteNene.animation.onFinish.add(function(name:String) {deathSpriteNene?.kill();});
+    }
+}

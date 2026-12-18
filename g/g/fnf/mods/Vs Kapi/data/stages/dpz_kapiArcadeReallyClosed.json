@@ -1,0 +1,51 @@
+{
+	"cameraZoom": 0.9,
+	"props": [
+		{
+			"assetPath": "dpz/kapi/stage/reallyclosed/BG",
+			"zIndex": 10,
+			"danceEvery": 0,
+			"position": [-640, -205],
+			"animType": "sparrow",
+			"flipX": false,
+			"name": "BG",
+			"flipY": false,
+			"isPixel": false,
+			"scroll": [0.9, 0.9],
+			"animations": []
+		},
+		{
+			"assetPath": "dpz/kapi/stage/reallyclosed/front",
+			"zIndex": 40,
+			"danceEvery": 0,
+			"position": [-670, 615],
+			"scale": [1.1, 1.1],
+			"animType": "sparrow",
+			"flipX": false,
+			"name": "front",
+			"flipY": false,
+			"isPixel": false,
+			"scroll": [1, 1],
+			"animations": []
+		}
+	],
+	"version": "1.0.0",
+	"characters": {
+		"bf": {
+			"zIndex": 250,
+			"position": [950, 860],
+			"cameraOffsets": [-120, -100]
+		},
+		"gf": {
+			"zIndex": 150,
+			"position": [720, 790],
+			"cameraOffsets": [-50, 50]
+		},
+		"dad": {
+			"zIndex": 200,
+			"position": [330, 870],
+			"cameraOffsets": [150, -100]
+		}
+	},
+	"name": "Kapi Arcade (Night)"
+}

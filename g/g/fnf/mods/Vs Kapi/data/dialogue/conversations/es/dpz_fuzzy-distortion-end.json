@@ -1,0 +1,159 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Se esta haciendo muy tarde", ", vamos a casa Boyfriend."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["P-Pero. ESPERA!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["???"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Y-Yo gane!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["A que te refieres"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["..."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Yo lo venci", ", yo gane!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["T-Tu tienes que salir conmigo!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Uh...", " no le ganaste."]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Y nosotros solo nos estabamos divirtiendo."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Que-"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["De verdad creiste que dejaria a mi novio por un random?"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Beep. *No entiende nada*"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "idle",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Vamonos Boyfriend."]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "wave",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Chaus!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["PERO , ESPERA VUELVE!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["..."]
+        }
+    ]
+}

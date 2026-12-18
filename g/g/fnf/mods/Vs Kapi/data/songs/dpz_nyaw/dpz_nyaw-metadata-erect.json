@@ -1,0 +1,27 @@
+{
+	"timeFormat": "ms",
+	"artist": "SurgeSPB (feat. MightBeJM)",
+	"charter": "Dipazio",
+	"playData": {
+		"discordRPCImage": "https://github.com/mateo360p/FNF_General_Stuffy/blob/main/discordRPC/icon/kapi/kapi-angry.png?raw=true",
+		"stickerPack": "dpz_kapi-angry-default",
+		"stage": "dpz_kapiArcadeClosed",
+		"noteStyle": "dpz_kapi1",
+		"ratings": {
+			"nightmare": 14,
+			"erect": 12
+		},
+		"album": "dpz_arcadeShowdownExpansion",
+		"difficulties": ["erect", "nightmare"],
+		"characters": {
+			"girlfriend": "dpz_kapi_gf", "opponent": "dpz_kapi-angry", "player": "dpz_kapi_bf", "instrumental": "erect",
+			"opponentVocals": ["kapi"], "playerVocals": []
+		}
+	},
+	"songName": "Nyaw Erect",
+	"timeChanges": [
+		{"t": 0, "bpm": 200}
+	],
+	"generatedBy": "Friday Night Funkin' - v0.8.4",
+	"version": "2.2.3"
+}

@@ -1,0 +1,103 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Мой дэнспад сильно пострадал.)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Думаю, мне надо немного остыть...)"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "laugh",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Вот это развлечение!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Здесь так много людей...)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(И аркада скоро закроется...)"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Как насчёт еще одной песни, Капи?"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Эм", ", окей!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Хоть бы на этот раз её удивить.)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Давай закончим это"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Не шагу назад."]
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+package dipazio.kapi.character;
+
+import flixel.FlxG;
+import funkin.play.character.MultiAnimateAtlasCharacter;
+import funkin.play.PlayState;
+import funkin.util.Constants;
+import flixel.math.FlxPoint;
+import funkin.play.character.MultiSparrowCharacter;
+
+// I need to fix the fkin level-
+class DpzKapiKapiPyoroCharacter extends MultiSparrowCharacter
+{
+    function new() {
+        super("dpz_kapi_pyoro");
+        ignoreExclusionPref = ["lilDance"];
+    }
+
+    override public function playSingAnimation(dir:NoteDirection, miss:Bool = false, ?suffix:String = ''):Void {
+        if (FlxG.onMobile && !miss && dir >= 2) suffix = "mobile" + suffix; // fixing the notes? nuh uh let's fix the animations bru!
+        return super.playSingAnimation(dir, miss, suffix);
+    }
+}

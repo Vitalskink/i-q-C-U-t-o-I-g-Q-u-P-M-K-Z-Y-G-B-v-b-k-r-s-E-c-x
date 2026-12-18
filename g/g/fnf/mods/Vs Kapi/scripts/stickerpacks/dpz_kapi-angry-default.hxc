@@ -1,0 +1,9 @@
+package dipazio.kapi.stickers;
+
+import dipazio.kapi.stickers.DpzKapiKapiDefaultStickerPack;
+
+class DpzKapiKapiAngryDefaultStickerPack extends DpzKapiKapiDefaultStickerPack {
+    public function new() {
+        super('dpz_kapi-angry-default');
+    }
+}

@@ -1,0 +1,12 @@
+package dipazio.kapi.level;
+
+import dipazio.kapi.level.DpzKapiLevel;
+
+class DpzKapiKapiWeekOneLevel extends DpzKapiLevel
+{
+    function new() {
+        super('DpzKapiKapiWeek1');
+        freeplaySongs = ["dpz_fuzzy-distortion"];
+        freeplayUnlocked = true;
+    }
+}

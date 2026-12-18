@@ -1,0 +1,15 @@
+package dipazio.kapi.song;
+
+import dipazio.kapi.song.DpzKapiKapiSong;
+
+class DpzKapiKapiMeowgenSong extends DpzKapiKapiSong {
+    public function new() {
+        super('dpz_meowgen', null,
+        {
+            discord: {
+                enabled: true,
+                albumMod: "Kapi"
+            }
+        });
+    }
+}

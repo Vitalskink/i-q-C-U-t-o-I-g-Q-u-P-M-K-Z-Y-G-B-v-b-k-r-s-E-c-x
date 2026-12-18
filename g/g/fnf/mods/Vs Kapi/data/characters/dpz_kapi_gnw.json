@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "danceEvery": 1,
+  "startingAnimation": "idle",
+  "name": "G&W [Arcade Showdown]",
+  "renderType": "multisparrow",
+  "assetPath": "dpz/kapi/character/G&W",
+  "offsets": [
+    0,
+    70
+  ],
+  "cameraOffsets": [
+    0,
+    0
+  ],
+  "scale": 1,
+  "singTime": 4,
+  "isPixel": false,
+  "flipX": false,
+  "healthIcon": {
+    "id": "dpz_kapi_gnw"
+  },
+  "animations": [
+    {
+      "name": "singLEFT",
+      "prefix": "note sing left",
+      "offsets": [
+        20,
+        0
+      ],
+      "frameRate": 24
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "spooky sing right",
+      "offsets": [
+        0,
+        6
+      ],
+      "frameRate": 24
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "spooky DOWN note",
+      "offsets": [
+        -90,
+        10
+      ],
+      "frameRate": 24
+    },
+    {
+      "name": "danceLeft",
+      "prefix": "spooky dance idle",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 12,
+      "frameIndices": [
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "name": "danceRight",
+      "prefix": "spooky dance idle",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 10,
+      "frameIndices": [
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "name": "singUP",
+      "prefix": "spooky UP NOTE",
+      "offsets": [
+        -10,
+        6
+      ],
+      "frameRate": 24
+    }
+  ]
+}

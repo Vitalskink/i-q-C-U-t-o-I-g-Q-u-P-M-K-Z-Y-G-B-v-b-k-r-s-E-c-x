@@ -9279,6 +9279,1368 @@
         }
       ]
     },
+    "Vs Kapi": {
+      "title": "vs. Kapi - V-Slice Port [4.0.0]",
+      "bytes": 175400778,
+      "files": [
+        {
+          "path": "mods/Vs Kapi/_merge/data/players/bf.json",
+          "size": 82
+        },
+        {
+          "path": "mods/Vs Kapi/_merge/data/players/pico.json",
+          "size": 84
+        },
+        {
+          "path": "mods/Vs Kapi/_polymod_icon.png",
+          "size": 622584
+        },
+        {
+          "path": "mods/Vs Kapi/_polymod_meta.json",
+          "size": 884
+        },
+        {
+          "path": "mods/Vs Kapi/data/characters/dpz_kapi_bf.json",
+          "size": 1907
+        },
+        {
+          "path": "mods/Vs Kapi/data/characters/dpz_kapi_gf.json",
+          "size": 617
+        },
+        {
+          "path": "mods/Vs Kapi/data/characters/dpz_kapi_gnw.json",
+          "size": 1510
+        },
+        {
+          "path": "mods/Vs Kapi/data/characters/dpz_kapi_nene.json",
+          "size": 1569
+        },
+        {
+          "path": "mods/Vs Kapi/data/characters/dpz_kapi_pico.json",
+          "size": 4793
+        },
+        {
+          "path": "mods/Vs Kapi/data/characters/dpz_kapi_pyoro.json",
+          "size": 3956
+        },
+        {
+          "path": "mods/Vs Kapi/data/characters/dpz_kapi_speaker.json",
+          "size": 766
+        },
+        {
+          "path": "mods/Vs Kapi/data/characters/dpz_kapi-angry.json",
+          "size": 1916
+        },
+        {
+          "path": "mods/Vs Kapi/data/characters/dpz_kapi-new.json",
+          "size": 1528
+        },
+        {
+          "path": "mods/Vs Kapi/data/characters/dpz_kapi.json",
+          "size": 1927
+        },
+        {
+          "path": "mods/Vs Kapi/data/characters/dpz_null_pyoro.json",
+          "size": 559
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/boxes/dpz_kapi.json",
+          "size": 665
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/boxes/dpz_unknown.json",
+          "size": 664
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/dpz_beathoven.json",
+          "size": 1692
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/dpz_fuzzy-distortion-end.json",
+          "size": 4058
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/dpz_hairball.json",
+          "size": 1424
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/dpz_nyaw.json",
+          "size": 2618
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/dpz_unknown.json",
+          "size": 469
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/dpz_wocky.json",
+          "size": 1925
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/es/dpz_beathoven.json",
+          "size": 1711
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/es/dpz_fuzzy-distortion-end.json",
+          "size": 4074
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/es/dpz_hairball.json",
+          "size": 1411
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/es/dpz_nyaw.json",
+          "size": 2597
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/es/dpz_wocky.json",
+          "size": 1946
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/pt/dpz_beathoven.json",
+          "size": 1720
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/pt/dpz_fuzzy-distortion-end.json",
+          "size": 4093
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/pt/dpz_hairball.json",
+          "size": 1420
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/pt/dpz_nyaw.json",
+          "size": 2603
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/pt/dpz_wocky.json",
+          "size": 1936
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/ru/dpz_beathoven.json",
+          "size": 1791
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/ru/dpz_fuzzy-distortion-end.json",
+          "size": 4274
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/ru/dpz_hairball.json",
+          "size": 1534
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/ru/dpz_nyaw.json",
+          "size": 2776
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/conversations/ru/dpz_wocky.json",
+          "size": 2067
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/speakers/dpz_kapi_bf.json",
+          "size": 900
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/speakers/dpz_kapi_gf.json",
+          "size": 902
+        },
+        {
+          "path": "mods/Vs Kapi/data/dialogue/speakers/dpz_kapi.json",
+          "size": 1570
+        },
+        {
+          "path": "mods/Vs Kapi/data/levels/dpz_unknown.json",
+          "size": 188
+        },
+        {
+          "path": "mods/Vs Kapi/data/levels/DpzKapiKapiWeek1.json",
+          "size": 1463
+        },
+        {
+          "path": "mods/Vs Kapi/data/levels/DpzKapiKapiWeek2.json",
+          "size": 1420
+        },
+        {
+          "path": "mods/Vs Kapi/data/levels/DpzKapikapiWeekGNW.json",
+          "size": 1401
+        },
+        {
+          "path": "mods/Vs Kapi/data/levels/DpzKapiKapiWeekPyoro.json",
+          "size": 1392
+        },
+        {
+          "path": "mods/Vs Kapi/data/notestyles/dpz_kapi1.json",
+          "size": 6055
+        },
+        {
+          "path": "mods/Vs Kapi/data/notestyles/dpz_kapi2.json",
+          "size": 5983
+        },
+        {
+          "path": "mods/Vs Kapi/data/notestyles/dpz_kapiPyoro.json",
+          "size": 6268
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_beathoven/dpz_beathoven-chart.json",
+          "size": 137728
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_beathoven/dpz_beathoven-metadata.json",
+          "size": 777
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_flatzone/dpz_flatzone-chart.json",
+          "size": 124678
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_flatzone/dpz_flatzone-metadata.json",
+          "size": 732
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_fuzzy-distortion/dpz_fuzzy-distortion-chart.json",
+          "size": 116063
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_fuzzy-distortion/dpz_fuzzy-distortion-metadata.json",
+          "size": 814
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_hairball/dpz_hairball-chart-erect.json",
+          "size": 166497
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_hairball/dpz_hairball-chart-pico.json",
+          "size": 210410
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_hairball/dpz_hairball-chart.json",
+          "size": 149870
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_hairball/dpz_hairball-metadata-erect.json",
+          "size": 827
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_hairball/dpz_hairball-metadata-pico.json",
+          "size": 804
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_hairball/dpz_hairball-metadata.json",
+          "size": 839
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_meowgen/dpz_meowgen-chart.json",
+          "size": 154432
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_meowgen/dpz_meowgen-metadata.json",
+          "size": 745
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_nyaw/dpz_nyaw-chart-erect.json",
+          "size": 242181
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_nyaw/dpz_nyaw-chart.json",
+          "size": 221278
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_nyaw/dpz_nyaw-metadata-erect.json",
+          "size": 830
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_nyaw/dpz_nyaw-metadata.json",
+          "size": 820
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_nyaw/subtitles/es/pico.srt",
+          "size": 54
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_nyaw/subtitles/pico.srt",
+          "size": 55
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_nyaw/subtitles/pt/pico.srt",
+          "size": 58
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_pyoro/dpz_pyoro-chart.json",
+          "size": 90729
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_pyoro/dpz_pyoro-metadata.json",
+          "size": 755
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_scratch-post/dpz_scratch-post-chart.json",
+          "size": 227607
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_scratch-post/dpz_scratch-post-metadata.json",
+          "size": 752
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_wocky/dpz_wocky-chart.json",
+          "size": 102849
+        },
+        {
+          "path": "mods/Vs Kapi/data/songs/dpz_wocky/dpz_wocky-metadata.json",
+          "size": 808
+        },
+        {
+          "path": "mods/Vs Kapi/data/stages/dpz_kapiArcade.json",
+          "size": 2124
+        },
+        {
+          "path": "mods/Vs Kapi/data/stages/dpz_kapiArcadeClosed.json",
+          "size": 2612
+        },
+        {
+          "path": "mods/Vs Kapi/data/stages/dpz_kapiArcadeNew.json",
+          "size": 2311
+        },
+        {
+          "path": "mods/Vs Kapi/data/stages/dpz_kapiArcadeReallyClosed.json",
+          "size": 1005
+        },
+        {
+          "path": "mods/Vs Kapi/data/stages/dpz_kapiArcadeSunset.json",
+          "size": 2600
+        },
+        {
+          "path": "mods/Vs Kapi/data/stages/dpz_kapiGNWZone.json",
+          "size": 685
+        },
+        {
+          "path": "mods/Vs Kapi/data/stages/dpz_kapiPyoroStage.json",
+          "size": 1716
+        },
+        {
+          "path": "mods/Vs Kapi/data/stages/dpz_unknown.json",
+          "size": 434
+        },
+        {
+          "path": "mods/Vs Kapi/data/stickerpacks/dpz_kapi-angry-default.json",
+          "size": 571
+        },
+        {
+          "path": "mods/Vs Kapi/data/stickerpacks/dpz_kapi-default.json",
+          "size": 555
+        },
+        {
+          "path": "mods/Vs Kapi/data/ui/freeplay/albums/dpz_arcadeShowdown.json",
+          "size": 440
+        },
+        {
+          "path": "mods/Vs Kapi/data/ui/freeplay/albums/dpz_arcadeShowdown2.json",
+          "size": 426
+        },
+        {
+          "path": "mods/Vs Kapi/data/ui/freeplay/albums/dpz_arcadeShowdownExpansion.json",
+          "size": 454
+        },
+        {
+          "path": "mods/Vs Kapi/fonts/DpzKapiFOT.ttf",
+          "size": 2874632
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/album/arcadeShowdown_album.png",
+          "size": 442390
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/album/arcadeShowdown-text.png",
+          "size": 24487
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/album/arcadeShowdown-text.xml",
+          "size": 1996
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/album/arcadeShowdown2_album.png",
+          "size": 266735
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/album/arcadeShowdown2-text.png",
+          "size": 27175
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/album/arcadeShowdown2-text.xml",
+          "size": 2009
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/album/kapiModExpansion_album.png",
+          "size": 1313755
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/album/kapiModExpansion-text.png",
+          "size": 41226
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/album/kapiModExpansion-text.xml",
+          "size": 2008
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/bfKapiDeath.png",
+          "size": 2758809
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/bfKapiDeath.xml",
+          "size": 11635
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/G&W.png",
+          "size": 241781
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/G&W.xml",
+          "size": 5047
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/gf_kapi/Animation.json",
+          "size": 21606
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/gf_kapi/spritemap1.json",
+          "size": 1777
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/gf_kapi/spritemap1.png",
+          "size": 139757
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/kapi/KAPI_ANGRY_EXTRA.png",
+          "size": 1621101
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/kapi/KAPI_ANGRY_EXTRA.xml",
+          "size": 10841
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/kapi/KAPI_ANGRY.png",
+          "size": 3012678
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/kapi/KAPI_ANGRY.xml",
+          "size": 18361
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/kapi/kapi-new.png",
+          "size": 2002229
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/kapi/kapi-new.xml",
+          "size": 8200
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/kapi/KAPI.png",
+          "size": 2764867
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/kapi/KAPI.xml",
+          "size": 18814
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/lil_speaker.png",
+          "size": 81743
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/lil_speaker.xml",
+          "size": 1277
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/nene_kapi/Animation.json",
+          "size": 83060
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/nene_kapi/spritemap1.json",
+          "size": 6633
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/nene_kapi/spritemap1.png",
+          "size": 361090
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/neneKapiKnifeToss.png",
+          "size": 298747
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/neneKapiKnifeToss.xml",
+          "size": 6715
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/pico_not_meow/Animation.json",
+          "size": 18406
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/pico_not_meow/spritemap1.json",
+          "size": 3087
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/pico_not_meow/spritemap1.png",
+          "size": 199999
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/pyoro.png",
+          "size": 10094
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/character/pyoro.xml",
+          "size": 7526
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/dialogue/bf_port.png",
+          "size": 135187
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/dialogue/bf_port.xml",
+          "size": 623
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/dialogue/gf_port.png",
+          "size": 127363
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/dialogue/gf_port.xml",
+          "size": 624
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/dialogue/kapi_port.png",
+          "size": 231806
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/dialogue/kapi_port.xml",
+          "size": 1042
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/dialogue/kapiBox.png",
+          "size": 14028
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/dialogue/kapiBox.xml",
+          "size": 309
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/kapicountdown.png",
+          "size": 631156
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/kapicountdown.xml",
+          "size": 1737
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/bad.png",
+          "size": 263
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/combo.png",
+          "size": 233
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/good.png",
+          "size": 267
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/num0.png",
+          "size": 181
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/num1.png",
+          "size": 183
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/num2.png",
+          "size": 187
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/num3.png",
+          "size": 185
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/num4.png",
+          "size": 184
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/num5.png",
+          "size": 183
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/num6.png",
+          "size": 180
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/num7.png",
+          "size": 183
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/num8.png",
+          "size": 180
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/num9.png",
+          "size": 187
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/shit.png",
+          "size": 240
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/popup/sick.png",
+          "size": 304
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/pyoro-arrows.png",
+          "size": 1548
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/pyoro-arrows.xml",
+          "size": 2805
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/pyoroArrowEnds.png",
+          "size": 354
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/pyoroNoteHoldCover.png",
+          "size": 536
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/pyoroNoteHoldCover.xml",
+          "size": 2206
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/pyoroNoteSplash.png",
+          "size": 50578
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/pyoro/pyoroNoteSplash.xml",
+          "size": 12425
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week1/holdCoverBlueGreen.png",
+          "size": 35660
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week1/holdCoverBlueGreen.xml",
+          "size": 2204
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week1/holdCoverPurpleRed.png",
+          "size": 90305
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week1/holdCoverPurpleRed.xml",
+          "size": 2204
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week1/NOTE_hold_assets.png",
+          "size": 2968
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week1/notes.png",
+          "size": 23524
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week1/notes.xml",
+          "size": 663
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week1/noteSplashes.png",
+          "size": 601703
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week1/noteSplashes.xml",
+          "size": 4484
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week1/noteStrumline.png",
+          "size": 1125630
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week1/noteStrumline.xml",
+          "size": 6403
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/holdCoverBlue.png",
+          "size": 89908
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/holdCoverBlue.xml",
+          "size": 2134
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/holdCoverGreen.png",
+          "size": 88659
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/holdCoverGreen.xml",
+          "size": 2148
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/holdCoverPurple.png",
+          "size": 94999
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/holdCoverPurple.xml",
+          "size": 2162
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/holdCoverRed.png",
+          "size": 93082
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/holdCoverRed.xml",
+          "size": 2120
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/NOTE_hold_assets.png",
+          "size": 4865
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/notes.png",
+          "size": 25480
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/notes.xml",
+          "size": 663
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/noteSplashes.png",
+          "size": 970501
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/noteSplashes.xml",
+          "size": 4491
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/noteStrumline.png",
+          "size": 1304459
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/notestyle/week2/noteStrumline.xml",
+          "size": 7392
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/deathNew/Animation.json",
+          "size": 24569
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/deathNew/spritemap1.json",
+          "size": 784
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/deathNew/spritemap1.png",
+          "size": 852475
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/def/BG.png",
+          "size": 755266
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/def/littleguys.png",
+          "size": 74046
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/def/littleguys.xml",
+          "size": 1775
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/flat.png",
+          "size": 220433
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/front.png",
+          "size": 73566
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/lights.png",
+          "size": 442316
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/lights.xml",
+          "size": 632
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/masks/kapi-angry_mask.png",
+          "size": 175013
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/new/BG-dark.png",
+          "size": 404697
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/new/BG.png",
+          "size": 406596
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/new/dvd.png",
+          "size": 157213
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/new/dvd.xml",
+          "size": 1832
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/new/front.png",
+          "size": 111604
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/new/new_lights.png",
+          "size": 105267
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/new/new_lights.xml",
+          "size": 908
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/pyoro/BG.png",
+          "size": 1191
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/pyoro/bg1.png",
+          "size": 1984
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/pyoro/bg2.png",
+          "size": 1984
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/pyoro/bg3.png",
+          "size": 2030
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/pyoro/bg4.png",
+          "size": 1163
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/pyoro/box.png",
+          "size": 759
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/pyoro/st1.png",
+          "size": 1100
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/pyoro/st2.png",
+          "size": 1087
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/pyoro/st3.png",
+          "size": 1940
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/pyoro/st4.png",
+          "size": 1165
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/pyoro/st5.png",
+          "size": 652
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/reallyclosed/BG.png",
+          "size": 567854
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/reallyclosed/front.png",
+          "size": 67291
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/sunset/BG-closed.png",
+          "size": 837490
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/sunset/BG.png",
+          "size": 835308
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/sunset/FG.png",
+          "size": 272438
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/sunset/FG.xml",
+          "size": 929
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/sunset/randoms.png",
+          "size": 542983
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stage/sunset/randoms.xml",
+          "size": 936
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stickerpack/bf/angrySticker1.png",
+          "size": 21870
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stickerpack/bf/angrySticker2.png",
+          "size": 20990
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stickerpack/bf/angrySticker3.png",
+          "size": 24195
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stickerpack/bf/kapiSticker1.png",
+          "size": 21443
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stickerpack/bf/kapiSticker2.png",
+          "size": 20851
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stickerpack/bf/kapiSticker3.png",
+          "size": 22165
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/stickerpack/picodrewthisbtw.png",
+          "size": 25441
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/storymenu/backgrounds/gnw.png",
+          "size": 82781
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/storymenu/backgrounds/pyoro.png",
+          "size": 94603
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/storymenu/backgrounds/week1.png",
+          "size": 145261
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/storymenu/backgrounds/week2.png",
+          "size": 177176
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/storymenu/props/kapi_bg.png",
+          "size": 397462
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/storymenu/props/kapi_bg.xml",
+          "size": 767
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/storymenu/titles/gnw.png",
+          "size": 10591
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/storymenu/titles/pyoro.png",
+          "size": 10846
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/storymenu/titles/week1.png",
+          "size": 6942
+        },
+        {
+          "path": "mods/Vs Kapi/images/dpz/kapi/storymenu/titles/week2.png",
+          "size": 8392
+        },
+        {
+          "path": "mods/Vs Kapi/images/freeplay/icons/dpz_kapi_gnwpixel.png",
+          "size": 803
+        },
+        {
+          "path": "mods/Vs Kapi/images/freeplay/icons/dpz_kapi_gnwpixel.xml",
+          "size": 1486
+        },
+        {
+          "path": "mods/Vs Kapi/images/freeplay/icons/dpz_kapi-angrypixel.png",
+          "size": 2123
+        },
+        {
+          "path": "mods/Vs Kapi/images/freeplay/icons/dpz_kapi-angrypixel.xml",
+          "size": 871
+        },
+        {
+          "path": "mods/Vs Kapi/images/freeplay/icons/dpz_kapi-newpixel.png",
+          "size": 2349
+        },
+        {
+          "path": "mods/Vs Kapi/images/freeplay/icons/dpz_kapi-newpixel.xml",
+          "size": 1750
+        },
+        {
+          "path": "mods/Vs Kapi/images/freeplay/icons/dpz_kapipixel.png",
+          "size": 1954
+        },
+        {
+          "path": "mods/Vs Kapi/images/freeplay/icons/dpz_kapipixel.xml",
+          "size": 865
+        },
+        {
+          "path": "mods/Vs Kapi/images/freeplay/icons/dpz_null_pyoropixel.png",
+          "size": 1836
+        },
+        {
+          "path": "mods/Vs Kapi/images/freeplay/icons/dpz_null_pyoropixel.xml",
+          "size": 1764
+        },
+        {
+          "path": "mods/Vs Kapi/images/icons/icon-dpz_kapi_gnw.png",
+          "size": 11096
+        },
+        {
+          "path": "mods/Vs Kapi/images/icons/icon-dpz_kapi_pyoro.png",
+          "size": 9832
+        },
+        {
+          "path": "mods/Vs Kapi/images/icons/icon-dpz_kapi-angry.png",
+          "size": 11437
+        },
+        {
+          "path": "mods/Vs Kapi/images/icons/icon-dpz_kapi-new.png",
+          "size": 12865
+        },
+        {
+          "path": "mods/Vs Kapi/images/icons/icon-dpz_kapi.png",
+          "size": 22294
+        },
+        {
+          "path": "mods/Vs Kapi/music/gameplay/gameover/gameOver-newKapi.ogg",
+          "size": 2838497
+        },
+        {
+          "path": "mods/Vs Kapi/music/gameplay/gameover/gameOverEnd-newKapi.ogg",
+          "size": 103983
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/characters/dpz_kapi_nene.hxc",
+          "size": 210
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/characters/dpz_kapi_pico.hxc",
+          "size": 1131
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/characters/dpz_kapi_pyoro.hxc",
+          "size": 790
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/dialogue/boxes/DpzKapiKapiDialogueBox.hxc",
+          "size": 201
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/levels/DpzKapiKapiWeek1.hxc",
+          "size": 280
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/classes/DpzKapiConductor.hxc",
+          "size": 6413
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/classes/DpzKapiCutsceneController.hxc",
+          "size": 16320
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/classes/DpzKapiCutsceneSprite.hxc",
+          "size": 1625
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/classes/DpzKapiOrderedMap.hxc",
+          "size": 904
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/classes/DpzKapiSignal.hxc",
+          "size": 4906
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/classes/DpzKapiTimeline.hxc",
+          "size": 6570
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/classes/DpzKapiTimeMark.hxc",
+          "size": 1714
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/classes/DpzKapiVideoSprite.hxc",
+          "size": 5814
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/classes/options/DpzKapiControlBinder.hxc",
+          "size": 4429
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/classes/options/DpzKapiOptionBuilder.hxc",
+          "size": 6624
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/classes/options/DpzKapiOptionPack.hxc",
+          "size": 1005
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/globals/DpzKapiCutsceneModule.hxc",
+          "size": 4837
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/globals/DpzKapiDataModule.hxc",
+          "size": 3990
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/globals/DpzKapiGlobalsModule.hxc",
+          "size": 17180
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/globals/DpzKapiModModule.hxc",
+          "size": 1813
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/globals/DpzKapiObjectModule.hxc",
+          "size": 10045
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/globals/DpzKapiOptionsModule.hxc",
+          "size": 12908
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/globals/DpzKapiPlayStateModule.hxc",
+          "size": 15758
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/objects/DpzKapiDialogueBox.hxc",
+          "size": 2720
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/objects/DpzKapiLevel.hxc",
+          "size": 2033
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/objects/DpzKapiSong.hxc",
+          "size": 29983
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/objects/DpzKapiSpriteConversation.hxc",
+          "size": 1515
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/objects/DpzKapiStage.hxc",
+          "size": 4494
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/objects/DpzKapiSwitchableSong.hxc",
+          "size": 6649
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/dipazio/shaders/DpzKapiAdjustColorShader.hxc",
+          "size": 3105
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/DpzKapiKapiDeathModule.hxc",
+          "size": 3401
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/DpzKapiKapiModule.hxc",
+          "size": 477
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/modules/DpzKapiKapiSong.hxc",
+          "size": 5317
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/songs/dpz_beathoven.hxc",
+          "size": 458
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/songs/dpz_flatzone.hxc",
+          "size": 335
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/songs/dpz_fuzzy-distortion.hxc",
+          "size": 506
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/songs/dpz_hairball.hxc",
+          "size": 1939
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/songs/dpz_meowgen.hxc",
+          "size": 333
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/songs/dpz_nyaw.hxc",
+          "size": 1873
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/songs/dpz_pyoro.hxc",
+          "size": 7858
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/songs/dpz_scratch-post.hxc",
+          "size": 748
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/songs/dpz_wocky.hxc",
+          "size": 450
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/stages/dpz_kapiArcade.hxc",
+          "size": 605
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/stages/dpz_kapiArcadeClosed.hxc",
+          "size": 631
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/stages/dpz_kapiArcadeNew.hxc",
+          "size": 933
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/stages/dpz_kapiArcadeReallyClosed.hxc",
+          "size": 1996
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/stages/dpz_kapiArcadeSunset.hxc",
+          "size": 236
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/stages/dpz_kapiPyoroStage.hxc",
+          "size": 2387
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/stickerpacks/dpz_kapi-angry-default.hxc",
+          "size": 258
+        },
+        {
+          "path": "mods/Vs Kapi/scripts/stickerpacks/dpz_kapi-default.hxc",
+          "size": 795
+        },
+        {
+          "path": "mods/Vs Kapi/shaders/dpz/kapi/adjustColor.frag",
+          "size": 593
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_beathoven/Inst.ogg",
+          "size": 2445151
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_beathoven/Voices-kapi.ogg",
+          "size": 2373118
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_flatzone/Inst.ogg",
+          "size": 6832196
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_flatzone/Voices-gnw.ogg",
+          "size": 993469
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_fuzzy-distortion/Inst.ogg",
+          "size": 2984666
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_fuzzy-distortion/Voices-kapi.ogg",
+          "size": 2974824
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_hairball/Inst-erect.ogg",
+          "size": 7075097
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_hairball/Inst-pico.ogg",
+          "size": 4095054
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_hairball/Inst.ogg",
+          "size": 9567728
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_hairball/Voices-bf-erect.ogg",
+          "size": 6979516
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_hairball/Voices-kapi-erect.ogg",
+          "size": 6593281
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_hairball/Voices-kapi-pico.ogg",
+          "size": 4015431
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_hairball/Voices-kapi.ogg",
+          "size": 6654473
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_hairball/Voices-pico-pico.ogg",
+          "size": 4122012
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_meowgen/Inst.ogg",
+          "size": 6846597
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_meowgen/Voices-kapi.ogg",
+          "size": 6695692
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_nyaw/Inst-erect.ogg",
+          "size": 9268333
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_nyaw/Inst.ogg",
+          "size": 8269470
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_nyaw/Voices-kapi-erect.ogg",
+          "size": 6401095
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_nyaw/Voices-kapi.ogg",
+          "size": 6147192
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_pyoro/Inst.ogg",
+          "size": 3372015
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_pyoro/Voices-pyoro.ogg",
+          "size": 3425240
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_scratch-post/Inst.ogg",
+          "size": 6335620
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_scratch-post/Voices-kapi.ogg",
+          "size": 6228253
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_wocky/Inst.ogg",
+          "size": 2452265
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_wocky/Voices-bf.ogg",
+          "size": 1409814
+        },
+        {
+          "path": "mods/Vs Kapi/songs/dpz_wocky/Voices-kapi.ogg",
+          "size": 2079701
+        },
+        {
+          "path": "mods/Vs Kapi/sounds/dpz/kapi/brokenpad.ogg",
+          "size": 53740
+        },
+        {
+          "path": "mods/Vs Kapi/sounds/dpz/kapi/dipaziolib/pixelText.ogg",
+          "size": 4567
+        },
+        {
+          "path": "mods/Vs Kapi/sounds/gameplay/countdown/kapi/introGO.ogg",
+          "size": 58280
+        },
+        {
+          "path": "mods/Vs Kapi/sounds/gameplay/countdown/kapi/introTick.ogg",
+          "size": 48812
+        },
+        {
+          "path": "mods/Vs Kapi/sounds/gameplay/countdown/kapi/startSong.ogg",
+          "size": 85984
+        },
+        {
+          "path": "mods/Vs Kapi/sounds/gameplay/gameover/fnf_loss_sfx-newKapi.ogg",
+          "size": 26952
+        }
+      ]
+    },
     "Vs Nonsense V1.5 and Community Update": {
       "title": "Vs Nonsense V1.5 + Community Update",
       "bytes": 202901318,
@@ -12790,6 +14152,6 @@
       ]
     }
   },
-  "contentHash": "4aaff8638491ea19228b9f5abccfb62e63c347f6",
-  "generatedAt": "2026-12-17T00:54:58.277Z"
+  "contentHash": "7b2e58b173a34a8c8175e0bc1eb81a7b61d385a8",
+  "generatedAt": "2026-12-18T01:38:22.524Z"
 }

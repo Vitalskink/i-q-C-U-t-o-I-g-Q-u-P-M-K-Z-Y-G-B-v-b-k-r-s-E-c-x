@@ -1,0 +1,54 @@
+package dipazio.kapi.song;
+
+import funkin.play.PlayState;
+import funkin.play.PlayStatePlaylist;
+import dipazio.kapi.song.DpzKapiKapiSong;
+import flixel.FlxG;
+
+class DpzKapiKapiNyawSong extends DpzKapiKapiSong {
+    var shutBeat:Int;
+    public function new() {
+        super('dpz_nyaw', null,
+        {
+            start: {
+                dialogue: {
+                    enabled: true
+                }
+            },
+            discord: {
+                enabled: true,
+                albumMod: "Kapi"
+            }
+        });
+        onRestart.add(nyawRestart);
+    }
+
+    override function onSongStart(event):Void {
+        super.onSongStart(event);
+        if (!Preferences.subtitles || !DpzKapiPlayStateModule.isPico()) return; // TODO: autosystem for dis
+
+        PlayState.instance.subtitles.alignment = !Preferences.downscroll ? 'bottom' : 'top';
+        final key:String = DpzKapiGlobalsModule.getOptionsModule()?.getLanguageKey();
+        if (dakey == null) return;
+        var dakey:String = 'songs/dpz_nyaw/subtitles/' +  (key == "" ? key : key + "/") + 'pico';
+        PlayState.instance.subtitles.assignSubtitles(dakey, FlxG.sound?.music);
+    }
+
+    override function onCreate(event:ScriptEvent):Void {
+        super.onCreate(event);
+        if (DpzKapiPlayStateModule.isPico()) {
+            PlayState.instance?.currentStage?.getBoyfriend()?.ignoreExclusionPref?.push("hey");
+            shutBeat = 443;
+        } else shutBeat = 437;
+    }
+
+    public function nyawRestart(event:ScriptEvent):Void {
+        PlayState.instance.camGame?.visible = true;
+    }
+
+    override function onBeatHit(event:SongTimeScriptEvent):Void {
+        super.onBeatHit(event);
+        if (DpzKapiPlayStateModule.isErect()) return;
+        if (event.beat == shutBeat) PlayState.instance?.camGame?.visible = false;
+    }
+}

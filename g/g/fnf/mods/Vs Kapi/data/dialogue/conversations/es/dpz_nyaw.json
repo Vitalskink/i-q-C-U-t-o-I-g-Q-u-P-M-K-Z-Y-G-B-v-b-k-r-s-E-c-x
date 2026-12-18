@@ -1,0 +1,103 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": false
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Mi dance-pad medio que se dano.)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Tal vez me deberia calmar un poco...)"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "laugh",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Esto es divertido!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "stare",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Hay mucha mas gente...)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Y el arcade ya cierra pronto...)"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Que te parece una cancion mas, Kapi?"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Uh", ", dale!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "confused",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["(Con suerte esta vez la impresiono.)"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "mad",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Terminemos esto"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "cute",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Sin contenernos."]
+        }
+    ]
+}

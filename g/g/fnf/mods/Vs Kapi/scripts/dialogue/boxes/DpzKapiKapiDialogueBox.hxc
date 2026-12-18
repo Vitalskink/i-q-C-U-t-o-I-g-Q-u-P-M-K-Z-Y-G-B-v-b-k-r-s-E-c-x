@@ -1,0 +1,10 @@
+package dipazio.kapi.dialogue;
+
+import dipazio.kapi.dialogue.DpzKapiDialogueBox;
+
+class DpzKapiKapiDialogueBox extends DpzKapiDialogueBox
+{
+	public function new() {
+		super("dpz_kapi");
+	}
+}

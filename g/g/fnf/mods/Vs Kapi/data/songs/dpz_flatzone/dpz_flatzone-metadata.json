@@ -1,0 +1,24 @@
+{
+	"timeFormat": "ms",
+	"artist": "PaperKitty",
+	"charter": "Dipazio",
+	"playData": {
+		"discordRPCImage": "https://github.com/mateo360p/FNF_General_Stuffy/blob/main/discordRPC/icon/kapi/gnw.png?raw=true",
+		"stage": "dpz_kapiGNWZone",
+		"noteStyle": "dpz_kapi1",
+		"ratings": {
+			"easy": 3,
+			"hard": 5,
+			"normal": 4
+		},
+		"album": "dpz_arcadeShowdown",
+		"difficulties": ["easy", "normal", "hard"],
+		"characters": {"girlfriend": "dpz_kapi_gf", "opponent": "dpz_kapi_gnw", "player": "bf", "opponentVocals": ["gnw"], "playerVocals": []}
+	},
+	"songName": "Flatzone",
+	"timeChanges": [
+		{"t": 0, "bpm": 160}
+	],
+	"generatedBy": "Psych Engine v1.0.3 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

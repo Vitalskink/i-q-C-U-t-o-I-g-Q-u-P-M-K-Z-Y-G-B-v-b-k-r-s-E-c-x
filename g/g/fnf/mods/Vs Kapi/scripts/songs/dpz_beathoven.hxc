@@ -1,0 +1,20 @@
+package dipazio.kapi.song;
+
+import dipazio.kapi.song.DpzKapiKapiSong;
+
+class DpzKapiKapiBeathovenSong extends DpzKapiKapiSong {
+    public function new() {
+        super('dpz_beathoven', null,
+        {
+            start: {
+                dialogue: {
+                    enabled: true
+                }
+            },
+            discord: {
+                enabled: true,
+                albumMod: "Kapi"
+            }
+        });
+    }
+}

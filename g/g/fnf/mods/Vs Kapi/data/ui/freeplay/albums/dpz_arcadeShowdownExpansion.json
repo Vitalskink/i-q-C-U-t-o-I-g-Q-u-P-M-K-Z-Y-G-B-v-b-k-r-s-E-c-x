@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "name": "VS. KAPI - ARCADE SHOWDOWN EXPANSION ALBUM",
+  "artists": ["Dipazio", "SurgeSPB", "MightBeJM"],
+  "albumArtAsset": "dpz/kapi/album/kapiModExpansion_album",
+  "albumTitleAsset": "dpz/kapi/album/kapiModExpansion-text",
+  "albumTitleOffsets": [-11, -20],
+  "albumOSTName": "KAPI EXP.",
+  "discordRPCImage": "https://github.com/mateo360p/FNF_General_Stuffy/blob/main/discordRPC/album/kapi/expansion.jpg?raw=true"
+}

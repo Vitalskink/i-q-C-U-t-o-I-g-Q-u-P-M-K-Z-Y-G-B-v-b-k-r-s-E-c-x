@@ -1,0 +1,12 @@
+import dipazio.kapi.module.DpzKapiModModule;
+
+class DpzKapiKapiModule extends DpzKapiModModule {
+    public static final DPZ_SAVE_KEY_KAPI_SECRET_STICKERS:String = "dipazioSecret_KapiStickers";
+	public function new() {
+		super('DpzKapiKapiModule');
+    }
+
+    override public function onStateChangeEnd(event:StateChangeScriptEvent) {
+        DpzKapiGlobalsModule.getOptionsModule()?.setDefaultSave(DpzKapiKapiModule.DPZ_SAVE_KEY_KAPI_SECRET_STICKERS, false);
+    }
+}

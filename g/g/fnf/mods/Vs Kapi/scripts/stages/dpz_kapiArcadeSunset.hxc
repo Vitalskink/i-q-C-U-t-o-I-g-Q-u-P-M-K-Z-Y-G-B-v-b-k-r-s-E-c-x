@@ -1,0 +1,10 @@
+package dipazio.kapi.stage;
+
+import dipazio.kapi.stage.DpzKapiKapiArcadeClosedStage;
+
+class DpzKapiKapiArcadeSunsetStage extends DpzKapiKapiArcadeClosedStage
+{
+    function new() {
+        super('dpz_kapiArcadeSunset');
+    }
+}

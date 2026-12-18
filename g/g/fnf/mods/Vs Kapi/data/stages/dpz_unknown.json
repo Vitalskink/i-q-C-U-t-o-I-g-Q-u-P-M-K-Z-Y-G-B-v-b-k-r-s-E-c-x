@@ -1,0 +1,23 @@
+{
+  "props": [],
+  "cameraZoom": 1.0,
+  "version": "1.0.0",
+  "characters": {
+    "bf": {
+      "zIndex": 300,
+      "position": [0, 0],
+      "cameraOffsets": [0, 0]
+    },
+    "dad": {
+      "zIndex": 200,
+      "position": [0, 0],
+      "cameraOffsets": [0, 0]
+    },
+    "gf": {
+      "zIndex": 100,
+      "position": [0, 0],
+      "cameraOffsets": [0, 0]
+    }
+  },
+  "name": "DPZ: what are u lookin at"
+}

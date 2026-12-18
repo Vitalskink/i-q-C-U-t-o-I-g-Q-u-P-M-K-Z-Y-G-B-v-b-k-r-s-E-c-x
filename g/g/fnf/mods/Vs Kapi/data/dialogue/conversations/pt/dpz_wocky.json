@@ -1,0 +1,79 @@
+{
+    "version": "1.0.0",
+
+    "backdrop": {
+        "type": "solid",
+        "fadeTime": 2.0,
+        "color": "#BFB3DFD8"
+    },
+
+    "music": {
+        "asset": "",
+        "fadeTime": 0,
+        "looped": true
+    },
+
+    "outro": {
+        "type": "fade",
+        "fadeTime": 1.0
+    },
+
+    "dialogue": [
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Bro! Quanto tempo sem te ver!!"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "wap",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Levando tua nova mina pra um encontro?"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Sim", ", qual e?"]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "wap",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Ela ta muito fora da tua liga, bro..."]
+        },
+        {
+            "speaker": "dpz_kapi",
+            "speakerAnimation": "talk",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Ela seria perfeita pra alguem tipo eu!"]
+        },
+        {
+            "speaker": "dpz_kapi_gf",
+            "speakerAnimation": "wave",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["Entao me mostra o que tu tem!"]
+        },
+        {
+            "speaker": "dpz_kapi_bf",
+            "speakerAnimation": "what",
+            "box": "dpz_kapi",
+            "boxAnimation": "idle",
+
+            "text": ["...Serio, Girlfriend?"]
+        }
+    ]
+}

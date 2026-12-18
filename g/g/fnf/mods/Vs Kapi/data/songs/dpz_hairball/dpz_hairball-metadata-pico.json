@@ -1,0 +1,24 @@
+{
+	"timeFormat": "ms",
+	"artist": "Dipazio",
+	"charter": "Dipazio + eggsinashell",
+	"playData": {
+		"discordRPCImage": "https://github.com/mateo360p/FNF_General_Stuffy/blob/main/discordRPC/icon/kapi/kapi-angry.png?raw=true",
+		"stage": "dpz_kapiArcadeSunset",
+		"noteStyle": "dpz_kapi1",
+		"ratings": {
+			"easy": 7,
+			"hard": 9,
+			"normal": 8
+		},
+		"album": "dpz_arcadeShowdownExpansion",
+		"difficulties": ["hard"],
+		"characters": {"girlfriend": "dpz_kapi_nene", "opponent": "dpz_kapi-angry", "player": "dpz_kapi_pico", "instrumental": "pico", "opponentVocals": ["kapi"], "playerVocals": ["pico"]}
+	},
+	"songName": "Hairball (Pico Mix)",
+	"timeChanges": [
+		{"t": 0, "bpm": 118}
+	],
+	"generatedBy": "Psych Engine v1.0.3 - Chart Editor V-Slice Exporter",
+	"version": "2.2.3"
+}

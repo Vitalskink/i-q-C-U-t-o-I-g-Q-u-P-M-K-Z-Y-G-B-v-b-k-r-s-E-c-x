@@ -1,0 +1,22 @@
+package dipazio.kapi.song;
+
+import funkin.play.PlayState;
+import dipazio.kapi.song.DpzKapiKapiSong;
+
+class DpzKapiKapiScratchPostSong extends DpzKapiKapiSong {
+    public function new() {
+        super('dpz_scratch-post', null,
+        {
+            discord: {
+                enabled: true,
+                albumMod: "Kapi"
+            }
+        });
+    }
+
+    override function onBeatHit(event:SongTimeScriptEvent):Void {
+        super.onBeatHit(event);
+        if (event.beat == 144) DpzKapiGlobalsModule.callScriptedFunction(PlayState.instance?.currentStage, "kapiAltBG", [true]);
+        else if (event.beat == 360) DpzKapiGlobalsModule.callScriptedFunction(PlayState.instance?.currentStage, "kapiAltBG", [false]);
+    }
+}
