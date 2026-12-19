@@ -1,4 +1,5 @@
 import flixel.FlxG;
+import funkin.Conductor;
 import funkin.modding.module.Module;
 import funkin.play.PlayState;
 import funkin.save.Save;
@@ -6,19 +7,48 @@ import funkin.ui.options.OptionsState;
 
 class BfSickAlts extends Module
 {
+  // The custom idle is "idle-sickalt" (instead of the song's own "idle-alt"), so we can always tell
+  // whether WE switched the idle on, or a song script did.
+  static final IDLE_SUFFIX:String = '-sickalt';
+
+  // Pico stays in the custom idle for this fraction of the gap until the next note (counted from when he stops singing),
+  // then eases back to the normal idle. A 10 beat gap means 5 beats of custom idle.
+  static final IDLE_WAIT_FRACTION:Float = 0.5;
+
+  // Used when there are no notes left in the song.
+  static final IDLE_WAIT_BEATS_NO_NOTES:Float = 2;
+
+  // Length of the "trans" animation: 19 frames at 24 fps. The transition only starts if no note arrives before it ends.
+  static final TRANSITION_MS:Float = 792;
+
+  // Pico's Extras: gaps (time until his next note) of at least this long make him mock the opponent ("yapping"),
+  // or fall asleep ("eepy").
+  static final MOCK_MIN_MS:Float = 7000;
+  static final SLEEP_MIN_MS:Float = 10000;
+
+  var watching:Bool = false;
+  var owner = null;
+  var idleActive:Bool = false;
+  var quietBeats:Float = 0;
+  var waitBeats:Float = -1;
+  var gapMs:Float = 0;
+  var extraDone:Bool = false;
+  var extraKind:String = '';
+  var extraDelayMs:Float = -1;
+  var noteIndex:Int = 0;
+  var lastPosition:Float = 0;
+
   public function new()
   {
     super('BfSickAlts');
   }
 
+  // ------------------------------------------------------------------ note hits
+
   override function onNoteHit(event:HitNoteScriptEvent)
   {
     super.onNoteHit(event);
     if (event.eventCanceled || !event.note.noteData.getMustHitNote()) return;
-
-    // Only normal and "alt" notes. Hey, cheer, noanim, etc. behave as usual.
-    var kind = event.note.noteData.kind;
-    if (kind != null && kind != '' && kind != 'alt') return;
 
     var bf = PlayState.instance?.currentStage?.getBoyfriend();
     if (bf == null) return;
@@ -27,6 +57,24 @@ class BfSickAlts extends Module
     var isBf:Bool = bf.characterId == 'bf' || bf.characterId == 'bf-whitty';
     var isPico:Bool = bf.characterId == 'pico-playable' || bf.characterId == 'pico-whitty';
     if (!isBf && !isPico) return;
+
+    var who:String = getWho();
+    var enabled:Bool = who == 'Both' || (who == 'BF' && isBf) || (who == 'Pico' && isPico);
+
+    // Pico's Extras: custom idle while the latest hit is Sick, plus the mock / sleep animations on long waits.
+    if (enabled && getExtras() && bf.hasAnimation('idle' + IDLE_SUFFIX))
+    {
+      if (event.judgement == 'sick') startAltIdle(bf);
+      else stopAltIdle(bf, false);
+
+      watching = true;
+      owner = bf;
+      resetQuiet();
+    }
+
+    // Only normal and "alt" notes. Hey, cheer, noanim, etc. behave as usual.
+    var kind = event.note.noteData.kind;
+    if (kind != null && kind != '' && kind != 'alt') return;
 
     var direction:Int = event.note.noteData.getDirection();
     var anim:String = 'sing' + ['LEFT', 'DOWN', 'UP', 'RIGHT'][direction];
@@ -38,14 +86,164 @@ class BfSickAlts extends Module
       if (event.eventCanceled || PlayState.instance?.currentStage?.getBoyfriend() != bf) return;
 
       var wanted:String = anim;
-      var who:String = getWho();
-      var enabled:Bool = who == 'Both' || (who == 'BF' && isBf) || (who == 'Pico' && isPico);
       if (enabled && event.judgement == 'sick' && bf.hasAnimation(anim + '-alt') && FlxG.random.bool(getChance())) wanted = anim + '-alt';
 
       bf.playAnimation(wanted, true);
       bf.holdTimer = 0;
     });
   }
+
+  override function onNoteMiss(event:HitNoteScriptEvent)
+  {
+    super.onNoteMiss(event);
+    if (!event.note.noteData.getMustHitNote() || !watching) return;
+    stopAltIdle(owner, false);
+    resetQuiet();
+  }
+
+  // ------------------------------------------------------------------ custom idle
+
+  function startAltIdle(bf)
+  {
+    if (idleActive) return;
+
+    // If a song script already picked an idle (like the song's own "-alt"), leave it alone.
+    if (bf.idleSuffix != '') return;
+
+    idleActive = true;
+    bf.idleSuffix = IDLE_SUFFIX;
+  }
+
+  function stopAltIdle(bf, playTransition:Bool)
+  {
+    idleActive = false;
+    if (bf == null || bf.idleSuffix != IDLE_SUFFIX) return;
+
+    bf.idleSuffix = '';
+
+    // Ease back into the normal idle, but never on top of a sing or special animation.
+    if (playTransition && bf.getCurrentAnimation().indexOf('idle') == 0 && bf.hasAnimation('trans' + IDLE_SUFFIX))
+    {
+      bf.playAnimation('trans' + IDLE_SUFFIX, true);
+    }
+  }
+
+  // ------------------------------------------------------------------ waiting between notes
+
+  function resetQuiet()
+  {
+    quietBeats = 0;
+    waitBeats = -1;
+    extraDone = false;
+    extraKind = '';
+    extraDelayMs = -1;
+  }
+
+  function stopWatching()
+  {
+    watching = false;
+    idleActive = false;
+    owner = null;
+    resetQuiet();
+  }
+
+  override function onUpdate(event:UpdateScriptEvent)
+  {
+    super.onUpdate(event);
+    if (!watching) return;
+
+    var game = PlayState.instance;
+    var bf = game?.currentStage?.getBoyfriend();
+
+    // Restarted, changed character, or a song script took over the idle: let go.
+    if (bf == null || bf != owner || game.isGameOverState || (bf.idleSuffix != '' && bf.idleSuffix != IDLE_SUFFIX))
+    {
+      stopWatching();
+      return;
+    }
+    if (idleActive && bf.idleSuffix != IDLE_SUFFIX) idleActive = false;
+
+    // Look ahead through the player's notes (sorted by time).
+    var notes = game.playerStrumline.noteData;
+    var position:Float = Conductor.instance.songPosition;
+    if (position < lastPosition - 50) noteIndex = 0; // song was restarted or rewound
+    lastPosition = position;
+
+    while (noteIndex < notes.length && notes[noteIndex].time < position - 50) noteIndex++;
+    var nextNoteMs:Float = noteIndex < notes.length ? notes[noteIndex].time - position : 999999999;
+
+    // Singing again: start counting from scratch.
+    if (bf.isSinging())
+    {
+      resetQuiet();
+      return;
+    }
+
+    // An extra is queued behind the transition: play it once the transition is over.
+    if (extraDelayMs >= 0)
+    {
+      extraDelayMs -= event.elapsed * 1000;
+      if (extraDelayMs < 0) playExtra(bf);
+      return;
+    }
+    if (extraDone) return;
+
+    // Pico just stopped singing: decide how long to wait, based on how far away the next note is.
+    var beatMs:Float = Conductor.instance.beatLengthMs;
+    if (waitBeats < 0)
+    {
+      gapMs = nextNoteMs;
+      waitBeats = nextNoteMs > 900000000 ? IDLE_WAIT_BEATS_NO_NOTES : (nextNoteMs / beatMs) * IDLE_WAIT_FRACTION;
+    }
+
+    // Count beats (so it follows the tempo) spent waiting.
+    quietBeats += (event.elapsed * 1000) / beatMs;
+
+    // After the wait, only continue if the whole transition fits before the next note.
+    if (quietBeats < waitBeats || nextNoteMs < TRANSITION_MS) return;
+    extraDone = true;
+
+    var kind:String = gapMs >= SLEEP_MIN_MS ? 'eepy' : (gapMs >= MOCK_MIN_MS ? 'yapping' : '');
+    if (kind != '' && !bf.hasAnimation(kind)) kind = '';
+
+    var wasInCustomIdle:Bool = idleActive;
+    if (wasInCustomIdle) stopAltIdle(bf, true);
+    if (kind == '') return;
+
+    extraKind = kind;
+    if (wasInCustomIdle) extraDelayMs = TRANSITION_MS; // let the transition finish first
+    else playExtra(bf);
+  }
+
+  function playExtra(bf)
+  {
+    extraDelayMs = -1;
+    if (extraKind == '' || bf.isSinging()) return;
+    bf.playAnimation(extraKind, true);
+    extraKind = '';
+  }
+
+  override function onSongStart(event:ScriptEvent)
+  {
+    super.onSongStart(event);
+    resetState();
+  }
+
+  override function onSongRetry(event:SongRetryEvent)
+  {
+    super.onSongRetry(event);
+    resetState();
+  }
+
+  function resetState()
+  {
+    if (owner != null && owner.idleSuffix == IDLE_SUFFIX) owner.idleSuffix = '';
+    stopWatching();
+    noteIndex = 0;
+    lastPosition = 0;
+  }
+
+  // ------------------------------------------------------------------ preferences
 
   // Adds the settings to Options > Preferences.
   override function onStateChangeEnd(event:StateChangeScriptEvent)
@@ -59,7 +257,7 @@ class BfSickAlts extends Module
     // name, description, on change, formatter, current value, min, max, step, decimals
     preferences.createPrefItemNumber('Alt Anim Chance', 'How often a Sick rating plays an alt animation.', function(value:Float):Void
     {
-      saveOptions(Std.int(value), getWho());
+      saveOptions(Std.int(value), getWho(), getExtras());
     }, function(value:Float):String
     {
       return Std.int(value) + '%';
@@ -69,8 +267,14 @@ class BfSickAlts extends Module
     preferences.createPrefItemEnum('Alt Anim User', 'Which characters can play alt animations.', ['Both' => 'Both', 'BF' => 'BF', 'Pico' => 'Pico'],
       function(key:String, value:String):Void
       {
-        saveOptions(getChance(), value);
+        saveOptions(getChance(), value, getExtras());
       }, getWho());
+
+    preferences.createPrefItemCheckbox("Pico's Extras", 'Pico keeps an alt idle after Sick hits, mocks the opponent on long waits (7s+), and falls asleep on very long ones (10s+).',
+      function(value:Bool):Void
+      {
+        saveOptions(getChance(), getWho(), value);
+      }, getExtras());
   }
 
   function getChance():Int
@@ -85,8 +289,14 @@ class BfSickAlts extends Module
     return saved == null ? 'Both' : saved;
   }
 
-  function saveOptions(chance:Int, who:String):Void
+  function getExtras():Bool
   {
-    Save.instance.setModOptions('bf-sick-alts', {chance: chance, who: who});
+    var saved = Save.instance.getModOptions('bf-sick-alts')?.idle;
+    return saved == null ? true : saved;
+  }
+
+  function saveOptions(chance:Int, who:String, idle:Bool):Void
+  {
+    Save.instance.setModOptions('bf-sick-alts', {chance: chance, who: who, idle: idle});
   }
 }

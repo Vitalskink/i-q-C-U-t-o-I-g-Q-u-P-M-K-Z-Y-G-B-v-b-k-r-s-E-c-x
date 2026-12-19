@@ -62,5 +62,69 @@
         "swfMode": false
       }
     }
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "idle-sickalt",
+      "prefix": "PicoWhittyAltIdle",
+      "assetPath": "shared:characters/picoSickAlts",
+      "offsets": [
+        210,
+        8
+      ],
+      "atlasSettings": {
+        "swfMode": false
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "trans-sickalt",
+      "prefix": "PicoWhittyTrans",
+      "assetPath": "shared:characters/picoSickAlts",
+      "offsets": [
+        210,
+        8
+      ],
+      "atlasSettings": {
+        "swfMode": false
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "yapping",
+      "prefix": "PicoWhittyYapping",
+      "assetPath": "shared:characters/picoSickAlts",
+      "offsets": [
+        210,
+        8
+      ],
+      "atlasSettings": {
+        "swfMode": false
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "eepy",
+      "prefix": "PicoWhittyEepy",
+      "assetPath": "shared:characters/picoSickAlts",
+      "offsets": [
+        210,
+        8
+      ],
+      "atlasSettings": {
+        "swfMode": false
+      }
+    }
   }
 ]

@@ -1,6 +1,6 @@
 {
   "title": "BF & Pico Sick Alts",
-  "description": "BF and Pico use their regular sing animations, and switch to the matching alt animation when a note is rated Sick.",
+  "description": "BF and Pico use their regular sing animations, and switch to the matching alt animation when a note is rated Sick. Pico also gets an alt idle, and mocks the opponent or falls asleep during long waits.",
   "contributors": [
     {
       "name": "V.S. Whitty: X-PANSION team",
@@ -8,6 +8,6 @@
     }
   ],
   "api_version": "0.8.4",
-  "mod_version": "1.2.0",
+  "mod_version": "1.7.0",
   "license": "Apache 2.0"
 }
