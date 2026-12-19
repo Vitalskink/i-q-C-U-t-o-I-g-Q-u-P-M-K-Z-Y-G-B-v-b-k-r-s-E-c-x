@@ -7699,7 +7699,7 @@
     },
     "Sick Animations": {
       "title": "BF & Pico Sick Alts",
-      "bytes": 1990625,
+      "bytes": 1999128,
       "files": [
         {
           "path": "mods/Sick Animations/_merge/data/characters/bf.json",
@@ -7707,15 +7707,19 @@
         },
         {
           "path": "mods/Sick Animations/_merge/data/characters/pico-playable.json",
-          "size": 1220
+          "size": 2423
+        },
+        {
+          "path": "mods/Sick Animations/_merge/data/characters/pico-whitty.json",
+          "size": 611
         },
         {
           "path": "mods/Sick Animations/_polymod_meta.json",
-          "size": 381
+          "size": 467
         },
         {
           "path": "mods/Sick Animations/scripts/modules/BfSickAlts.hxc",
-          "size": 3261
+          "size": 9864
         },
         {
           "path": "mods/Sick Animations/shared/images/characters/bfSickAlts/Animation.json",
@@ -14150,8 +14154,1822 @@
           "size": 2786278
         }
       ]
+    },
+    "x-pansion-demo_2b1b1": {
+      "title": "V.S. Whitty: X-PANSION",
+      "bytes": 216725328,
+      "files": [
+        {
+          "path": "mods/x-pansion-demo_2b1b1/_merge/data/players/pico.json",
+          "size": 67
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/_polymod_icon.png",
+          "size": 33317
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/_polymod_meta.json",
+          "size": 2837
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/CHANGELOG.md",
+          "size": 878
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/characters/bf-whitty.json",
+          "size": 2348
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/characters/gf-standing-sparrow.json",
+          "size": 810
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/characters/gf-standing.json",
+          "size": 1710
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/characters/nene-standing.json",
+          "size": 2040
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/characters/pico-whitty.json",
+          "size": 12248
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/characters/whitty-ballistic.json",
+          "size": 3831
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/characters/whitty.json",
+          "size": 7461
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/dialogue/whitty-conversations/ballistic-pico.json",
+          "size": 5753
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/dialogue/whitty-conversations/ballistic.json",
+          "size": 1433
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/dialogue/whitty-conversations/lo-fight-pico.json",
+          "size": 1469
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/dialogue/whitty-conversations/lo-fight.json",
+          "size": 1374
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/dialogue/whitty-conversations/overhead-pico.json",
+          "size": 3964
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/dialogue/whitty-conversations/overhead.json",
+          "size": 824
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/introTextWhitty.txt",
+          "size": 2179
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/levels/bonusweek.json",
+          "size": 493
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/ballistic/ballistic-chart-pico.json",
+          "size": 214
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/ballistic/ballistic-chart.json",
+          "size": 282363
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/ballistic/ballistic-metadata-pico.json",
+          "size": 955
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/ballistic/ballistic-metadata.json",
+          "size": 1011
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/lo-fight/lo-fight-chart-erect.json",
+          "size": 148105
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/lo-fight/lo-fight-chart-pico.json",
+          "size": 100141
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/lo-fight/lo-fight-chart.json",
+          "size": 73369
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/lo-fight/lo-fight-metadata-erect.json",
+          "size": 962
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/lo-fight/lo-fight-metadata-pico.json",
+          "size": 1067
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/lo-fight/lo-fight-metadata.json",
+          "size": 1028
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/overhead/overhead-chart-erect.json",
+          "size": 289356
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/overhead/overhead-chart-pico.json",
+          "size": 175961
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/overhead/overhead-chart.json",
+          "size": 162524
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/overhead/overhead-metadata-erect.json",
+          "size": 1001
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/overhead/overhead-metadata-pico.json",
+          "size": 1069
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/songs/overhead/overhead-metadata.json",
+          "size": 1051
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/stages/whittyAlley.json",
+          "size": 878
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/stages/whittyAlleyBallistic.json",
+          "size": 1574
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/stages/whittyAlleyBallisticErect.json",
+          "size": 4514
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/stages/whittyAlleyErect.json",
+          "size": 2834
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/stickerpacks/bonus-bonusWeek.json",
+          "size": 565
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/stickerpacks/bonus-bonusWeekend.json",
+          "size": 830
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/ui/freeplay/albums/whittylocked.json",
+          "size": 276
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/ui/freeplay/albums/whittyplaceholder.json",
+          "size": 299
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/ui/freeplay/albums/whittyvol1erect.json",
+          "size": 286
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/ui/freeplay/albums/whittyvol1pico.json",
+          "size": 278
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/ui/freeplay/albums/whittyvol1v1.json",
+          "size": 277
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/ui/freeplay/albums/whittyvol1v2.json",
+          "size": 277
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/ui/freeplay/albums/whittyvol1v3.json",
+          "size": 277
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/ui/storymenu/whittyplayers/bf.json",
+          "size": 1272
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/data/ui/storymenu/whittyplayers/pico.json",
+          "size": 1453
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/fonts/FunkinLingLong.otf",
+          "size": 68776
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/fonts/FunkinOptions.otf",
+          "size": 110416
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/fonts/PhantomMuff 1.5.ttf",
+          "size": 46252
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittylocked.png",
+          "size": 2410
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyplaceholder-text.png",
+          "size": 6970
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyplaceholder-text.xml",
+          "size": 1504
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyplaceholder.png",
+          "size": 4182
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyvol1-text.png",
+          "size": 9657
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyvol1-text.xml",
+          "size": 1382
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyvol1erect.png",
+          "size": 111412
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyvol1pico.png",
+          "size": 78194
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyvol1v1.png",
+          "size": 57664
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyvol1v2.png",
+          "size": 99071
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyvol1v3.png",
+          "size": 138569
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyvol2-text.png",
+          "size": 9631
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/albumRoll/whittyvol2-text.xml",
+          "size": 1504
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/icons/whitty-ballisticpixel.png",
+          "size": 3570
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/icons/whitty-ballisticpixel.xml",
+          "size": 2046
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/icons/whittypixel.png",
+          "size": 2406
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/freeplay/icons/whittypixel.xml",
+          "size": 995
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/icons/icon-whitty-ballistic.png",
+          "size": 8850
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/icons/icon-whitty.png",
+          "size": 8439
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/logoBumpinWhitty.png",
+          "size": 1115504
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/logoBumpinWhitty.xml",
+          "size": 2084
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/menuBGBlueWhitty.png",
+          "size": 248998
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/menuBGMagentaWhitty.png",
+          "size": 234053
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/menuBGWhitty.png",
+          "size": 250659
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/menuDesatWhitty.png",
+          "size": 227564
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/storymenu/characterSwitchStoryMode.png",
+          "size": 10419
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/storymenu/characterSwitchStoryMode.xml",
+          "size": 1697
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/storymenu/props/whitty-pico.png",
+          "size": 27771
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/storymenu/props/whitty-pico.xml",
+          "size": 2161
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/storymenu/props/whitty.png",
+          "size": 52621
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/storymenu/props/whitty.xml",
+          "size": 2257
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/storymenu/storyModeCharacterSwitch.png",
+          "size": 7291
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/storymenu/storyModeCharacterSwitch.xml",
+          "size": 1157
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/storymenu/titles/bonusweek.png",
+          "size": 5545
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/storymenu/titles/bonusweekpico.png",
+          "size": 47566
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/BONUS WEEKEND.png",
+          "size": 2599856
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/clarmky.png",
+          "size": 4425802
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/Cooked.png",
+          "size": 310038
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/feelsTheWeekend.png",
+          "size": 106330
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/FUCKYOUYPICO.png",
+          "size": 1273154
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/iAintExactly.png",
+          "size": 54345
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/MindOfThomas.png",
+          "size": 147422
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/REALXpansionlogo.png",
+          "size": 1359219
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/the zipper update.png",
+          "size": 137970
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/theNightBefore.png",
+          "size": 494064
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/thisisntwhittythisisphantomarcadewhittyhisfulllegalnameisphantomarcadewhitty.png",
+          "size": 114696
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/whittysWasics.png",
+          "size": 387250
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whitmore/WhoIsThisBonusWeekend.gif",
+          "size": 365382
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whittyDanceTitle.png",
+          "size": 399182
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whittyDanceTitle.xml",
+          "size": 2484
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/images/whittyLogo.png",
+          "size": 627080
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/README.md",
+          "size": 1505
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/characters/bf-whitty.hxc",
+          "size": 3186
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/characters/nene-standing.hxc",
+          "size": 9454
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/characters/pico-whitty.hxc",
+          "size": 7468
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/characters/whitty-ballistic.hxc",
+          "size": 1863
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/characters/whitty.hxc",
+          "size": 2647
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/dialogue/WhittyDialogueSystem.hxc",
+          "size": 24306
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/events/CameraPanelEvent.hxc",
+          "size": 12116
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/levels/bonusweek.hxc",
+          "size": 6576
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/menu/BallisticFreeplayIcon.hxc",
+          "size": 2881
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/menu/BonusWeekFreeplay.hxc",
+          "size": 2931
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/menu/BonusWeekStoryMode.hxc",
+          "size": 17180
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/menu/LockBallisticPicoMix.hxc",
+          "size": 5917
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/menu/moveBonusWeekFreeplay.hxc",
+          "size": 3178
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/menu/WhittyCredits.hxc",
+          "size": 3962
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/menu/WhittyMainMenu.hxc",
+          "size": 1264
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/modules/StoryModeVariation.hxc",
+          "size": 1728
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/modules/WhittyMedals.hxc",
+          "size": 2265
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/notekinds/OpponentMissNoteKindWhitty.hxc",
+          "size": 476
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/options/WhittyMenuOption.hxc",
+          "size": 6105
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/options/WhittyOptionsHandler.hxc",
+          "size": 2945
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/songs/ballistic-pico.hxc",
+          "size": 276
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/songs/ballistic.hxc",
+          "size": 17811
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/songs/lo-fight-erect.hxc",
+          "size": 357
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/songs/lo-fight-pico.hxc",
+          "size": 25156
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/songs/lo-fight.hxc",
+          "size": 12062
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/songs/overhead-erect.hxc",
+          "size": 3045
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/songs/overhead-pico.hxc",
+          "size": 95702
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/songs/overhead.hxc",
+          "size": 18513
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/stages/whittyAlleyBallistic.hxc",
+          "size": 501
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/stages/whittyAlleyBallisticErect.hxc",
+          "size": 8693
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/stages/whittyAlleyErect.hxc",
+          "size": 6749
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/scripts/states/BonusWeekendStoryWarning.hxc",
+          "size": 4877
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shaders/adjustColor.frag",
+          "size": 2441
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shaders/chromaticAberrationShader.frag",
+          "size": 370
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/bfBallisticSmoke/Animation.json",
+          "size": 3771
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/bfBallisticSmoke/spritemap1.json",
+          "size": 2785
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/bfBallisticSmoke/spritemap1.png",
+          "size": 476940
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/bfWhittyAlts/Animation.json",
+          "size": 14573
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/bfWhittyAlts/spritemap1.json",
+          "size": 1952
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/bfWhittyAlts/spritemap1.png",
+          "size": 186729
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/darnellSpeakerIntro/Animation.json",
+          "size": 68542
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/darnellSpeakerIntro/spritemap1.json",
+          "size": 5066
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/darnellSpeakerIntro/spritemap1.png",
+          "size": 1567865
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/gfBallisticSmoke/Animation.json",
+          "size": 3378
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/gfBallisticSmoke/spritemap1.json",
+          "size": 2612
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/gfBallisticSmoke/spritemap1.png",
+          "size": 319971
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/gfStanding/Animation.json",
+          "size": 49856
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/gfStanding/spritemap1.json",
+          "size": 2058
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/gfStanding/spritemap1.png",
+          "size": 85511
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/gfStandingSparrow.png",
+          "size": 487403
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/gfStandingSparrow.xml",
+          "size": 14999
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/nene-whitty/neneLoFightCutscene/Animation.json",
+          "size": 32755
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/nene-whitty/neneLoFightCutscene/spritemap1.json",
+          "size": 3178
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/nene-whitty/neneLoFightCutscene/spritemap1.png",
+          "size": 270186
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/nene-whitty/neneOverheadEnding/Animation.json",
+          "size": 84894
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/nene-whitty/neneOverheadEnding/spritemap1.json",
+          "size": 7913
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/nene-whitty/neneOverheadEnding/spritemap1.png",
+          "size": 537214
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/nene-whitty/neneStanding/Animation.json",
+          "size": 124436
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/nene-whitty/neneStanding/spritemap1.json",
+          "size": 11795
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/nene-whitty/neneStanding/spritemap1.png",
+          "size": 350999
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/nene-whitty/neneStandingKnifeToss.png",
+          "size": 245012
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/nene-whitty/neneStandingKnifeToss.xml",
+          "size": 2843
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoBallisticIntro/Animation.json",
+          "size": 82644
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoBallisticIntro/spritemap1.json",
+          "size": 7916
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoBallisticIntro/spritemap1.png",
+          "size": 1164955
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoFourthWall/Animation.json",
+          "size": 4376
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoFourthWall/spritemap1.json",
+          "size": 1094
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoFourthWall/spritemap1.png",
+          "size": 3422049
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoGunfight/Animation.json",
+          "size": 697358
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoGunfight/spritemap1.json",
+          "size": 4986
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoGunfight/spritemap1.png",
+          "size": 474000
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoHaymaker/Animation.json",
+          "size": 133347
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoHaymaker/spritemap1.json",
+          "size": 12313
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoHaymaker/spritemap1.png",
+          "size": 1229383
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoLoFightCutscene/Animation.json",
+          "size": 65439
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoLoFightCutscene/spritemap1.json",
+          "size": 5978
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoLoFightCutscene/spritemap1.png",
+          "size": 321171
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoOverheadAnimations/Animation.json",
+          "size": 138608
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoOverheadAnimations/spritemap1.json",
+          "size": 10412
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoOverheadAnimations/spritemap1.png",
+          "size": 1632525
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoOverheadCutscene/Animation.json",
+          "size": 197015
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoOverheadCutscene/spritemap1.json",
+          "size": 12842
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/PicoOverheadCutscene/spritemap1.png",
+          "size": 282247
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoOverheadEnding/Animation.json",
+          "size": 69083
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoOverheadEnding/spritemap1.json",
+          "size": 9060
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/pico-whitty/picoOverheadEnding/spritemap1.png",
+          "size": 843432
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/Whitty/Animation.json",
+          "size": 29841
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/Whitty/spritemap1.json",
+          "size": 4042
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/Whitty/spritemap1.png",
+          "size": 992918
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyAltBallistic/Animation.json",
+          "size": 139232
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyAltBallistic/spritemap1.json",
+          "size": 15211
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyAltBallistic/spritemap1.png",
+          "size": 1945865
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyAngryAnims/Animation.json",
+          "size": 128625
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyAngryAnims/spritemap1.json",
+          "size": 15256
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyAngryAnims/spritemap1.png",
+          "size": 2761132
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyBallistic/Animation.json",
+          "size": 107330
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyBallistic/spritemap1.json",
+          "size": 4495
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyBallistic/spritemap1.png",
+          "size": 794101
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyBallisticCutscene/Animation.json",
+          "size": 118539
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyBallisticCutscene/spritemap1.json",
+          "size": 4649
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyBallisticCutscene/spritemap1.png",
+          "size": 685305
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyBallisticPicoIntro/Animation.json",
+          "size": 53433
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyBallisticPicoIntro/spritemap1.json",
+          "size": 1429
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyBallisticPicoIntro/spritemap1.png",
+          "size": 353086
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyGunfight/Animation.json",
+          "size": 38207
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyGunfight/spritemap1.json",
+          "size": 3452
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyGunfight/spritemap1.png",
+          "size": 494641
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyHaymaker/Animation.json",
+          "size": 7743
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyHaymaker/spritemap1.json",
+          "size": 1214
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyHaymaker/spritemap1.png",
+          "size": 267921
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyLoFightIntro/Animation.json",
+          "size": 98606
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyLoFightIntro/spritemap1.json",
+          "size": 6146
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyLoFightIntro/spritemap1.png",
+          "size": 526636
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyLoFightPicoCutscene/Animation.json",
+          "size": 115505
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyLoFightPicoCutscene/spritemap1.json",
+          "size": 16506
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyLoFightPicoCutscene/spritemap1.png",
+          "size": 2312453
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyOverheadPicoCutscene/Animation.json",
+          "size": 132087
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyOverheadPicoCutscene/spritemap1.json",
+          "size": 13698
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyOverheadPicoCutscene/spritemap1.png",
+          "size": 3001354
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyOverheadScream/Animation.json",
+          "size": 2219
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyOverheadScream/spritemap1.json",
+          "size": 625
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/WhittyOverheadScream/spritemap1.png",
+          "size": 99170
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyPicoOverheadEnding/Animation.json",
+          "size": 231313
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyPicoOverheadEnding/spritemap1.json",
+          "size": 19110
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/characters/whitty/whittyPicoOverheadEnding/spritemap1.png",
+          "size": 1528177
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/transitionSwag/stickers-set-whitty-1/whittySticker1.png",
+          "size": 24077
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/transitionSwag/stickers-set-whitty-1/whittySticker2.png",
+          "size": 23950
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/transitionSwag/stickers-set-whitty-1/whittySticker3.png",
+          "size": 19090
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/transitionSwag/stickers-set-whitty-1/whittySticker4.png",
+          "size": 25691
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/transitionSwag/stickers-set-whitty-1/whittySticker5.png",
+          "size": 25865
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/transitionSwag/stickers-set-whitty-1/whittySticker6.png",
+          "size": 20224
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/BallisticLightning.png",
+          "size": 222
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/enterButton.png",
+          "size": 30884
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/enterButton.xml",
+          "size": 757
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/alleyErect.png",
+          "size": 873893
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/alleyShootLight.png",
+          "size": 1371538
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/alleyRim.png",
+          "size": 102867
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/ballisticAlleyErect.png",
+          "size": 6093371
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/ballisticAlleyErect.xml",
+          "size": 1252
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/bridgeErect.png",
+          "size": 62915
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/city1.png",
+          "size": 6680
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/city1windows.png",
+          "size": 3661
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/city2.png",
+          "size": 1995
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/city2windows.png",
+          "size": 907
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/city3.png",
+          "size": 11040
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/city3windows.png",
+          "size": 6882
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/floorLight.png",
+          "size": 15858
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/imSoOurple.png",
+          "size": 1347599
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/lampLight.png",
+          "size": 40125
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/overlay1.png",
+          "size": 419635
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/overlay2.png",
+          "size": 514617
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/overlay3.png",
+          "size": 1236302
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/overlay4.png",
+          "size": 573674
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/sketchErect.png",
+          "size": 547435
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/sketchErect.xml",
+          "size": 1298
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/skyErect.png",
+          "size": 51992
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/ballistic/theEVILunusedEVILredEVILbottle.png",
+          "size": 9343
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/bottle.png",
+          "size": 3294
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/bridgeErect.png",
+          "size": 70233
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/bulletOverhead/Animation.json",
+          "size": 22175
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/bulletOverhead/spritemap1.json",
+          "size": 605
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/bulletOverhead/spritemap1.png",
+          "size": 6075
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/bulletShoot/Animation.json",
+          "size": 5145
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/bulletShoot/spritemap1.json",
+          "size": 778
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/bulletShoot/spritemap1.png",
+          "size": 5396
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/carAlarm/Animation.json",
+          "size": 8585
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/carAlarm/spritemap1.json",
+          "size": 779
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/carAlarm/spritemap1.png",
+          "size": 14237
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/carLightTween/Animation.json",
+          "size": 17709
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/carLightTween/spritemap1.json",
+          "size": 3637
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/carLightTween/spritemap1.png",
+          "size": 7340
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/carNyooom.png",
+          "size": 81677
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/city1.png",
+          "size": 5993
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/city1windows.png",
+          "size": 3610
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/city2.png",
+          "size": 2173
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/city2windows.png",
+          "size": 889
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/city3.png",
+          "size": 18384
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/city3windows.png",
+          "size": 6305
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/continued.png",
+          "size": 4328
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/darkness.png",
+          "size": 108296
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/diagonalStage.png",
+          "size": 590832
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/domtitles.png",
+          "size": 37265
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/doomsday.png",
+          "size": 21449
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/endOfDemo.png",
+          "size": 3151
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/flashback.png",
+          "size": 74010
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/floorLight.png",
+          "size": 8883
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/lampLight.png",
+          "size": 26161
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/micToss/Animation.json",
+          "size": 27456
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/micToss/spritemap1.json",
+          "size": 951
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/micToss/spritemap1.png",
+          "size": 9165
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/nenePhone/Animation.json",
+          "size": 5672
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/nenePhone/spritemap1.json",
+          "size": 1483
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/nenePhone/spritemap1.png",
+          "size": 21053
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/overlayErect.png",
+          "size": 1083570
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/rageMeter/rageHearts/Animation.json",
+          "size": 11030
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/rageMeter/rageHearts/spritemap1.json",
+          "size": 3152
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/rageMeter/rageHearts/spritemap1.png",
+          "size": 86561
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/rageMeter/rageMeter.png",
+          "size": 5821
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/rageMeter/redStuff.png",
+          "size": 4180
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/shadowPico.png",
+          "size": 53493
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/skyErect.png",
+          "size": 72061
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/subtitles.png",
+          "size": 14582
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/twoTrucksHavingSex.png",
+          "size": 189761
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/wallKnife.png",
+          "size": 3835
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/waterScreenSplash.png",
+          "size": 1000762
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/whitRoute.png",
+          "size": 80572
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/erect/whitRoute.xml",
+          "size": 1272
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/freeplay/whittyStoryWarning/Animation.json",
+          "size": 5859
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/freeplay/whittyStoryWarning/spritemap1.json",
+          "size": 909
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/freeplay/whittyStoryWarning/spritemap1.png",
+          "size": 191355
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/medals/whittyWeek.png",
+          "size": 3865
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/NewBallisticBG.png",
+          "size": 1364091
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/NewBallisticBG.xml",
+          "size": 1175
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/tapButton.png",
+          "size": 85127
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/tapButton.xml",
+          "size": 752
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/TextBoxes.png",
+          "size": 1719686
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/TextBoxes.xml",
+          "size": 8931
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/TextBoxesPico.png",
+          "size": 16808
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/TextBoxesPico.xml",
+          "size": 1831
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/thefunnyeffect.png",
+          "size": 1219996
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/thefunnyeffect.xml",
+          "size": 548
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/whittyBack.png",
+          "size": 376727
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/whittyCrack.png",
+          "size": 380400
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/whittyCrack.xml",
+          "size": 1216
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/whittyFront.png",
+          "size": 41136
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/xplodeTimer/bombGraphic/Animation.json",
+          "size": 4418
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/xplodeTimer/bombGraphic/spritemap1.json",
+          "size": 2544
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/xplodeTimer/bombGraphic/spritemap1.png",
+          "size": 64115
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/xplodeTimer/fuse.png",
+          "size": 1368
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/xplodeTimer/fuseBurn.png",
+          "size": 3705
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/images/whitty/xplodeTimer/fuseBurn.xml",
+          "size": 889
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/allLikeThat/allLikeThat.json",
+          "size": 286
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/allLikeThat/allLikeThat.ogg",
+          "size": 303764
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/allLikeThat/allLikeThatNene.ogg",
+          "size": 307462
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/ballistic-ringtone.json",
+          "size": 284
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/ballistic-ringtone.ogg",
+          "size": 766844
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/city.ogg",
+          "size": 301103
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/lo-fight-ringtone.json",
+          "size": 283
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/lo-fight-ringtone.ogg",
+          "size": 829866
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/nawww.json",
+          "size": 277
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/nawww.ogg",
+          "size": 951758
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/overhead-ringtone.json",
+          "size": 283
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/overhead-ringtone.ogg",
+          "size": 625935
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/overheadPicoEnding.ogg",
+          "size": 1867914
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/siren.ogg",
+          "size": 1627994
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/talkingSmackTension.json",
+          "size": 286
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/talkingSmackTension.ogg",
+          "size": 555864
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/tensionAlt.json",
+          "size": 276
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/music/whitty/tensionAlt.ogg",
+          "size": 380176
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/ballistic/pico/picoBallisticSounds.ogg",
+          "size": 348794
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/ballistic/pico/picoGasp.ogg",
+          "size": 95037
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/ballistic/pico/picoRemorse.ogg",
+          "size": 31294
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/ballistic/pico/picoShuffle.ogg",
+          "size": 23368
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/ballistic/pico/picoStand.ogg",
+          "size": 20355
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/ballistic/pohBrap.ogg",
+          "size": 27865
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/lo-fight/beepboop.ogg",
+          "size": 10607
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/lo-fight/beepobapskeboop.ogg",
+          "size": 49704
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/lo-fight/bipboopbeep.ogg",
+          "size": 28167
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/lo-fight/fire.ogg",
+          "size": 44231
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/lo-fight/pico/cutsceneIntro.ogg",
+          "size": 535506
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/lo-fight/pico/picoPhoneCall.ogg",
+          "size": 308408
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/lo-fight/pico/whittyBruh.ogg",
+          "size": 68426
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/lo-fight/rip.ogg",
+          "size": 30588
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/lo-fight/skeepdoop.ogg",
+          "size": 21664
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/bepoobeeskoop.ogg",
+          "size": 46977
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/bipbepskoodeboop.ogg",
+          "size": 40934
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/brepbappityboop.ogg",
+          "size": 44638
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/ending/micBreak.ogg",
+          "size": 40215
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/ending/micThrow.ogg",
+          "size": 52735
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/ending/ouchMyToe.ogg",
+          "size": 114048
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/ending/rumb.ogg",
+          "size": 149672
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/ending/slammin.ogg",
+          "size": 82953
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/ending/souljaboyCrank.ogg",
+          "size": 62974
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/ending/windLmao.ogg",
+          "size": 248732
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/pico/picoClipFall.ogg",
+          "size": 77937
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/pico/picoClipReload.ogg",
+          "size": 72650
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/pico/whittyCalm.ogg",
+          "size": 100321
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/pico/whittyHuh.ogg",
+          "size": 8463
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/pico/whittyPiss.ogg",
+          "size": 63129
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/pico/whittyShakeOff.ogg",
+          "size": 33887
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/cutscene/overhead/pico/YOUSTINK.ogg",
+          "size": 148988
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/gameplay/gameover/fnf_loss_sfx-pico-haymaker.ogg",
+          "size": 46230
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/gameplay/gameover/whittyHaymaker/fried.ogg",
+          "size": 129885
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/gameplay/gameover/whittyHaymaker/friedretry.ogg",
+          "size": 14329
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/pico/pico-1.ogg",
+          "size": 8803
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/pico/pico-2.ogg",
+          "size": 7945
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/pico/pico-3.ogg",
+          "size": 7176
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/pico/pico-4.ogg",
+          "size": 7773
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/pico/pico-5.ogg",
+          "size": 6935
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/pico/pico-6.ogg",
+          "size": 8537
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whitty/whitty-1.ogg",
+          "size": 7382
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whitty/whitty-2.ogg",
+          "size": 8014
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whitty/whitty-3.ogg",
+          "size": 7027
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whitty/whitty-4.ogg",
+          "size": 7487
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whitty/whitty-5.ogg",
+          "size": 8246
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whitty/whitty-6.ogg",
+          "size": 13671
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyBallistic/whittyBallistic-1.ogg",
+          "size": 37271
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyBallistic/whittyBallistic-2.ogg",
+          "size": 37728
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyBallistic/whittyBallistic-3.ogg",
+          "size": 37616
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyBallistic/whittyBallistic-4.ogg",
+          "size": 37610
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyBallistic/whittyBallistic-5.ogg",
+          "size": 37653
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyBallistic/whittyBallistic-6.ogg",
+          "size": 37947
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyWhisper/whittyWhisper-1.ogg",
+          "size": 29385
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyWhisper/whittyWhisper-2.ogg",
+          "size": 28262
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyWhisper/whittyWhisper-3.ogg",
+          "size": 28881
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyWhisper/whittyWhisper-4.ogg",
+          "size": 28174
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyWhisper/whittyWhisper-5.ogg",
+          "size": 27916
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/textSound/whittyWhisper/whittyWhisper-6.ogg",
+          "size": 25980
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/Badnoise1.ogg",
+          "size": 19356
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/Badnoise2.ogg",
+          "size": 18672
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/Badnoise3.ogg",
+          "size": 20065
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/bombTicks.ogg",
+          "size": 109344
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/carPass0.ogg",
+          "size": 47736
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/carPass1.ogg",
+          "size": 50294
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/carPass2.ogg",
+          "size": 70562
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/carPass3.ogg",
+          "size": 65293
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/picoGunFire.ogg",
+          "size": 62141
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/whittyBlowsUp.ogg",
+          "size": 154074
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/whittyGooLaugh.ogg",
+          "size": 98086
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/whittylaughing.ogg",
+          "size": 155694
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/whittyStabbed.ogg",
+          "size": 82726
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/shared/sounds/whitty/whittyTweak.ogg",
+          "size": 48663
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/ballistic/Ballistic (Pico Mix) OFFICIAL REAL TRUST.ogg",
+          "size": 3061059
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/ballistic/Inst-classic.ogg",
+          "size": 3632468
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/ballistic/Inst-pico.ogg",
+          "size": 1021936
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/ballistic/Inst.ogg",
+          "size": 3709669
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/ballistic/Voices.ogg",
+          "size": 3669476
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/lo-fight/Inst-erect.ogg",
+          "size": 4680177
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/lo-fight/Inst-pico.ogg",
+          "size": 2987757
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/lo-fight/Inst.ogg",
+          "size": 2730001
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/lo-fight/Voices-bf-erect.ogg",
+          "size": 4627441
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/lo-fight/Voices-pico-pico.ogg",
+          "size": 2579832
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/lo-fight/Voices-whitty-erect.ogg",
+          "size": 4174145
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/lo-fight/Voices-whitty-pico.ogg",
+          "size": 1979801
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/lo-fight/Voices.ogg",
+          "size": 2699046
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/overhead/Inst-erect.ogg",
+          "size": 4630567
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/overhead/Inst-pico.ogg",
+          "size": 3100291
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/overhead/Inst.ogg",
+          "size": 3072302
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/overhead/Voices-bf-erect.ogg",
+          "size": 4614433
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/overhead/Voices-pico-pico.ogg",
+          "size": 2300760
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/overhead/Voices-whitty-erect.ogg",
+          "size": 4500019
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/overhead/Voices-whitty-pico.ogg",
+          "size": 2618492
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/songs/overhead/Voices.ogg",
+          "size": 3068395
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/videos/videos/BonusweekendIntro.mp4",
+          "size": 7780092
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/videos/videos/bonusWeekendTrailer.mp4",
+          "size": 21814502
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/videos/videos/whittyDemoCredits.mp4",
+          "size": 9635800
+        },
+        {
+          "path": "mods/x-pansion-demo_2b1b1/videos/videos/xpansionTrailer.mp4",
+          "size": 21665589
+        }
+      ]
     }
   },
-  "contentHash": "7b2e58b173a34a8c8175e0bc1eb81a7b61d385a8",
-  "generatedAt": "2026-12-18T01:38:22.524Z"
+  "contentHash": "a30d543b05c1af819c593255cbcda5fcd16ea3a5",
+  "generatedAt": "2026-12-19T03:37:35.215Z"
 }

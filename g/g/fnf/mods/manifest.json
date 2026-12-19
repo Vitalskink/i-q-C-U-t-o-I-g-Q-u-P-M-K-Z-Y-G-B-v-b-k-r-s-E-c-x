@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T01:38:22.524Z",
+  "generatedAt": "2026-12-19T03:37:35.215Z",
   "mods": [
     {
       "folder": "Chill Difficulty",
@@ -84,14 +84,14 @@
       "folder": "Sick Animations",
       "title": "BF & Pico Sick Alts",
       "author": "",
-      "description": "BF and Pico use their regular sing animations, and switch to the matching alt animation when a note is rated Sick.",
+      "description": "BF and Pico use their regular sing animations, and switch to the matching alt animation when a note is rated Sick. Pico also gets an alt idle, and mocks the opponent or falls asleep during long waits.",
       "apiVersion": "0.8.4",
-      "modVersion": "1.2.0",
+      "modVersion": "1.7.0",
       "license": "Apache 2.0",
       "beta": false,
       "hasIcon": false,
-      "bytes": 1990625,
-      "files": 10
+      "bytes": 1999128,
+      "files": 11
     },
     {
       "folder": "The ReMATTch",
@@ -196,6 +196,19 @@
       "hasIcon": true,
       "bytes": 69650521,
       "files": 170
+    },
+    {
+      "folder": "x-pansion-demo_2b1b1",
+      "title": "V.S. Whitty: X-PANSION",
+      "author": "",
+      "description": "The expansion to one of the most iconic mods in FNF history; V.S. Whitty!\nYou can play through the original week in it's full glory from start to finish, but that isn't all!\nWe also made Whitty Erect, and we let Pico hang out with him too! Methinks they're getting along...\nThank you for half a decade of V.S. Whitty, and we sincerely hope you enjoy this expansion.",
+      "apiVersion": "0.8.0",
+      "modVersion": "1.0.1",
+      "license": "Apache 2.0",
+      "beta": false,
+      "hasIcon": true,
+      "bytes": 216725328,
+      "files": 452
     }
   ]
 }
