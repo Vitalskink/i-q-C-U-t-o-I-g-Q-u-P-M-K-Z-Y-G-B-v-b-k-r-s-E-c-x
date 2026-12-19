@@ -1,0 +1,188 @@
+package whitty.menu;
+
+import funkin.modding.module.Module;
+import funkin.ui.freeplay.FreeplayState;
+import funkin.ui.mainmenu.MainMenuState;
+import funkin.ui.freeplay.SongMenuItem;
+import funkin.audio.FunkinSound;
+import haxe.ds.ObjectMap;
+import funkin.ui.charSelect.Lock;
+import funkin.graphics.FunkinSprite;
+import flixel.util.FlxTimer;
+import funkin.graphics.shaders.AdjustColorShader;
+import funkin.graphics.shaders.Grayscale;
+import flixel.util.FlxColor;
+
+using funkin.util.tools.MapTools;
+using StringTools;
+
+class LockBallisticPicoMix extends Module
+{
+  var adjustColorShader:AdjustColorShader;
+  var grayscaleShader:Grayscale;
+
+  public function new()
+  {
+    super('LockBallisticPicoMix', 1, {state: MainMenuState});
+  }
+
+  var lockedSongs:Map<String, Dynamic> = ['ballistic' => {character: 'pico'}];
+  var whittyLaughingSound:FunkinSound;
+  var whittyLaughingSoundRare:FunkinSound;
+  var changedCapsules:Map<SongMenuItem, Lock> = new ObjectMap();
+  var removedFreeplayData:Map<SongMenuItem, FreeplaySongData> = new ObjectMap();
+
+  override function onSubStateOpenBegin(event)
+  {
+    super.onSubStateOpenBegin(event);
+    if (event.targetState is FreeplayState)
+    {
+      changedCapsules.clear();
+      removedFreeplayData.clear();
+    }
+  }
+
+  override function onSubStateOpenEnd(event)
+  {
+    super.onSubStateOpenEnd(event);
+    if (event.targetState is FreeplayState)
+    {
+      adjustColorShader = new AdjustColorShader();
+      adjustColorShader.saturation = -100;
+      adjustColorShader.brightness = -100;
+
+      grayscaleShader = new Grayscale(1);
+
+      // Adds an empty sprite to the first capsule to allow adding more members to capsules
+      var sprite = new FunkinSprite();
+      sprite.visible = false;
+      sprite.kill();
+      event.targetState.grpCapsules.members[0].add(sprite);
+
+      whittyLaughingSound = FunkinSound.load(Paths.sound("whitty/whittylaughing"), 0.5);
+      whittyLaughingSoundRare = FunkinSound.load(Paths.sound("whitty/whittyGooLaugh"), 1);
+    }
+  }
+
+  override function onSubStateCloseEnd(event)
+  {
+    super.onSubStateCloseEnd(event);
+
+    if (event.targetState is FreeplayState)
+    {
+      adjustColorShader = null;
+      grayscaleShader = null;
+
+      whittyLaughingSound?.destroy();
+      whittyLaughingSoundRare?.destroy();
+    }
+  }
+
+  function customDisplay(cap:SongMenuItem)
+  {
+    var lock:Lock = new Lock(0, 0, FlxG.random.int(0, 8), {
+      swfMode: true,
+      uniqueInCache: true
+    });
+    lock.offset.x -= 30;
+    lock.anim.play("selected");
+    lock.setGraphicSize(Std.int(lock.width * 0.65));
+
+    FlxG.signals.postUpdate.addOnce(() ->
+    { // WHY DOES THIS FUCKING FIX IT STUPID FUCKING GAME
+      cap.forEachAlive((member) ->
+      {
+        if (member != cap.pixelIcon) member.shader = grayscaleShader;
+        if (member is Lock)
+        {
+          member.shader = null;
+          cap.remove(member);
+        }
+      }, true);
+
+      cap.songText.blurredText.shader = adjustColorShader;
+      cap.songText.whiteText.shader = adjustColorShader;
+
+      cap.pixelIcon.visible = false;
+      cap.add(lock);
+      changedCapsules.set(cap, lock);
+      cap.onConfirm = () ->
+      {
+        FunkinSound.playOnce(Paths.sound("CS_locked"), 0.5);
+
+        whittyLaughingSound?.stop();
+        whittyLaughingSoundRare?.stop();
+        
+        if (FlxG.random.bool(10)) whittyLaughingSoundRare?.play();
+        else whittyLaughingSound?.play();
+
+        lock.anim.play("clicked", true);
+      };
+    });
+  }
+
+  public function onCapsuleSelected(event:CapsuleScriptEvent):Void
+  {
+    super.onCapsuleSelected(event);
+    var state:FreeplayState = FlxG.state.subState;
+    var songId:String = event.capsule?.freeplayData?.data?.id ?? '';
+    if ((lockedSongs.exists(songId) && state.currentCharacterId == lockedSongs.get(songId).character) == false)
+    {
+      whittyLaughingSound?.stop();
+      whittyLaughingSoundRare?.stop();
+    }
+  }
+
+  public function onDifficultySwitch(event:CapsuleScriptEvent):Void
+  {
+    super.onDifficultySwitch(event);
+    for (capsule => lock in changedCapsules)
+    {
+      if (capsule.members == null) continue;
+
+      if (capsule.members.contains(lock)) capsule.remove(lock);
+      capsule.forEachAlive((member) ->
+      {
+        if (member.shader == grayscaleShader || member.shader == adjustColorShader) member.shader = null;
+        if (member is Lock) capsule.remove(member); // The game can be a stupid fat chud sometimes
+      }, true);
+      // WHY doesn't this reset correctly
+      if (capsule.songText.blurredText.shader == adjustColorShader) capsule.songText.blurredText.shader = null;
+      if (capsule.songText.whiteText.shader == adjustColorShader) capsule.songText.whiteText.shader = null;
+      capsule.pixelIcon.visible = true;
+    }
+    if (changedCapsules.size() > 0) changedCapsules?.clear();
+    var state = FlxG.state.subState;
+    var filteredCapsules:Array<SongMenuItem> = state.grpCapsules.members.filter(function(cap:SongMenuItem)
+    {
+      var songId:String = cap.freeplayData?.data?.id ?? '';
+      return cap.alive
+        && cap.freeplayData?.data != null
+        && lockedSongs.exists(songId)
+        && state.currentCharacterId == lockedSongs.get(songId).character;
+    });
+    for (capsule in filteredCapsules)
+    {
+      customDisplay(capsule);
+    }
+    if (filteredCapsules.length <= 0) return;
+    var randomCapsule:SongMenuItem = state.grpCapsules.getFirst(function(cap:SongMenuItem)
+    {
+      return cap.alive && cap.freeplayData == null;
+    });
+    var callback:Void->Void = randomCapsule.onConfirm;
+    randomCapsule.onConfirm = () -> {
+      for (capsule in filteredCapsules)
+      {
+        removedFreeplayData.set(capsule, capsule.freeplayData);
+        capsule.freeplayData = null;
+      }
+      callback();
+      for (capsule => data in removedFreeplayData)
+      {
+        capsule.freeplayData = data;
+      }
+      removedFreeplayData.clear();
+    }
+  }
+}

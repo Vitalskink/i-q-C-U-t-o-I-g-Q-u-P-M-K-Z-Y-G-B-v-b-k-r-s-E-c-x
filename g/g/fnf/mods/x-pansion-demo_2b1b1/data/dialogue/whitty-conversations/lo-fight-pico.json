@@ -1,0 +1,85 @@
+{
+	"opponent": {
+		"bubble": {
+			"position": [800, 100],
+			"zIndex": 300
+		}
+	},
+	"player": {
+		"bubble": {
+			"type": "pico",
+			"position": [1100, 300],
+			"zIndex": 305,
+			"animations": [
+				{
+					"name": "SpeechOpen",
+					"prefix": "picoOpen"
+				},
+				{
+					"name": "SpeechBubble",
+					"prefix": "picoBubble",
+					"looped": true
+				},
+				{
+					"name": "SpeechClose",
+					"prefix": "picoClose"
+				}
+			]	
+		},
+		"text": {
+			"sound": "pico"
+		}
+	},
+	"dialogue": [
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 420,
+				"size": 38,
+				"offsets": [345, 200]
+			},
+			"talkSuffix": "-scared",
+			"text": ["I DIDN'T DO SHIT! WHAT THE HELL DO YOU WANT FROM ME!?"]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 420,
+				"size": 60,
+				"offsets": [130, 162]
+			},
+			"talkSuffix": "-aim",
+			"text": ["My paycheck."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 420,
+				"size": 42,
+				"offsets": [353, 205]
+			},
+			"talkSuffix": "-scared",
+			"text": ["I GOT CASH! I GOT A DOLLAR! CHILL OUT MAN!!!"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 420,
+				"size": 65,
+				"offsets": [110, 250]
+			},
+			"endsDialogue": false,
+			"talkSuffix": "-mic",
+			"text": ["what"]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 540,
+				"size": 42,
+				"offsets": [80, 120]
+			},
+			"text": ["Beat us in a rap battle, and maybe we wont kill you."]
+		}
+	]
+}

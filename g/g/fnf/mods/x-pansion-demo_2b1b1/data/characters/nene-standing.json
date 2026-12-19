@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "name": "Nene [Standing]",
+  "assetPath": "shared:characters/nene-whitty/neneStanding",
+  "startingAnimation": "danceRight",
+  "renderType": "multianimateatlas",
+  "cameraOffsets": [-41, 78],
+  "offsets": [40, 2],
+  "animations": [
+    {
+      "name": "danceLeft",
+      "prefix": "neneIdle",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    },
+    {
+      "name": "danceRight",
+      "prefix": "neneIdle",
+      "frameIndices": [
+        15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29
+      ]
+    },
+    {
+      "name": "danceLeft-alt",
+      "prefix": "neneKnifelessIdle",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    },
+    {
+      "name": "danceRight-alt",
+      "prefix": "neneKnifelessIdle",
+      "frameIndices": [
+        15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29
+      ]
+    },
+    {
+      "name": "combo50",
+      "prefix": "nene50Combo"
+    },
+    {
+      "name": "drop70",
+      "prefix": "neneComboBreak",
+      "frameIndices": [
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 7, 8, 9, 10, 11, 7, 8, 9, 10, 11,
+        7, 8, 9, 10, 11, 7, 8, 9, 10, 11, 7, 8, 9, 10, 11
+      ]
+    },
+    {
+      "name": "combo200",
+      "prefix": "nene200Combo",
+      "frameIndices": [
+        0, 1, 2, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+        6, 6, 6, 6, 6, 6
+      ]
+    },
+    {
+      "name": "raiseKnife",
+      "prefix": "neneKnifeRaise"
+    },
+    {
+      "name": "lowerKnife",
+      "prefix": "neneKnifeLower"
+    },
+    {
+      "name": "idleKnife",
+      "prefix": "neneKnifeIdle"
+    },
+    {
+      "name": "idleKnife",
+      "prefix": "neneKnifeIdle"
+    },
+    {
+      "name": "knifeThrow",
+      "prefix": "neneKnifeThrow"
+    },
+    {
+      "name": "neneSplashBlock",
+      "prefix": "neneSplashBlock"
+    },
+    {
+      "name": "neneShowUp",
+      "prefix": "neneShowUp",
+      "assetPath": "shared:characters/nene-whitty/neneLoFightCutscene",
+      "offsets": [11, 884]
+    }
+  ]
+}

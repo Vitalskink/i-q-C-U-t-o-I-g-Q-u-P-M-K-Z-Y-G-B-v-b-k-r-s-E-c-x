@@ -1,0 +1,45 @@
+{
+	"opponent": {
+		"bubble": {
+			"position": [590, -60]
+		}
+	},
+	"dialogue": [
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 520,
+				"size": 50,
+				"offsets": [65, 200]
+			},
+			"talkSuffix": "-pissed",
+			"text": ["I see how we're playing this game of yours."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 520,
+				"size": 50,
+				"offsets": [80, 200]
+			},
+			"talkSuffix": "-pissed",
+			"text": ["You're REALLY pushing my limits here, dude."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"offsets": [75, 200]
+			},
+			"talkSuffix": "-finger",
+			"text": ["Well how about you go die in a ditch instead?"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"offsets": [80, 230]
+			},
+			"talkSuffix": "-pissed",
+			"text": ["...Don't make me do this."]
+		}
+	]
+}

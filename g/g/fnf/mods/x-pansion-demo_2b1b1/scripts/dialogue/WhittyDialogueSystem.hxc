@@ -1,0 +1,743 @@
+package whitty.dialogue;
+
+import flixel.group.FlxTypedSpriteGroup;
+import funkin.play.PlayState;
+import flixel.util.FlxColor;
+import funkin.play.cutscene.dialogue.FunkinTypeText;
+import funkin.util.TouchUtil;
+import funkin.util.Sequence;
+import funkin.audio.FunkinSound;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import funkin.graphics.FunkinSprite;
+import funkin.Conductor;
+import flixel.util.FlxTimer;
+import flixel.util.FlxTimerManager;
+import funkin.data.song.SongRegistry;
+import haxe.Json;
+import funkin.util.assets.FlxAnimationUtil;
+import haxe.ds.Map;
+import funkin.play.stage.Bopper;
+import funkin.effects.IntervalShake;
+
+using funkin.util.AnsiUtil;
+using funkin.util.tools.MapTools;
+using StringTools;
+
+
+/**
+ * A high-level handler for dialogue specifically made for V.S. Whitty: X-PANSION.
+ *
+ * This dialogue system puts the dialogue inside the game world,
+ * instead of the HUD like Funkin's built-in Conversation system does.
+ * 
+ * This system is meant to be used along side code,
+ * so while you can just use only a JSON,
+ * you'd probably have a bad time...
+ * 
+ * Fuck you
+ */
+class WhittyConvoSystem extends FlxTypedSpriteGroup
+{
+
+	public var opponentText:FunkinTypeText;
+  public var opponentBubble:FunkinSprite;
+
+  public var playerText:FunkinTypeText;
+  public var playerBubble:FunkinSprite;
+
+  public var enterButton:FunkinSprite;
+
+  public var canContinue:Bool = false;
+  public var dialogueAvailable:Bool = false;
+
+  public var cutsceneSounds:Array<FunkinSound> = [];
+
+  public var music:FunkinSound;
+
+  public var onDialogueSkip:Void->Void;
+
+  public var allowDialogueSkipping:Bool = true;
+
+  public var allowFastForwarding:Bool = true;
+
+  public var gfBopping:Bool = true;
+
+  public var playerBopping:Bool = true;
+
+  public var opponentSpeaker:Null<FunkinSprite>;
+  
+  public var playerSpeaker:Null<FunkinSprite>;
+
+  public var shakeOpponentText:Bool = false;
+
+  public var shakePlayerText:Bool = false;
+
+  private var entries:Null<haxe.ds.Either<Array<Dynamic>, Map<Int, Dynamic>>>;
+
+  var currentConversationEntry:Int = 0;
+  var currentConversationEntryCount(get, never):Int;
+  
+  function get_currentConversationEntryCount():Int
+  {
+    if (entries == null) return 0;
+    if (entries is Map) return entries.size() ?? 0; 
+    return entries.length ?? 0; 
+  }
+  
+  var currentDialogueEntry:Int = 0;
+  var currentDialogueEntryCount(get, never):Int;
+  
+  function get_currentDialogueEntryCount():Int
+  {
+    return _data?.dialogue?.length ?? 0;
+  }
+
+  var currentDialogueLine:Int = 0;
+  var currentDialogueLineCount(get, never):Int;
+  
+  function get_currentDialogueLineCount():Int
+  {
+    return currentDialogueEntryData?.text?.length ?? 0;
+  }
+
+  var currentDialogueEntryData(get, never):Null<DialogueEntryData>;
+
+  function get_currentDialogueEntryData():Null<DialogueEntryData>
+  {
+    if (_data == null || _data.dialogue == null) return null;
+    if (currentDialogueEntry < 0 || currentDialogueEntry >= _data.dialogue.length) return null;
+
+    return _data.dialogue[currentDialogueEntry];
+  }
+
+  final _data:Null<ConversationData>;
+
+  var isMobilePauseButtonPressed:Bool = false;
+
+  var conductor:Conductor;
+  
+  var currentStage(get, never):Stage;
+
+  function get_currentStage():Stage
+  {
+    return PlayState.instance?.currentStage;
+  }
+
+  var shakeOpponent:IntervalShake = new IntervalShake();
+
+  var shakePlayer:IntervalShake = new IntervalShake();
+
+	function new(assetPath:String, ?opponentSpeaker:Null<FunkinSprite>, ?usePlayerBubble:Bool = false, ?playerSpeaker:Null<FunkinSprite>)
+	{
+		super();
+    var dialogueFilePath:String = Paths.json('dialogue/whitty-conversations/${assetPath}');
+    try
+    {
+      var rawJson:Dynamic = Assets.getText(dialogueFilePath);
+      _data = Json.parse(rawJson);  
+    }
+    catch (e:Dynamic)
+    {
+      trace(' WHITTY XP '.bold().bg_purple() + ' Unable to find dialogue file. I hope you know what you\'re doing...');
+    }
+
+    this.opponentSpeaker = opponentSpeaker ?? currentStage.getDad();
+    this.playerSpeaker = playerSpeaker ?? currentStage.getBoyfriend();
+
+    opponentBubble = createBubble(_data?.opponent?.bubble);
+    opponentText = createText(opponentBubble, _data?.opponent?.text);
+
+    if (usePlayerBubble)
+    {
+      playerBubble = createBubble(_data?.player?.bubble);
+      playerText = createText(playerBubble, _data?.player?.text);  
+    }
+
+    if (_data?.opponent?.text?.shakey ?? false)
+    {
+      shakeOpponentText = true;
+      shakeOpponent.start(opponentText, 0, 0.04, 0.01, 0.01, FlxEase.expoOut);
+    }
+    if (_data?.player?.text?.shakey ?? false)
+    {
+      shakePlayerText = true;
+      shakePlayer.start(playerText, 0, 0.04, 0.01, 0.01, FlxEase.expoOut);
+    }
+
+    var promptType:String = #if mobile 'tapButton' #else 'enterButton' #end;
+    enterButton = new FunkinSprite(0, 0).loadSparrow('whitty/$promptType');
+    enterButton.animation.addByPrefix('pressEnter', 'pressEnter', 24, false);
+    enterButton.animation.addByPrefix('EnterPressed', 'EnterPressed', 24, false);
+    enterButton.animation.play('pressEnter');
+    PlayState.instance.add(enterButton);
+    enterButton.setPosition(0, FlxG.height - enterButton.height);
+    enterButton.cameras = [PlayState.instance.camCutscene];
+    enterButton.alpha = 0;
+
+    conductor = new Conductor();
+
+    PlayState.instance.add(super);
+    PlayState.instance.refresh();
+	}
+
+  private function createBubble(bubbleData:BubbleData)
+  {
+    var zIndex:Float = bubbleData?.zIndex ?? currentStage.getDad().zIndex + 1;
+    var position:Array<Float> = bubbleData?.position ?? [0, 0];
+    var bubbleSuffix:String = bubbleData?.type ?? '';
+    if (bubbleSuffix.length > 0) bubbleSuffix = bubbleSuffix.charAt(0).toUpperCase() + bubbleSuffix.substr(1);
+    var textBoxType:String = 'TextBoxes$bubbleSuffix';
+		var bubble:FunkinSprite = FunkinSprite.createSparrow(position[0], position[1], 'whitty/$textBoxType');
+    if (textBoxType == 'TextBoxes')
+    {
+      for (anim in ['Open', 'Close', 'Bubble'])
+      {
+        bubble.animation.addByPrefix('Speech${anim}', 'Speech${anim}', 24, (anim == 'Bubble'));
+        bubble.animation.addByPrefix('Spikey${anim}', 'Spikey${anim}', 24, (anim == 'Bubble'));
+        bubble.animation.addByPrefix('Pissed${anim}', 'Pissed${anim}', 24, (anim == 'Bubble'));
+        bubble.animation.addByPrefix('Glitch${anim}', 'Glitch${anim}', 24, (anim == 'Bubble'));
+      }
+    }
+    else if (bubbleData?.animations != null)
+    {
+      FlxAnimationUtil.addAtlasAnimations(bubble, bubbleData.animations);
+    }
+    bubble.animation.addByPrefix('Blank', 'Blank', 24, false);
+    bubble.animation.play('Blank');
+    currentStage.add(bubble);
+    bubble.zIndex = zIndex;
+    bubble.flipX = false;
+
+    return bubble;
+  }
+
+  private function createText(bubble:FunkinSprite, ?textData:Dynamic)
+  {
+    var offsets:Array<Float> = textData?.offsets ?? [440, 240];
+    var fieldWidth:Float = textData?.textWidth ?? 550;
+    var size:Float = textData?.size ?? 25;
+    textDisplay = new FunkinTypeText(bubble.x + offsets[0], bubble.y + offsets[1], fieldWidth, "", size);
+    currentStage.add(textDisplay);
+    textDisplay.setFormat('PhantomMuff 1.5', size, FlxColor.fromString('#00000000'));
+    textDisplay.alignment = "center";
+    textDisplay.sounds = [];
+    var sound:String = textData?.sound ?? 'whitty';
+    for (i in 1...7)
+    {
+      if (Assets.exists(Paths.sound('textSound/$sound/$sound-$i')))
+      {
+        textDisplay.sounds.push(FunkinSound.load(Paths.sound('textSound/$sound/$sound-$i'), 1));
+      }
+    }
+    textDisplay.zIndex = bubble.zIndex + 1;
+
+    return textDisplay;
+  }
+  
+  function onTypingCompleteOpponent(data:DialogueEntryData):Void
+  {
+    var endsDialogue:Bool = data.endsDialogue ?? true;
+    var isEndLine:Bool = (data.autoAdvanceLine != null && data == currentDialogueEntryData && (data.autoLineStarts ?? 0) <= currentDialogueLine - 1);
+    var isEndEntry:Bool = (data.autoAdvanceEntry != null && data != currentDialogueEntryData);
+    if (endsDialogue && !isEndLine && !isEndEntry)
+    {
+      canContinue = true;
+      enterButton.animation.play('pressEnter');
+      FlxTween.cancelTweensOf(enterButton);
+      FlxTween.tween(enterButton, {alpha: 1}, 0.5, {ease: FlxEase.quadOut});  
+    }
+    if (opponentSpeaker.getCurrentAnimation().startsWith('WhittyTalk'))
+    {
+      opponentSpeaker.animation.curAnim.looped = false;
+    }
+    if (isEndLine)
+    {
+      FlxTimer.wait(data.autoAdvanceLine, () ->
+      {
+        currentConversationEntry++;
+        playNextDialogue();
+      });
+    }
+    else if (isEndEntry)
+    {
+      FlxTimer.wait(data.autoAdvanceEntry, () ->
+      {
+        currentConversationEntry++;
+        proceed();
+      });
+    }
+  }
+  
+  function onTypingCompletePlayer(data:DialogueEntryData):Void
+  {
+    var endsDialogue:Bool = data.endsDialogue ?? true;
+    var isEndLine:Bool = (data.autoAdvanceLine != null && data == currentDialogueEntryData && (data.autoLineStarts ?? 0) <= currentDialogueLine - 1);
+    var isEndEntry:Bool = (data.autoAdvanceEntry != null && data != currentDialogueEntryData);
+    if (endsDialogue && !isEndLine && !isEndEntry)
+    {
+      canContinue = true;
+      enterButton.animation.play('pressEnter');
+      FlxTween.cancelTweensOf(enterButton);
+      FlxTween.tween(enterButton, {alpha: 1}, 0.5, {ease: FlxEase.quadOut});  
+    }
+    if (playerSpeaker.getCurrentAnimation().startsWith('picoTalk'))
+    {
+      playerSpeaker.animation.curAnim.looped = false;
+    }
+    if (isEndLine)
+    {
+      FlxTimer.wait(data.autoAdvanceLine, () ->
+      {
+        currentConversationEntry++;
+        playNextDialogue();
+      });
+    }
+    else if (isEndEntry)
+    {
+      FlxTimer.wait(data.autoAdvanceEntry, () ->
+      {
+        currentConversationEntry++;
+        proceed();
+      });
+    }
+  }
+
+  public function setEntry(entries:Dynamic):Void
+  {
+    this.entries = entries;
+  }
+
+  public function playNextDialogue():Void
+  {
+    var data:DialogueEntryData = currentDialogueEntryData;
+    if (data == null) return;
+    var textData:Dynamic = data.textData;
+    if (currentDialogueLine > 0)
+    {
+      switch (data.speaker ?? 'opponent')
+      {
+        case 'opponent': appendOpponentText(data.text[currentDialogueLine], data);
+        case 'player': appendPlayerText(data.text[currentDialogueLine], data);
+      }
+    }
+    else 
+    {
+      switch (data.speaker ?? 'opponent')
+      {
+        case 'opponent': setOpponentText(data.text[currentDialogueLine], data);
+        case 'player': setPlayerText(data.text[currentDialogueLine], data);
+      }
+    }
+    currentDialogueLine++;
+    if (currentDialogueLine >= currentDialogueLineCount)
+    {
+      currentDialogueLine = 0;
+      currentDialogueEntry++;
+    }
+  }
+
+  public function resetOpponentText():Void
+  {
+    opponentText.prefix = '';
+    opponentText.resetText('');
+  }
+  
+  public function resetPlayerText():Void
+  {
+    playerText.prefix = '';
+    playerText.resetText('');
+  }
+
+  public function setOpponentText(text:String, ?data:DialogueEntryData):Void
+  {
+    opponentText.prefix = '';
+    opponentText.resetText(text);
+    if (data.textData?.alignment != null) opponentText.alignment = data.textData?.alignment;
+    if (data.textData?.textWidth != null) opponentText.fieldWidth = data.textData.textWidth;
+    if (data.textData?.size != null) opponentText.size = data.textData.size;
+    if (data.textData?.shakey != null)
+    {
+      if (data.textData.shakey && !shakeOpponentText)
+      {
+        shakeOpponentText = true;
+        shakeOpponent.start(opponentText, 0, 0.04, 0.01, 0.01, FlxEase.expoOut);
+      }
+      else if (!data.textData.shakey && shakeOpponentText)
+      {
+        shakeOpponentText = false;
+        shakeOpponent.stop();
+      }
+    }  
+    if (data.textData?.sound != null)
+    {
+      var sound:String = data.textData.sound;
+      opponentText.sounds = [];
+      for (i in 1...(data.textData?.maxSounds ?? 7))
+      {
+        if (Assets.exists(Paths.sound('textSound/$sound/$sound-$i')))
+        {
+          opponentText.sounds.push(FunkinSound.load(Paths.sound('textSound/$sound/$sound-$i'), 1));
+        }
+      }
+    }
+    if (data.bubbleData?.position != null) opponentBubble.setPosition(data.bubbleData?.position[0], data.bubbleData?.position[1]);
+    if (data.bubbleData?.flipX != null) opponentBubble.flipX = data.bubbleData?.flipX;
+    var bubblePos:Array<Float> = [opponentBubble.x, opponentBubble.y];
+    var textOffsets:Array<Float> = data.textData?.offsets ?? [0, 0];
+    if (data.bubbleData?.position != null || data.textData?.offsets != null)
+    {
+      if (shakeOpponentText) shakeOpponent.initialOffset.set(bubblePos[0] + textOffsets[0], bubblePos[1] + textOffsets[1]);
+      opponentText.x = bubblePos[0] + textOffsets[0];
+      opponentText.y = bubblePos[1] + textOffsets[1];  
+    }
+    opponentText.start(0.04 * (data.speed ?? 1));
+
+    opponentText.completeCallback = () -> onTypingCompleteOpponent(data);
+    if (opponentSpeaker.hasAnimation('WhittyTalk${data.talkSuffix ?? ''}'))
+    {
+      if (opponentSpeaker is Bopper) opponentSpeaker.playAnimation('WhittyTalk${data.talkSuffix ?? ''}', true);
+      else opponentSpeaker.animation.play('WhittyTalk${data.talkSuffix ?? ''}', true);
+      opponentSpeaker.animation.curAnim.looped = true;  
+    }
+  }
+
+
+  public function appendOpponentText(text:String, ?data:DialogueEntryData):Void
+  {
+    opponentText.prefix = opponentText.text;
+    opponentText.resetText(text);
+    opponentText.start(0.04 * (data.speed ?? 1));
+    opponentSpeaker.animation.play('WhittyTalk${data.talkSuffix ?? ''}', true);
+    opponentSpeaker.animation.curAnim.looped = true;
+  }
+  
+  public function setPlayerText(text:String, ?data:DialogueEntryData):Void
+  {
+    playerText.prefix = '';
+    playerText.resetText(text);
+    if (data.textData?.alignment != null) playerText.alignment = data.textData?.alignment;
+    if (data.textData?.textWidth != null) playerText.fieldWidth = data.textData.textWidth;
+    if (data.textData?.size != null) playerText.size = data.textData.size;
+    if (data.textData?.shakey != null)
+    {
+      if (data.textData.shakey && !shakePlayerText)
+      {
+        shakePlayerText = true;
+        shakePlayer.start(playerText, 0, 0.04, 0.01, 0.01, FlxEase.expoOut);
+      }
+      else if (!data.textData.shakey && shakePlayerText)
+      {
+        shakePlayerText = false;
+        shakePlayer.stop();
+      }
+    }
+    if (data.textData?.sound != null)
+    {
+      var sound:String = data.textData.sound;
+      playerText.sounds = [];
+      for (i in 1...(data.textData?.maxSounds ?? 7))
+      {
+        if (Assets.exists(Paths.sound('textSound/$sound/$sound-$i')))
+        {
+          playerText.sounds.push(FunkinSound.load(Paths.sound('textSound/$sound/$sound-$i'), 1));
+        }
+      }
+    }  
+    if (data.bubbleData?.position != null) playerBubble.setPosition(data.bubbleData?.position[0], data.bubbleData?.position[1]);
+    if (data.bubbleData?.flipX != null) playerBubble.flipX = data.bubbleData?.flipX;
+    var bubblePos:Array<Float> = [playerBubble.x, playerBubble.y];
+    var textOffsets:Array<Float> = data.textData?.offsets ?? [0, 0];
+    if (data.bubbleData?.position != null || data.textData?.offsets != null)
+    {
+      if (shakePlayerText) shakePlayer.initialOffset.set(bubblePos[0] + textOffsets[0], bubblePos[1] + textOffsets[1]);
+      playerText.x = bubblePos[0] + textOffsets[0];
+      playerText.y = bubblePos[1] + textOffsets[1];  
+    }
+    playerText.start(0.04 * (data.speed ?? 1));
+    playerText.completeCallback = () -> onTypingCompletePlayer(data);
+    if (playerSpeaker.hasAnimation('picoTalk${data.talkSuffix ?? ''}'))
+    {
+      if (playerSpeaker is Bopper) playerSpeaker.playAnimation('picoTalk${data.talkSuffix ?? ''}', true);
+      else playerSpeaker.animation.play('picoTalk${data.talkSuffix ?? ''}', true);
+      playerSpeaker.animation.curAnim.looped = true;  
+    }  
+  }
+
+  public function appendPlayerText(text:String, ?data:DialogueEntryData):Void
+  {
+    playerText.prefix = playerText.text;
+    playerText.resetText(text);
+    playerText.start(0.04 * (data.speed ?? 1));
+    playerSpeaker.animation.play('picoTalk${data.talkSuffix ?? ''}', true);
+    playerSpeaker.animation.curAnim.looped = true;
+  }
+
+  public function proceed():Void
+  {
+    enterButton.animation.play('EnterPressed');
+    FlxTween.cancelTweensOf(enterButton);
+    FlxTween.tween(enterButton, {alpha: 0}, 0.5, {ease: FlxEase.quadOut});
+    start();
+  }
+  
+  public function start():Void
+  {
+    if (entries is Array)
+    {
+      if (currentConversationEntry >= currentConversationEntryCount) return; // Prevent trying to continue after already finishing dialogue
+      canContinue = false;
+      dialogueAvailable = true;
+      entries[currentConversationEntry]();
+    }
+    else
+    {
+      canContinue = false;
+      dialogueAvailable = true;
+      if (entries?.exists(currentConversationEntry)) entries[currentConversationEntry]();
+      else
+      {
+        playNextDialogue();
+      }
+    }
+  }
+
+  public function playMusic(path:String, ?library:String, volume:Float = 1, fadeLength:Float = 0):Void
+  {
+    music = FunkinSound.load(Paths.music(path, library), 0, true);
+    music.play();
+    if (fadeLength == 0) music.volume = volume;
+    else music.fadeIn(fadeLength, 0, volume);
+
+    var songMusicData:Null<SongMusicData> = SongRegistry.instance.parseMusicData(path, library, 1, true);
+    if (songMusicData != null) conductor.mapTimeChanges(songMusicData.timeChanges);
+    conductor.onBeatHit.add(onCutsceneBeatHit);
+  }
+
+  public function setCameraPosition(pos:FlxPoint, duration:Float = 0, ?ease:FlxEase = FlxEase.expoOut):Void
+  {
+    PlayState.instance.tweenCameraToPosition(pos.x, pos.y, duration, ease);
+  }
+
+  public function setCameraZoom(value:Float, duration:Float = 0, ?ease:FlxEase = FlxEase.expoOut):Void
+  {
+    PlayState.instance.tweenCameraZoom(value, duration, true, ease);
+  }
+
+  public function playOpponentBubbleAnim(name:String, ?callback:Void->Void):Void
+  {
+    opponentBubble.animation.play(name);
+    if (name.endsWith('Close'))
+    {
+      resetOpponentText();
+      opponentBubble.animation.onFinish.addOnce(() -> playOpponentBubbleAnim('Blank'));
+    }
+    if (callback != null)
+    {
+      opponentBubble.animation.onFinish.addOnce(callback);
+    }
+  }
+  
+  public function playPlayerBubbleAnim(name:String, ?callback:Void->Void):Void
+  {
+    playerBubble.animation.play(name);
+    if (name.endsWith('Close'))
+    {
+      resetPlayerText();
+      playerBubble.animation.onFinish.addOnce(() -> playPlayerBubbleAnim('Blank'));
+    }
+    if (callback != null)
+    {
+      playerBubble.animation.onFinish.addOnce(callback);
+    }
+  }
+
+  function playBFSingAnim(dir:Int):Void
+  {
+    playerSpeaker.playSingAnimation(dir);
+    playerSpeaker.holdTimer = 0;
+  }
+  
+  public override function update(elapsed:Float):Void
+  {
+    super.update(elapsed);
+    if (PlayState.instance.isInCutscene && conductor != null && music != null)
+    {
+      conductor.update(music.time);
+    }
+
+    #if mobile
+    isMobilePauseButtonPressed = TouchUtil.overlapsComplex(PlayState.instance.pauseButton) && TouchUtil.justPressed;
+    #end
+
+    if (dialogueAvailable)
+    {
+      if (PlayState.instance.controls.CUTSCENE_ADVANCE #if FEATURE_TOUCH_CONTROLS || (TouchUtil.justPressed && !isMobilePauseButtonPressed) #end)
+      {
+        if (canContinue)
+        {
+          currentConversationEntry++;
+          proceed();
+        }
+        else
+        {
+          if (allowFastForwarding)
+          {
+            if (opponentText._typing) opponentText.skip();
+            else if (playerText?._typing) playerText?.skip();
+          }
+        }
+      }
+  
+      if ((PlayState.instance.controls.BACK_P #if FEATURE_TOUCH_CONTROLS || isMobilePauseButtonPressed #end) && canContinue && allowDialogueSkipping)
+      {
+        canContinue = dialogueAvailable = false;
+        if (onDialogueSkip != null) onDialogueSkip();
+        else skipDialogue();
+      }
+    }
+	}
+
+  function skipDialogue():Void
+  {
+    hideDialogueStuff();
+    if (music != null) music.fadeOut(1, 0, finish);
+    else finish();
+  }
+
+  function hideDialogueStuff():Void
+  {
+    FlxTween.cancelTweensOf(enterButton);
+    FlxTween.tween(enterButton, {alpha: 0}, 0.5, {ease: FlxEase.quadOut, onComplete: () -> enterButton.destroy()});
+    var oppBubbleType:String = opponentBubble.getCurrentAnimation();
+    var playBubbleType:String = playerBubble.getCurrentAnimation();
+    for (type in ['Open', 'Close', 'Bubble'])
+    {
+      oppBubbleType = oppBubbleType.replace(type, '');
+      playBubbleType = playBubbleType.replace(type, '');
+    }
+    if (!opponentBubble.getCurrentAnimation().endsWith('Close')) playOpponentBubbleAnim('${oppBubbleType}Close');
+    if (!playerBubble.getCurrentAnimation().endsWith('Close')) playPlayerBubbleAnim('${playBubbleType}Close');
+  }
+
+  function finish():Void
+  {
+    PlayState.instance.isInCutscene = false;
+    PlayState.instance.startCountdown();
+    FlxTween.cancelTweensOf(PlayState.instance.camHUD);
+    FlxTween.tween(PlayState.instance.camHUD, {alpha: 1}, 1);
+    opponentSpeaker.dance(true);
+    playerSpeaker.dance(true);
+    this.destroy();
+  }
+
+  override function destroy():Void
+  {
+    super.destroy();
+    if (shakeOpponentText) shakeOpponent?.stop();
+    if (shakePlayerText) shakePlayer?.stop();
+    if (opponentBubble != null) opponentBubble.destroy();
+    if (opponentText != null) opponentText.destroy();
+    if (playerBubble != null) playerBubble.destroy();
+    if (playerText != null) playerText.destroy();
+    conductor = null;
+    if (music != null) music.destroy();
+  }
+
+  private inline function onCutsceneBeatHit():Void
+  {
+    if (gfBopping)
+      currentStage.getGirlfriend().dance(false);
+    if (playerBopping && (!playerSpeaker.getCurrentAnimation().startsWith('picoTalk') || playerSpeaker.isAnimationFinished()))
+      playerSpeaker.dance(false);
+  }
+}
+
+typedef ConversationData =
+{
+  /**
+   * Data for each line of dialogue in the conversation.
+   */
+  var dialogue:DialogueEntryData;
+}
+
+typedef DialogueEntryData =
+{
+  /**
+   * The current person who is speaking.
+   * Determines what bubble gets used and who will play their talking animations.
+   */
+  var speaker:String;
+
+  /**
+   * Various settings for the text bubble.
+   * Optional; if unspecified, will use whatever data was previously specified.
+   */
+  var bubbleData:Null<BubbleData>;
+
+  /**
+   * Various settings for the text inside the bubble.
+   * Optional; if unspecified, will use whatever data was previously specified.
+   */
+  var textData:Null<TextData>;
+
+  /**
+   * The speed at which the letters will appear, multiplied by 0.04.
+   * Optional; if unspecified, will use whatever data was previously specified.
+   */
+  var speed:Null<Float>;
+
+  /**
+   * The text that will display for this line of dialogue.
+   * Text will automatically wrap.
+   * When the user advances the dialogue, the next entry in the array will concatenate on.
+   * Advancing when the last entry is displayed will move to the next `DialogueEntryData`,
+   * or end the conversation if there are no more.
+   * 
+   * Definitely not copied and pasted from V-Slice's source code.
+   */
+  var text:Array<String>;
+}
+
+typedef BubbleData = 
+{
+  /**
+   * The position of the bubble in the game world.
+   * Optional; if unspecified, will use whatever data was previously specified.
+   */
+  var position:Array<Float>;
+
+  /**
+   * Determines if the bubble should be flipped.
+   * Optional; if unspecified, will use whatever data was previously specified.
+   */
+  var flipX:Bool;
+}
+
+typedef TextData = 
+{
+  /**
+   * The way the text should be aligned to the bubble.
+   * Optional; if unspecified, will use whatever data was previously specified.
+   */
+  var alignment:Null<String>;
+
+  /**
+   * The width of the box containing the text.
+   * Should be edited to prevent the text from going outside of the bubble.
+   * Optional; if unspecified, will use whatever data was previously specified.
+   */
+  var textWidth:Null<Float>;
+
+  /**
+   * The size of which the text should appear.
+   * Optional; if unspecified, will use whatever data was previously specified.
+   */
+  var size:Null<Float>;
+
+  /**
+   * The way the text should be aligned to the bubble.
+   * Optional; if unspecified, will use whatever data was previously specified.
+   */
+  var offsets:Null<Array<Float>>;
+}

@@ -1,0 +1,93 @@
+package whitty.characters;
+
+import funkin.play.character.MultiAnimateAtlasCharacter;
+import funkin.play.character.CharacterType;
+import funkin.audio.FunkinSound;
+import funkin.FunkinMemory;
+
+import StringTools;
+
+class WhittyCharacter extends MultiAnimateAtlasCharacter
+{
+  function new()
+  {
+    super('whitty');
+  }
+
+  public var CACHE_IMAGE_PATHS(get, never):Array<String>;
+
+  function get_CACHE_IMAGE_PATHS():Array<String>
+  {
+    return ["characters/whitty/WhittyBallisticCutscene/spritemap1", "characters/whitty/WhittyAngryAnims/spritemap1"];
+  }
+
+  public override function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    for (img in CACHE_IMAGE_PATHS)
+    {
+      var lib:String = Paths.getLibrary(img);
+      var file:String = Paths.stripLibrary(img);
+      FunkinMemory.cacheTexture(Paths.image(file, lib == 'preload' ? null : lib));
+    }
+  }
+
+  function onNoteHit(event:HitNoteScriptEvent)
+  {
+    if (event.eventCanceled) return;
+    if (characterType == CharacterType.DAD)
+    {
+      if (!event.note.noteData.getMustHitNote())
+      {
+        switch (event.note.kind)
+        {
+          case "hey":
+            holdTimer = 0;
+            this.playAnimation('hey', true, true);
+            return;
+          case "alt":
+            holdTimer = 0;
+            this.playSingAnimation(event.note.noteData.getDirection(), false, 'alt');
+            return;
+          case "xplode":
+            holdTimer = 0;
+            this.playSingAnimation(event.note.noteData.getDirection(), false, 'xplode');
+            return;
+          case "gunfight":
+            holdTimer = 0;
+            this.playSingAnimation(event.note.noteData.getDirection(), false, 'gunfight');
+            return;
+          default:
+            super.onNoteHit(event);
+        }
+      }
+      else
+      {
+        switch (event.note.kind)
+        {
+          case "haymaker":
+            holdTimer = 0;
+            canPlayOtherAnims = true;
+            this.playAnimation('punch', true, true);  
+          default:
+            super.onNoteHit(event);
+        }
+      }
+    }
+  }
+
+  public override function resetCharacter(resetCamera:Bool = true):Void
+  {
+    // Fix camera being offsetted while Whitty uses a different atlas
+    this.canPlayOtherAnims = true;
+    this.idleSuffix = '';
+    super.resetCharacter(resetCamera);
+  }
+
+  public override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false):Void
+  {
+    if (StringTools.endsWith(name, "miss")) FunkinSound.playOnce(Paths.soundRandom('whitty/Badnoise', 1, 3), 1);
+    super.playAnimation(name, restart, ignoreOther, reversed);
+  }
+}

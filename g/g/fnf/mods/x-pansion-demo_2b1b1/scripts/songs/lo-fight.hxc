@@ -1,0 +1,372 @@
+package whitty.songs;
+
+import whitty.dialogue.WhittyConvoSystem;
+
+import funkin.play.song.Song;
+import funkin.save.Save;
+import funkin.play.PlayState;
+import funkin.graphics.FunkinSprite;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import flixel.util.FlxTimerManager;
+import funkin.audio.FunkinSound;
+import funkin.play.PlayStatePlaylist;
+import funkin.util.TouchUtil;
+import funkin.util.Sequence;
+import funkin.Conductor;
+import funkin.data.song.SongRegistry;
+import flixel.util.FlxColor;
+import funkin.play.cutscene.dialogue.FunkinTypeText;
+import flixel.math.FlxPoint;
+
+using StringTools;
+
+class LoFightSong extends Song
+{
+  function new()
+  {
+    super('lo-fight');
+  }
+
+  var isStoryMode:Bool;
+  var currentStage(get, never):Stage;
+
+  function get_currentStage():Stage
+  {
+    return PlayState.instance?.currentStage;
+  }
+
+  // cutscene objects
+  var conversation:WhittyConvoSystem;
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+    trace('this is a test(icles)');
+    if (!isStoryMode) hasPlayedCutscene = true;
+
+    if (!hasPlayedCutscene)
+    {
+      trace('Pausing countdown to play a cutscene (`lo-fight`)');
+      hasPlayedCutscene = true;
+      event.cancel(); // CANCEL THE COUNTDOWN!
+      whittyCutIntro();
+    }
+  }
+
+  function onStepHit(event:SongTimeScriptEvent):Void
+  {
+    super.onStepHit(event);
+    if (event.step == 880 && PlayStatePlaylist.isStoryMode) FlxTween.tween(PlayState.instance.camHUD, {alpha: 0}, 2);
+  }
+
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+    if (!PlayState.instance.isChartingMode && PlayStatePlaylist.isStoryMode) PlayState.instance.camHUD.alpha = 1;
+  }
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+    hasPlayedCutscene = false;
+    // This is a custom variable so I can change it when debugging.
+    isStoryMode = PlayStatePlaylist.isStoryMode;
+    conversation = new WhittyConvoSystem('lo-fight');
+    conversation.onDialogueSkip = () ->
+    {
+      FlxTween.cancelTweensOf(conversation.enterButton);
+      FlxTween.tween(conversation.enterButton, {alpha: 0}, 0.5, {ease: FlxEase.quadOut, onComplete: () -> conversation.enterButton.destroy()});  
+      conversation.resetOpponentText();
+      if (currentStage.getDad().getCurrentAnimation() == 'WhittyTalk-back') currentStage.getDad().playAnimation('WhittyTurnAround', true);
+      if (!conversation.opponentBubble.getCurrentAnimation().endsWith('Close')) conversation.playOpponentBubbleAnim('SpeechClose');
+      if (conversation.music != null) conversation.music.fadeOut(1, 0);
+      if (cityNoises != null) cityNoises.fadeOut(1, 0);
+      var camPos:FlxPoint = currentStage.getDad().cameraFocusPoint;
+      conversation.setCameraPosition(camPos, 3);
+      conversation.setCameraZoom(PlayState.instance.stageZoom, 3);
+      new FlxTimer().start(1, _ ->
+      {
+        if (conversation.music != null) conversation.music.stop();
+        if (cityNoises != null) cityNoises.stop();
+        conversation.finish();
+      });
+    }
+    var whittyDialogueSequence:Dynamic = [
+      () ->
+      {
+        conversation.playNextDialogue();
+        // conversation.setOpponentText('...Who-', 550, 60, null, [440, 240], '-back');
+      },
+      () ->
+      {
+        conversation.resetOpponentText();
+        conversation.playOpponentBubbleAnim('SpeechClose');
+
+        whittyCutSequenceData = [
+          {
+            time: 0.1,
+            callback: () ->
+            {
+              var camPos:FlxPoint = currentStage.getBoyfriend().cameraFocusPoint;
+              conversation.setCameraPosition(camPos, 3);
+              conversation.setCameraZoom(0.9, 3);
+            }
+          },
+          {
+            time: 0.7,
+            callback: () ->
+            {
+              var whittyCutSound:FunkinSound = FunkinSound.playOnce(Paths.sound('cutscene/lo-fight/skeepdoop'), 1.0);
+              conversation.cutsceneSounds.push(whittyCutSound);
+              conversation.playBFSingAnim(0);
+            }
+          },
+          {
+            time: 1,
+            callback: () -> conversation.playBFSingAnim(1)
+          },
+          {
+            time: 1.7,
+            callback: () ->
+            {
+              currentStage.getDad().playAnimation('WhittyTurnAround', true);
+              var camPos:FlxPoint = currentStage.getDad().cameraFocusPoint;
+              conversation.setCameraPosition(FlxPoint.weak(camPos.x + 100, camPos.y), 3);
+              conversation.setCameraZoom(1.1, 3);
+
+              new FlxTimer().start(5 / 24, _ ->
+              {
+                conversation.opponentBubble.setPosition(590, -60);
+                conversation.opponentBubble.flipX = false;
+                conversation.playOpponentBubbleAnim('SpeechOpen');
+              });
+
+              new FlxTimer().start(10 / 24, _ ->
+              {
+                cityNoises.fadeOut(0.5, 0);
+
+                conversation.playMusic('whitty/lo-fight-ringtone', 'shared', 0.6, 1);
+
+                conversation.playOpponentBubbleAnim('SpeechBubble');
+                conversation.playNextDialogue();
+                // conversation.setOpponentText("Oh, it's you.", null, null, null, [60, 250]);
+              });
+            }
+          }
+        ];
+
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      () ->
+      {
+        // conversation.setOpponentText("You're with her...", 550, 60, null, [60, 250]);
+        conversation.playNextDialogue();
+      },
+      () ->
+      {
+        // conversation.setOpponentText("You're with her...", 550, 60, null, [60, 250]);
+        conversation.playNextDialogue();
+      },
+      () ->
+      {
+        // conversation.setOpponentText("Would both of you kindly leave me alone? I don't want anyone knowin' I'm here.", 540, 45, null, [70, 185]);
+        conversation.playNextDialogue();
+      },
+      () ->
+      {
+        conversation.resetOpponentText();
+        conversation.playOpponentBubbleAnim('SpeechClose');
+        whittyCutSequenceData = [
+          {
+            time: 0.0,
+            callback: () ->
+            {
+              var camPos:FlxPoint = currentStage.getBoyfriend().cameraFocusPoint;
+              conversation.setCameraPosition(camPos, 3);
+              conversation.setCameraZoom(0.9, 3);
+            }
+          },
+          {
+            time: 0.3,
+            callback: () ->
+            {
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/lo-fight/bipboopbeep'), 1.0);
+              conversation.playBFSingAnim(2);
+            }
+          },
+          {
+            time: 0.6,
+            callback: () -> conversation.playBFSingAnim(1)
+          },
+          {
+            time: 0.85,
+            callback: () -> conversation.playBFSingAnim(3)
+          },
+          {
+            time: 1.4 + 5 / 24,
+            callback: () ->
+            {
+              var camPos:FlxPoint = currentStage.getDad().cameraFocusPoint;
+              conversation.setCameraPosition(FlxPoint.weak(camPos.x + 100, camPos.y), 3);
+              conversation.setCameraZoom(1.1, 3);
+              conversation.playOpponentBubbleAnim('SpeechOpen');
+            }
+          },
+          {
+            time: 1.4 + 10 / 24,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('SpeechBubble');
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      () ->
+      {
+        conversation.playNextDialogue();
+      },
+      () ->
+      {
+        conversation.resetOpponentText();
+        conversation.playOpponentBubbleAnim('SpeechClose');
+        whittyCutSequenceData = [
+          {
+            time: 0.0,
+            callback: () ->
+            {
+              var camPos:FlxPoint = currentStage.getBoyfriend().cameraFocusPoint;
+              conversation.setCameraPosition(camPos, 3);
+              conversation.setCameraZoom(0.9, 3);
+            }
+          },
+          {
+            time: 0.3,
+            callback: () ->
+            {
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/lo-fight/beepobapskeboop'), 1.0);
+              conversation.playBFSingAnim(0);
+            }
+          },
+          {
+            time: 0.6,
+            callback: () -> conversation.playBFSingAnim(1)
+          },
+          {
+            time: 0.9,
+            callback: () -> conversation.playBFSingAnim(3)
+          },
+          {
+            time: 1.3,
+            callback: () -> conversation.playBFSingAnim(1)
+          },
+          {
+            time: 1.45,
+            callback: () -> conversation.playBFSingAnim(2)
+          },
+          {
+            time: 1.55,
+            callback: () -> conversation.playBFSingAnim(0)
+          },
+          {
+            time: 2.2 + 5 / 24,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('SpeechOpen');
+              var camPos:FlxPoint = currentStage.getDad().cameraFocusPoint;
+              conversation.setCameraPosition(FlxPoint.weak(camPos.x + 100, camPos.y), 3);
+              conversation.setCameraZoom(1.1, 3);
+            }
+          },
+          {
+            time: 2.2 + 10 / 24,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('SpeechBubble');
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      () ->
+      {
+        conversation.onDialogueSkip();
+      }
+    ];
+    conversation.setEntry(whittyDialogueSequence);
+  }
+
+  //---------------------------------------------------------------------------- CUTSCENE STUFF
+
+  var cityNoises:FunkinSound;
+
+  function whittyCutIntro()
+  {
+    PlayState.instance.isInCutscene = true;
+    FlxG.camera.fade(0xFF000000, 1, true);
+    // setUpTextBubble();
+
+    whittyCutSequenceData = [
+      {
+        time: 0,
+        callback: () ->
+        {
+          PlayState.instance.camHUD.alpha = 0;
+          cityNoises = FunkinSound.load(Paths.music("whitty/city", "shared"), 0, true);
+          cityNoises.play(false);
+          cityNoises.fadeIn(1, 0, 1);
+          currentStage.getDad().playAnimation('WhittyLoFightIntro', true);
+          var camPos:FlxPoint = currentStage.getDad().cameraFocusPoint;
+          conversation.setCameraPosition(FlxPoint.weak(camPos.x - 550, camPos.y - 100), 0);
+          conversation.setCameraZoom(0.8, 0);
+          conversation.setCameraPosition(FlxPoint.weak(camPos.x - 450, camPos.y - 150), 3);
+          conversation.setCameraZoom(1.3, 3);
+          currentStage.getGirlfriend().alpha = 0.01; //hide gf so she isnt visible when the camera zooms in
+        }
+      },
+      {
+        time: 34 / 24,
+        callback: () -> whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/lo-fight/rip'), 1.0)
+      },
+      {
+        time: 41 / 24,
+        callback: () -> whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/lo-fight/fire'), 1.0)
+      },
+      {
+        time: 147 / 24,
+        callback: () ->
+        {
+          whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/lo-fight/beepboop'), 1.0);
+          conversation.playBFSingAnim(2);
+          PlayState.instance.tweenCameraZoom(1.2, 1, true, FlxEase.expoOut);
+          currentStage.getGirlfriend().alpha = 1; //hi gf so she is visible when the camera zooms out
+        }
+      },
+      {
+        time: 8.2,
+        callback: () ->
+        {
+          conversation.opponentBubble.flipX = true;
+          conversation.playOpponentBubbleAnim('SpeechOpen');
+        }
+      },
+      {
+        time: 8.3,
+        callback: () ->
+        {
+          conversation.start();
+        }
+      }
+    ];
+    whittyCutSequence = new Sequence(whittyCutSequenceData);
+  }
+}

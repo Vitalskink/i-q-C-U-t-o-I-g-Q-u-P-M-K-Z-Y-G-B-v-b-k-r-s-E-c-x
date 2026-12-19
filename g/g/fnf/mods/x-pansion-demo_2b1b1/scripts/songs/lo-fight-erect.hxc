@@ -1,0 +1,17 @@
+import funkin.play.song.Song;
+import funkin.save.Save;
+
+class LoFightErectMixSong extends Song
+{
+  function new()
+  {
+    super('lo-fight', {
+      variation: 'erect'
+    });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    return !Save.instance.hasBeatenSong(this.id, ['erect', 'nightmare']);
+  }
+}

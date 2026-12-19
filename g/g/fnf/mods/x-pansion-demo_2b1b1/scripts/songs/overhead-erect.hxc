@@ -1,0 +1,85 @@
+import funkin.play.song.Song;
+import funkin.save.Save;
+import funkin.play.PlayState;
+
+class OverheadErectMixSong extends Song
+{
+  function new()
+  {
+    super('overhead', {
+      variation: 'erect'
+    });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    return !Save.instance.hasBeatenSong(this.id, ['erect', 'nightmare']);
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+    if (!PlayState.instance.isChartingMode)
+    {
+      for (i in 0...4)
+      {
+        PlayState.instance?.playerStrumline?.getByIndex(i)?.visible = false;
+        PlayState.instance?.opponentStrumline?.getByIndex(i)?.visible = false;
+      }
+    }
+  }
+
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+    if (!PlayState.instance.isChartingMode)
+    {
+      for (i in 0...4)
+      {
+        PlayState.instance?.playerStrumline?.getByIndex(i)?.visible = false;
+        PlayState.instance?.opponentStrumline?.getByIndex(i)?.visible = false;
+      }
+    }
+  }
+
+  function onBeatHit(event:SongTimeScriptEvent):Void
+  {
+    super.onBeatHit(event);
+    {
+      if (PlayState.instance?.currentStage != null)
+      {
+        if ((event.beat > 239 && event.beat < 304) || (event.beat > 463 && event.beat < 592))
+        {
+          if (PlayState.instance?.currentStage.getDad().getCurrentAnimation() == 'idle${PlayState.instance?.currentStage.getDad().idleSuffix}')
+          {
+            PlayState.instance?.currentStage.getDad().playAnimation('idle${PlayState.instance?.currentStage.getDad().idleSuffix}', true);
+          }
+          if (PlayState.instance?.currentStage.getBoyfriend().getCurrentAnimation() == 'idle${PlayState.instance?.currentStage.getBoyfriend().idleSuffix}')
+          {
+            PlayState.instance?.currentStage.getBoyfriend().playAnimation('idle${PlayState.instance?.currentStage.getBoyfriend().idleSuffix}', true);
+          }
+        }
+        switch (event.beat) {
+        case 12:
+          PlayState.instance?.opponentStrumline?.getByIndex(0)?.visible = true;
+          PlayState.instance?.opponentStrumline?.getByIndex(1)?.visible = true;
+        case 13:
+          PlayState.instance?.opponentStrumline?.getByIndex(2)?.visible = true;
+          PlayState.instance?.opponentStrumline?.getByIndex(3)?.visible = true;
+        case 14:
+          PlayState.instance?.playerStrumline?.getByIndex(0)?.visible = true;
+          PlayState.instance?.playerStrumline?.getByIndex(1)?.visible = true;
+        case 15:
+          PlayState.instance?.playerStrumline?.getByIndex(2)?.visible = true;
+          PlayState.instance?.playerStrumline?.getByIndex(3)?.visible = true;
+        case 212, 436:
+          PlayState.instance?.currentStage?.getDad()?.idleSuffix = '-alt';
+        case 237, 460:
+          PlayState.instance?.currentStage?.getDad()?.idleSuffix = '';
+        case 548:
+          PlayState.instance?.currentStage?.getDad()?.idleSuffix = '-embarrassed';
+        }
+      }
+    }
+  }
+}

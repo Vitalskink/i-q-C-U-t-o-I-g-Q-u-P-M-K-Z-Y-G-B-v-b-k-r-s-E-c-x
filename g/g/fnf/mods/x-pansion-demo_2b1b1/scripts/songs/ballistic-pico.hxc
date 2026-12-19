@@ -1,0 +1,16 @@
+package whitty.songs;
+
+import funkin.play.song.Song;
+
+class BallisticPicoMixSong extends Song
+{
+  function new()
+  {
+    super('ballistic', {
+      variation: 'pico'
+    });
+  }
+
+  //this script purely exists so theres no new text on the fake ballistic pico mix :P - Gooey
+
+}

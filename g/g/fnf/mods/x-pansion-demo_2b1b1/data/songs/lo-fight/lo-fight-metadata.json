@@ -1,0 +1,33 @@
+{
+  "version": "2.2.4",
+  "songName": "Lo-Fight",
+  "artist": "Sock.clip",
+  "charter": "LeGooey",
+  "timeFormat": "ms",
+  "divisions": 96,
+  "offsets": { "instrumental": 0 },
+  "timeChanges": [{ "t": 0, "bpm": 120.5, "n": 4, "d": 4, "bt": [4, 4, 4, 4] }],
+  "looped": false,
+  "playData": {
+    "songVariations": ["erect", "pico"],
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf",
+      "girlfriend": "gf-standing",
+      "opponent": "whitty",
+      "instrumental": "",
+      "altInstrumentals": ["pico"]
+    },
+    "stage": "whittyAlley",
+    "noteStyle": "funkin",
+    "ratings": { "easy": 1, "normal": 2, "hard": 3 },
+    "album": "whittyvol1v1",
+    "stickerPack": "bonus-bonusWeek",
+    "previewStart": 0.598487937177601,
+    "previewEnd": 0.882695477992661,
+    "discordRPCImage": "https://raw.githubusercontent.com/FNF-Gooey-Mix/GooeyMixDiscordIcons/refs/heads/main/assets/icons/whitty.png"
+  },
+  "previewStart": 0,
+  "previewEnd": 15000,
+  "generatedBy": "LeGooey (by hand)"
+}

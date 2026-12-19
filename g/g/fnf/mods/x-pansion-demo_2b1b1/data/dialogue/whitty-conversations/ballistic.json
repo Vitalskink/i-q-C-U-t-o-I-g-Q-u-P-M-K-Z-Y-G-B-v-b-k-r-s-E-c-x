@@ -1,0 +1,71 @@
+{
+	"opponent": {
+		"bubble": {
+			"position": [500, -60]
+		},
+		"text": {
+			"shakey": true
+		}
+	},
+	"dialogue": [
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 550,
+				"size": 90,
+				"offsets": [270, 230],
+				"sound" : "whittyBallistic"
+			},
+			"text": ["ENOUGH."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 450,
+				"size": 40,
+				"offsets": [330, 240],
+				"sound" : "whittyBallistic"
+			},
+			"text": ["YOU'VE PUSHED ME TO MY BOILING POINT."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 420,
+				"size": 30,
+				"offsets": [345, 195],
+				"sound" : "whittyBallistic"
+			},
+			"text": ["INSTEAD OF HIDING FROM MY AVERAGE IMPENDING DEMISE,", " I HAVE TO DETONATE SOME BLUE HAIRED BASTARD."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"size": 37,
+				"offsets": [330, 193],
+				"sound" : "whittyBallistic"
+			},
+			"text": ["YOU KNOW WHAT?", " I MIGHT ENJOY ATOMIZING THAT HACK'S DAUGHTER."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"size": 45,
+				"offsets": [350, 200],
+				"sound" : "whittyBallistic"
+			},
+			"text": ["YOU SCREWED YOURSELF NOW, ASSHOLE."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 420,
+				"size": 35,
+				"offsets": [345, 195],
+				"sound" : "whittyBallistic"
+			},
+			"speed": 1.75,
+			"text": ["CURSE YOU.", " CURSE YOU AND THE FILTH THAT BROUGHT YOU INTO THIS WORLD."]
+		}
+	]
+}

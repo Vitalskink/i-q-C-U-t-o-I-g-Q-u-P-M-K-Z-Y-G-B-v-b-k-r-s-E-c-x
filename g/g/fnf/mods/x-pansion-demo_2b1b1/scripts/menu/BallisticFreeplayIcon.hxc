@@ -1,0 +1,86 @@
+package whitty.menu;
+
+import funkin.modding.module.Module;
+import funkin.ui.freeplay.FreeplayState;
+import funkin.ui.freeplay.SongMenuItem;
+import funkin.ui.mainmenu.MainMenuState;
+
+class BallisticFreeplayIcon extends Module
+{
+  public function new()
+  {
+    super('BallisticFreeplayIcon', null, {state: MainMenuState});
+  }
+
+  public var prevCapsule:Null<SongMenuItem> = null;
+
+  override function onSubStateOpenBegin(event:SubStateScriptEvent):Void
+  {
+    super.onSubStateOpenBegin(event);
+    if (event.targetState is FreeplayState)
+    {
+      prevCapsule = null;
+    }
+  }
+  
+  override function onStateChangeBegin(event:StateChangeScriptEvent):Void
+  {
+    super.onStateChangeBegin(event);
+    prevCapsule = null;
+  }
+
+  public function onDifficultySwitch(event:CapsuleScriptEvent):Void
+  {
+    super.onDifficultySwitch(event);
+    var filteredCapsules:Array<SongMenuItem> = FlxG.state.subState.grpCapsules.members.filter(function(cap:SongMenuItem)
+    {
+      return cap.alive && cap.pixelIcon.visible && cap.pixelIcon.char == 'whitty-ballistic';
+    });
+    for (capsule in filteredCapsules)
+    {
+      setupAnimations(capsule.pixelIcon);
+      if (capsule != event.capsule) capsule.pixelIcon.animation.play('idle-fake');
+    }
+  }
+
+  function setupAnimations(pixelIcon:FunkinSprite):Void
+  {
+    if (!pixelIcon.hasAnimation('transition') || !pixelIcon.hasAnimation('idle-fake'))
+    {
+      if (!pixelIcon.hasAnimation('transition')) pixelIcon.animation.addByPrefix('transition', 'transition', 10, false);
+      if (!pixelIcon.hasAnimation('idle-fake')) pixelIcon.animation.addByIndices('idle-fake', 'transition', [0], '', 10);
+      pixelIcon.animation.onFinish.add((name:String) -> {
+        if (pixelIcon.getCurrentAnimation() == 'transition') // Evil ass workaround cuz the game keeps adding the signal
+        {
+          if (pixelIcon.animation.curAnim.reversed) pixelIcon.animation.play('idle-fake', true);
+          else pixelIcon.animation.play('idle', true);
+        }
+      });  
+    }
+  }
+
+  public function onCapsuleSelected(event:CapsuleScriptEvent):Void
+  {
+    var sameCap:Bool = false;
+    var reverseCheck:FunkinSprite->Bool->Void = (icon:FunkinSprite, reversed:Bool) -> {
+      if (!sameCap)
+      {
+        if (icon.getCurrentAnimation() != 'transition') icon.animation.play('transition', true, reversed);
+        else if (icon.animation?.curAnim.reversed == !reversed) icon.animation.reverse();
+      }
+    };
+    if (prevCapsule != null)
+    {
+      sameCap = (prevCapsule == event.capsule);
+      var icon:FunkinSprite = prevCapsule.pixelIcon;
+      if (icon.char == 'whitty-ballistic') reverseCheck(icon, true);
+      prevCapsule = null;
+    }
+    if (event.capsule?.pixelIcon.char == 'whitty-ballistic')
+    {
+      var icon:FunkinSprite = event.capsule.pixelIcon;
+      reverseCheck(icon, false);
+      prevCapsule = event.capsule;
+    }
+  }
+}

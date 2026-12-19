@@ -1,0 +1,41 @@
+package whitty.menu;
+
+import funkin.ui.mainmenu.MainMenuState;
+import funkin.modding.module.Module;
+import funkin.modding.PolymodHandler;
+import thx.semver.Version;
+
+class WhittyMainMenu extends Module
+{
+  public function new()
+  {
+    super('WhittyMainMenu', 1, {
+      state: MainMenuState
+    });
+  }
+
+  override public function onStateChangeEnd(event:StateChangeScriptEvent)
+  {
+    super.onStateChangeEnd(event);
+    if (!Std.isOfType(event.targetState, MainMenuState)) return;
+
+    var originalText:String = FlxG.state.rightWatermarkText.text;
+
+    var modFs = PolymodHandler.modFileSystem;
+    var metadata:ModMetadata = null;
+    if (modFs != null)
+    {
+      metadata = modFs.getMetadataById("whittyxpansion");
+      if (metadata == null || metadata.modVersion == null)
+      {
+        metadata = modFs.getMetadataByDir("x-pansion-demo_2b1b1");
+      }
+    }
+    var version:String = (metadata != null && metadata.modVersion != null) ? Version.toString(metadata.modVersion) : "1.0.1";
+
+    FlxG.state.rightWatermarkText.text = "V.S. Whitty: X-PANSION v" + version;
+
+    if (originalText.length > 0) FlxG.state.rightWatermarkText.text += '\n${originalText}';
+    FlxG.state.rightWatermarkText.y = FlxG.height - FlxG.state.rightWatermarkText.height;
+  }
+}

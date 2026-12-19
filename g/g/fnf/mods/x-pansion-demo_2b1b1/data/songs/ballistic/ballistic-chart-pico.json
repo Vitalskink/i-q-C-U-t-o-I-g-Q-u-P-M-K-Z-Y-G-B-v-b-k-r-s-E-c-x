@@ -1,0 +1,15 @@
+{
+ "version": "2.0.0",
+ "scrollSpeed": {
+  "easy": 3.2,
+  "normal": 3.4,
+  "hard": 3.5
+ },
+ "events": [],
+ "notes": {
+  "easy": [],
+  "normal": [],
+  "hard": []
+ },
+ "generatedBy": "Friday Night Funkin' - v0.8.6"
+}

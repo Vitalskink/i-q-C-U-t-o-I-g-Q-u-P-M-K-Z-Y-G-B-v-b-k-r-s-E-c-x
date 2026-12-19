@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "name": "BACK ALLEY BLITZ",
+  "titleAsset": "storymenu/titles/bonusweek",
+  "capsule": {
+    "name": "BONUS WEEK"
+  },
+  "props": [
+    {
+      "assetPath": "storymenu/props/whitty",
+      "scale": 1,
+      "offsets": [130, 60],
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "idle",
+          "frameRate": 24
+        }
+      ]
+    }
+  ],
+  "background": "#F9CF51",
+  "songs": ["lo-fight", "overhead", "ballistic"],
+  "visible": true
+}

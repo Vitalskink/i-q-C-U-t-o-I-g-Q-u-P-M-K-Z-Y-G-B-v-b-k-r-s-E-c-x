@@ -1,0 +1,222 @@
+package whitty.levels;
+
+import funkin.ui.story.Level;
+import funkin.ui.story.LevelProp;
+import funkin.ui.story.ScriptedLevel;
+import funkin.ui.freeplay.FreeplayState;
+import funkin.modding.module.ModuleHandler;
+import funkin.ui.story.StoryMenuState;
+import funkin.data.freeplay.player.PlayerRegistry;
+import funkin.data.song.SongRegistry;
+import Reflect;
+
+// import funkin.data.story.level.LevelPropData;
+class BonusWeekLevel extends ScriptedLevel
+{
+  function new()
+  {
+    super('bonusweek');
+  }
+
+  var storyModuleHook(get, never);
+
+  function get_storyModuleHook()
+  {
+    return ModuleHandler.getModule('BonusWeekStoryMode');
+  }
+
+  override function getSongDisplayNames(difficultyId:String):Array<String>
+  {
+    var levelNames:Array<String> = super.getSongDisplayNames(difficultyId);
+
+    var curVariation = storyModuleHook.players[storyModuleHook.curSelected];
+
+    var registeredCar = PlayerRegistry.instance.fetchEntry(curVariation);
+
+    if (curVariation == 'bf') return levelNames;
+    else
+    {
+      var newNames:Array<String> = [];
+      var curVariationData = storyModuleHook.playerData.get(storyModuleHook.curSelected);
+
+      for (i in 0...3)
+      {
+        var nameDefault = levelNames[i];
+
+        var songData = SongRegistry.instance.fetchEntry(curVariationData.data?.songs[i]);
+        var nameFromJson = songData?.getDifficulty(difficultyId, curVariation)?.songName ?? songData?.songName;
+        if (nameDefault == nameFromJson) nameDefault += ' (${registeredCar.getName()} Mix)';
+        else if (nameFromJson == null) nameDefault = 'LOCKED';
+        else
+          nameDefault = nameFromJson;
+        newNames.push(nameDefault);
+      }
+
+      return newNames;
+    }
+  }
+
+  override public function getTitle():String
+  {
+    var curVariationData = storyModuleHook.playerData.get(storyModuleHook.curSelected);
+    var newLevelName = curVariationData?.data?.levelName ?? "BACK ALLEY BLITZ";
+    return newLevelName;
+  }
+
+  // Programmed by Ahmed7P, you the GOAT
+  override public function buildProps(?existingProps:Array<LevelProp>):Array<LevelProp>
+  {
+
+    var currentProps:Array<LevelProp> = super.buildProps(existingProps);
+    if (currentProps == null) currentProps = [];
+
+    var curVariationData = storyModuleHook.playerData.get(storyModuleHook.curSelected);
+    var hookInPropData:Null<Array<LevelPropData>> = curVariationData?.data?.props;
+
+    if (hookInPropData == null || hookInPropData.length == 0)
+    {
+      return currentProps;
+    }
+
+    var hookInProps = [];
+    var hookInPaths = [];
+
+    for (data in hookInPropData)
+    {
+      if (data == null) continue;
+
+      var propAnimations = [];
+      for (anim in data.animations)
+      {
+        if (anim == null) continue;
+        propAnimations.push({
+          name: anim.name,
+          animType: anim.animType ?? 'framelabel',
+          atlasSettings: anim.atlasSettings,
+          renderType: anim.renderType ?? '',
+          prefix: anim.prefix,
+          assetPath: anim.assetPath,
+          offsets: anim.offsets ?? [0, 0],
+          looped: anim.looped ?? false,
+          flipX: anim.flipX ?? false,
+          flipY: anim.flipY ?? false,
+          frameRate: anim.frameRate ?? 24,
+          frameIndices: anim.frameIndices ?? []
+        });
+      }
+
+      var formattedData = {
+        assetPath: data.assetPath,
+        offsets: data.offsets ?? [0, 0],
+        animations: propAnimations,
+        scale: data.scale ?? 1
+      };
+
+      var templatePropData = null;
+      for (prop in FlxG.state.levelProps.members)
+      {
+        if (prop != null && prop.propData != null)
+        {
+          templatePropData = Reflect.copy(prop.propData);
+          break;
+        }
+      }
+
+      if (templatePropData == null) templatePropData = formattedData;
+
+      templatePropData.assetPath = formattedData.assetPath;
+      templatePropData.offsets = formattedData.offsets;
+      templatePropData.animations = formattedData.animations;
+      templatePropData.scale = formattedData.scale;
+
+      var newProp = LevelProp.build(templatePropData);
+      if (newProp != null)
+      {
+        newProp.visible = true;
+
+        var currentOffsets = templatePropData.offsets != null ? templatePropData.offsets : [0, 0];
+        newProp.x = currentOffsets[0];
+        newProp.y = currentOffsets[1];
+
+        var shouldFlipX = templatePropData.flipX != null ? templatePropData.flipX : false;
+        var shouldFlipY = templatePropData.flipY != null ? templatePropData.flipY : false;
+
+        hookInProps.push(newProp);
+        hookInPaths.push(formattedData.assetPath);
+      }
+    }
+
+    var finalProps:Array<LevelProp> = [];
+
+    if (currentProps != null && hookInProps.length > 0)
+    {
+      for (oldProp in currentProps)
+      {
+        if (oldProp != null)
+        {
+          oldProp.visible = false;
+        }
+      }
+    }
+
+    for (propIndex in 0...hookInProps.length)
+    {
+      var hookProp:LevelProp = hookInProps[propIndex];
+      if (hookProp == null) continue;
+
+      hookProp.visible = true;
+      hookProp.active = true;
+
+      var currentOffsets = [0, 0];
+      if (hookProp.propData != null && hookProp.propData.offsets != null)
+      {
+        currentOffsets = hookProp.propData.offsets;
+      }
+
+      hookProp.x = currentOffsets[0] + FlxG.width * 0.25 * propIndex;
+
+      finalProps.push(hookProp);
+    }
+
+    if (finalProps.length == 0 && currentProps != null)
+    {
+      return currentProps;
+    }
+
+    return finalProps;
+  }
+
+  function getActivePlayerIndex():Int
+  {
+    if (storyModuleHook == null) return -1;
+    var idx:Int = storyModuleHook.curSelected;
+    if (idx < 0 || idx >= storyModuleHook.players.length) return -1;
+    var sub = FlxG.state.subState;
+    if (sub != null)
+    {
+      var cid:String = Reflect.field(sub, 'currentCharacterId');
+      if (cid != null)
+      {
+        var subIdx:Int = storyModuleHook.players.indexOf(cid);
+        if (subIdx != -1) return subIdx;
+      }
+    }
+    return idx;
+  }
+
+  public function getCapsuleTitle():String
+  {
+    var charIndex:Int = getActivePlayerIndex();
+    if (charIndex == -1) return super.getCapsuleTitle();
+    var curVariationData = storyModuleHook.playerData.get(charIndex);
+    return curVariationData?.data?.capsule?.name ?? super.getCapsuleTitle();
+  }
+
+  public function getCapsuleTitleOffsets():Array<Float>
+  {
+    var charIndex:Int = getActivePlayerIndex();
+    if (charIndex == -1) return super.getCapsuleTitleOffsets();
+    var curVariationData = storyModuleHook.playerData.get(charIndex);
+    return curVariationData?.data?.capsule?.offsets ?? super.getCapsuleTitleOffsets();
+  }
+}

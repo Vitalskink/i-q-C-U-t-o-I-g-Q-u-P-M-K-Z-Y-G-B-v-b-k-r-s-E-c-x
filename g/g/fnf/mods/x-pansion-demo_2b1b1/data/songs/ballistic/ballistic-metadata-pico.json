@@ -1,0 +1,30 @@
+{
+  "version": "2.2.4",
+  "songName": "Ballistic (Pico Mix)",
+  "artist": "Your MOM",
+  "charter": "LeGooey",
+  "timeFormat": "ms",
+  "divisions": 96,
+  "offsets": { "instrumental": 0 },
+  "timeChanges": [{ "t": 0, "bpm": 210.5, "n": 4, "d": 4, "bt": [4, 4, 4, 4] }],
+  "looped": false,
+  "playData": {
+    "songVariations": [],
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "pico-whitty",
+      "girlfriend": "nene-standing",
+      "opponent": "whitty-ballistic",
+      "instrumental": "pico"
+    },
+    "stage": "whittyAlleyErect",
+    "noteStyle": "funkin",
+    "ratings": { "easy": 0, "normal": 0, "hard": 0 },
+    "album": "whittylocked",
+    "stickerPack": "bonus-bonusWeekend",
+    "discordRPCImage": "https://raw.githubusercontent.com/FNF-Gooey-Mix/GooeyMixDiscordIcons/refs/heads/main/assets/icons/whitty-ballistic.png"
+  },
+  "previewStart": 0,
+  "previewEnd": 15000,
+  "generatedBy": "LeGooey (by hand)"
+}

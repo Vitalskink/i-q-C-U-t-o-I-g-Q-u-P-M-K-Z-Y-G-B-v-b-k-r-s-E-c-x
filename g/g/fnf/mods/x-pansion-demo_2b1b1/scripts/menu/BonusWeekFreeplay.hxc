@@ -1,0 +1,95 @@
+package whitty.menu;
+
+import funkin.modding.module.Module;
+import funkin.modding.module.ModuleHandler;
+import funkin.ui.freeplay.FreeplayState;
+import funkin.ui.UIState;
+import funkin.save.Save;
+import funkin.modding.ModStore;
+
+using funkin.util.tools.StringTools;
+using funkin.util.tools.ArrayTools;
+
+class BonusWeekendPopUp extends Module
+{
+  public function new()
+  {
+    super('BonusWeekendPopUp', 99999, {state: FreeplayState});
+  }
+
+  var players(get, never):Array<String>;
+  
+  function get_players():Array<String>
+  {
+    var ids:Array<String> = ModuleHandler.getModule('BonusWeekStoryMode')?.players.clone() ?? ['bf', 'pico'];
+    ids.remove('bf');
+    
+    return ids;
+  }
+
+  /**
+   * Function that gets all Bonus Week variations that are playable in the Story Mode menu
+   * that haven't been played yet.
+   * It's in a function so modders can add their own variants with script merging.
+   */
+  public function getStoryModeVariations():Array<String>
+  {
+    var storyVariations:Array<String> = players.copy();
+    for (variation in storyVariations.copy())
+    {
+      var shouldRemove:Bool = hasBeatenLevel('bonusweek$variation');
+      var seenPopUp:Bool = (ModStore.get('WhittySeenPopUp${variation.toTitleCase()}') ?? false);
+      if (shouldRemove || seenPopUp) storyVariations.remove(variation);
+    }
+
+    return storyVariations;
+  }
+
+  public function hasBeatenLevel(levelId:String, ?difficultyList:Array<String>):Bool
+  {
+    #if !UNLOCK_EVERYTHING
+    return Save.instance.hasBeatenLevel(levelId, difficultyList);
+    #end
+    difficultyList ??= Constants.DEFAULT_DIFFICULTY_LIST;
+    for (difficulty in difficultyList)
+    {
+      var score:Null<SaveScoreData> = Save.instance.getLevelScore(levelId, difficulty);
+      if (score != null)
+      {
+        if (score.score > 0)
+        {
+          // Level has score data, which means we cleared it!
+          return true;
+        }
+        else
+        {
+          // Level has score data, but the score is 0.
+          continue;
+        }
+      }
+    }
+    return false;
+  }
+
+  public function onDifficultySwitch(event:CapsuleScriptEvent):Void
+  {
+    super.onDifficultySwitch(event);
+    var filteredCapsules:Array<SongMenuItem> = FlxG.state.subState.grpCapsules.members.filter(function(cap:SongMenuItem)
+      {
+        var freeplayData:FreeplaySongData = cap?.freeplayData;
+        var isBonusWeek:Bool = cap != null && cap.alive && freeplayData?.levelId == 'bonusweek';
+  
+        return isBonusWeek && getStoryModeVariations().contains(freeplayData?.curVariation);
+      });
+      for (capsule in filteredCapsules)
+    {
+      var oldConfirm:Void->Void = capsule.onConfirm;
+      capsule.onConfirm = () ->
+      {
+        FlxG.state.subState.persistentUpdate = true;
+        FlxG.state.subState.uiStateMachine.transition(UIState.Interacting);
+        FlxG.state.subState.openSubState(new BonusWeekendStoryWarning(oldConfirm, capsule));
+      }
+    }
+  }
+}

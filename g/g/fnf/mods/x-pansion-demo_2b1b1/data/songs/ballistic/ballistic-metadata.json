@@ -1,0 +1,31 @@
+{
+  "version": "2.2.4",
+  "songName": "Ballistic",
+  "artist": "Sock.clip",
+  "charter": "LeGooey",
+  "timeFormat": "ms",
+  "divisions": 96,
+  "offsets": { "instrumental": 0 },
+  "timeChanges": [{ "t": 0, "bpm": 210.5, "n": 4, "d": 4, "bt": [4, 4, 4, 4] }],
+  "looped": false,
+  "playData": {
+    "songVariations": ["pico"],
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf",
+      "girlfriend": "gf-standing",
+      "opponent": "whitty-ballistic",
+      "instrumental": "",
+      "altInstrumentals": ["classic"]
+    },
+    "stage": "whittyAlleyBallistic",
+    "noteStyle": "funkin",
+    "ratings": { "easy": 10, "normal": 12, "hard": 13 },
+    "album": "whittyvol1v3",
+    "stickerPack": "bonus-bonusWeek",
+    "previewStart": 0.727421862369293,
+    "previewEnd": 0.847616626248403,
+    "discordRPCImage": "https://raw.githubusercontent.com/FNF-Gooey-Mix/GooeyMixDiscordIcons/refs/heads/main/assets/icons/whitty-ballistic.png"
+  },
+  "generatedBy": "LeGooey (by hand)"
+}

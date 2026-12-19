@@ -1,0 +1,65 @@
+{
+  "version": "1.0.2",
+  "name": "Whitty Alley [Ballistic]",
+  "props": [
+    {
+      "assetPath": "whitty/whittyBack",
+      "name": "bg",
+      "position": [-870, -130],
+      "zIndex": 0
+    },
+    {
+      "assetPath": "whitty/whittyFront",
+      "name": "front",
+      "position": [-870, 670],
+      "zIndex": 10
+    },
+    {
+      "animType": "sparrow",
+      "animations": [{ "name": "idle", "prefix": "balling", "looped": true }],
+      "assetPath": "whitty/NewBallisticBG",
+      "name": "ballisticBg",
+      "position": [-870, -130],
+      "startingAnimation": "idle",
+      "zIndex": 20
+    },
+    {
+      "assetPath": "whitty/BallisticLightning",
+      "name": "lighting",
+      "position": [-870, -130],
+      "scale": [3500, 1],
+      "zIndex": 201,
+      "blend": "add"
+    },
+    {
+      "animType": "sparrow",
+      "animations": [{ "name": "RoaringKnightAhOverlay", "prefix": "RoaringKnightAhOverlay", "looped": true, "frameRate": 12}],
+      "assetPath": "whitty/thefunnyeffect",
+      "name": "thefunnyeffect",
+      "position": [0, 0],
+      "startingAnimation": "RoaringKnightAhOverlay",
+      "zIndex": 200,
+      "scroll": [0, 0],
+      "blend": "multiply"
+    }
+  ],
+  "characters": {
+    "bf": {
+      "cameraOffsets": [-150, -100],
+      "position": [1205, 860],
+      "zIndex": 70
+    },
+    "dad": {
+      "cameraOffsets": [100, -100],
+      "position": [480, 860],
+      "zIndex": 60
+    },
+    "gf": {
+      "cameraOffsets": [30, -80],
+      "position": [785, 800],
+      "zIndex": 50
+    }
+  },
+  "cameraZoom": 0.8,
+  "directory": "shared"
+}

@@ -1,0 +1,31 @@
+{
+  "version": "2.2.4",
+  "songName": "Overhead Erect",
+  "artist": "ChuckySkullHead",
+  "charter": "LeGooey",
+  "timeFormat": "ms",
+  "divisions": 96,
+  "offsets": { "instrumental": 0 },
+  "timeChanges": [{ "t": 0, "bpm": 190, "n": 4, "d": 4, "bt": [4, 4, 4, 4] }],
+  "looped": false,
+  "playData": {
+    "difficulties": ["erect", "nightmare"],
+    "characters": {
+      "player": "bf-whitty",
+      "girlfriend": "gf-standing-sparrow",
+      "opponent": "whitty",
+      "instrumental": "erect",
+      "opponentVocals": ["whitty"],
+      "playerVocals": ["bf"]
+    },
+    "stage": "whittyAlleyErect",
+    "noteStyle": "funkin",
+    "ratings": { "erect": 9, "nightmare": 11 },
+    "album": "whittyvol1erect",
+    "stickerPack": "bonus-bonusWeek",
+    "previewStart": 0.287535070294351,
+    "previewEnd": 0.502065735503738,
+    "discordRPCImage": "https://raw.githubusercontent.com/FNF-Gooey-Mix/GooeyMixDiscordIcons/refs/heads/main/assets/icons/whitty.png"
+  },
+  "generatedBy": "LeGooey (by hand)"
+}

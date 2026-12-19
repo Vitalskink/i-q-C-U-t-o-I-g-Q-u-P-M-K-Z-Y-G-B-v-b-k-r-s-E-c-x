@@ -1,0 +1,437 @@
+{
+  "version": "1.0.0",
+  "name": "Pico (Whitty Playable)",
+  "assetPath": "shared:characters/pico/basic-animations",
+  "healthIcon": {
+    "id": "pico",
+    "flipX": false
+  },
+  "death": {
+    "cameraOffsets": [10, -40],
+    "cameraZoom": 1.0
+  },
+  "atlasSettings": {
+    "swfMode": false
+  },
+  "flipX": true,
+  "renderType": "multianimateatlas",
+  "offsets": [19, 1],
+  "cameraOffsets": [-19, 32],
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Idle"
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right"
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down"
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up"
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left"
+    },
+    {
+      "renderType": "sparrow",
+      "assetPath": "characters/Pico_Censored",
+      "name": "singRIGHT-censor",
+      "prefix": "pico swear right",
+      "offsets": [-169, -64]
+    },
+    {
+      "renderType": "sparrow",
+      "assetPath": "characters/Pico_Censored",
+      "name": "singDOWN-censor",
+      "prefix": "pico swear down",
+      "offsets": [-23, -149]
+    },
+    {
+      "renderType": "sparrow",
+      "assetPath": "characters/Pico_Censored",
+      "name": "singUP-censor",
+      "prefix": "pico swear up",
+      "offsets": [-103, -38]
+    },
+    {
+      "renderType": "sparrow",
+      "assetPath": "characters/Pico_Censored",
+      "name": "singLEFT-censor",
+      "prefix": "pico swear left",
+      "offsets": [-28, -75]
+    },
+    {
+      "assetPath": "shared:characters/pico/playable-animations",
+      "name": "singLEFTmiss",
+      "prefix": "Left Miss",
+      "offsets": [138, 168]
+    },
+    {
+      "assetPath": "shared:characters/pico/playable-animations",
+      "name": "singDOWNmiss",
+      "prefix": "Down Miss",
+      "offsets": [138, 168]
+    },
+    {
+      "assetPath": "shared:characters/pico/playable-animations",
+      "name": "singUPmiss",
+      "prefix": "Up Miss",
+      "offsets": [138, 168]
+    },
+    {
+      "assetPath": "shared:characters/pico/playable-animations",
+      "name": "singRIGHTmiss",
+      "prefix": "Right Miss",
+      "offsets": [138, 168]
+    },
+    {
+      "assetPath": "shared:characters/pico/playable-animations",
+      "name": "shootMISS",
+      "prefix": "Hit",
+      "offsets": [138, 168]
+    },
+    {
+      "assetPath": "shared:characters/pico/death",
+      "name": "firstDeath",
+      "prefix": "Death Intro",
+      "offsets": [100, 195]
+    },
+    {
+      "assetPath": "shared:characters/pico/death",
+      "name": "deathLoop",
+      "prefix": "Death Loop",
+      "looped": true,
+      "offsets": [100, 195]
+    },
+    {
+      "assetPath": "shared:characters/pico/death",
+      "name": "deathConfirm",
+      "prefix": "Death Confirm",
+      "offsets": [100, 195]
+    },
+    {
+      "assetPath": "shared:characters/pico/explosion-death",
+      "name": "firstDeath-explosion",
+      "prefix": "intro",
+      "offsets": [335, 990]
+    },
+    {
+      "assetPath": "shared:characters/pico/explosion-death",
+      "name": "deathLoop-explosion",
+      "prefix": "Loop Start",
+      "looped": true,
+      "offsets": [335, 990]
+    },
+    {
+      "assetPath": "shared:characters/pico/explosion-death",
+      "name": "deathConfirm-explosion",
+      "prefix": "Confirm",
+      "offsets": [335, 990]
+    },
+    {
+      "assetPath": "shared:characters/pico/playable-animations",
+      "name": "hey",
+      "prefix": "Hey",
+      "offsets": [138, 168]
+    },
+    {
+      "assetPath": "shared:characters/pico/playable-animations",
+      "name": "cheer",
+      "prefix": "Cheer",
+      "offsets": [138, 168]
+    },
+    {
+      "name": "lookAtThisCHUD",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "prefix": "PicoWhittyLookAtThisCHUD",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "yapping",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "prefix": "PicoWhittyYapping",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "SUPERFUCKYOU",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "prefix": "PicoWhittySUPERFUCKYOU",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "dodge",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "prefix": "PicoWhittyDodge",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "cheese",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "prefix": "PicoWhittyCheese",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "eepy",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "prefix": "PicoWhittyEepy",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "eepy",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "prefix": "PicoWhittyEepy",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "idle-alt",
+      "prefix": "PicoWhittyAltIdle",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "singRIGHT-alt",
+      "prefix": "PicoWhittyAltRight",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "singDOWN-alt",
+      "prefix": "PicoWhittyAltDown",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "singUP-alt",
+      "prefix": "PicoWhittyAltUp",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "singLEFT-alt",
+      "prefix": "PicoWhittyAltLeft",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "offsets": [210, 8]
+    },
+     {
+      "name": "singRIGHT-alt-miss",
+      "prefix": "PicoWhittyMissAltRight",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "singDOWN-alt-miss",
+      "prefix": "PicoWhittyMissAltDown",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "singUP-alt-miss",
+      "prefix": "PicoWhittyMissAltUp",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "singLEFT-alt-miss",
+      "prefix": "PicoWhittyMissAltLeft",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "trans",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "prefix": "PicoWhittyTrans",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "train",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadAnimations",
+      "prefix": "PicoWhittyTrain",
+      "offsets": [210, 8]
+    },
+    {
+      "name": "picoAiming",
+      "assetPath": "shared:characters/pico-whitty/picoLoFightCutscene",
+      "prefix": "picoAiming",
+      "offsets": [180, 225]
+    },
+    {
+      "name": "picoShootGun",
+      "assetPath": "shared:characters/pico-whitty/picoLoFightCutscene",
+      "prefix": "picoShootGun",
+      "offsets": [180, 225]
+    },
+    {
+      "name": "picoShootGun-hold",
+      "assetPath": "shared:characters/pico-whitty/picoLoFightCutscene",
+      "prefix": "picoShootGunLoop",
+      "looped": true,
+      "offsets": [180, 225]
+    },
+    {
+      "name": "picoBro",
+      "assetPath": "shared:characters/pico-whitty/picoLoFightCutscene",
+      "prefix": "picoBro",
+      "offsets": [180, 225]
+    },
+    {
+      "name": "picoTalk-aim",
+      "assetPath": "shared:characters/pico-whitty/picoLoFightCutscene",
+      "prefix": "picoAimingTalk",
+      "offsets": [180, 225]
+    },
+    {
+      "name": "picoPhoneCall",
+      "assetPath": "shared:characters/pico-whitty/picoLoFightCutscene",
+      "prefix": "picoPhoneCall",
+      "offsets": [180, 225]
+    },
+    {
+      "name": "picoTalk",
+      "assetPath": "shared:characters/pico-whitty/picoLoFightCutscene",
+      "prefix": "picoTalk",
+      "offsets": [180, 225]
+    },
+    {
+      "name": "picoIdleRef",
+      "assetPath": "shared:characters/pico-whitty/picoLoFightCutscene",
+      "prefix": "picoIdleRef",
+      "offsets": [180, 225]
+    },
+    {
+      "name": "picoSplashBlock",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadCutscene",
+      "prefix": "picoSplashBlock",
+      "offsets": [64, -14]
+    },
+    {
+      "name": "picoOverheadReload",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadCutscene",
+      "prefix": "picoOverheadReload",
+      "offsets": [64, -14]
+    },
+    {
+      "name": "picoTalk-reload",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadCutscene",
+      "prefix": "picoReloadTalk",
+      "offsets": [64, -14]
+    },
+    {
+      "name": "picoCocking",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadCutscene",
+      "prefix": "picoCocking",
+      "offsets": [64, -14]
+    },
+    {
+      "name": "picoTalk-cock",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadCutscene",
+      "prefix": "picoCockTalk",
+      "offsets": [64, -14]
+    },
+    {
+      "name": "picoCockToTalk",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadCutscene",
+      "prefix": "picoCockToTalk",
+      "offsets": [64, -14]
+    },
+    {
+      "name": "picoTalk-swag",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadCutscene",
+      "prefix": "picoSwagTalk",
+      "offsets": [64, -14]
+    },
+    {
+      "name": "picoSwagToIdle",
+      "assetPath": "shared:characters/pico-whitty/PicoOverheadCutscene",
+      "prefix": "picoSwagToIdle",
+      "offsets": [64, -14]
+    },
+    {
+      "assetPath": "shared:characters/pico-whitty/picoHaymaker",
+      "name": "firstDeath-haymaker",
+      "prefix": "picoHaymaker",
+      "offsets": [514, 292]
+    },
+    {
+      "assetPath": "shared:characters/pico-whitty/picoHaymaker",
+      "name": "deathLoop-haymaker",
+      "prefix": "haymakerLoop",
+      "looped": true,
+      "offsets": [514, 292]
+    },
+    {
+      "assetPath": "shared:characters/pico-whitty/picoHaymaker",
+      "name": "deathConfirm-haymaker",
+      "prefix": "haymakerConfirm",
+      "offsets": [514, 292]
+    },
+    {
+      "name": "picoBallisticIntroDead",
+      "assetPath": "shared:characters/pico-whitty/picoBallisticIntro",
+      "prefix": "picoBallisticIntroDead",
+      "offsets": [60, 271]
+    },
+    {
+      "name": "picoBallisticIntroGasp",
+      "assetPath": "shared:characters/pico-whitty/picoBallisticIntro",
+      "prefix": "picoBallisticIntroGasp",
+      "offsets": [60, 271]
+    },
+    {
+      "name": "picoBallisticIntroSit",
+      "assetPath": "shared:characters/pico-whitty/picoBallisticIntro",
+      "prefix": "picoBallisticIntroSit",
+      "looped": true,
+      "offsets": [60, 271]
+    },
+    {
+      "name": "picoBallisticIntroStandUp",
+      "assetPath": "shared:characters/pico-whitty/picoBallisticIntro",
+      "prefix": "picoBallisticIntroStandUp",
+      "offsets": [60, 271]
+    },
+    {
+      "name": "picoBallisticIntroStandIdle1",
+      "assetPath": "shared:characters/pico-whitty/picoBallisticIntro",
+      "prefix": "picoBallisticIntroStandIdle1",
+      "looped": true,
+      "offsets": [60, 271]
+    },
+    {
+      "name": "picoBallisticIntroHuh",
+      "assetPath": "shared:characters/pico-whitty/picoBallisticIntro",
+      "prefix": "picoBallisticIntroHuh",
+      "offsets": [60, 271]
+    },
+    {
+      "name": "picoBallisticIntroThink",
+      "assetPath": "shared:characters/pico-whitty/picoBallisticIntro",
+      "prefix": "picoBallisticIntroThink",
+      "offsets": [60, 271]
+    },
+    {
+      "name": "picoBallisticIntroAuraFarm",
+      "assetPath": "shared:characters/pico-whitty/picoBallisticIntro",
+      "prefix": "picoBallisticIntroAuraFarm",
+      "offsets": [60, 271]
+    },
+    {
+      "name": "picoTalk-ballistic",
+      "assetPath": "shared:characters/pico-whitty/picoBallisticIntro",
+      "prefix": "picoBallisticIntroTalk",
+      "offsets": [60, 271]
+    },
+    {
+      "name": "picoBallisticIntroIdle",
+      "assetPath": "shared:characters/pico-whitty/picoBallisticIntro",
+      "prefix": "picoBallisticIntroIdle",
+      "looped": true,
+      "offsets": [60, 271]
+    }
+  ]
+}

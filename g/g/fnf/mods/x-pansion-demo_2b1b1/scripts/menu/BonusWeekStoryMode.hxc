@@ -1,0 +1,549 @@
+import funkin.modding.module.Module;
+import funkin.audio.FunkinSound;
+import flixel.util.FlxTimer;
+import funkin.PlayerSettings;
+import funkin.util.TouchUtil;
+import funkin.util.SwipeUtil;
+import funkin.data.story.level.LevelRegistry;
+import funkin.ui.story.StoryMenuState;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import funkin.play.PlayStatePlaylist;
+import funkin.data.song.SongRegistry;
+import funkin.Highscore;
+import funkin.Tallies;
+import flixel.addons.transition.FlxTransitionableState;
+import funkin.ui.transition.LoadingState;
+import flixel.util.FlxColor;
+import funkin.graphics.FunkinSprite;
+import flixel.text.FlxText;
+import flixel.math.FlxMath;
+import funkin.mobile.input.ControlsHandler;
+import haxe.Json;
+import funkin.data.freeplay.player.PlayerRegistry;
+import funkin.util.assets.DataAssets;
+import haxe.ds.StringMap;
+import funkin.save.Save;
+import funkin.input.Control;
+import funkin.input.Device;
+import funkin.input.FunkinAction;
+import funkin.util.InputUtil;
+import Reflect;
+import funkin.modding.ModStore;
+import funkin.util.SortUtil;
+import openfl.filters.DropShadowFilter;
+
+/**
+ * SCROLL TO THE BOTTOM OF THE FILE TO SEE TYPEDEFS
+ */
+class BonusWeekStoryMode extends Module
+{
+  private var playerData:StringMap<WhittyPlayer> = new StringMap();
+
+  private var players:Array<String> = [];
+
+  public function new()
+  {
+    super('BonusWeekStoryMode', 9999, {state: StoryMenuState});
+
+    var dataList:Array<String> = DataAssets.listDataFilesInPath('ui/storymenu/whittyplayers/');
+    dataList.sort((a, b) -> return SortUtil.defaultsThenAlphabetically(['bf', 'pico'], a, b));
+    for (index => player in dataList)
+    {
+      var data:WhittyPlayer = Json.parse(Assets.getText(Paths.json('ui/storymenu/whittyplayers/$player')));
+      playerData.set(index, {id: player, data: data});
+      players.push(player);
+    }
+  }
+
+  // Thank you Comedy Lost may your Comedy be Lost upon us
+  var whittyWeek = ['bonusweek'];
+
+  var leftChar:FunkinSprite;
+
+  var rightChar:FunkinSprite;
+
+  private var NAMETAG_X:Float;
+
+  private var NAMETAG_Y:Float;
+
+  var nameTagAlpha:Float;
+
+  var nameTag:FunkinSprite;
+
+  var controlText:FlxText;
+
+  var curSelected(get, set):Int = 0;
+
+  function get_curSelected()
+  {
+    if (!ModStore.stores.exists('WhittyCurSelectedCharacterNum')) ModStore.stores.set('WhittyCurSelectedCharacterNum', 0);
+    return ModStore.get('WhittyCurSelectedCharacterNum');
+  }
+
+  function set_curSelected(value:Int)
+  {
+    ModStore.stores.set('WhittyCurSelectedCharacterNum', value);
+    return value;
+  }
+  
+  var glow:Array<BitmapFilter> = [new DropShadowFilter(0, 0, 0xFFFFFF, 1, 5, 5, 19, 1, false, false, false)];
+
+  override function onStateChangeEnd(event)
+  {
+    super.onStateChangeEnd(event);
+
+    selectedLevel = false;
+
+    var state = event.targetState;
+    var baseSongs = LevelRegistry.instance.listBaseGameEntryIds();
+    insertAfterWeek('week6', whittyWeek);
+
+    NAMETAG_X = FlxG.state.rightDifficultyArrow.x - 30 - 381;
+    NAMETAG_Y = FlxG.state.leftDifficultyArrow.y + 100 - 42;
+
+    leftChar = FunkinSprite.createSparrow(0, 0, 'storymenu/storyModeCharacterSwitch'); // we will never forget stormenu
+    leftChar.animation.addByPrefix("idle", "LeftIdle", 24, true);
+    leftChar.animation.addByPrefix("select", "LeftToggle", 24, false);
+    leftChar.x = state.leftDifficultyArrow.x;
+    leftChar.y = state.leftDifficultyArrow.y + 100;
+    leftChar.zIndex = 10000;
+    state.add(leftChar);
+
+    rightChar = leftChar.clone();
+    rightChar.animation.addByPrefix("idle", "LeftIdle", 24, true);
+    rightChar.animation.addByPrefix("select", "LeftToggle", 24, false);
+    rightChar.flipX = true;
+    rightChar.x = state.rightDifficultyArrow.x - 30; // s;dfaj;sdjfk;eowjf;jowe;ofjoij
+    rightChar.zIndex = 10000;
+    state.add(rightChar);
+
+    nameTag = FunkinSprite.create(0, 0, 'charSelect/boyfriendNametag');
+    nameTag.scale.set(0.55, 0.55);
+    nameTag.x = NAMETAG_X;
+    nameTag.y = NAMETAG_Y;
+    nameTagAlpha = 1;
+    nameTag.zIndex = 10000;
+    state.add(nameTag);
+
+    // Suggestion by the goat notdoggo :jigsaw:
+    #if mobile
+    if (!ControlsHandler.hasExternalInputDevice)
+    {
+      leftChar.screenCenter();
+      leftChar.y -= 150;
+      // leftChar.filters = glow;
+      leftChar.blend = 6;
+      leftChar.x -= 225;
+  
+      rightChar.screenCenter();
+      rightChar.y -= 150;
+      // rightChar.filters = glow;
+      rightChar.blend = 6;
+      rightChar.x += 225;
+
+      nameTag.alpha = 0;
+      nameTag.screenCenter();
+      nameTag.y += 25;
+      NAMETAG_Y = nameTag.y;
+      nameTagAlpha = 0;
+    }
+    #end
+
+    controlText = new FlxText(10, 11, FlxG.width, 'Use [LOL] to switch');
+    var evilShit:String = 'Use [${getControlName('FREEPLAY_LEFT')}] and [${getControlName('FREEPLAY_RIGHT')}] to switch';
+    if (getControlName('FREEPLAY_LEFT') == 'N/A' && getControlName('FREEPLAY_RIGHT') == 'N/A')
+    {
+      evilShit = 'Freeplay Binds Missing';
+    }
+    #if FEATURE_TOUCH_CONTROLS
+    if (ControlsHandler.hasExternalInputDevice) controlText.text = evilShit;
+    else
+      controlText.text = 'Tap the blue arrows to switch';
+    #else
+    controlText.text = evilShit;
+    #end
+    controlText.setFormat('VCR OSD Mono', 28);
+    controlText.screenCenter(0x01);
+    controlText.visible = true;
+    controlText.alpha = 0.7;
+    controlText.zIndex = 1000;
+    controlText.alignment = "center";
+    state.add(controlText);
+    state.refresh();
+    FlxG.signals.postUpdate.addOnce(() ->
+    {
+      switchPlayer(true, players[curSelected]);
+    });
+  }
+
+  function insertAfterWeek(weekName:String, songs:Array<String>)
+  { // Holy shit
+    var state = FlxG.state;
+    var levels = [];
+    for (item in state.levelList.copy())
+    {
+      if (songs.contains(item))
+      {
+        state.levelList.remove(item);
+        levels.push(item);
+      }
+    }
+    var hasSeenWeek = false;
+    for (level in state.levelList)
+    {
+      if (level == weekName && !hasSeenWeek) hasSeenWeek = true;
+      if (hasSeenWeek && level != weekName)
+      {
+        for (item in levels)
+        {
+          state.levelList.insert(state.levelList.indexOf(level), item);
+        }
+        levels = [];
+        break;
+      }
+    }
+    if (levels.length > 0)
+    {
+      for (item in levels)
+      {
+        state.levelList.push(item);
+      }
+    }
+    state.updateData();
+    state.buildLevelTitles();
+    state.changeLevel();
+  }
+
+  // Definitely didn't steal from Freeplay
+  var hintTimer:Float = 0;
+
+  var curSelectedChar(get, never):String;
+
+  function get_curSelectedChar()
+  {
+    return (players[curSelected] != 'bf' ? players[curSelected] : '');
+  }
+
+  function getControlName(name:String)
+  {
+    switch (FunkinAction.lastDeviceUsed)
+    {
+      case 'GAMEPAD':
+        if (FlxG.gamepads.lastActive != null)
+        {
+          var lastGamepad = Device.Gamepad(FlxG.gamepads.lastActive.id);
+          var buttonList = FlxG.state.controls.getInputsFor(Reflect.field(Control, name.toUpperCase()), lastGamepad);
+          if ((buttonList?.length ?? 0) > 0) return InputUtil.format(buttonList[0], lastGamepad);
+          else
+            return 'N/A';
+        }
+    }
+    return PlayerSettings.player1.controls.getDialogueNameFromToken(name, true);
+  }
+
+  override function onUpdate(event:UpdateScriptEvent):Void
+  {
+    handleKeyPresses();
+    idThing = FlxG.state.currentLevelId;
+
+    if (controlText != null)
+    {
+      hintTimer += event.elapsed * 2;
+      var targetAmt:Float = (Math.sin(hintTimer) + 1) / 2;
+      controlText.alpha = FlxMath.lerp(0.3, 0.7, targetAmt);
+      var evilShit:String = 'Use [${getControlName('FREEPLAY_LEFT')}] and [${getControlName('FREEPLAY_RIGHT')}] to switch';
+      if (getControlName('FREEPLAY_LEFT') == 'N/A' && getControlName('FREEPLAY_RIGHT') == 'N/A')
+      {
+        evilShit = 'Freeplay Binds Missing';
+      }
+      #if FEATURE_TOUCH_CONTROLS
+      if (ControlsHandler.hasExternalInputDevice) controlText.text = evilShit;
+      else
+        controlText.text = 'Tap the blue arrows to switch';
+      #else
+      controlText.text = evilShit;
+      #end
+    }
+    if (idThing == 'bonusweek')
+    {
+      leftChar?.alpha = 1;
+      rightChar?.alpha = 1;
+      nameTag?.visible = true;
+      controlText?.visible = true;
+    }
+    else
+    {
+      if (curSelected != 0) switchPlayer(true, 'bf');
+      leftChar?.alpha = 0.01;
+      rightChar?.alpha = 0.01;
+      nameTag?.visible = false;
+      controlText?.visible = false;
+    }
+  }
+
+  var selectedLevel:Bool;
+
+  function handleKeyPresses():Void
+  {
+    if ((FlxG.state.stickerSubState?.switchingState ?? false)) return;
+
+    var idThing:String = FlxG.state.currentLevelId;
+
+    if (idThing != 'bonusweek') return;
+
+    if (!FlxG.state.exitingMenu)
+    {
+      if (!FlxG.state.selectedLevel)
+      {
+        // TODO: Querying UI_RIGHT_P (justPressed) after UI_RIGHT always returns false. Fix it!
+        if (FlxG.state.controls.FREEPLAY_LEFT #if FEATURE_TOUCH_CONTROLS || TouchUtil.pressAction(leftChar, null, false) #end)
+        {
+          leftChar?.animation?.play('select');
+          switchPlayer(true);
+        }
+        if (FlxG.state.controls.FREEPLAY_RIGHT #if FEATURE_TOUCH_CONTROLS || TouchUtil.pressAction(rightChar, null, false) #end)
+        {
+          rightChar?.animation?.play('select');
+          switchPlayer(false);
+        }
+        if (curSelected != 0
+          && (FlxG.state.controls.UI_RIGHT_P #if FEATURE_TOUCH_CONTROLS
+            || (SwipeUtil.swipeRight && TouchUtil.touch != null && TouchUtil.touch.deltaViewY < 10 && TouchUtil.touch.deltaViewY > -10)
+            || (TouchUtil.pressAction(FlxG.state.rightDifficultyArrow, null, false)) #end))
+        {
+          #if FEATURE_TOUCH_CONTROLS
+          @:privateAccess
+          if (TouchUtil.touch != null
+            && !TouchUtil.pressAction(FlxG.state.rightDifficultyArrow, null, false)) TouchUtil.touch._startY = TouchUtil.touch.viewY;
+          #end
+          var levelScore:Null<SaveScoreData> = Save.instance.getLevelScore('bonusweek$curSelectedChar', FlxG.state.currentDifficultyId);
+          FlxG.state.highScore = levelScore?.score ?? 0;
+        }
+
+        if (curSelected != 0
+          && (FlxG.state.controls.UI_LEFT_P #if FEATURE_TOUCH_CONTROLS
+            || (SwipeUtil.swipeLeft && TouchUtil.touch != null && TouchUtil.touch.deltaViewY < 10 && TouchUtil.touch.deltaViewY > -10)
+            || (TouchUtil.pressAction(FlxG.state.leftDifficultyArrow, null, false)) #end))
+        {
+          #if FEATURE_TOUCH_CONTROLS
+          if (TouchUtil.touch != null
+            && !TouchUtil.pressAction(FlxG.state.leftDifficultyArrow, null, false)) TouchUtil.touch._startY = TouchUtil.touch.viewY;
+          #end
+          var levelScore:Null<SaveScoreData> = Save.instance.getLevelScore('bonusweek$curSelectedChar', FlxG.state.currentDifficultyId);
+          FlxG.state.highScore = levelScore?.score ?? 0;
+        }
+      }
+
+      if (FlxG.state.controls.ACCEPT_P)
+      {
+        if (curSelected != 0) selectLevel();
+      }
+
+      #if FEATURE_TOUCH_CONTROLS
+      if (!selectedLevel
+        && TouchUtil.justReleased
+        && !TouchUtil.overlaps(FlxG.state.leftDifficultyArrow)
+        && !SwipeUtil.justSwipedAny)
+      {
+        for (i in 0...FlxG.state.levelTitles.members.length)
+        {
+          final item = FlxG.state.levelTitles.members[i];
+          final selectedItem = FlxG.state.levelTitles.members[FlxG.state.levelList.indexOf(FlxG.state.currentLevelId)];
+
+          if (!TouchUtil.pressAction(item, null, false)) continue;
+
+          if (item == selectedItem && curSelected != 0) selectLevel();
+        }
+      }
+      #end
+    }
+  }
+
+  function selectLevel()
+  {
+    if (selectedLevel) return;
+
+    selectedLevel = true;
+
+    Paths.setCurrentLevel('whitty-bonus-weekend');
+
+    PlayStatePlaylist.playlistSongIds = playerData.get(curSelected).data.songs.copy();
+    PlayStatePlaylist.isStoryMode = true;
+    PlayStatePlaylist.campaignScore = 0;
+
+    var targetSongId:Hundrec = PlayStatePlaylist.playlistSongIds.shift();
+
+    var targetVariation:String = (curSelectedChar == '' ? Constants.DEFAULT_VARIATION : curSelectedChar);
+    var targetSong = SongRegistry.instance.fetchEntry(targetSongId, {variation: targetVariation});
+
+    PlayStatePlaylist.campaignId = 'bonusweek' + curSelectedChar.toLowerCase();
+    PlayStatePlaylist.campaignTitle = FlxG.state.currentLevel.getTitle();
+    PlayStatePlaylist.campaignDifficulty = FlxG.state.currentDifficultyId;
+
+    Highscore.talliesLevel = new Tallies();
+
+    var targetInstId:String = targetSong?.getBaseInstrumentalId(PlayStatePlaylist.campaignDifficulty, targetVariation) ?? '';
+    FlxTimer.globalManager.clear();
+
+    new FlxTimer().start(1, function(tmr:FlxTimer)
+    {
+      #if mobile
+      FlxTween.tween(FlxG.state.backButton, {alpha: 0}, 0.2, {ease: FlxEase.quadOut});
+      #end
+
+      FlxTransitionableState.skipNextTransIn = false;
+      FlxTransitionableState.skipNextTransOut = false;
+
+      FlxTween.cancelTweensOf(FlxG.camera);
+
+      FlxG.camera.fade(FlxColor.BLACK, 0.2, false, function()
+      {
+        LoadingState.loadPlayState({
+          targetSong: targetSong,
+          targetDifficulty: PlayStatePlaylist.campaignDifficulty,
+          targetVariation: targetVariation,
+          targetInstrumental: targetInstId
+        }, true);
+      });
+    });
+  }
+
+  // True... switches to the left and False... switches to the right
+  public function switchPlayer(dir:Bool, id:Null<String> = null)
+  {
+    if (dir)
+    {
+      curSelected -= 1;
+      if (curSelected < 0) curSelected = players.length - 1;
+      leftChar?.animation?.play('select');
+    }
+    else
+    {
+      curSelected += 1;
+      if (curSelected > players.length - 1) curSelected = 0;
+      rightChar?.animation?.play('select');
+    }
+
+    if (id != null) curSelected = players.indexOf(id);
+
+    var curPlayerData = playerData.get(curSelected);
+
+    FlxTween.cancelTweensOf(FlxG.state.levelBackground);
+    FlxTween.color(FlxG.state.levelBackground, 1, FlxG.state.levelBackground.color, FlxColor.fromString(curPlayerData?.data?.color ?? "#F9CF51"),
+      {ease: FlxEase.quartOut});
+
+    nameTag?.loadTexture(curPlayerData?.data?.nametag?.assetPath);
+    var offsetThing = curPlayerData?.data?.nametag?.offsets ?? [0, 0];
+    nameTag?.offset?.set(offsetThing[0], offsetThing[1]);
+
+    nameTag?.y = NAMETAG_Y - 20;
+    nameTag?.alpha = 0;
+    if(nameTag != null) FlxTween.cancelTweensOf(nameTag);
+    if(nameTag != null) FlxTween.tween(nameTag, {y: NAMETAG_Y, alpha: nameTagAlpha}, 0.07);
+    FunkinSound.playOnce(Paths.sound('scrollMenu'), 0.4);
+
+    var scaleThing = curPlayerData?.data?.nametag?.scale ?? [0, 0];
+    nameTag?.scale?.set(curPlayerData?.data?.nametag?.scale[0], curPlayerData?.data?.nametag?.scale[1]);
+
+    for (graphic in FlxG.state.levelTitles.members)
+    {
+      if (graphic.level.id == 'bonusweek')
+      {
+        trace(curPlayerData.data?.weekGraphic?.assetPath);
+        graphic.title.centerOffsets();
+        graphic.title.loadGraphic(Paths.image(curPlayerData.data?.weekGraphic?.assetPath ?? 'storymenu/titles/bonusweek'));
+
+        if (curPlayerData.data?.weekGraphic == null) break;
+        else
+        {
+          var offsets = curPlayerData.data.weekGraphic.offsets;
+          if (offsets != null) graphic.offset.set(offsets[0], offsets[1]);
+
+          var scale = curPlayerData.data.weekGraphic.scale;
+          if (scale != null) graphic.scale.set(scale[0], scale[1]);
+        }
+        break;
+      }
+    }
+
+    @:privateAccess FlxG.state.repositionTitles();
+
+    var curVariation = players[curSelected];
+
+    var registeredCar = PlayerRegistry.instance.fetchEntry(curVariation).getName();
+
+    if (FlxG.state.currentLevelId == 'bonusweek')
+    {
+      @:privateAccess FlxG.state.updateText();
+    }
+
+    var levelScore:Null<SaveScoreData> = Save.instance.getLevelScore('bonusweek$curSelectedChar', FlxG.state.currentDifficultyId);
+    FlxG.state.highScore = levelScore?.score ?? 0;
+
+    @:privateAccess FlxG.state.updateProps();
+    FlxG.state.refresh();
+  }
+}
+
+/**
+ * TYPEDEFS 
+ * man this shit is so stupid they should let us put it in a separate file
+ * Hyper, if you're reading this, thePolymodrepo needs a hero!
+ * 
+ * Make the name of the file match the name of the variation,
+ * then put it in data/ui/storymenu/whittyplayers/
+ */
+typedef WhittyPlayer =
+{
+  /**
+   * The nametag.
+   */
+  var nametag:NameTag;
+
+  /**
+   * The week title graphic.
+   * Uses NameTag because it needs the exact same parameters.
+   * @default The normal "BONUS WEEK" graphic.
+   */
+  @:optional
+  var weekGraphic:NameTag;
+
+  /**
+   * lo-fight, overhead, ballistic
+   * if you're missing a song, just don't put it in the list
+   * like we did
+   */
+  var songs:Array<String>;
+
+  /**
+   * Functions exactly like a normal story mode prop.
+   * Feel free to cut and paste.
+   */
+  var props:Array<LevelPropData>;
+
+  /**
+   * hex code.
+   * @default `"#F9CF51"`
+   */
+  @:optional
+  var color:String;
+
+  /**
+      * The actual name for the level.
+   * @default `"BACK ALLEY BLITZ"`
+   */
+  @:optional
+  var levelName:String;
+}
+
+typedef NameTag =
+{
+  var assetPath:String;
+
+  @:optional
+  var scale:Array<Float>;
+
+  @:optional
+  var offsets:Array<Float>;
+}

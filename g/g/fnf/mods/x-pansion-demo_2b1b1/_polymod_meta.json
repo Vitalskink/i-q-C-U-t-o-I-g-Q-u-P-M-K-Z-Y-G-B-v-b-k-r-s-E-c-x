@@ -1,0 +1,105 @@
+{
+  "id": "whittyxpansion",
+  "title": "V.S. Whitty: X-PANSION",
+  "description": "The expansion to one of the most iconic mods in FNF history; V.S. Whitty!\nYou can play through the original week in it's full glory from start to finish, but that isn't all!\nWe also made Whitty Erect, and we let Pico hang out with him too! Methinks they're getting along...\nThank you for half a decade of V.S. Whitty, and we sincerely hope you enjoy this expansion.",
+  "contributors": [
+    {
+      "name": "2SALTY",
+      "role": "Director, Artist",
+      "url": "https://www.youtube.com/@handmesodiumchloride"
+    },
+    {
+      "name": "swagsalt",
+      "role": "Director, Artist, Composer, Charter",
+      "url": "https://www.youtube.com/@swagsalt"
+    },
+    {
+      "name": "ADA_Funni",
+      "role": "Production Manager, Coder",
+      "url": "https://www.youtube.com/@ada_funni"
+    },
+    {
+      "name": "LeGooey",
+      "role": "Production Manager, Artist, Coder, Charter, VA",
+      "url": "https://www.youtube.com/@LeGooey"
+    },
+    {
+      "name": "Bluemelt",
+      "role": "Artist",
+      "url": "https://x.com/Blues_Melt"
+    },
+    {
+      "name": "ChazbillYT",
+      "role": "Artist, Programmer",
+      "url": "https://www.youtube.com/@ChazbillYT"
+    },
+    {
+      "name": "Clarky_Dev",
+      "role": "Artist",
+      "url": "https://www.youtube.com/@Clarky_Dev"
+    },
+    {
+      "name": "DingusCola",
+      "role": "Composer, VA",
+      "url": "https://x.com/fackinbuddy"
+    },
+    {
+      "name": "EggShellEye",
+      "role": "Artist",
+      "url": "https://www.youtube.com/channel/UCvfmdSEF4AIkS4oCZuw6d3A"
+    },
+    {
+      "name": "gackt enzo",
+      "role": "Artist",
+      "url": "https://x.com/gacktenzo"
+    },
+    {
+      "name": "Kegor",
+      "role": "Artist",
+      "url": "https://x.com/kegorfegor"
+    },
+    {
+      "name": "NateAnim8",
+      "role": "Artist, Created Whitty",
+      "url": "https://nateanim8.newgrounds.com"
+    },
+    {
+      "name": "Sock.clip",
+      "role": "Artist, Composer, Created Whitty",
+      "url": "https://x.com/sockdotclip"
+    },
+    {
+      "name": "ChuckySkullHead",
+      "role": "Composer",
+      "url": "https://x.com/ChuckySkullHead"
+    },
+    {
+      "name": "anysad",
+      "role": "Coder",
+      "url": "https://x.com/realanysad"
+    },
+    {
+      "name": "Comedy Lost",
+      "role": "Coder",
+      "url": "https://x.com/C0MEDYLOST"
+    },
+    {
+      "name": "Kade",
+      "role": "Coder",
+      "url": "https://thekade.net/"
+    },
+    {
+      "name": "requazar",
+      "role": "Coder",
+      "url": "https://www.youtube.com/channel/UCw44n7vHdSs6wQF651upvVw"
+    },
+    {
+      "name": "Golden/Garfield",
+      "role": "Charter",
+      "url": "https://x.com/GoldennightX"
+    }
+  ],
+  "api_version": "0.8.0",
+  "mod_version": "1.0.1",
+  "license": "Apache 2.0"
+}

@@ -1,0 +1,342 @@
+import funkin.modding.events.UpdateScriptEvent;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.FlxObject;
+import flixel.FlxCameraFollowStyle;
+
+import funkin.Conductor;
+import funkin.data.song.SongEventData;
+import funkin.play.event.SongEvent;
+import funkin.data.event.SongEventSchema;
+import funkin.data.event.SongEventFieldType;
+import funkin.play.PlayState;
+import funkin.graphics.FunkinCamera;
+import funkin.graphics.FunkinSprite;
+import funkin.util.ReflectUtil;
+
+import haxe.ds.List;
+
+//WARNING! This chud script is evil so you gotta open the chart editor though freeplay NOT though the song cause fuck me i guess
+
+/**
+ * This class handles song events that open/close a panel of a character/position
+ * from the left side of the screen.
+ * TODO: Add a divider to the camPanel to not have a rough cut :nails:
+ * TODO: Maybe make it be able to open from the right side as well? We'll see...
+ */
+class CameraPanelEvent extends SongEvent
+{
+    function new()
+    {
+        super('CameraPanel', {
+            processOldEvents: true
+        });
+
+        this.cameraPanelFollowPoint = new FlxObject(0, 0);
+    }
+
+    static final DEFAULT_TYPE:Bool = true; // Open
+    static final DEFAULT_X_POSITION:Float = 0.0;
+    static final DEFAULT_Y_POSITION:Float = 0.0;
+    static final DEFAULT_OFFSET:Float = 0.0;
+    static final DEFAULT_ZOOM:Float = 1.0;
+    static final DEFAULT_DURATION:Float = 4.0;
+    static final DEFAULT_CAMERA_EASE:String = 'expo';
+    static final DEFAULT_TARGET:Int = 1; // Opponent
+
+    public var camPanelCurrentZoom:Float = 1;
+
+    var cameraPanelFollowPoint:FlxObject;
+    /**
+     * An FlxTween that tweens the panel camera position when opening/closing.
+     */
+    var panelTween:Null<FlxTween>;
+    var camTweenZoom:Null<FlxTween>;
+    var camPanel:FunkinCamera;
+    var zoomTween:Int;
+    /**
+     * Track any panel camera position tweens we've paused for a Pause substate, so we can unpause them when we return.
+     */
+    var panelTweensPausedBySubState:List<FlxTween> = new List();
+
+    override public function handleEvent(data:SongEventData):Void
+    {
+        if (PlayState.instance == null || PlayState.instance.currentStage == null) return;
+        if (PlayState.instance.isMinimalMode) return;
+        if (!PlayState.instance.initialized) return;
+
+        var type:Int = data.getInt('type') ?? DEFAULT_TYPE;
+        var char:Int = data.getInt('char') ?? DEFAULT_TARGET;
+
+        var posX:Float = data.getFloat('x') ?? DEFAULT_X_POSITION;
+        var posY:Float = data.getFloat('y') ?? DEFAULT_Y_POSITION;
+
+        var offset:Float = data.getFloat('offset') ?? DEFAULT_OFFSET;
+
+        var zoom:Float = data.getFloat('zoom') ?? DEFAULT_ZOOM;
+        var duration:Float = data.getFloat('duration') ?? DEFAULT_DURATION;
+        var ease:String = data.getString('ease') ?? DEFAULT_CAMERA_EASE;
+        var easeDir:String = data.getString('easeDir') ?? SongEvent.DEFAULT_EASE_DIR;
+        if (SongEvent.EASE_TYPE_DIR_REGEX.match(ease) || ease == 'linear') easeDir = '';
+
+        var durSeconds = Conductor.instance.stepLengthMs * duration / Constants.MS_PER_SEC;
+        var easeFunctionName = '$ease$easeDir';
+        var easeFunction:Null<Float->Float> = ReflectUtil.field(FlxEase, easeFunctionName);
+        if (easeFunction == null && ease != 'INSTANT')
+        {
+            trace('Invalid ease function: $easeFunctionName');
+            return;
+        }
+
+        if (char != 3) {
+        if (type) applyPanelCameraPosition(posX, posY, char, zoom);
+
+        // Apply tween based on ease.
+        switch (ease)
+        {
+            case 'INSTANT': // Instant ease. Duration is automatically 0.
+                tweenPanelToPosition(type, offset, 0);
+            default:
+                tweenPanelToPosition(type, offset, durSeconds, easeFunction);
+        }
+        } else tweenPanelZoom(type, zoom, durSeconds, easeFunction);
+    }
+
+    function tweenPanelZoom(open:Bool = true, zoom:Float = 0, duration:Float = 0, ?ease:Null<Float->Float>):Void
+    {
+        if (camTweenZoom != null) camTweenZoom.cancel();
+        var adjustedDuration:Float = duration / PlayState.instance.playbackRate;
+        camTweenZoom = FlxTween.num(camPanelCurrentZoom, zoom, adjustedDuration, {ease: ease}, function(num) {camPanelCurrentZoom = num;});
+    }
+
+    function applyPanelCameraPosition(x:Float, y:Float, char:Int, zoom:Float)
+    {
+        var currentStage:Stage = PlayState.instance.currentStage;
+
+        var targetX:Float = x;
+        var targetY:Float = y;
+
+        switch (char)
+        {
+            case -1: // Position ("focus" on origin)
+                trace('Focusing camera on static position.');
+
+            case 0: // Boyfriend (focus on player)
+                trace('Focusing camera on Boyfriend.');
+                if (currentStage.getBoyfriend() == null) return;
+                var bfPoint = currentStage.getBoyfriend().cameraFocusPoint;
+                targetX += bfPoint.x;
+                targetY += bfPoint.y;
+
+            case 1: // Dad (focus on opponent)
+                trace('Focusing camera on Oppnent.');
+                if (currentStage.getDad() == null) return;
+                var dadPoint = currentStage.getDad().cameraFocusPoint;
+                targetX += dadPoint.x;
+                targetY += dadPoint.y;
+
+            case 2: // Girlfriend (focus on girlfriend)
+                trace('Focusing camera on Girlfriend.');
+                if (currentStage.getGirlfriend() == null) return;
+                var gfPoint = currentStage.getGirlfriend().cameraFocusPoint;
+                targetX += gfPoint.x;
+                targetY += gfPoint.y;
+
+            default:
+                trace('Unknown camera focus: ' + data);
+        }
+        //camPanelCurrentZoom = zoom;
+        cameraPanelFollowPoint.setPosition(targetX, targetY);
+        camPanel.scroll.set(targetX, targetY);
+    }
+
+    function tweenPanelToPosition(open:Bool = true, offset:Float = 0, duration:Float = 0, ?ease:Null<Float->Float>):Void
+    {
+        var targetX = (open ? 0 : -camPanel.width) + offset;
+        if (panelTween != null) panelTween.cancel();
+
+        if (duration == 0) camPanel.x = targetX;
+        else
+        {
+            var adjustedDuration:Float = duration / PlayState.instance.playbackRate;
+            panelTween = FlxTween.tween(camPanel, {x: targetX}, adjustedDuration, { ease: ease });
+
+            if (PlayState.instance.shouldSubstatePause)
+            {
+                panelTween.active = false;
+                panelTweensPausedBySubState.add(panelTween);
+            }
+        }
+    }
+
+    override public function onCountdownStart(event:CountdownScriptEvent):Void
+    {
+        super.onCountdownStart(event);
+
+        this.camPanel = new FunkinCamera('playStateCamPanel', 0, 0, FlxG.width / 2);
+
+        if (FlxG.cameras.list.contains(camPanel)) return;
+
+        camPanel.x = -camPanel.width;
+
+        camPanel.follow(cameraPanelFollowPoint, FlxCameraFollowStyle.LOCKON, 1);
+        PlayState.instance.add(cameraPanelFollowPoint);
+
+        var camGameIndex:Int = FlxG.cameras.list.indexOf(PlayState.instance.camGame) + 1;
+        FlxG.cameras.insert(camPanel, camGameIndex);
+    }
+
+    public override function onPause(event:PauseScriptEvent)
+    {
+        super.onPause(event);
+        if (camTweenZoom != null && camTweenZoom.active)
+        {
+            camTweenZoom.active = false;
+            panelTweensPausedBySubState.add(camTweenZoom);
+        }
+        if (panelTween != null && panelTween.active)
+        {
+            panelTween.active = false;
+            panelTweensPausedBySubState.add(panelTween);
+        }
+    }
+
+    public override function onResume(event:ScriptEvent)
+    {
+        super.onResume(event);
+
+        for (panelTween in panelTweensPausedBySubState) panelTween.active = true;
+        for (camTweenZoom in panelTweensPausedBySubState) camTweenZoom.active = true;
+        panelTweensPausedBySubState.clear();
+    }
+
+    public override function onSongRetry(event:ScriptEvent):Void
+    {
+        super.onSongRetry(event);
+        if (FlxG.cameras.list.contains(camPanel)) tweenPanelToPosition(false, 0, 0);
+    }
+
+    public override function onSongEnd(event:ScriptEvent):Void
+    {
+        super.onSongEnd(event);
+        FlxG.cameras.remove(camPanel, false);
+    }
+
+    public override function onUpdate(event:UpdateScriptEvent) {
+        super.onUpdate(event);
+
+        // I literally fixed this absolute doodoo in like 5 minutes.
+        // How-
+        if (!PlayState.instance.debugUnbindCameraZoom)
+            camPanel.zoom = camPanelCurrentZoom * PlayState.instance.cameraBopMultiplier;
+    }
+
+    public override function onDestroy(event:ScriptEvent):Void
+    {
+        super.onDestroy(event);
+        FlxG.cameras.remove(camPanel, false);
+    }
+
+    public override function onGameOver(event:ScriptEvent):Void
+    {
+        super.onGameOver(event);
+        FlxG.cameras.remove(camPanel, false);
+    }
+
+    override public function getTitle():Void
+    {
+        return "Camera Panel";
+    }
+
+    override public function getEventSchema():SongEventSchema
+    {
+        return new SongEventSchema([
+            {
+                name: 'type',
+                title: 'Type',
+                defaultValue: DEFAULT_TYPE,
+                type: SongEventFieldType.ENUM,
+                keys: ['Open' => true, 'Close' => false]
+            },
+            {
+                name: 'char',
+                title: 'Target',
+                defaultValue: DEFAULT_TARGET,
+                type: SongEventFieldType.ENUM,
+                keys: ['Position' => -1, 'Player' => 0, 'Opponent' => 1, 'Girlfriend' => 2, 'Zoom' => 3]
+            },
+            {
+                name: 'x',
+                title: 'X Position',
+                defaultValue: DEFAULT_X_POSITION,
+                step: 10.0,
+                type: SongEventFieldType.FLOAT,
+                units: 'px'
+            },
+            {
+                name: 'y',
+                title: 'Y Position',
+                defaultValue: DEFAULT_Y_POSITION,
+                step: 10.0,
+                type: SongEventFieldType.FLOAT,
+                units: 'px'
+            },
+            {
+                name: 'offset',
+                title: 'Panel Offset',
+                defaultValue: DEFAULT_OFFSET,
+                max: 0,
+                step: 10.0,
+                type: SongEventFieldType.FLOAT,
+                units: 'px'
+            },
+            {
+                name: 'zoom',
+                title: 'Zoom Level',
+                defaultValue: DEFAULT_ZOOM,
+                min: 0,
+                step: 0.05,
+                type: SongEventFieldType.FLOAT,
+                units: 'x'
+            },
+            {
+                name: 'duration',
+                title: 'Duration',
+                defaultValue: DEFAULT_DURATION,
+                min: 0,
+                step: 0.5,
+                type: SongEventFieldType.FLOAT,
+                units: 'steps'
+            },
+            {
+                name: 'ease',
+                title: 'Easing Type',
+                defaultValue: DEFAULT_CAMERA_EASE,
+                type: SongEventFieldType.ENUM,
+                keys: [
+                    'Linear' => 'linear',
+                    'Instant (Ignores duration)' => 'INSTANT',
+                    'Sine' => 'sine',
+                    'Quad' => 'quad',
+                    'Cube' => 'cube',
+                    'Quart' => 'quart',
+                    'Quint' => 'quint',
+                    'Expo' => 'expo',
+                    'Smooth Step' => 'smoothStep',
+                    'Smoother Step' => 'smootherStep',
+                    'Elastic' => 'elastic',
+                    'Back' => 'back',
+                    'Bounce' => 'bounce',
+                    'Circ ' => 'circ',
+                ]
+            },
+            {
+                name: 'easeDir',
+                title: 'Easing Direction',
+                defaultValue: SongEvent.DEFAULT_EASE_DIR,
+                type: SongEventFieldType.ENUM,
+                keys: ['In' => 'In', 'Out' => 'Out', 'In/Out' => 'InOut']
+            }
+        ]);
+    }
+}

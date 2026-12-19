@@ -1,0 +1,371 @@
+package whitty.characters;
+
+import funkin.play.character.MultiAnimateAtlasCharacter;
+import funkin.play.character.NeneState;
+import funkin.util.tools.IntTools;
+import funkin.vis.dsp.SpectralAnalyzer;
+import funkin.play.PlayState;
+import animate.internal.elements.AtlasInstance;
+import animate.internal.RenderTexture;
+import animate.internal.Timeline;
+import animate.internal.Layer;
+import animate.internal.Frame;
+import flixel.math.FlxMatrix;
+import flixel.math.FlxMath;
+
+class NeneStandingCharacter extends MultiAnimateAtlasCharacter
+{
+  public static final WAVELENGTH_SYMBOLS:Array<String> = ['wavelength1', 'wavelength2', 'wavelength3', 'wavelength4', 'wavelength5', 'wavelength6', 'wavelength7'];
+
+  /**
+   * Nene's animations are tracked in a simple state machine.
+   * Given the current state and an incoming event, the state changes.
+   */
+  var currentState:NeneState = NeneState.DEFAULT;
+
+  /**
+   * At this amount of life, Nene will raise her knife.
+   */
+  final VULTURE_THRESHOLD:Float = 0.25 * 2;
+
+  /**
+   * Nene blinks every X beats, with X being randomly generated each time.
+   * This keeps the animation from looking too periodic.
+   */
+  /**
+   * The minimum amount of time Nene will blink for.
+   */
+  final MIN_BLINK_DELAY:Int = 3;
+
+  /**
+   * The maximum amount of time Nene will blink for.
+   */
+  final MAX_BLINK_DELAY:Int = 7;
+
+  /**
+   * A timer that counts down to zero.
+   * When it reaches zero, Nene will blink.
+   */
+  var blinkCountdown:Int = MIN_BLINK_DELAY;
+
+  var wavelengths:Array<WavelengthHandler>;
+
+  var analyzerLevelsCache:Array<Bar> = [];
+  var analyzer:SpectralAnalyzer;
+
+  public function new()
+  {
+    super('nene-standing');
+  }
+
+  override public function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    wavelengths = [];
+    for (symbolName in WAVELENGTH_SYMBOLS)
+    {
+      var symbol:SymbolItem = this.library.getSymbol(symbolName);
+      var handler:WavelengthHandler = WavelengthHandler.create(symbol);
+      wavelengths.push(handler);
+    }
+  }
+
+  override public function onUpdate(event:UpdateScriptEvent):Void
+  {
+    super.onUpdate(event);
+    transitionState();
+  }
+
+  override public function dance(forceRestart:Bool):Void
+  {
+    switch (currentState)
+    {
+      case NeneState.DEFAULT:
+        if (hasDanced)
+        {
+          playAnimation('danceRight', forceRestart);
+        }
+        else
+        {
+          playAnimation('danceLeft', forceRestart);
+        }
+        hasDanced = !hasDanced;
+      case NeneState.PRE_RAISE:
+        playAnimation('danceLeft', false);
+        hasDanced = false;
+      case NeneState.READY:
+        if (blinkCountdown == 0)
+        {
+          playAnimation('idleKnife', false);
+          blinkCountdown = FlxG.random.int(MIN_BLINK_DELAY, MAX_BLINK_DELAY);
+        }
+        else
+        {
+          blinkCountdown--;
+        }
+      case NeneState.LOWER:
+        if (getCurrentAnimation() != 'lowerKnife')
+        {
+          playAnimation('lowerKnife');
+        }
+      default:
+        // In other states, don't interrupt the existing animation.
+    }
+  }
+
+  override public function onSongStart(event:ScriptEvent):Void
+  {
+    super.onSongStart();
+
+    analyzer = new SpectralAnalyzer(FlxG.sound.music._channel.__audioSource, wavelengths.length, 0.1, 40);
+    // A-Bot tuning...
+    analyzer.minDb = -65;
+    analyzer.maxDb = -25;
+    analyzer.maxFreq = 22000;
+    // we use a very low minFreq since some songs use low low subbass like a boss
+    analyzer.minFreq = 10;
+
+    #if sys
+    // On native it uses FFT stuff that isn't as optimized as the direct browser stuff we use on HTML5
+    // So we want to manually change it!
+    analyzer.fftN = 256;
+    #end
+  }
+
+  override public function onSongRetry(event:SongRetryEvent):Void
+  {
+    super.onSongRetry();
+    dumpSound();
+  }
+
+  override public function onSongEnd(event:ScriptEvent):Void
+  {
+    super.onSongEnd();
+    dumpSound();
+  }
+
+  var animationFinished:Bool = false;
+
+  override function onAnimationFinished(name:String)
+  {
+    super.onAnimationFinished(name);
+
+    switch (currentState)
+    {
+      case NeneState.RAISE, NeneState.LOWER, NeneState.HAIR_BLOWING, NeneState.HAIR_FALLING, NeneState.HAIR_BLOWING_RAISE, NeneState.HAIR_FALLING_RAISE:
+        animationFinished = true;
+        transitionState();
+      default:
+        // Ignore.
+    }
+  }
+
+  override function onAnimationFrame(name:String, frameNumber:Int, frameIndex:Int)
+  {
+    super.onAnimationFrame(name, frameNumber, frameIndex);
+
+    switch (currentState)
+    {
+      case NeneState.PRE_RAISE:
+        if (name == "danceLeft" && frameNumber == 13)
+        {
+          animationFinished = true;
+          transitionState();
+        }
+      default:
+        // Ignore.
+    }
+  }
+
+  public function drawViz():Void
+  {
+    analyzerLevelsCache = analyzer != null ? analyzer.getLevels(analyzerLevelsCache) : getDefaultLevels();
+
+    for (i in 0...wavelengths.length)
+    {
+      final value:Float = (FlxG.sound.volume == 0 || FlxG.sound.muted) ? 0 : analyzerLevelsCache[i].value;
+      final wavelength:WavelengthHandler = wavelengths[i];
+
+      final animFrame:Int = 6 - Math.round(value * 6);
+      wavelength.visible = animFrame < 6;
+
+      wavelength.drawFrame(IntTools.clamp(animFrame, 0, 5));
+    }
+  }
+
+  public function dumpSound():Void
+  {
+    analyzer = null;
+  }
+
+  function getDefaultLevels():Array<Bar>
+  {
+    var result:Array<Bar> = [];
+
+    for (i in 0...wavelengths.length)
+    {
+      result.push({value: 0, peak: 0.0});
+    }
+
+    return result;
+  }
+
+  override public function draw():Void
+  {
+    drawViz();
+    super.draw();
+  }
+
+  override public function destroy():Void
+  {
+    super.destroy();
+    while (wavelengths.length > 0)
+      wavelengths.shift().destroy();
+  }
+
+  function transitionState():Void
+  {
+    if (PlayState.instance == null) return;
+
+    switch (currentState)
+    {
+      case NeneState.DEFAULT:
+        if (PlayState.instance.health <= VULTURE_THRESHOLD)
+        {
+          currentState = NeneState.PRE_RAISE;
+        }
+        else
+        {
+          currentState = NeneState.DEFAULT;
+        }
+      case NeneState.PRE_RAISE:
+        if (PlayState.instance.health > VULTURE_THRESHOLD)
+        {
+          currentState = NeneState.DEFAULT;
+        }
+        else if (animationFinished)
+        {
+          currentState = NeneState.RAISE;
+          playAnimation('raiseKnife');
+          animationFinished = false;
+        }
+      case NeneState.RAISE:
+        if (animationFinished)
+        {
+          currentState = NeneState.READY;
+          animationFinished = false;
+        }
+      case NeneState.READY:
+        if (PlayState.instance.health > VULTURE_THRESHOLD)
+        {
+          currentState = NeneState.LOWER;
+          // lowerKnife will play on the next beat, so it syncs up properly
+        }
+      case NeneState.LOWER:
+        if (animationFinished)
+        {
+          currentState = NeneState.DEFAULT;
+          animationFinished = false;
+        }
+      default:
+        currentState = NeneState.DEFAULT;
+    }
+  }
+}
+
+class WavelengthHandler
+{
+  public static function create(symbol:SymbolItem):WavelengthHandler
+  {
+    var timeline:Timeline = new Timeline(null, symbol.timeline.parent, symbol.timeline.name);
+    timeline.frameCount = symbol.timeline.frameCount;
+
+    var layer:Layer = new Layer(timeline);
+    timeline.layers.push(layer);
+
+    var frame:Frame = new Frame(layer);
+    frame.duration = symbol.timeline.frameCount;
+
+    var handler:WavelengthHandler = new WavelengthHandler(symbol.timeline);
+    frame.add(handler.element);
+
+    layer.frames.push(frame);
+
+    for (_ in 0...frame.duration)
+      layer.frameIndices.push(0);
+
+    // This seems to NOR sometimes???
+    timeline._bounds = symbol.timeline.getWholeBounds(false, timeline._bounds);
+
+    symbol.timeline = timeline;
+    return handler;
+  }
+
+  public var element:AtlasInstance;
+  public var visible(default, set):Bool;
+
+  var graphics:Array<FlxGraphic>;
+  var timeline:Timeline;
+
+  public function new(timeline:Timeline)
+  {
+    element = new AtlasInstance();
+    element.matrix = new FlxMatrix();
+    visible = true;
+
+    graphics = [];
+    cacheAllFrames(timeline);
+  }
+
+  public function drawFrame(frame:Int):Void
+  {
+    element.frame = graphics[frame]?.imageFrame.frame;
+  }
+
+  function cacheAllFrames(timeline:Timeline):Void
+  {
+    var renderTexture:RenderTexture = new RenderTexture(Math.ceil(timeline._bounds.width), Math.ceil(timeline._bounds.height));
+    var oldFrame:Int = timeline.currentFrame;
+
+    for (frame in 0...timeline.frameCount)
+    {
+      renderTexture.init(Math.ceil(timeline._bounds.width), Math.ceil(timeline._bounds.height));
+      timeline.currentFrame = frame;
+
+      renderTexture.drawToCamera((camera, matrix) ->
+      {
+        matrix.translate(-timeline._bounds.x, -timeline._bounds.y);
+        timeline.draw(camera, matrix, null, null, true, null);
+      });
+      renderTexture.render();
+
+      graphics.push(renderTexture.graphic);
+
+      renderTexture._bitmaps.clear();
+      renderTexture._currentBitmap = null;
+      renderTexture.graphic = null;
+    }
+
+    timeline.currentFrame = oldFrame;
+  }
+
+  function set_visible(value:Bool):Bool
+  {
+    element.visible = value;
+    visible = value;
+    return value;
+  }
+
+  public function destroy():Void
+  {
+    for (graphic in graphics)
+    {
+      graphic.bitmap.__texture.dispose();
+      graphic.bitmap.dispose();
+    }
+
+    graphics = null;
+    element = null;
+  }
+}

@@ -1,0 +1,226 @@
+package whitty.characters;
+
+import funkin.play.PlayState;
+import funkin.play.character.PicoPlayerBaseCharacter;
+import funkin.graphics.FunkinSprite;
+import funkin.play.character.CharacterType;
+import funkin.play.GameOverSubState;
+import funkin.audio.FunkinSound;
+import flixel.tweens.FlxTween;
+import funkin.util.HapticUtil;
+import flixel.tweens.FlxEase;
+import flixel.math.FlxPoint;
+
+class PicoWhittyCharacter extends PicoPlayerBaseCharacter
+{
+  override function get_CACHE_IMAGE_PATHS():Array<String> {
+    return ["characters/nene-whitty/neneStandingKnifeToss", "weekend1:characters/pico/explosion-death/spritemap1", "weekend1:PicoBullet"];
+  }
+  
+  override function get_CACHE_SOUND_PATHS():Array<String>
+  {
+    return ["gameplay/gameover/whittyHaymaker/fried", "gameplay/gameover/whittyHaymaker/friedretry"];
+  }
+
+  public function new() {
+    super("pico-whitty");
+  }
+
+  public var haymakerLoop:FunkinSound;
+  public var haymakerRetry:FunkinSound;
+
+  var whiteFlash:FunkinSprite;
+
+  public function onNoteGhostMiss(event:GhostMissNoteScriptEvent):Void {
+    if (event.eventCanceled) return;
+    if (!PlayState.instance?.playerStrumline?.getByIndex(event.dir)?.visible) {
+      event.cancel();
+      return;
+    }
+    switch (this.animation.name) {
+      case "yapping", "cheese", "lookAtThisCHUD", "eepy":
+        event.cancel();
+      default:
+        super.onNoteGhostMiss(event);
+    }
+  }
+
+  public override function resetCharacter(resetCamera:Bool = true):Void
+  {
+    this.idleSuffix = '';
+    super.resetCharacter(resetCamera);
+  }
+  
+  public override function onNoteMiss(event:HitNoteScriptEvent):Void {
+    if (event.eventCanceled) return;
+    if (event.note.noteData.getMustHitNote() && characterType == CharacterType.BF) { // Override the hit note animation.
+			switch (event.note.kind) {
+        case "haymaker":
+          event.healthChange = 0.0;
+          PlayState.instance.health = 0.0;
+          GameOverSubState.blueBallSuffix = '-pico-haymaker';
+          GameOverSubState.animationSuffix = '-haymaker';
+        case "alt": 
+          holdTimer = 0;
+          super.playSingAnimation(event.note.noteData.getDirection(), false, 'alt-miss');
+        default:
+					super.onNoteMiss(event);
+			}
+    }
+  }
+
+  public override function onNoteHit(event:HitNoteScriptEvent):Void {
+    if (event.eventCanceled) return;
+    if (event.note.noteData.getMustHitNote() && characterType == CharacterType.BF) { // Override the hit note animation.
+			switch (event.note.kind) {
+				case "hey":
+					holdTimer = 0;
+					this.playAnimation('hey', true, true);
+					return;
+				case "cheer":
+					holdTimer = 0;
+					this.playAnimation('cheer', true, true);
+					return;
+				case "censor":
+					holdTimer = 0;
+					super.playSingAnimation(event.note.noteData.getDirection(), false, 'censor');
+					return;
+				case "alt":
+						holdTimer = 0;
+						super.playSingAnimation(event.note.noteData.getDirection(), false, 'alt');
+					return;
+				case "weekend-1-cockgun": // HE'S PULLING HIS COCK OUT
+					holdTimer = 0;
+					playCockGunAnim();
+				case "weekend-1-firegun":
+					holdTimer = 0;
+					playFireGunAnim();
+        case "haymaker":
+          holdTimer = 0;
+          canPlayOtherAnims = true;
+					this.playAnimation('dodge', true, true);
+				default:
+					super.onNoteHit(event);
+			}
+    }
+  }
+
+  var deathSpriteWhitty:FunkinSprite;
+
+  /**
+   * Initialize the haymaker game over static sound
+   */
+  override function createHaymakerAssets():Void {
+    haymakerLoop = FunkinSound.load(Paths.sound('gameplay/gameover/whittyHaymaker/fried'), 1.0, true);
+    haymakerRetry = FunkinSound.load(Paths.sound('gameplay/gameover/whittyHaymaker/friedretry'), 1.0);
+
+    if (whiteFlash != null && !whiteFlash.alive) {
+      whiteFlash.revive();
+    }
+
+    whiteFlash = new FunkinSprite().makeSolidColor(FlxG.width * 3, FlxG.height * 3, 0xFFFFFFFF);
+    whiteFlash.alpha = 0;
+    whiteFlash.scrollFactor.set();
+  }
+
+  function onAnimationFrame(name:String, frameNumber:Int, frameIndex:Int)
+  {
+    super.onAnimationFrame(name, frameNumber, frameIndex);
+
+    // Pico getting his shit ROCKED.
+    if (name == 'firstDeath-haymaker')
+    {
+      switch (frameNumber)
+      {
+        case 1: 
+          whiteFlash.alpha = 1;
+          FlxTween.tween(whiteFlash, {alpha: 0}, 0.25); 
+          HapticUtil.vibrate(0, 1, 0.1, 1);
+        case 22, 31, 37: if (HapticUtil.hapticsAvailable) HapticUtil.vibrate(0, 0.1, 0.1, 1);
+      }
+    }
+
+    // Pico electricity pulsating.
+    if (name == 'deathLoop-haymaker')
+    {
+      switch (frameNumber)
+      {
+        case 0, 16, 24, 41, 43, 46: if (HapticUtil.hapticsAvailable) HapticUtil.vibrate(0, 0.1, 0.1, 1);
+      }
+    }
+
+    // Pico electricity pulsating.
+    if (name == 'deathConfirm-haymaker')
+    {
+      switch (frameNumber)
+      {
+        case 0, 18, 25: if (HapticUtil.hapticsAvailable) HapticUtil.vibrate(0, 0.1, 0.1, 1);
+      }
+    }
+  }
+
+  override public function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false):Void {
+    super.playAnimation(name, restart, ignoreOther, reversed);
+    if (GameOverSubState.instance != null && GameOverSubState.blueBallSuffix == '-pico-haymaker')
+    {
+      switch (name)
+      {
+        case 'firstDeath-haymaker': 
+          createHaymakerAssets();
+          GameOverSubState.instance.members.insert(GameOverSubState.instance.members.indexOf(super) - 1, whiteFlash);
+          whiteFlash.screenCenter();
+          GameOverSubState.instance.targetCameraZoom += 0.2;
+          FlxG.camera.zoom = GameOverSubState.instance.targetCameraZoom;
+          FlxTween.tween(GameOverSubState.instance, {targetCameraZoom: GameOverSubState.instance.targetCameraZoom - 0.2}, 1, {ease: FlxEase.expoOut});
+          
+          FlxG.camera.target = null;
+          var point:FlxPoint = GameOverSubState.instance.cameraFollowPoint;
+          var followPos:FlxPoint = FlxPoint.weak(point.x - FlxG.camera.width * 0.5, point.y - FlxG.camera.height * 0.5);
+          FlxTween.tween(FlxG.camera.scroll, {x: followPos.x, y: followPos.y}, 1, {
+            ease: FlxEase.expoOut,
+            onComplete: function(_)
+            {
+              FlxG.camera.follow(GameOverSubState.instance.cameraFollowPoint, null, Constants.DEFAULT_CAMERA_FOLLOW_RATE / 2);
+            }
+          });    
+        case 'deathLoop-haymaker': 
+          haymakerLoop.play();
+        case 'deathConfirm-haymaker':
+          if (whiteFlash != null)
+          {
+            FlxTween.cancelTweensOf(whiteFlash);
+            whiteFlash.alpha = 0;
+          }
+          haymakerLoop?.stop();
+          haymakerRetry?.play();
+      }
+    }
+  }
+
+  override function destroy():Void
+  {
+    super.destroy();
+    haymakerLoop?.stop();
+    haymakerRetry?.stop();
+  }
+
+  /**
+   * Initialize the death sprites.
+   */
+  override function createDeathSprites():Void {
+    var gf:BaseCharacter = currentStage.getGirlfriend();
+
+    if (deathSpriteNene != null && !deathSpriteNene.alive) {
+      deathSpriteNene.revive();
+    }
+
+    deathSpriteNene = FunkinSprite.createSparrow(0, 0, "characters/nene-whitty/neneStandingKnifeToss");
+    deathSpriteNene.x = gf?.originalPosition?.x + 190;
+    deathSpriteNene.y = gf?.originalPosition?.y + 70;
+    deathSpriteNene.zIndex = this.zIndex - 5;
+    deathSpriteNene.animation.addByPrefix('throw', "neneStandingKnifeToss", 24, false);
+    deathSpriteNene.animation.onFinish.add(function(name:String) {
+      deathSpriteNene.kill();
+    });
+  }
+}

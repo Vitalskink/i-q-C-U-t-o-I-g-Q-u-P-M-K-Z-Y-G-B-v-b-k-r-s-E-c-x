@@ -1,0 +1,302 @@
+{
+	"opponent": {
+		"bubble": {
+			"position": [865, 130],
+			"zIndex": 300
+		},
+		"text": {
+			"sound": "whittyWhisper"
+		}
+	},
+	"player": {
+		"bubble": {
+			"type": "pico",
+			"position": [1220, 180],
+			"zIndex": 305,
+			"animations": [
+				{
+					"name": "SpeechOpen",
+					"prefix": "picoOpen"
+				},
+				{
+					"name": "SpeechBubble",
+					"prefix": "picoBubble",
+					"looped": true
+				},
+				{
+					"name": "SpeechClose",
+					"prefix": "picoClose"
+				}
+			]	
+		},
+		"text": {
+			"sound": "pico"
+		}
+	},
+	"dialogue": [
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 200]
+			},
+			"text": ["In the back of my head, I hear constant ticking."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 200]
+			},
+			"text": ["With every second that passes, the ticking gets louder."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 200]
+			},
+			"text": ["But when that knife pierced my head... the ticking stopped."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 39,
+				"offsets": [105, 190]
+			},
+			"text": ["I felt syringes inject through my brain...", " Needles stab through my chest..."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 200]
+			},
+			"text": ["I saw lights... fire... explosions... smoke...", " Then I saw nothing."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 200]
+			},
+			"text": ["I couldnt hear anything except my heartbeat."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 180]
+			},
+			"text": ["...and yet I can't shake off the feeling that my heart isn't beating at all."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 200]
+			},
+			"text": ["I wonder why no one tells me the truth.", " What I really am."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 200]
+			},
+			"text": ["I want to understand my existence."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 48,
+				"offsets": [105, 220]
+			},
+			"text": ["I want to live a normal life."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 205]
+			},
+			"text": ["I try to be human. But the world labels me a monster."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 205]
+			},
+			"text": ["And that's why I want to ask you a question."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 255]
+			},
+			"text": ["Why do you fear me?"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 255]
+			},
+			"text": ["Why do you hunt me?"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 230]
+			},
+			"text": ["What makes you feel remorse?"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"alignment": "left",
+				"textWidth": 520,
+				"size": 90,
+				"offsets": [310, 230]
+			},
+			"speed": 10,
+			"text": ["... "]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"alignment": "center",
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 230]
+			},
+			"text": ["I asked you a question."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 205]
+			},
+			"text": ["But since you won't speak, I'll give you a reason to."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 230]
+			},
+			"text": ["You said you wanted another song, right?"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 230]
+			},
+			"text": ["I'm changing the rules."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 230]
+			},
+			"text": ["If you win? Go ahead. Kill me."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 46,
+				"offsets": [105, 250]
+			},
+			"text": ["If you lose?"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [105, 230]
+			},
+			"text": ["I'll make sure you never speak again."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 50,
+				"offsets": [105, 250]
+			},
+			"text": ["Deal?"]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 460,
+				"size": 65,
+				"offsets": [105, 160]
+			},
+			"talkSuffix": "-ballistic",
+			"autoAdvanceEntry": 0.7,
+			"text": ["Deal."]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [115, 145]
+			},
+			"talkSuffix": "-ballistic",
+			"autoAdvanceEntry": 0.7,
+			"text": ["We have a question too."]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [110, 145]
+			},
+			"talkSuffix": "-ballistic",
+			"autoAdvanceEntry": 1.0,
+			"text": ["What happens when a living explosive dies?"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 460,
+				"size": 42,
+				"offsets": [110, 230],
+				"shakey": true
+			},
+			"speed": 1.5,
+			"autoAdvanceEntry": 6.9,
+			"text": ["You're about to be part of the answer."]
+		}
+	]
+}

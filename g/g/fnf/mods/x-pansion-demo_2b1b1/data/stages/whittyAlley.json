@@ -1,0 +1,44 @@
+{
+  "version": "1.0.2",
+  "name": "Whitty Alley",
+  "props": [
+      {
+      "name": "theEVILandFUCKEDUPcameraCheatingBlock",
+      "zIndex": 1,
+      "assetPath": "#5A4F3B",
+      "position": [-870, -230],
+      "scale": [3500, 1600]
+    },
+    {
+      "assetPath": "whitty/whittyBack",
+      "name": "bg",
+      "position": [-870, -130],
+      "zIndex": 2
+    },
+    {
+      "assetPath": "whitty/whittyFront",
+      "name": "front",
+      "position": [-870, 670],
+      "zIndex": 10
+    }
+  ],
+  "characters": {
+    "bf": {
+      "cameraOffsets": [-150, -100],
+      "position": [1205, 860],
+      "zIndex": 60
+    },
+    "dad": {
+      "cameraOffsets": [100, -100],
+      "position": [480, 860],
+      "zIndex": 70
+    },
+    "gf": {
+      "cameraOffsets": [30, -80],
+      "position": [785, 800],
+      "zIndex": 50
+    }
+  },
+  "cameraZoom": 0.8,
+  "directory": "shared"
+}

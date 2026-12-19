@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "name": "V.S. Whitty: X-PANSION Vol. 2",
+  "artists": ["swagsalt"],
+  "albumArtAsset": "freeplay/albumRoll/whittylocked",
+  "albumTitleAsset": "freeplay/albumRoll/whittyvol2-text",
+  "albumTitleOffsets": [-15, 0],
+  "albumOSTName": "VS WHITTY OST"
+}

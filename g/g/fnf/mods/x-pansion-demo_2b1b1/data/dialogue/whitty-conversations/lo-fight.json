@@ -1,0 +1,76 @@
+{
+	"opponent": {
+		"bubble": {
+			"position": [-770, -180]
+		}
+	},
+	"dialogue": [
+		{
+			"speaker": "opponent",
+			"bubbleData": {
+				"flipX": true
+			},
+			"textData": {
+				"textWidth": 550,
+				"size": 80,
+				"offsets": [440, 240]
+			},
+			"talkSuffix": "-back",
+			"text": ["...Who-"]
+		},
+		{
+			"speaker": "opponent",
+			"bubbleData": {
+				"flipX": false
+			},
+			"textData": {
+				"size": 60,
+				"offsets": [60, 250]
+			},
+			"text": ["Oh, it's you."]
+		},
+		{
+			"speaker": "opponent",
+			"text": ["You're with her..."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 540,
+				"size": 45,
+				"offsets": [70, 185]
+			},
+			"text": ["Would both of you kindly leave me alone?", " I don't want anyone knowin' I'm here."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 520,
+				"size": 38,
+				"offsets": [75, 200]
+			},
+			"text": ["...Listen, I ain't lookin' for trouble tonight, I haven't sang since my music was stolen from me."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 520,
+				"size": 50,
+				"offsets": [75, 230]
+			},
+			"text": ["Just leave and all will be cool."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"alignment": "left",
+				"textWidth": 520,
+				"size": 90,
+				"offsets": [300, 230]
+			},
+			"speed": 10,
+			"talkSuffix": "-pissed",
+			"text": ["... "]
+		}
+	]
+}

@@ -1,0 +1,74 @@
+package whitty.characters;
+
+import funkin.play.character.MultiAnimateAtlasCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import flixel.util.FlxSave;
+import funkin.FunkinMemory;
+
+class WhittyBallisticCharacter extends MultiAnimateAtlasCharacter
+{
+  function new()
+  {
+    super('whitty-ballistic');
+    save = new FlxSave();
+    save.bind("WhittyOptions", "FunkinCrew");
+  }
+
+
+  public var CACHE_IMAGE_PATHS(get, never):Array<String>;
+
+  function get_CACHE_IMAGE_PATHS():Array<String>
+  {
+    return ["characters/whitty/WhittyAltBallistic/spritemap1"];
+  }
+
+  public override function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    for (img in CACHE_IMAGE_PATHS)
+    {
+      var lib:String = Paths.getLibrary(img);
+      var file:String = Paths.stripLibrary(img);
+      FunkinMemory.cacheTexture(Paths.image(file, lib == 'preload' ? null : lib));
+    }
+  }
+
+  public override function resetCharacter(resetCamera:Bool = true):Void
+  {
+    this.idleSuffix = '';
+    super.resetCharacter(resetCamera);
+  }
+
+
+  function onNoteHit(event:HitNoteScriptEvent)
+  {
+    if (event.eventCanceled)
+    {
+      // onNoteHit event was cancelled by the gameplay module.
+      return;
+    }
+    // Override the hit note animation.
+    if (!event.note.noteData.getMustHitNote() && characterType == CharacterType.DAD)
+    {
+      if (save.data.ballisticScreenShake)
+      {
+        if (PlayState.instance?.currentStage != null)
+        {
+          PlayState.instance.camGame.shake(0.01, 0.1);
+          PlayState.instance.camHUD.shake(0.005, 0.1);
+        }
+      }
+      switch (event.note.kind)
+      {
+        case "alt":
+          holdTimer = 0;
+          this.playSingAnimation(event.note.noteData.getDirection(), false, 'alt');
+          return;
+        default:
+          super.onNoteHit(event);
+      }
+    }
+  }
+}

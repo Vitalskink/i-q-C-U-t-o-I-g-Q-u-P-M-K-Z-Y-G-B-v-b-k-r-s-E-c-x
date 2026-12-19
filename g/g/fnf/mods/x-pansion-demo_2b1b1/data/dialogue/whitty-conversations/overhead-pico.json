@@ -1,0 +1,208 @@
+{
+	"opponent": {
+		"bubble": {
+			"position": [960, 130],
+			"zIndex": 300
+		}
+	},
+	"player": {
+		"bubble": {
+			"type": "pico",
+			"position": [1100, 300],
+			"zIndex": 305,
+			"animations": [
+				{
+					"name": "SpeechOpen",
+					"prefix": "picoOpen"
+				},
+				{
+					"name": "SpeechBubble",
+					"prefix": "picoBubble",
+					"looped": true
+				},
+				{
+					"name": "SpeechClose",
+					"prefix": "picoClose"
+				}
+			]	
+		},
+		"text": {
+			"sound": "pico"
+		}
+	},
+	"dialogue": [
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 460,
+				"size": 60,
+				"offsets": [110, 130]
+			},
+			"text": ["Welp, looks like you lost."]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 550,
+				"size": 60,
+				"offsets": [60, 160]
+			},
+			"talkSuffix": "-reload",
+			"text": ["Any last words?"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 538,
+				"size": 60,
+				"offsets": [90, 230]
+			},
+			"talkSuffix": "-WTF",
+			"text": ["WHAT THE HELL DID I DO!?"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 540,
+				"size": 45,
+				"offsets": [90, 220]
+			},
+			"talkSuffix": "-WTF",
+			"text": ["LAST TIME I CHECKED, I WAS MINDING MY OWN BUSINESS!"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 540,
+				"size": 38,
+				"offsets": [85, 210]
+			},
+			"talkSuffix": "-WTF",
+			"autoAdvanceLine": 0.3,
+			"text": ["THEN YOU COME OUT OF NOWHERE,", " SET ME UP,", " FORCE ME TO SING,", " AND THEN TRY TO KILL ME!?"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 540,
+				"size": 45,
+				"offsets": [90, 220]
+			},
+			"talkSuffix": "-WTF",
+			"text": ["I DON'T EVEN SING ANYMORE!", " I RETIRED YEARS AGO!"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 540,
+				"size": 38,
+				"offsets": [85, 210]
+			},
+			"talkSuffix": "-WTF",
+			"autoAdvanceLine": 0.25,
+			"autoLineStarts": 1,
+			"text": ["DO YOU EVEN KNOW WHAT HAPPENS WHEN YOU SHOOT A BOMB!?", " WE BOTH DIE,", " JACKASS!"]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 550,
+				"size": 60,
+				"offsets": [60, 165]
+			},
+			"talkSuffix": "-cock",
+			"text": ["Let's find out."]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 550,
+				"size": 60,
+				"offsets": [70, 130]
+			},
+			"text": ["...After another song."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 540,
+				"size": 45,
+				"offsets": [60, 210]
+			},
+			"talkSuffix": "-reallyPissed",
+			"text": ["ANOTHER SONG?", " IS THIS SOME KIND OF SICK JOKE!?"]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 550,
+				"size": 50,
+				"offsets": [70, 130]
+			},
+			"text": ["You said you used to sing, right?"]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 540,
+				"size": 45,
+				"offsets": [75, 125]
+			},
+			"text": ["I changed my mind.", " I wanna see you try this time."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"alignment": "left",
+				"textWidth": 550,
+				"size": 50,
+				"offsets": [75, 230]
+			},
+			"endsDialogue": false,
+			"talkSuffix": "-reallyPissed",
+			"text": ["Are you stupid? you will kill-"]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 550,
+				"size": 60,
+				"offsets": [60, 125]
+			},
+			"speed": 1.5,
+			"endsDialogue": true,
+			"text": ["Dooooon't caaaaare..."]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"alignment": "center",
+				"textWidth": 540,
+				"size": 60,
+				"offsets": [70, 220]
+			},
+			"talkSuffix": "-whatever",
+			"text": ["Just start the next song."]
+		},
+		{
+			"speaker": "player",
+			"textData": {
+				"textWidth": 550,
+				"size": 65,
+				"offsets": [70, 120]
+			},
+			"talkSuffix": "-swag",
+			"text": ["What's the magic word?"]
+		},
+		{
+			"speaker": "opponent",
+			"textData": {
+				"textWidth": 540,
+				"size": 60,
+				"offsets": [60, 250]
+			},
+			"talkSuffix": "-fuckyou",
+			"text": ["Die in a ditch."]
+		}
+	]
+}

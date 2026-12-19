@@ -1,0 +1,183 @@
+package whitty.menu;
+
+import funkin.modding.module.Module;
+import funkin.ui.credits.CreditsState;
+import funkin.ui.credits.CreditsDataHandler;
+import funkin.modding.ModStore;
+
+class WhittyCredits extends Module
+{
+  public function new()
+  {
+    super('WhittyCredits', 1, {
+      state: CreditsState
+    });
+
+    active = false;
+    if (ModStore.get('WhittyAddedCreditsData') ?? false) return;
+    ModStore.stores.set('WhittyAddedCreditsData', true);
+
+    CreditsDataHandler.CREDITS_DATA.entries.unshift( // for example this one is on the bottom
+      {
+        header: "---------------------------------------",
+        body: [{
+          line: "",
+        }]
+      });
+    CreditsDataHandler.CREDITS_DATA.entries.unshift({
+      header: "Special Thanks",
+      body: [{
+        line: "Strife4Life",
+      }, {
+        line: "Abnormal",
+      }, {
+        line: "hooovie",
+      }, {
+        line: "Hundrec",
+      }, {
+        line: "JoaDash",
+      }, {
+        line: "Kawai Sprite",
+      }, {
+        line: "MarkedAman",
+      }, {
+        line: "Penkaru",
+      }, {
+        line: "NateAnim8",
+      }, {
+        line: "SiIvaGunner",
+      }, {
+        line: "SPG64",
+      }, {
+        line: "The TSA",
+      }, {
+        line: "Evening Raine",
+      }, {
+        line: "Zelta",
+      }, {
+        line: "Zaruta Zaukkotsu",
+      }, {
+        line: "TheOnlyVolume",
+      }, {
+        line: "juliamaeva",
+      }, {
+        line: "MindOfThomas",
+      }, {
+        line: "anivsoreal",
+      }, {
+        line: "ahmed7p",
+      }, {
+        line: "MickMalware",
+      }, {
+        line: "sock.clip",
+      }]
+    });
+    CreditsDataHandler.CREDITS_DATA.entries.unshift({
+      header: "Character Creators",
+      body: [{
+        line: "Kade (Whitty)",
+      }, {
+        line: "Nate Anim8 (Whitty)",
+      }, {
+        line: "Sock.clip (Whitty)",
+      }]
+    });
+    CreditsDataHandler.CREDITS_DATA.entries.unshift({
+      header: "Charting",
+      body: [{
+        line: "Golden/Garfield",
+      }, {
+        line: "LeGooey",
+      }, {
+        line: "swagsalt",
+      }]
+    });
+    CreditsDataHandler.CREDITS_DATA.entries.unshift({
+      header: "Programming",
+      body: [{
+        line: "ADA_Funni",
+      }, {
+        line: "anysad",
+      }, {
+        line: "ChazbillYT",
+      }, {
+        line: "Comedy Lost",
+      }, {
+        line: "Kade",
+      }, {
+        line: "LeGooey",
+      }, {
+        line: "requazar",
+      }]
+    });
+    CreditsDataHandler.CREDITS_DATA.entries.unshift({
+      header: "Voice Acting",
+      body: [{
+        line: "DingusCola",
+      }, {
+        line: "LeGooey",
+      }]
+    });
+    CreditsDataHandler.CREDITS_DATA.entries.unshift({
+      header: "Music Production",
+      body: [{
+        line: "ChuckySkullHead",
+      }, {
+        line: "DingusCola",
+      }, {
+        line: "Sock.clip",
+      }, {
+        line: "swagsalt",
+      }, ]
+    });
+    CreditsDataHandler.CREDITS_DATA.entries.unshift({
+      header: "Artists",
+      body: [{
+        line: "2SALTY",
+      }, {
+        line: "Bluemelt",
+      }, {
+        line: "ChazbillYT",
+      }, {
+        line: "ClarkyDev",
+      }, {
+        line: "EggShellEye",
+      }, {
+        line: "gackt enzo",
+      }, {
+        line: "Kegor",
+      }, {
+        line: "LeGooey",
+      }, {
+        line: "Nate Anim8",
+      }, {
+        line: "Sock.clip",
+      }, {
+        line: "swagsalt",
+      }]
+    });
+    CreditsDataHandler.CREDITS_DATA.entries.unshift({
+      header: "Production Managers",
+      body: [{
+        line: "ADA_Funni",
+      }, {
+        line: "LeGooey",
+      }]
+    });
+    CreditsDataHandler.CREDITS_DATA.entries.unshift({
+      header: "Directors",
+      body: [{
+        line: "2SALTY",
+      }, {
+        line: "swagsalt",
+      }]
+    });
+    CreditsDataHandler.CREDITS_DATA.entries.unshift( // and this is on da top
+      {
+        header: "V.S. Whitty: X-PANSION",
+        body: [{
+          line: ""
+        }]
+      });
+  }
+}

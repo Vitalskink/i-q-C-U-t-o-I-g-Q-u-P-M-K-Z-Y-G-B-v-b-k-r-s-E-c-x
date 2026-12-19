@@ -1,0 +1,282 @@
+{
+  "version": "1.0.0",
+  "name": "Whitty",
+  "renderType": "multianimateatlas",
+  "assetPath": "shared:characters/whitty/Whitty",
+  "cameraOffsets": [0, 20],
+  "offsets": [0, 10],
+  "healthIcon": {
+    "id": "whitty"
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "WhittyIdle"
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "WhittyLeft"
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "WhittyDown"
+    },
+    {
+      "name": "singUP",
+      "prefix": "WhittyUp"
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "WhittyRight"
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "WhittyMissLeft"
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "WhittyMissDown"
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "WhittyMissUp"
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "WhittyMissRight"
+    },
+    {
+      "name": "hey",
+      "prefix": "WhittyHey"
+    },
+    {
+      "name": "WhittyLoFightIntro",
+      "prefix": "WhittyLoFightIntro",
+      "assetPath": "shared:characters/whitty/WhittyLoFightIntro",
+      "offsets": [495, 110]
+    },
+    {
+      "name": "WhittyTalk-back",
+      "prefix": "WhittyBackTalk",
+      "assetPath": "shared:characters/whitty/WhittyLoFightIntro",
+      "offsets": [495, 110]
+    },
+    {
+      "name": "WhittyTurnAround",
+      "prefix": "WhittyTurnAround",
+      "assetPath": "shared:characters/whitty/WhittyLoFightIntro",
+      "offsets": [495, 110]
+    },
+    {
+      "name": "WhittyTalk",
+      "prefix": "WhittyTalk",
+      "assetPath": "shared:characters/whitty/WhittyLoFightIntro",
+      "offsets": [495, 110]
+    },
+    {
+      "name": "WhittyTalk-pissed",
+      "prefix": "WhittyPissedTalk",
+      "assetPath": "shared:characters/whitty/WhittyLoFightIntro",
+      "offsets": [495, 110]
+    },
+    {
+      "name": "WhittyPissedStand",
+      "prefix": "WhittyPissedTalk",
+      "assetPath": "shared:characters/whitty/WhittyLoFightIntro",
+      "offsets": [495, 110],
+      "frameIndices": [5]
+    },
+    {
+      "name": "WhittyFuckYou",
+      "prefix": "WhittyFuckYou",
+      "assetPath": "shared:characters/whitty/WhittyLoFightIntro",
+      "offsets": [495, 110]
+    },
+    {
+      "name": "WhittyTalk-finger",
+      "prefix": "WhittyFingerTalk",
+      "assetPath": "shared:characters/whitty/WhittyLoFightIntro",
+      "offsets": [495, 110]
+    },
+    {
+      "name": "WhittyFingerAway",
+      "prefix": "WhittyFingerAway",
+      "assetPath": "shared:characters/whitty/WhittyLoFightIntro",
+      "offsets": [495, 110]
+    },
+    {
+      "assetPath": "shared:characters/whitty/WhittyBallisticCutscene",
+      "name": "WhittyBallisticCutscene",
+      "prefix": "WhittyBallisticCutscene",
+      "offsets": [1023, 84]
+    },
+    {
+      "name": "idle-alt",
+      "prefix": "WhittyAngryIdle",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "idle-alt-hold",
+      "prefix": "WhittyLoopAngryIdle",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims",
+      "looped": true
+    },
+    {
+      "name": "idle-embarrassed",
+      "prefix": "WhittyEmbarrassedIdle",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "idle-embarrassed-hold",
+      "prefix": "WhittyLoopEmbarrassedIdle",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims",
+      "looped": true
+    },
+    {
+      "name": "idle-cool",
+      "prefix": "WhittyCoolIdle",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "idle-pissed",
+      "prefix": "WhittyPISSEDIdle",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "idle-pissed-hold",
+      "prefix": "WhittyLoopPISSEDIdle",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims",
+      "looped": true
+    },
+    {
+      "name": "singLEFT-alt",
+      "prefix": "WhittyAltLeft",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "singDOWN-alt",
+      "prefix": "WhittyAltDown",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "singUP-alt",
+      "prefix": "WhittyAltUp",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "singRIGHT-alt",
+      "prefix": "WhittyAltRight",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "calmDown",
+      "prefix": "WhittyCalmDown",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "rabies",
+      "prefix": "WhittyRabies",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "charge",
+      "prefix": "WhittyCharge",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "charge-hold",
+      "prefix": "WhittyLoopCharge",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims",
+      "looped": true
+    },
+    {
+      "name": "punch",
+      "prefix": "WhittyPunch",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "kick",
+      "prefix": "WhittyKick",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "stabbed",
+      "prefix": "WhittyStabbed",
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "stabbed-hold",
+      "prefix": "WhittyLoopStabbed",
+      "looped": true,
+      "offsets": [269, 94],
+      "assetPath": "shared:characters/whitty/WhittyAngryAnims"
+    },
+    {
+      "name": "singUP-xplode",
+      "prefix": "WhittyXplodeUp",
+      "offsets": [76, -49],
+      "assetPath": "shared:characters/whitty/WhittyOverheadScream"
+    },
+    {
+      "name": "singUP-xplode-hold",
+      "prefix": "WhittyXplodeLoopUp",
+      "offsets": [76, -49],
+      "assetPath": "shared:characters/whitty/WhittyOverheadScream",
+      "looped": true
+    },
+    {
+      "name": "recoil-gunfight",
+      "prefix": "WhittyGunfightRecoil",
+      "offsets": [250, 30],
+      "assetPath": "shared:characters/whitty/WhittyGunfight"
+    },
+    {
+      "name": "idle-gunfight",
+      "prefix": "WhittyGunfightIdle",
+      "offsets": [250, 30],
+      "assetPath": "shared:characters/whitty/WhittyGunfight"
+    },
+    {
+      "name": "singLEFT-gunfight",
+      "prefix": "WhittyGunfightLeft",
+      "offsets": [250, 30],
+      "assetPath": "shared:characters/whitty/WhittyGunfight"
+    },
+    {
+      "name": "singDOWN-gunfight",
+      "prefix": "WhittyGunfightDown",
+      "offsets": [250, 30],
+      "assetPath": "shared:characters/whitty/WhittyGunfight"
+    },
+    {
+      "name": "singUP-gunfight",
+      "prefix": "WhittyGunfightUp",
+      "offsets": [250, 30],
+      "assetPath": "shared:characters/whitty/WhittyGunfight"
+    },
+    {
+      "name": "singRIGHT-gunfight",
+      "prefix": "WhittyGunfightRight",
+      "offsets": [250, 30],
+      "assetPath": "shared:characters/whitty/WhittyGunfight"
+    }
+  ]
+}

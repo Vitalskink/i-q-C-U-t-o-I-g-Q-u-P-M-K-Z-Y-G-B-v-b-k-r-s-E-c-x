@@ -1,0 +1,730 @@
+package whitty.songs;
+
+import whitty.dialogue.WhittyConvoSystem;
+
+import funkin.play.song.Song;
+import funkin.save.Save;
+import funkin.play.PlayState;
+import funkin.graphics.FunkinSprite;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import flixel.util.FlxTimerManager;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import funkin.audio.FunkinSound;
+import funkin.play.PlayStatePlaylist;
+import funkin.util.TouchUtil;
+import funkin.util.Sequence;
+import funkin.Conductor;
+import funkin.data.song.SongRegistry;
+import flixel.util.FlxColor;
+import funkin.play.cutscene.dialogue.FunkinTypeText;
+import funkin.FunkinMemory;
+import flixel.math.FlxPoint;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+
+class LoFightPicoMixSong extends Song
+{
+  function new()
+  {
+    super('lo-fight', {
+      variation: 'pico'
+    });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentVariation == 'pico') return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    return false;
+  }
+
+  function onStepHit(event:SongTimeScriptEvent):Void
+  {
+    super.onStepHit(event);
+    if (event.step == 957 && PlayStatePlaylist.isStoryMode) FlxTween.tween(PlayState.instance.camHUD, {alpha: 0}, 0.2);
+  }
+
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+    if (!PlayState.instance.isChartingMode && PlayStatePlaylist.isStoryMode) PlayState.instance.camHUD.alpha = 1;
+  }
+
+  var isStoryMode:Bool;
+  var currentStage(get, never):Stage;
+
+  function get_currentStage():Stage
+  {
+    return PlayState.instance?.currentStage;
+  }
+  // cutscene variables
+  var cutsceneSkipped:Bool = false;
+  var canSkipCutscene:Bool = false;
+  var skipText:FlxText;
+  var hasPlayedCutscene:Bool = false;
+  var hasPlayedVideoCutscene:Bool = false;
+  var cutsceneFinished:Bool = false;
+  var canContinue:Bool = false;
+  var isMobilePauseButtonPressed:Bool = false;
+  // cutscene objects
+  var whittyCutSound:FunkinSound;
+  var allLikeThatTwo:FunkinSound;
+  var whittyCutSequenceData:Array<SequenceData>;
+  var flashAlley:FunkinSprite;
+  var extraLamp:FunkinSprite;
+  var darkness:FunkinSprite;
+  var enterButton:FunkinSprite;
+  var carAlarm:FunkinSprite;
+  var shadowPico:FunkinSprite;
+  var bgSprite:FunkinSprite;
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+    if (PlayState.instance.isChartingMode)
+    {
+      hasPlayedCutscene = true;
+      hasPlayedVideoCutscene = true;
+      cutsceneFinished = true;
+    }
+    if (!hasPlayedCutscene && hasPlayedVideoCutscene && PlayStatePlaylist.isStoryMode)
+    {
+      trace('Pausing countdown to play a cutscene (`lo-fight pico mix`)');
+      hasPlayedCutscene = true;
+      event.cancel(); // CANCEL THE COUNTDOWN!
+      whittyCutIntro();
+    }
+
+    if (!hasPlayedVideoCutscene && PlayStatePlaylist.isStoryMode)
+    {
+      hasPlayedVideoCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+
+      // trace('Adding black background behind cutscene over UI');
+      bgSprite = new FunkinSprite(0, 0);
+      bgSprite.makeSolidColor(2000, 2500, 0xFF000000);
+      bgSprite.cameras = [PlayState.instance.camCutscene]; // Show over the HUD but below the video.
+      // this
+      bgSprite.zIndex = -10000;
+      PlayState.instance.add(bgSprite);
+      PlayState.instance.refresh();
+
+      startVideo();
+    }
+  }
+
+  function startVideo()
+  {
+    VideoCutscene.play(Paths.videos('BonusweekendIntro'));
+  }
+
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+    for (txtr in [
+      'characters/whitty/whittyLoFightPicoCutscene/spritemap1',
+      'whitty/erect/micToss/spritemap1',
+      'whitty/erect/nenePhone/spritemap1',
+      'whitty/erect/bulletShoot/spritemap1',
+      'whitty/erect/carAlarm/spritemap1'
+    ]) FunkinMemory.cacheTexture(Paths.image(txtr, 'shared'));
+
+    for (snd in [
+      'cutscene/lo-fight/pico/cutsceneIntro',
+      'cutscene/lo-fight/pico/picoPhoneCall',
+      'cutscene/lo-fight/pico/whittyBruh'
+    ]) FunkinMemory.cacheSound(Paths.sound(snd));
+
+    cutsceneSkipped = false;
+    canSkipCutscene = false;
+    hasPlayedCutscene = false;
+    cutsceneFinished = false;
+    whittyCutsceneStage = 0;
+    // This is a custom variable so I can change it when debugging.
+    isStoryMode = PlayStatePlaylist.isStoryMode;
+  }
+
+  //---------------------------------------------------------------------------- CUTSCENE STUFF
+
+  function onUpdate(event:UpdateScriptEvent):Void
+  {
+    super.onUpdate(event);
+    if (FlxG.onMobile)
+    {
+      isMobilePauseButtonPressed = TouchUtil.overlapsComplex(PlayState.instance.pauseButton) && TouchUtil.justPressed;
+    }
+
+    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped)
+    {
+      if (!canSkipCutscene)
+      {
+        trace('cant skip yet!');
+        if (skipText != null)
+        {
+          FlxTween.tween(skipText, {
+            alpha: 1
+          }, 0.5, {
+            ease: FlxEase.quadOut
+          });
+          new FlxTimer().start(0.5, _ ->
+          {
+            canSkipCutscene = true;
+            trace('can skip!');
+          });
+        }
+      }
+    }
+    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene)
+    {
+      skipCutscene();
+      trace('skipped');
+    }
+  }
+
+  function setupConversation()
+  {
+    flashAlley = new FunkinSprite(-1000, -500).loadTexture('whitty/erect/alleyShootLight', 'shared');
+    flashAlley.alpha = 0.001;
+    flashAlley.zIndex = 45;
+    flashAlley.blend = 0;
+    PlayState.instance.currentStage.add(flashAlley);
+
+    extraLamp = new FunkinSprite(377, 20).loadTexture('whitty/erect/lampLight', 'shared');
+    PlayState.instance.currentStage.add(extraLamp);
+    extraLamp.alpha = 0.001;
+    extraLamp.zIndex = 101;
+    extraLamp.blend = 0;
+
+    fakeWhitty = FunkinSprite.createTextureAtlas(0, 0, 'characters/whitty/whittyLoFightPicoCutscene', 'shared');
+    fakeWhitty.anim.addByFrameLabel('peterWhatAreYouDoing', 'peterWhatAreYouDoing', 20, false);
+    fakeWhitty.anim.addByFrameLabel('handsUpBitch', 'handsUpBitch', 24, false);
+    fakeWhitty.anim.addByFrameLabel('WhittyTalk-scared', 'whittyTalkScared', 24, false);
+    fakeWhitty.anim.addByFrameLabel('WhittyShittingHimself', 'whittyShittingHimself', 24, true);
+    fakeWhitty.anim.addByFrameLabel('WhittyNeneShowsUp', 'whittyNeneShowsUp', 24, false);
+    fakeWhitty.anim.addByFrameLabel('WhittyTalk-mic', 'whittyTalkMic', 24, false);
+    fakeWhitty.anim.addByFrameLabel('WhittyUgh', 'whittyUgh', 24, false);
+    fakeWhitty.anim.addByFrameLabel('WhittyRefIdle', 'whittyRefIdle', 24, false);
+    fakeWhitty.setPosition(PlayState.instance.currentStage.getDad().x - 110, PlayState.instance.currentStage.getDad().y - 147);
+    PlayState.instance.currentStage.add(fakeWhitty);
+    fakeWhitty.zIndex = 71;
+    if (PlayState.instance.currentStage.getDad().shader != null) fakeWhitty.shader = PlayState.instance.currentStage.getDad().shader;
+
+    fakeWhitty.animation.onFinish.add(function(animName:String)
+    {
+      if (animName == "WhittyTalk-scared") fakeWhitty.animation.play('WhittyShittingHimself', true);
+    });
+
+    shadowPico = new FunkinSprite(0, 0).loadTexture('whitty/erect/shadowPico', 'shared');
+    PlayState.instance.currentStage.add(shadowPico);
+    shadowPico.setPosition(1200, 100);
+    shadowPico.zIndex = 73;
+    shadowPico.alpha = 0.001;
+
+    aBullet = FunkinSprite.createTextureAtlas(0, 0, 'whitty/erect/bulletShoot', 'shared');
+    aBullet.anim.addByFrameLabel('aBullet', 'aBullet', 24, false);
+    aBullet.setPosition(-600, 470);
+    PlayState.instance.currentStage.add(aBullet);
+    aBullet.alpha = 0.001;
+    aBullet.zIndex = 72;
+
+    nenePhone = FunkinSprite.createTextureAtlas(0, 0, 'whitty/erect/nenePhone', 'shared');
+    nenePhone.anim.addByFrameLabel('nenePhone', 'nenePhone', 24, false);
+    nenePhone.setPosition(1910, 400);
+    PlayState.instance.currentStage.add(nenePhone);
+    nenePhone.alpha = 0.001;
+    nenePhone.zIndex = 72;
+
+    micToss = FunkinSprite.createTextureAtlas(0, 0, 'whitty/erect/micToss', 'shared');
+    micToss.anim.addByFrameLabel('micToss', 'micToss', 29, false);
+    micToss.setPosition(680, -150);
+    PlayState.instance.currentStage.add(micToss);
+    micToss.alpha = 0.001;
+    micToss.zIndex = 72;
+
+    carAlarm = FunkinSprite.createTextureAtlas(0, 0, 'whitty/erect/carAlarm', 'shared');
+    carAlarm.anim.addByFrameLabel('carAlarm', 'carAlarm', 20, true);
+    carAlarm.setPosition(-900, -100);
+    PlayState.instance.currentStage.add(carAlarm);
+    carAlarm.animation.play('carAlarm');
+    carAlarm.alpha = 0.001;
+    carAlarm.zIndex = 74;
+    carAlarm.blend = 11;
+
+    darkness = new FunkinSprite(0, 0).loadTexture('whitty/erect/darkness', 'shared');
+    PlayState.instance.currentStage.add(darkness);
+    darkness.cameras = [PlayState.instance.camCutscene];
+    darkness.alpha = 0.001;
+    darkness.setGraphicSize(FlxG.width, FlxG.height);
+    darkness.updateHitbox();
+    darkness.zIndex = 1001;
+
+    whitSub = new FunkinSprite(0, 0).loadTexture('whitty/erect/subtitles', 'shared');
+    PlayState.instance.currentStage.add(whitSub);
+    whitSub.cameras = [PlayState.instance.camCutscene];
+    whitSub.screenCenter();
+    whitSub.y = FlxG.height - whitSub.height;
+    whitSub.alpha = 0.001;
+    whitSub.zIndex = 1002;
+
+    whitDom = new FunkinSprite(0, 0).loadTexture('whitty/erect/domtitles', 'shared');
+    PlayState.instance.currentStage.add(whitDom);
+    whitDom.cameras = [PlayState.instance.camCutscene];
+    whitDom.screenCenter();
+    whitDom.y = FlxG.height - whitDom.height;
+    whitDom.alpha = 0.001;
+    whitDom.zIndex = 1002;
+
+    skipText = new FlxText(936, 618, 0, 'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_ADVANCE", true) + ' ]', 20);
+    skipText.setFormat(Paths.font('vcr.ttf'), 40, 0xFFFFFFFF, "right", FlxTextBorderStyle.OUTLINE, 0xFF000000);
+    skipText.scrollFactor.set();
+    skipText.borderSize = 2;
+    skipText.alpha = 0;
+    PlayState.instance.currentStage.add(skipText);
+    skipText.zIndex = 1003;
+    skipText.cameras = [PlayState.instance.camCutscene];
+
+    PlayState.instance.currentStage.getDad().visible = false;
+    PlayState.instance.currentStage.getGirlfriend().visible = false;
+    PlayState.instance.currentStage.getBoyfriend().visible = false;
+    PlayState.instance.currentStage.refresh();
+
+    conversation = new WhittyConvoSystem('lo-fight-pico', fakeWhitty, true);
+    conversation.gfBopping = false;
+    conversation.playerBopping = false;
+    conversation.onDialogueSkip = skipCutscene;
+    var whittyDialogueSequence:Array<Dynamic> = [
+      () ->
+      {
+        conversation.playNextDialogue();
+      },
+      () ->
+      {
+        conversation.resetOpponentText();
+        conversation.playOpponentBubbleAnim('SpikeyClose');
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              var camPos:FlxPoint = currentStage.getBoyfriend().cameraFocusPoint;
+              conversation.setCameraPosition(FlxPoint.weak(camPos.x - 100, camPos.y), 3);
+              conversation.setCameraZoom(0.8, 3);
+            }
+          },
+          {
+            time: 5 / 24,
+            callback: () ->
+            {
+              conversation.playPlayerBubbleAnim('SpeechOpen');
+            }
+          },
+          {
+            time: 10 / 24,
+            callback: () ->
+            {
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      () ->
+      {
+        conversation.resetPlayerText();
+        conversation.playPlayerBubbleAnim('SpeechClose');
+
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              var camPos:FlxPoint = currentStage.getDad().cameraFocusPoint;
+              conversation.setCameraPosition(FlxPoint.weak(camPos.x + 200, camPos.y), 3);
+              conversation.setCameraZoom(0.75, 3);      
+            }
+          },
+          {
+            time: 5 / 24,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('SpikeyOpen');
+            }
+          },
+          {
+            time: 10 / 24,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('SpikeyBubble');
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      () ->
+      {
+        conversation.playOpponentBubbleAnim('SpikeyClose');
+        conversation.resetOpponentText();
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.6, 3, true, -200, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+              PlayState.instance.currentStage.getBoyfriend().playAnimation('picoPhoneCall', true, false);
+              fakeWhitty.animation.play('whittyNeneShowsUp');
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/lo-fight/pico/picoPhoneCall'), 1.0);
+            }
+          },
+          {
+            time: 2.4,
+            callback: () ->
+            {
+              nenePhone.animation.play('nenePhone');
+              nenePhone.alpha = 1;
+            }
+          },
+          {
+            time: 2.6,
+            callback: () -> whitSub.alpha = 1
+          },
+          {
+            time: 3.9,
+            callback: () -> whitSub.alpha = 0
+          },
+          {
+            time: 4.55,
+            callback: () ->
+            {
+              whitDom.alpha = 1;
+              whittyCutsceneCamera(0.65, 5, true, -500, -40, 5, FlxEase.cubeInOut, FlxEase.cubeInOut);
+            }
+          },
+          {
+            time: 6.7,
+            callback: () -> whitDom.alpha = 0
+          },
+          {
+            time: 7.6,
+            callback: () ->
+            {
+              PlayState.instance.currentStage.getGirlfriend().playAnimation('neneShowUp', true, false);
+              PlayState.instance.currentStage.getGirlfriend().visible = true;
+            }
+          },
+          {
+            time: 7.7,
+            callback: () ->
+            {
+              conversation.music.volume = 0;
+              allLikeThatTwo.volume = 0.6;
+              whittyCutsceneCamera(0.8, 2, true, -300, 0, 2, FlxEase.expoOut, FlxEase.expoOut);
+            }
+          },
+          {
+            time: 9.25,
+            callback: () ->
+            {
+              micToss.animation.play('micToss');
+              micToss.alpha = 1;
+              conversation.opponentBubble.x = 950;
+              conversation.opponentBubble.y = 200;
+              whittyCutsceneCamera(0.6, 3, true, -350, -100, 3, FlxEase.expoOut, FlxEase.expoOut);
+            }
+          },
+          {
+            time: 10.8,
+            callback: () -> conversation.playOpponentBubbleAnim('SpeechOpen')
+          },
+          {
+            time: 11,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.65, 8, true, -350, -100, 8, FlxEase.expoOut, FlxEase.expoOut);
+              conversation.playOpponentBubbleAnim('SpeechBubble');
+              conversation.playNextDialogue();
+            }
+          },
+          {
+            time: 11.3,
+            callback: () -> conversation.playPlayerBubbleAnim('SpeechOpen')
+          },
+          {
+            time: 11.5,
+            callback: () ->
+            {
+              conversation.gfBopping = true;
+              conversation.playerBopping = true;
+              conversation.playPlayerBubbleAnim('SpeechBubble');
+              conversation.playNextDialogue();
+              trace('OPPONENT BUBBLE :' + conversation.opponentBubble.zIndex);
+              trace('OPPONENT TEXT :' + conversation.opponentText.zIndex);
+              trace('PLAYER BUBBLE :' + conversation.playerBubble.zIndex);
+              trace('PLAYER TEXT :' + conversation.playerText.zIndex);
+            }
+          }
+        ];
+
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      () ->
+      {
+        conversation.playOpponentBubbleAnim('SpeechClose');
+        conversation.playPlayerBubbleAnim('SpeechClose');
+        allLikeThatTwo.volume = 0;
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/lo-fight/pico/whittyBruh'), 0.7);
+              whittyCutsceneCamera(1.5, 1.5, false, -100, -40, 1.5, FlxEase.circIn, FlxEase.circIn);
+            }
+          },
+          {
+            time: 1.5,
+            callback: () ->
+            {
+              fakeWhitty.animation.play('whittyUgh');
+              whittyCutsceneCamera(1, 3, false, -100, -40, 3, FlxEase.expoOut, FlxEase.expoOut);
+            }
+          },
+          {
+            time: 2,
+            callback: () ->
+            {
+              PlayState.instance.currentStage.getNamedProp("lampLight").alpha = 0;
+              PlayState.instance.currentStage.getNamedProp('floorLight').alpha = 0;
+              PlayState.instance.currentStage.getNamedProp("lampLight").visible = true;
+              PlayState.instance.currentStage.getNamedProp('floorLight').visible = true;
+            }
+          },
+          {
+            time: 3.2,
+            callback: () ->
+            {
+              PlayState.instance.currentStage.getDad().visible = true;
+              fakeWhitty.alpha = 0;
+              hasPlayedCutscene = true;
+              cutsceneSkipped = true;
+              cutsceneFinished = true;
+              PlayState.instance.isInCutscene = false;
+              PlayState.instance.startCountdown();
+              FlxTween.tween(PlayState.instance.camHUD, {
+                alpha: 1
+              }, 1);
+              whittyCutsceneCamera(0.6, 3, false, 0, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+            }
+          },
+          {
+            time: 3.6,
+            callback: () ->
+            {
+              conversation.destroy();
+              allLikeThatTwo.stop();
+              fakeWhitty.destroy();
+              nenePhone.destroy();
+              micToss.destroy();
+              whitDom.destroy();
+              whitSub.destroy();
+              extraLamp.destroy();
+              flashAlley.destroy();
+              shadowPico.destroy();
+              aBullet.destroy();
+              darkness.destroy();
+              carAlarm.destroy();
+            }
+          },
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      }
+    ];
+    conversation.setEntry(whittyDialogueSequence);
+  }
+
+  // Yea fuck it i'm being lazy
+  function whittyCutsceneCamera(zoom:Float, durZoom:Float, onPlayer:Bool, offsetX:Float, offsetY:Bool, durCam:Float, easeZoom:FlxEase, easeCam:FlxEase):Void
+  {
+    var char:BaseCharacter = onPlayer ? currentStage.getBoyfriend() : currentStage.getDad();
+    var camPos:FlxPoint = char.cameraFocusPoint;
+    conversation.setCameraPosition(FlxPoint.weak(camPos.x + offsetX, camPos.y + offsetY), durCam, easeCam);
+    conversation.setCameraZoom(zoom, durZoom, easeZoom);
+  }
+
+  function whittyCutIntro()
+  {
+    PlayState.instance.isInCutscene = true;
+    PlayState.instance.camHUD.alpha = 0;
+    FlxG.camera.fade(0xFF000000, 1, true);
+    bgSprite.visible = false;
+    setupConversation();
+
+    whittyCutSequenceData = [
+      {
+        time: 0,
+        callback: () ->
+        {
+          whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/lo-fight/pico/cutsceneIntro'), 1.0);
+          var camPos:FlxPoint = currentStage.getDad().cameraFocusPoint;
+          conversation.setCameraPosition(FlxPoint.weak(camPos.x - 1100, camPos.y - 400), 0);
+          conversation.setCameraZoom(1.2, 0);
+          fakeWhitty.animation.play('peterWhatAreYouDoing');
+          var camPos:FlxPoint = currentStage.getDad().cameraFocusPoint;
+          conversation.setCameraPosition(FlxPoint.weak(camPos.x - 200, camPos.y + 100), 4, FlxEase.quintInOut);
+          conversation.setCameraZoom(0.65, 4, FlxEase.cubeInOut);
+        }
+      },
+      {
+        time: 5,
+        callback: () ->
+        {
+          FlxTween.tween(shadowPico, {
+            alpha: 1
+          }, 6);
+        }
+      },
+      {
+        time: 10.75,
+        callback: () ->
+        {
+          darkness.alpha = 1;
+          FlxTween.tween(darkness, {
+            alpha: 0
+          }, 1);
+          PlayState.instance.currentStage.getBoyfriend().playAnimation('picoAiming', true, false);
+          PlayState.instance.currentStage.getBoyfriend().visible = true;
+          PlayState.instance.tweenCameraZoom(0.7, 2, true, FlxEase.expoOut);
+        }
+      },
+      {
+        time: 11.5,
+        callback: () ->
+        {
+          aBullet.alpha = 1;
+          aBullet.animation.play('aBullet');
+          PlayState.instance.currentStage.getBoyfriend().playAnimation('picoShootGun', true, false);
+          conversation.setCameraZoom(0.60, 0.5, FlxEase.elasticOut);
+        }
+      },
+      {
+        time: 11.6,
+        callback: () ->
+        {
+          flashAlley.alpha = 1;
+          FlxTween.tween(flashAlley, {
+            alpha: 0
+          }, 0.3);
+          extraLamp.alpha = 1;
+          FlxTween.tween(extraLamp, {
+            alpha: 0
+          }, 0.3);
+          shadowPico.alpha = 0;
+          skipText.visible = false;
+          canSkipCutscene = false;
+          cutsceneSkipped = true;
+          PlayState.instance.currentStage.getNamedProp("lampLight").visible = false;
+          PlayState.instance.currentStage.getNamedProp('floorLight').visible = false;
+        }
+      },
+      {
+        time: 12,
+        callback: () ->
+        {
+          carAlarm.alpha = 1;
+          FlxTween.tween(carAlarm, {
+            alpha: 0
+          }, 10);
+        }
+      },
+      {
+        time: 14,
+        callback: () ->
+        {
+          var camPos:FlxPoint = currentStage.getBoyfriend().cameraFocusPoint;
+          conversation.setCameraPosition(camPos, 3, FlxEase.cubeInOut);
+          conversation.setCameraZoom(0.7, 3, FlxEase.cubeInOut);
+        }
+      },
+      {
+        time: 16,
+        callback: () -> PlayState.instance.currentStage.getBoyfriend().playAnimation('picoBro', true, false)
+      },
+      {
+        time: 18,
+        callback: () ->
+        {
+          conversation.playOpponentBubbleAnim('SpikeyOpen');
+          fakeWhitty.animation.play('handsUpBitch');
+          var camPos:FlxPoint = currentStage.getDad().cameraFocusPoint;
+          conversation.setCameraPosition(FlxPoint.weak(camPos.x + 200, camPos.y), 3);
+          conversation.setCameraZoom(0.75, 3);
+        }
+      },
+      {
+        time: 18.3,
+        callback: () ->
+        {
+          conversation.playOpponentBubbleAnim('SpikeyBubble');
+          conversation.start();
+
+          conversation.playMusic('whitty/allLikeThat/allLikeThat', 'shared', 0.6, 1);
+
+          allLikeThatTwo = FunkinSound.load(Paths.music("whitty/allLikeThat/allLikeThatNene", "shared"), 1, true);
+          allLikeThatTwo.play();
+          allLikeThatTwo.volume = 0;
+        }
+      }
+    ];
+    whittyCutSequence = new Sequence(whittyCutSequenceData);
+  }
+
+  function skipCutscene()
+  {
+    if (conversation != null) conversation.hideDialogueStuff();
+    cutsceneSkipped = true;
+    hasPlayedCutscene = true;
+    canContinue = false;
+    PlayState.instance.camCutscene.fade(0xFF000000, 0.5, false, null, true);
+    if (whittyCutSound != null) whittyCutSound.fadeOut(0.5, 0);
+    if (allLikeThatTwo != null) allLikeThatTwo.fadeOut(0.5, 0);
+    if (conversation.music != null) conversation.music.fadeOut(0.5, 0);
+    new FlxTimer().start(0.5, _ ->
+    {
+      if (conversation != null) conversation.destroy();
+      PlayState.instance.justUnpaused = true;
+      PlayState.instance.camCutscene.fade(0xFF000000, 0.5, true, null, true);
+
+      whittyCutSequence.destroy();
+      fakeWhitty.destroy();
+      nenePhone.destroy();
+      micToss.destroy();
+      whitDom.destroy();
+      whitSub.destroy();
+      extraLamp.destroy();
+      flashAlley.destroy();
+      shadowPico.destroy();
+      aBullet.destroy();
+      darkness.destroy();
+      carAlarm.destroy();
+      if (whittyCutSound != null) whittyCutSound.stop();
+      if (allLikeThatTwo != null) allLikeThatTwo.stop();
+      PlayState.instance.startCountdown();
+      skipText.visible = false;
+      FlxTween.tween(PlayState.instance.camHUD, {
+        alpha: 1
+      }, 1);
+      PlayState.instance.currentStage.getGirlfriend().visible = true;
+      PlayState.instance.currentStage.getDad().visible = true;
+      PlayState.instance.currentStage.getBoyfriend().visible = true;
+      PlayState.instance.currentStage.getGirlfriend().playAnimation('idle', true);
+      PlayState.instance.currentStage.getDad().playAnimation('idle', true);
+      PlayState.instance.currentStage.getBoyfriend().playAnimation('idle', true);
+      whittyCutsceneCamera(0.6, 3, false, 0, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+    });
+  }
+}

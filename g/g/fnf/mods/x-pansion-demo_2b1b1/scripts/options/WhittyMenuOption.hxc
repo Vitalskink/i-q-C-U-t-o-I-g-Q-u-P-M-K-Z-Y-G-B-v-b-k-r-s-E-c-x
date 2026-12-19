@@ -1,0 +1,198 @@
+package whitty.options;
+
+import funkin.PlayerSettings;
+import funkin.modding.module.Module;
+import funkin.util.ReflectUtil;
+import funkin.ui.options.OptionsState;
+import funkin.audio.FunkinSound;
+import funkin.ui.FullScreenScaleMode;
+import flixel.FlxSprite;
+import openfl.media.Sound;
+import funkin.ui.freeplay.FreeplayState;
+import funkin.ui.story.StoryMenuState;
+import funkin.ui.mainmenu.MainMenuState;
+import funkin.ui.title.TitleState;
+import funkin.ui.charSelect.CharSelectSubState;
+import flixel.util.FlxSave;
+import funkin.ui.title.TitleState;
+import funkin.ui.title.AttractState;
+import funkin.modding.ModStore;
+#if FEATURE_DEBUG_MENU import funkin.ui.debug.DebugMenuSubState; #end
+#if FEATURE_CHART_EDITOR import funkin.ui.debug.charting.ChartEditorState; #end
+
+class WhittyMenuOption extends Module
+{
+  var addedTitle:Bool = false;
+  var addedVideo(get, set);
+  var shouldSetMenu(get, never);
+  var save:FlxSave;
+
+  function get_addedVideo()
+  {
+    return ModStore.get('WhittyAddedTrailerVideo') ?? false;
+  }
+
+  function set_addedVideo(value:Bool)
+  {
+    ModStore.stores.set('WhittyAddedTrailerVideo', value);
+    return value;
+  }
+
+  function get_shouldSetMenu()
+  {
+    return (save.data.WhittyMenu == 'Always On'
+      || (save.data.WhittyMenu == 'Whitty Selected' && save.data.rememberedStartupCharacter == "whitty"));
+  }
+
+  public function new()
+  {
+    super('WhittyMenuOption');
+    save = new FlxSave();
+    save.bind("WhittyOptions", "FunkinCrew");
+    if (!addedVideo)
+    {
+      addedVideo = true;
+      AttractState.VIDEO_PATHS.insert(0, {path: Paths.videos('bonusWeekendTrailer')});
+      AttractState.VIDEO_PATHS.insert(0, {path: Paths.videos('xpansionTrailer')});
+    }
+  }
+
+  var changedIntroText:Bool = false;
+
+  override function onUpdate(event:UpdateScriptEvent)
+  {
+    super.onUpdate(event);
+    // TITLE SCREEN
+
+    if (FlxG.state is TitleState)
+    {
+      FlxG.mouse.visible = false;
+
+      if (shouldSetMenu)
+      {
+        if (!changedIntroText)
+        {
+          changedIntroText = true;
+          var fullText:String = Assets.getText(Paths.txt('introTextWhitty'));
+          var firstArray:Array<String> = fullText.split('\n').filter(function(s:String) return s != '');
+          var swagGoodArray:Array<Array<String>> = [];
+          for (i in firstArray)
+          {
+            swagGoodArray.push(i.split('--'));
+          }
+          FlxG.state.curWacky = swagGoodArray[FlxG.random.int(0, swagGoodArray.length - 1)];
+        }
+
+        if (FlxG.state.logoBl != null && FlxG.state.gfDance != null && FlxG.state.titleText != null && FlxG.state.skippedIntro && !addedTitle)
+        {
+          addedTitle = true;
+
+          addTitleScreenObjects();
+        }
+      }
+    }
+
+    // MENU BACKGROUND
+    if (FlxG.state is MainMenuState)
+    {
+      if (FlxG.state.magenta != null)
+      {
+        if (shouldSetMenu)
+        {
+          if (FlxG.state.magenta.graphic.key == 'assets/images/menuBGMagenta.png')
+          {
+            FlxG.state.magenta.loadGraphic(Paths.image('menuBGMagentaWhitty'));
+            FlxG.state.members[0].loadGraphic(Paths.image('menuBGWhitty'));
+          }
+        }
+        else
+        {
+          if (FlxG.state.magenta.graphic.key == 'assets/images/menuBGMagentaWhitty.png')
+          {
+            FlxG.state.magenta.loadGraphic(Paths.image('menuBGMagenta'));
+            FlxG.state.members[0].loadGraphic(Paths.image('menuBG'));
+          }
+        }
+      }
+    }
+
+    if (FlxG.state is OptionsState)
+    {
+      if (FlxG.state.members[0] != null)
+      {
+        if (shouldSetMenu)
+        {
+          if (FlxG.state?.members[0]?.graphic.key == 'assets/images/menuBG.png') FlxG.state.members[0].loadGraphic(Paths.image('menuBGWhitty'));
+        }
+        else
+        {
+          if (FlxG.state?.members[0]?.graphic.key == 'assets/images/menuBGWhitty.png') FlxG.state.members[0].loadGraphic(Paths.image('menuBG'));
+        }
+      }
+    }
+
+    if (!FlxG.onMobile)
+    {
+      if (!FlxG.state.subState is DebugMenuSubState)
+      {
+        if (FlxG.state.subState.members[3] != null)
+        {
+          if (shouldSetMenu)
+          {
+            if (FlxG.state.subState.members[3].graphic.assetPath == 'assets/images/menuDesat.png')
+            {
+              FlxG.state.subState.members[3].loadGraphic(Paths.image('menuDesatWhitty'));
+            }
+          }
+          else
+          {
+            if (FlxG.state.subState.members[3].graphic.assetPath == 'assets/images/menuDesatWhitty.png')
+            {
+              FlxG.state.subState.members[3].loadGraphic(Paths.image('menuDesat'));
+            }
+          }
+        }
+      }
+
+      if (FlxG.state is ChartEditorState)
+      {
+        if (FlxG.state.menuBG != null)
+        {
+          if (FlxG.state.selectedVariation == 'whitty') if (FlxG.state.menuBG.graphic.assetPath == 'assets/images/menuDesat.png')
+          {
+            FlxG.state.menuBG.loadGraphic(Paths.image('menuDesatWhitty'));
+          }
+        }
+        else
+        {
+          if (FlxG.state.menuBG.graphic.assetPath == 'assets/images/menuDesatWhitty.png')
+          {
+            FlxG.state.menuBG.loadGraphic(Paths.image('menuDesat'));
+          }
+        }
+      }
+    }
+  }
+
+  public function onStateChangeEnd(event:StateChangeScriptEvent)
+  {
+    addedTitle = false;
+  }
+
+  function addTitleScreenObjects():Void
+  {
+    FlxG.state.gfDance.frames = Paths.getSparrowAtlas('whittyDanceTitle');
+    FlxG.state.gfDance.animation.addByPrefix('danceLeft', 'whittyDanceTitle', 24, true);
+    FlxG.state.gfDance.animation.addByPrefix('danceRight', 'whittyDanceTitle', 24, true);
+    FlxG.state.gfDance.shader = FlxG.state.swagShader.shader;
+    FlxG.state.gfDance.x = 740 + (FullScreenScaleMode.gameCutoutSize.x / 2.5);
+    FlxG.state.gfDance.y = 45;
+
+    FlxG.state.logoBl.frames = Paths.getSparrowAtlas('logoBumpinWhitty');
+    FlxG.state.logoBl.scale.x = 1;
+    FlxG.state.logoBl.scale.y = 1;
+    FlxG.state.logoBl.x = - 100 + (FullScreenScaleMode.gameCutoutSize.x / 2.5);
+    FlxG.state.logoBl.y = -10;
+    FlxG.state.logoBl.animation.addByPrefix('bump', 'logo bumpin', 24, true);
+  }
+}

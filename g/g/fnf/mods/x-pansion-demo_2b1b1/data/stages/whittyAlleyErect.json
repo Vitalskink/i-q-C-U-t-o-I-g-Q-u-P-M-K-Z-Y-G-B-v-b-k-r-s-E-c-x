@@ -1,0 +1,129 @@
+{
+  "version": "1.0.2",
+  "name": "Whitty Alley [Erect]",
+  "props": [
+    {
+      "assetPath": "whitty/erect/skyErect",
+      "name": "sky",
+      "position": [-700, -400],
+      "scroll": [0.3, 0.3],
+      "zIndex": 1
+    },
+    {
+      "assetPath": "whitty/erect/city3",
+      "name": "city3",
+      "position": [-1230, -50],
+      "scroll": [0.64, 0.64],
+      "zIndex": 25
+    },
+    {
+      "assetPath": "whitty/erect/city3windows",
+      "name": "city3windows",
+      "position": [-1230, -50],
+      "scroll": [0.64, 0.64],
+      "zIndex": 26,
+      "alpha": 0.5,
+      "blend": "add"
+    },
+    {
+      "assetPath": "whitty/erect/city2",
+      "name": "city2",
+      "position": [-1100, 200],
+      "scroll": [0.67, 0.67],
+      "zIndex": 27
+    },
+    {
+      "assetPath": "whitty/erect/city2windows",
+      "name": "city2windows",
+      "position": [-1100, 200],
+      "scroll": [0.67, 0.67],
+      "zIndex": 28,
+      "alpha": 0.5,
+      "blend": "add"
+    },
+    {
+      "assetPath": "whitty/erect/city1",
+      "name": "city1",
+      "position": [-1200, 140],
+      "scroll": [0.7, 0.7],
+      "zIndex": 29,
+      "alpha": 0.5,
+      "blend": "add"
+    },
+    {
+      "assetPath": "whitty/erect/city1windows",
+      "name": "city1windows",
+      "position": [-1200, 140],
+      "scroll": [0.7, 0.7],
+      "zIndex": 30
+    },
+    {
+      "assetPath": "whitty/erect/bridgeErect",
+      "name": "bridge",
+      "position": [-1100, 30],
+      "scroll": [0.8, 0.8],
+      "zIndex": 35
+    },
+    {
+      "assetPath": "whitty/erect/alleyErect",
+      "name": "bg",
+      "position": [-1000, -500],
+      "zIndex": 40
+    },
+    {
+      "assetPath": "whitty/erect/floorLight",
+      "name": "floorLight",
+      "position": [273, 937],
+      "zIndex": 45,
+      "blend": "add"
+    },
+    {
+      "assetPath": "whitty/erect/bottle",
+      "name": "bottle",
+      "position": [976, 954],
+      "zIndex": 80
+    },
+    {
+      "zIndex": 90,
+      "position": [-3000, 1800],
+      "name": "fastCar",
+      "assetPath": "whitty/erect/carNyooom",
+      "scroll": [1, 1],
+      "scale": [1.5, 1.5],
+      "alpha": 0.5
+    },
+    {
+      "assetPath": "whitty/erect/lampLight",
+      "name": "lampLight",
+      "position": [377, 20],
+      "zIndex": 100,
+      "blend": "add"
+    },
+    {
+      "assetPath": "whitty/erect/overlayErect",
+      "name": "overlay",
+      "position": [-1400, -700],
+      "zIndex": 120,
+      "blend": "overlay"
+    }
+  ],
+  "characters": {
+    "bf": {
+      "cameraOffsets": [-200, -150],
+      "position": [1800, 1050],
+      "zIndex": 60
+    },
+    "dad": {
+      "cameraOffsets": [150, -100],
+      "position": [780, 1035],
+      "zIndex": 70
+    },
+    "gf": {
+      "cameraOffsets": [0, -100],
+      "position": [1220, 990],
+      "zIndex": 50
+    }
+  },
+  "cameraZoom": 0.6,
+  "directory": "shared"
+}

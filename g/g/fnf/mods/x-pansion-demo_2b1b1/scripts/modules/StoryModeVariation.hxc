@@ -1,0 +1,55 @@
+import funkin.modding.module.Module;
+import funkin.play.PlayStatePlaylist;
+import funkin.play.PlayState;
+import flixel.math.FlxMath;
+
+using StringTools;
+
+class StoryModeVariation extends Module
+{
+  public function new()
+  {
+    super('StoryModeVariation', null, {state: PlayState});
+    this.priority = FlxMath.MIN_VALUE_INT; // Make sure this module runs first
+  }
+
+  var PS(get, never):MusicBeatSubState;
+
+  function get_PS()
+  {
+    return PlayState.instance;
+  }
+
+  override public function onStateChangeEnd(event:StateChangeScriptEvent):Void
+  {
+    super.onStateChangeEnd(event);
+    if (!PlayStatePlaylist.isStoryMode) return;
+
+    var isWhittyWeek = (PlayStatePlaylist.campaignId?.startsWith('bonusweek') ?? false);
+    if (isWhittyWeek && PlayState.instance.currentVariation != Constants.DEFAULT_VARIATION)
+    {
+      var diff:String = PlayState.instance.currentDifficulty;
+      var variation:String = PlayState.instance.currentVariation ?? Constants.DEFAULT_VARIATION;
+      PlayState.instance.currentInstrumental = PlayState.instance.currentSong.getBaseInstrumentalId(diff, variation) ?? '';
+    }
+  }
+
+  override function onSongEnd(event:ScriptEvent)
+  {
+    super.onSongEnd(event);
+    if (PS?.currentStage == null || PS.isMinimalMode) return;
+    if (!PlayStatePlaylist.isStoryMode) return;
+
+    var isWhittyWeek = (PlayStatePlaylist.campaignId?.startsWith('bonusweek') ?? false);
+    if (isWhittyWeek && PlayStatePlaylist.playlistSongIds.copy().shift() != null)
+    {
+      FlxG.signals.postUpdate.addOnce(() ->
+      {
+        if (!PlayState.instance.members.contains(PlayState.instance.currentStage))
+        {
+          PlayState.instance.add(PlayState.instance.currentStage);
+        }
+      });
+    }
+  }
+}

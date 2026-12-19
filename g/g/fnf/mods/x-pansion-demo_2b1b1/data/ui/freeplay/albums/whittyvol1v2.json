@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "name": "V.S. Whitty: X-PANSION Vol. 1",
+  "artists": ["Sock.clip"],
+  "albumArtAsset": "freeplay/albumRoll/whittyvol1v2",
+  "albumTitleAsset": "freeplay/albumRoll/whittyvol1-text",
+  "albumTitleOffsets": [-15, 0],
+  "albumOSTName": "VS WHITTY OST"
+}

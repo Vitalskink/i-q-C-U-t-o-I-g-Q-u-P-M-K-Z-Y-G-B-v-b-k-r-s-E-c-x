@@ -1,0 +1,33 @@
+{
+  "version": "2.2.4",
+  "songName": "Overhead",
+  "artist": "Sock.clip",
+  "charter": "LeGooey",
+  "timeFormat": "ms",
+  "divisions": 96,
+  "offsets": { "instrumental": 0 },
+  "timeChanges": [{ "t": 0, "bpm": 180.5, "n": 4, "d": 4, "bt": [4, 4, 4, 4] }],
+  "looped": false,
+  "playData": {
+    "songVariations": ["erect", "pico"],
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf",
+      "girlfriend": "gf-standing",
+      "opponent": "whitty",
+      "instrumental": "",
+      "altInstrumentals": ["pico"]
+    },
+    "stage": "whittyAlley",
+    "noteStyle": "funkin",
+    "ratings": { "easy": 3, "normal": 5, "hard": 6 },
+    "album": "whittyvol1v2",
+    "stickerPack": "bonus-bonusWeek",
+    "previewStart": 0.457895107797608,
+    "previewEnd": 0.626181544798853,
+    "discordRPCImage": "https://raw.githubusercontent.com/FNF-Gooey-Mix/GooeyMixDiscordIcons/refs/heads/main/assets/icons/whitty.png"
+  },
+  "previewStart": 0,
+  "previewEnd": 15000,
+  "generatedBy": "LeGooey (by hand) with edits by Requazar"
+}

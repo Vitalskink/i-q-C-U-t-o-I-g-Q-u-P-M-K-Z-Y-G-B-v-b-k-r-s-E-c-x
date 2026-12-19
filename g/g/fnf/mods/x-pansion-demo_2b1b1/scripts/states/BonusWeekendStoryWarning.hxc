@@ -1,0 +1,151 @@
+package whitty.menu;
+
+import funkin.graphics.FunkinSprite;
+import flixel.util.FlxTimer;
+import funkin.ui.MusicBeatSubState;
+import funkin.graphics.FunkinCamera;
+import funkin.util.TouchUtil;
+import funkin.ui.UIState;
+import flixel.tweens.FlxTween;
+import funkin.save.Save;
+import flixel.text.FlxText;
+import funkin.input.Control;
+import funkin.input.Device;
+import funkin.input.FunkinAction;
+import funkin.util.InputUtil;
+import funkin.mobile.input.ControlsHandler;
+import funkin.modding.ModStore;
+import Reflect;
+
+using funkin.util.tools.StringTools;
+
+// They call it the worst code to ever live
+class BonusWeekendStoryWarning extends MusicBeatSubState
+{
+  var capsule:SongMenuItem;
+
+  var mainCam:FunkinCamera;
+  var warning:FunkinSprite;
+  var warningText:FlxText;
+
+  var dismissText:FlxText;
+
+  var onConfirm:Void->Void;
+
+  public function new(onConfirm:Void->Void, capsule:SongMenuItem)
+  {
+    super();
+    this.onConfirm = onConfirm;
+    this.capsule = capsule;
+  }
+
+  public override function create():Void
+  {
+    super.create();
+    controls.active = false;
+    mainCam = new FunkinCamera('MainCam');
+    FlxG.cameras.add(mainCam, false);
+    this.camera = mainCam;
+    mainCam.bgColor = 0x0;
+    mainCam.alpha = 0;
+    mainCam.visible = true;
+
+    FlxTween.tween(mainCam, {alpha: 1}, 0.2);
+    if (FlxG.sound.music != null)
+    {
+      FlxG.sound.music.fadeTween?.cancel();
+      FlxG.sound.music.fadeOut(1.0, 0.1);
+    }
+
+    var background:FunkinSprite = new FunkinSprite(0, 0).makeGraphic(FlxG.width, FlxG.height, 0xFF000000);
+    background.alpha = 0.5;
+    add(background);
+
+    warning = new FunkinSprite(0, 0).loadTextureAtlas('whitty/freeplay/whittyStoryWarning', 'shared');
+    warning.animation.play();
+    warning.animation.curAnim.looped = true;
+    warning.screenCenter(0x01);
+    warning.y = FlxG.height - warning.height + 15;
+    add(warning);
+
+    var character:String = FlxG.state.subState.currentCharacter.getName();
+
+    warningText = new FlxText(warning.x + 25, warning.y + (warning.height / 2) - 90, 750, "", 40);
+    warningText.text = '$character\'s version of this song is\navailable in Story Mode.\n\nYou could be missing some important\nplot details!';
+    warningText.font = Paths.font("FunkinOptions.otf");
+    warningText.updateHitbox();
+    warningText.scrollFactor.set();
+    warningText.alignment = "center";
+    add(warningText);
+
+    var dismissTextString:String = "Press " + getControlName('BACK');
+    #if FEATURE_TOUCH_CONTROLS
+    if (ControlsHandler.hasExternalInputDevice) dismissTextString = 'Tap Anywhere';
+    #end
+    dismissText = new FlxText(warning.x + 25, warning.y + 530, 750, "", 55);
+    dismissText.text = dismissTextString + ' to dismiss.';
+    dismissText.font = Paths.font("FunkinLingLong.otf");
+    dismissText.color = 0xFFfd6922;
+    dismissText.updateHitbox();
+    dismissText.scrollFactor.set();
+    dismissText.alignment = "center";
+    add(dismissText);
+
+    FlxTimer.wait(0.2, () -> controls.active = true);
+  }
+  
+  function getControlName(name:String):String
+  {
+    switch (FunkinAction.lastDeviceUsed)
+    {
+      case 'GAMEPAD':
+        if (FlxG.gamepads.lastActive != null)
+        {
+          var lastGamepad = Device.Gamepad(FlxG.gamepads.lastActive.id);
+          var buttonList = FlxG.state.controls.getInputsFor(Reflect.field(Control, name.toUpperCase()), lastGamepad);
+          if ((buttonList?.length ?? 0) > 0) return InputUtil.format(buttonList[0], lastGamepad);
+          else
+            return 'N/A';
+        }
+      case 'KEYBOARD':
+        if (name == 'ACCEPT' && controls.getDialogueNameFromToken(name, true) == 'Z') return 'ENTER';
+        if (name == 'BACK' && controls.getDialogueNameFromToken(name, true) == 'X') return 'ESC';
+    }
+    return controls.getDialogueNameFromToken(name, true);
+  }
+
+  override function update(elapsed:Float):Void
+  {
+    super.update(elapsed);
+    if (!controls.active) return;
+    var hasConfirmed:Bool = controls.ACCEPT_P;
+    var hasExited:Bool = controls.BACK_P #if FEATURE_TOUCH_CONTROLS || TouchUtil.pressAction(warning, this.camera, false) #end;
+    if (hasConfirmed || hasExited)
+    {
+      prepareExit();
+    }
+  }
+
+  function prepareExit():Void
+  {
+    controls.active = false;
+    ModStore.stores.set('WhittySeenPopUp${capsule?.freeplayData?.curVariation.toTitleCase()}', true);
+    FlxG.state.subState.persistentUpdate = true;
+    capsule.onConfirm = onConfirm;
+    FlxTween.tween(mainCam, {alpha: 0}, 0.2, {onComplete: close});
+
+    var previewVolume:Float = 0.7;
+    if (FlxG.state.subState.dj != null) previewVolume *= FlxG.state.subState.dj.getMusicPreviewMult();
+    if (FlxG.sound.music != null)
+    {
+      FlxG.sound.music.fadeTween?.cancel();
+      FlxG.sound.music.fadeOut(1.0, previewVolume);  
+    }
+  }
+
+  function close():Void
+  {
+    super.close();
+    FlxG.state.subState.uiStateMachine.transition(UIState.Idle);
+  }
+}

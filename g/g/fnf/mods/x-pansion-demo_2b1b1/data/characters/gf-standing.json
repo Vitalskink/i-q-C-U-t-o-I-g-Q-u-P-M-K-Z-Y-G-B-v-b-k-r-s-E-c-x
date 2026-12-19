@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "renderType": "animateatlas",
+  "name": "Girlfriend [Standing]",
+  "startingAnimation": "danceRight",
+  "assetPath": "shared:characters/gfStanding",
+  "cameraOffsets": [-1, 44],
+  "healthIcon": {
+    "id": "gf"
+  },
+  "animations": [
+    {
+      "offsets": [-100, 0],
+      "prefix": "gfIdle",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "name": "danceLeft"
+    },
+    {
+      "offsets": [-100, 0],
+      "prefix": "gfIdle",
+      "frameIndices": [
+        15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29
+      ],
+      "name": "danceRight"
+    },
+    {
+      "offsets": [-100, 0],
+      "prefix": "gfWIndIdle",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      "name": "danceLeft-wind"
+    },
+    {
+      "offsets": [-100, 0],
+      "name": "danceLeft-wind-hold",
+      "prefix": "gfWIndIdle",
+      "looped": true,
+      "frameIndices": [13, 14, 15, 16]
+    },
+    {
+      "offsets": [-100, 0],
+      "name": "danceRight-wind-hold",
+      "prefix": "gfWIndIdle",
+      "looped": true,
+      "frameIndices": [30, 31, 32, 33]
+    },
+    {
+      "offsets": [-100, 0],
+      "prefix": "gfWIndIdle",
+      "frameIndices": [
+        17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33
+      ],
+      "name": "danceRight-wind"
+    },
+    {
+      "offsets": [-100, 0],
+      "prefix": "gfWindTrans",
+      "name": "windTransition"
+    },
+    {
+      "offsets": [-100, 0],
+      "prefix": "gfCry",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "name": "drop70"
+    },
+    {
+      "offsets": [-100, 0],
+      "name": "combo50",
+      "prefix": "gfCheer"
+    }
+  ]
+}

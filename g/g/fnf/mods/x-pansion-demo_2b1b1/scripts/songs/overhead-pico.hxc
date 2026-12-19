@@ -1,0 +1,2461 @@
+package whitty.songs;
+
+import whitty.dialogue.WhittyConvoSystem;
+
+import funkin.play.song.Song;
+import funkin.save.Save;
+import flixel.util.FlxSave;
+import funkin.play.PlayState;
+import funkin.graphics.FunkinSprite;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import flixel.util.FlxTimerManager;
+import funkin.audio.FunkinSound;
+import funkin.play.PlayStatePlaylist;
+import funkin.util.TouchUtil;
+import funkin.util.Sequence;
+import flixel.math.FlxRect;
+import funkin.Conductor;
+import funkin.data.song.SongRegistry;
+import flixel.util.FlxColor;
+import funkin.play.cutscene.dialogue.FunkinTypeText;
+import funkin.FunkinMemory;
+import funkin.graphics.shaders.AdjustColorShader;
+import flixel.FlxSprite;
+import flixel.math.FlxPoint;
+import funkin.mobile.input.ControlsHandler;
+import flixel.math.FlxCallbackPoint;
+import funkin.play.notes.Strumline;
+import funkin.ui.FullScreenScaleMode;
+import funkin.play.notes.notekind.NoteKindManager;
+import funkin.util.FlxTweenUtil;
+import flixel.group.FlxTypedSpriteGroup;
+import funkin.graphics.shaders.DropShadowShader;
+import openfl.filters.ShaderFilter;
+import flixel.addons.display.FlxRuntimeShader;
+import flixel.math.FlxMath;
+import flixel.ui.FlxBar;
+import flixel.ui.FlxBarFillDirection;
+import flixel.graphics.frames.FlxBitmapFont;
+import flixel.text.FlxBitmapText;
+import flixel.text.FlxTextBorderStyle;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+
+class OverheadPicoMixSong extends Song
+{
+  function new()
+  {
+    super('overhead', {
+      variation: 'pico'
+    });
+    save = new FlxSave();
+    save.bind("WhittyOptions", "FunkinCrew");
+
+    trace('please hundrec i need this my pr kinda mergeless');
+  }
+
+  var isStoryMode:Bool = false;
+  var currentStage(get, never):Stage;
+
+  function get_currentStage():Stage
+  {
+    return PlayState.instance?.currentStage;
+  }
+
+  // cutscene variables
+  var hasPlayedCutscene:Bool = false;
+
+  // cutscene objects
+  var whittyCutSound:FunkinSound;
+  var whittyCutSequenceData:Array<SequenceData>;
+  var fakeWhitty:FunkinSprite;
+  var motherTrucker:FunkinSprite;
+  var darkness:FunkinSprite;
+  var rageMeter:FunkinSprite;
+  var rageMeterHearts:FunkinSprite;
+  var tensionAlt:FunkinSound;
+
+  var newMeterVisibility:Bool = false;
+  var oldMeterVisibility:Bool = false;
+
+  // end cutscene stuff
+  var whittysCrack:FunkinSprite;
+  var thefunnyeffect:FunkinSprite;
+  var waitAsecondImWhite:FunkinSprite;
+  var hasPlayedEndCutscene:Bool = false;
+
+  var inBallisticTeaser:Bool = false;
+
+  var fourthWall:FunkinSprite;
+  var cameraDarken:FlxSprite;
+  var diagonalStage:FunkinSprite;
+  var picoGunfight:FunkinSprite;
+  var picoShader:AdjustColorShader;
+  var modchartEnabled(get, never):Bool;
+
+  var fakeScoreText:FlxBitmapText;
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentVariation == 'pico') return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    return false;
+  }
+
+  function onBeatHit(event:SongTimeScriptEvent):Void
+  {
+    super.onBeatHit(event);
+    {
+      if (PlayState.instance?.currentStage != null)
+      {
+        if ((event.beat > 176 && event.beat < 240) || (event.beat > 304 && event.beat < 368))
+        {
+          if (PlayState.instance?.currentStage.getDad().getCurrentAnimation() == 'idle${PlayState.instance?.currentStage.getDad().idleSuffix}')
+          {
+            PlayState.instance?.currentStage.getDad().playAnimation('idle${PlayState.instance?.currentStage.getDad().idleSuffix}', true);
+          }
+          if (PlayState.instance?.currentStage.getBoyfriend().getCurrentAnimation() == 'idle${PlayState.instance?.currentStage.getBoyfriend().idleSuffix}')
+          {
+            PlayState.instance?.currentStage.getBoyfriend().playAnimation('idle${PlayState.instance?.currentStage.getBoyfriend().idleSuffix}', true);
+          }
+        }
+        if (event.beat % 2 == 0 && (event.beat > 239 && event.beat < 256))
+        {
+          thefunnyeffect.alpha = 0.6;
+          FlxTween.tween(thefunnyeffect, {alpha: 0.2}, 0.5, {ease: FlxEase.cubeIn});
+        }
+        switch (event.beat) {
+        case 12:
+          PlayState.instance?.opponentStrumline?.getByIndex(0)?.visible = true;
+          PlayState.instance?.opponentStrumline?.getByIndex(1)?.visible = true;
+        case 13:
+          PlayState.instance?.opponentStrumline?.getByIndex(2)?.visible = true;
+          PlayState.instance?.opponentStrumline?.getByIndex(3)?.visible = true;
+        case 14:
+          PlayState.instance?.playerStrumline?.getByIndex(0)?.visible = true;
+          PlayState.instance?.playerStrumline?.getByIndex(1)?.visible = true;
+        case 15:
+          PlayState.instance?.playerStrumline?.getByIndex(2)?.visible = true;
+          PlayState.instance?.playerStrumline?.getByIndex(3)?.visible = true;
+        }
+      }
+    }
+  }
+
+  function get_modchartEnabled():Bool
+  {
+    #if FEATURE_TOUCH_CONTROLS
+    if (Preferences.controlsScheme == "Arrows" && !ControlsHandler.usingExternalInputDevice) return false;
+    #end
+    return true;
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+    trace('I AM ALIVE I AM ALIVE');
+    PlayState.instance.comboPopUps.offsets = [-430, 0];
+
+    if (!isStoryMode) hasPlayedCutscene = true;
+
+    if (!hasPlayedCutscene && isStoryMode)
+    {
+      trace('Pausing countdown to play a cutscene (`overhead`)');
+      hasPlayedCutscene = true;
+      event.cancel(); // CANCEL THE COUNTDOWN!
+      whittyCutIntro();
+    }
+    if (!PlayState.instance.isChartingMode)
+    {
+      for (i in 0...4)
+      {
+        PlayState.instance?.playerStrumline?.getByIndex(i)?.visible = false;
+        PlayState.instance?.opponentStrumline?.getByIndex(i)?.visible = false;
+      }
+    }
+  }
+
+  function onGameOver(event:ScriptEvent)
+  {
+    super.onGameOver(event);
+    currentStage.getBoyfriend()?.visible = true;
+  }
+
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+    diagonalStage?.visible = false;
+    picoGunfight?.visible = false;
+    thefunnyeffect?.visible = false;
+    rageMeter.visible = true;
+    rageMeterFull.visible = true;
+    rageMeterHearts.animation.play('normalBeat');
+    currentStage.getGirlfriend().color = 0xFFFFFFFF;
+    currentStage.getDad().visible = true;
+    currentStage.getBoyfriend().visible = true;
+    PlayState.instance.currentStage.getNamedProp("lampLight").visible = true;
+    PlayState.instance.currentStage.getNamedProp('fastCar').visible = true;
+    PlayState.instance.currentStage.getNamedProp('bottle').visible = true;
+    FlxTween.cancelTweensOf(currentStage.getDad(), ['x']);
+    FlxTween.cancelTweensOf(currentStage.getGirlfriend(), ['x']);
+    currentStage.getGirlfriend().x = currentStage.getGirlfriend().originalPosition.x;
+    currentStage.getDad().x = currentStage.getDad().originalPosition.x;
+    FlxTween.cancelTweensOf(rageMeterGroup);
+    FlxTween.cancelTweensOf(rageMeterFull.clipRect);
+    setRageMeter(false, 0, 0, false, FlxEase.sineIn);
+    rageMeterFull.clipRect.put();
+    rageMeterFull.clipRect = FlxRect.get(0, rageMeterFull.height, rageMeterFull.width * 2, rageMeterFull.height * 2);
+    newMeterVisibility = false;
+    oldMeterVisibility = false;
+    if (hasUsedModChart)
+    {
+      hasUsedModChart = false;
+      final cutoutSize = FullScreenScaleMode.gameCutoutSize.x / 2.5;
+      var playerStrumline:Strumline = PlayState.instance.playerStrumline;
+      var opponentStrumline:Strumline = PlayState.instance.opponentStrumline;
+      FlxTween.cancelTweensOf(playerStrumline);
+      FlxTween.cancelTweensOf(opponentStrumline);
+      FlxTween.tween(playerStrumline, {x: (FlxG.width / 2 + Constants.STRUMLINE_X_OFFSET) + (cutoutSize / 2.0)}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.expoOut});
+      FlxTween.tween(opponentStrumline, {x: Constants.STRUMLINE_X_OFFSET + cutoutSize}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.expoOut});
+      FlxTween.tween(playerStrumline.strumlineScale, {x: 1, y: 1}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.expoOut});
+      FlxTween.tween(opponentStrumline.strumlineScale, {x: 1, y: 1}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.expoOut});  
+    }
+    fourthWall.alpha = 0;
+    if (cameraDarken != null) FlxTween.cancelTweensOf(cameraDarken);
+    cameraDarken.alpha = 0;
+    if (!PlayState.instance.isChartingMode)
+    {
+      for (i in 0...4)
+      {
+        PlayState.instance?.playerStrumline?.getByIndex(i)?.visible = false;
+        PlayState.instance?.opponentStrumline?.getByIndex(i)?.visible = false;
+      }
+    }
+  }
+
+  function onPause(event:ScriptEvent)
+  {
+    super.onPause(event);
+    FlxTweenUtil.pauseTweensOf(rageMeterHearts);
+    FlxTweenUtil.pauseTweensOf(rageMeterFull);
+    FlxTweenUtil.pauseTweensOf(rageMeterFull.clipRect);
+    FlxTweenUtil.pauseTweensOf(rageMeter);
+  }
+
+  function onResume(event:ScriptEvent)
+  {
+    super.onResume(event);
+    FlxTweenUtil.resumeTweensOf(rageMeterHearts);
+    FlxTweenUtil.resumeTweensOf(rageMeterFull);
+    FlxTweenUtil.resumeTweensOf(rageMeterFull.clipRect);
+    FlxTweenUtil.resumeTweensOf(rageMeter);
+  }
+
+  var lastStep:Int = 0;
+  function onStepHit(event:SongTimeScriptEvent):Void
+  {
+    super.onStepHit(event);
+    if (PlayState.instance?.isMinimalMode ?? true) return;
+    if (PlayState.instance?.isGameOverState ?? true) return;
+
+    if (lastStep > event.step)
+    {
+      lastStep = event.step;
+      return;
+    }
+    for (step in lastStep...event.step)
+    {
+      if (modchartEnabled) modChartStepHit(step + 1);
+      switch (step + 1)
+      {
+        case 342, 398, 543, 598:
+          PlayState.instance.currentStage?.getDad()?.idleSuffix = '-alt';
+        case 369, 433, 569, 639:
+          PlayState.instance.currentStage?.getDad()?.idleSuffix = '';
+        case 819, 1311:
+          PlayState.instance.currentStage?.getDad()?.idleSuffix = '-pissed';
+        case 966:
+          PlayState.instance.currentStage?.getDad()?.idleSuffix = '-gunfight';
+        case 335, 473, 597, 1360:
+          PlayState.instance.currentStage?.getBoyfriend()?.idleSuffix = '-alt';
+        case 408, 529, 657, 1520:
+          PlayState.instance.currentStage?.getBoyfriend()?.idleSuffix = '';
+        case 332:
+          setRageMeter(true, 80, 1, true, FlxEase.cubeOut);
+        case 368:
+          setRageMeter(true, 90, 1.5, false, FlxEase.cubeInOut);
+        case 394:
+          setRageMeter(true, 60, 1, true, FlxEase.expoOut);
+        case 432:
+          setRageMeter(true, 80, 1.5, false, FlxEase.cubeInOut);
+        case 470:
+          setRageMeter(true, 70, 3, true, FlxEase.cubeInOut);
+        case 502, 631:
+          setRageMeter(false, 70, 3, false, FlxEase.cubeInOut);
+        case 540, 594:
+          setRageMeter(true, 60, 1, true, FlxEase.cubeInOut);
+        case 567:
+          setRageMeter(true, 70, 1.5, false, FlxEase.cubeInOut);
+        case 814:
+          fourthWall.alpha = 1;
+          fourthWall.animation.play('nahMyTurn');
+          PlayState.instance.currentStage.getBoyfriend().visible = false;
+          FlxTween.tween(cameraDarken, {alpha: 0.3}, 0.2);
+          setRageMeter(true, 40, 1.5, true, FlxEase.expoOut);
+        case 847:
+          setRageMeter(true, 0, 7.8, true, FlxEase.sineInOut);
+        case 940:
+          FunkinSound.playOnce(Paths.sound('whitty/whittyTweak'), 0.6);
+          rageMeterHearts.animation.play('angryBeat');
+        case 952:
+          FlxTween.cancelTweensOf(currentStage.getDad(), ['x']);
+          FlxTween.tween(currentStage.getDad(), {x: currentStage.getDad().originalPosition.x + 300}, Conductor.instance.stepLengthMs * 8 / 1000, {ease: FlxEase.cubeOut});
+        case 956:
+          FlxTween.cancelTweensOf(currentStage.getDad(), ['x']);
+          FlxTween.tween(currentStage.getGirlfriend(), {x: currentStage.getGirlfriend().originalPosition.x + 50}, 0.5, {ease: FlxEase.expoIn});
+        case 962:
+          diagonalStage?.visible = true;
+          picoGunfight?.visible = true;
+          thefunnyeffect?.visible = true;
+          picoGunfight?.animation?.play('picoGunfightWrestle');
+          currentStage.getDad().visible = false;
+          currentStage.getBoyfriend().visible = false;
+          PlayState.instance.currentStage.getNamedProp("lampLight").visible = false;
+          PlayState.instance.currentStage.getNamedProp('fastCar').visible = false;
+          PlayState.instance.currentStage.getNamedProp('bottle').visible = false;
+          currentStage.getGirlfriend().color = 0xFFA3A3A3;
+        case 1024:
+          FunkinSound.playOnce(Paths.sound('whitty/picoGunFire'), 0.3);
+          PlayState.instance.camGame.flash(0x30FFFFFF, 1);
+          picoGunfight?.animation?.play('picoGunfightRecoil');
+          picoGunfight.animation?.onFinish?.addOnce((_) -> {
+            picoGunfight.animation?.play('picoGunfightIdle');
+          })
+          currentStage.getDad().playAnimation('recoil-gunfight', false, false);
+          currentStage.getDad().visible = true;
+          FlxTween.tween(thefunnyeffect, {alpha: 0}, 0.5, {ease: FlxEase.cubeIn});
+          rageMeterHearts.animation.play('normalBeat');
+          setRageMeter(true, 30, 1.5, true, FlxEase.expoOut);
+        case 1041:
+          setRageMeter(true, 50, 4, true, FlxEase.sineInOut);
+        case 1078:
+          picoGunfight?.animation?.play('picoGunfightCalm');
+          setRageMeter(false, 50, 4, false, FlxEase.sineInOut);
+        case 1088:
+          FlxTween.cancelTweensOf(currentStage.getDad(), ['x']);
+          FlxTween.tween(currentStage.getDad(), {x: currentStage.getDad().originalPosition.x}, 1, {ease: FlxEase.expoOut});
+          diagonalStage?.visible = false;
+          picoGunfight?.visible = false;
+          currentStage.getBoyfriend().visible = true;
+          currentStage.getBoyfriend().playAnimation('train', false, false);
+          PlayState.instance.currentStage.getNamedProp("lampLight").visible = true;
+          PlayState.instance.currentStage.getNamedProp('fastCar').visible = true;
+          PlayState.instance.currentStage.getNamedProp('bottle').visible = true;
+          FlxTween.tween(currentStage.getGirlfriend(), {x: currentStage.getGirlfriend().originalPosition.x}, 1, {ease: FlxEase.expoOut});
+          currentStage.getGirlfriend().color = 0xFFFFFFFF;
+          thefunnyeffect?.visible = false;
+          PlayState.instance.currentStage?.getDad()?.idleSuffix = '-cool';
+        case 1308:
+          setRageMeter(true, 0, 12, true, FlxEase.sineInOut);
+        case 1452:
+          rageMeterHearts.animation.play('angryBeat');
+        case 1512:
+          rageMeterHearts.animation.play('ooooImEVILandKeepingTheBarInThisOne');
+          rageMeter.visible = false;
+          rageMeterFull.visible = false;
+          FunkinSound.playOnce(Paths.sound('whitty/whittyStabbed'), 0.6);
+          thefunnyeffect?.visible = true;
+          thefunnyeffect.alpha = 0.8;
+          FlxTween.tween(thefunnyeffect, {alpha: 0.5}, 0.5, {ease: FlxEase.cubeIn});
+      }
+    }
+    lastStep = event.step;
+  }
+
+  /**
+   * A custom step function that's only activated when modcharts are enabled
+   * fuck
+   **/
+  function modChartStepHit(step:Int)
+  {
+    var playerStrumline:Strumline = PlayState.instance.playerStrumline;
+    var opponentStrumline:Strumline = PlayState.instance.opponentStrumline;
+    switch (step)
+    {
+      case 330:
+        hasUsedModChart = true;
+        FlxTween.cancelTweensOf(playerStrumline);
+        FlxTween.cancelTweensOf(opponentStrumline);
+        FlxTween.tween(playerStrumline, {x: FlxG.width / 2 - playerStrumline.width / 2}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.bounceOut});
+        FlxTween.tween(playerStrumline.strumlineScale, {x: 1.25, y: 0.75}, (Conductor.instance.stepLengthMs * 2) / 1000, {ease: FlxEase.linear, onComplete: () ->
+        {
+          FlxTween.tween(playerStrumline.strumlineScale, {x: 0.75, y: 1.25}, (Conductor.instance.stepLengthMs) / 1000, {ease: FlxEase.linear, onComplete: () ->
+          {
+            FlxTween.tween(playerStrumline.strumlineScale, {x: 1, y: 1}, (Conductor.instance.stepLengthMs) / 1000, {ease: FlxEase.bounceOut});    
+          }});
+        }});
+        FlxTween.tween(opponentStrumline.strumlineScale, {x: 0.75, y: 0.75}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.bounceOut});
+      case 384:
+        final cutoutSize = FullScreenScaleMode.gameCutoutSize.x / 2.5;
+        FlxTween.cancelTweensOf(playerStrumline);
+        FlxTween.cancelTweensOf(opponentStrumline);
+        FlxTween.tween(playerStrumline, {x: (FlxG.width / 2 + Constants.STRUMLINE_X_OFFSET) + (cutoutSize / 2.0)}, (Conductor.instance.stepLengthMs * 8) / 1000, {ease: FlxEase.expoOut});
+        FlxTween.tween(opponentStrumline.strumlineScale, {x: 1, y: 1}, (Conductor.instance.stepLengthMs * 8) / 1000, {ease: FlxEase.expoOut});
+      case 394:
+        FlxTween.cancelTweensOf(playerStrumline);
+        FlxTween.cancelTweensOf(opponentStrumline);
+        FlxTween.tween(playerStrumline.strumlineScale, {x: 1.15, y: 1.15}, (Conductor.instance.stepLengthMs * 2) / 1000, {ease: FlxEase.expoOut});
+        FlxTween.tween(opponentStrumline.strumlineScale, {x: 0.85, y: 0.85}, (Conductor.instance.stepLengthMs * 2) / 1000, {ease: FlxEase.expoOut});
+      case 396:
+        FlxTween.cancelTweensOf(playerStrumline);
+        FlxTween.cancelTweensOf(opponentStrumline);
+        FlxTween.tween(playerStrumline.strumlineScale, {x: 1.30, y: 1.30}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.elasticOut});
+        FlxTween.tween(opponentStrumline.strumlineScale, {x: 0.70, y: 0.70}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.elasticOut});
+      case 400:
+        FlxTween.cancelTweensOf(playerStrumline);
+        FlxTween.cancelTweensOf(opponentStrumline);
+        FlxTween.tween(playerStrumline.strumlineScale, {x: 1.0, y: 1.0}, (Conductor.instance.stepLengthMs * 8) / 1000, {ease: FlxEase.expoOut});
+        FlxTween.tween(opponentStrumline.strumlineScale, {x: 1.0, y: 1.0}, (Conductor.instance.stepLengthMs * 8) / 1000, {ease: FlxEase.expoOut});
+      case 472:
+        FlxTween.cancelTweensOf(playerStrumline);
+        FlxTween.cancelTweensOf(opponentStrumline);
+        FlxTween.tween(playerStrumline, {x: FlxG.width / 2 - playerStrumline.width / 2}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.bounceOut});
+        FlxTween.tween(playerStrumline.strumlineScale, {x: 1.25, y: 0.75}, (Conductor.instance.stepLengthMs * 2) / 1000, {ease: FlxEase.linear, onComplete: () ->
+        {
+          FlxTween.tween(playerStrumline.strumlineScale, {x: 0.75, y: 1.25}, (Conductor.instance.stepLengthMs) / 1000, {ease: FlxEase.linear, onComplete: () ->
+          {
+            FlxTween.tween(playerStrumline.strumlineScale, {x: 1, y: 1}, (Conductor.instance.stepLengthMs) / 1000, {ease: FlxEase.bounceOut});    
+          }});
+        }});
+        FlxTween.tween(opponentStrumline.strumlineScale, {x: 0.75, y: 0.75}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.bounceOut});
+      case 512:
+        final cutoutSize = FullScreenScaleMode.gameCutoutSize.x / 2.5;
+        FlxTween.cancelTweensOf(playerStrumline);
+        FlxTween.cancelTweensOf(opponentStrumline);
+        FlxTween.tween(playerStrumline, {x: (FlxG.width / 2 + Constants.STRUMLINE_X_OFFSET) + (cutoutSize / 2.0)}, (Conductor.instance.stepLengthMs * 8) / 1000, {ease: FlxEase.expoOut});
+        FlxTween.tween(opponentStrumline.strumlineScale, {x: 1, y: 1}, (Conductor.instance.stepLengthMs * 8) / 1000, {ease: FlxEase.expoOut});
+      case 542:
+        FlxTween.cancelTweensOf(playerStrumline);
+        FlxTween.cancelTweensOf(opponentStrumline);
+        FlxTween.tween(playerStrumline, {x: FlxG.width / 2 - playerStrumline.width / 2}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.bounceOut});
+        FlxTween.tween(playerStrumline.strumlineScale, {x: 1.25, y: 0.75}, (Conductor.instance.stepLengthMs * 2) / 1000, {ease: FlxEase.linear, onComplete: () ->
+        {
+          FlxTween.tween(playerStrumline.strumlineScale, {x: 0.75, y: 1.25}, (Conductor.instance.stepLengthMs) / 1000, {ease: FlxEase.linear, onComplete: () ->
+          {
+            FlxTween.tween(playerStrumline.strumlineScale, {x: 1, y: 1}, (Conductor.instance.stepLengthMs) / 1000, {ease: FlxEase.bounceOut});    
+          }});
+        }});
+        FlxTween.tween(opponentStrumline.strumlineScale, {x: 0.75, y: 0.75}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.bounceOut});
+      case 564:
+        final cutoutSize = FullScreenScaleMode.gameCutoutSize.x / 2.5;
+        FlxTween.cancelTweensOf(playerStrumline);
+        FlxTween.cancelTweensOf(opponentStrumline);
+        FlxTween.tween(playerStrumline, {x: (FlxG.width / 2 + Constants.STRUMLINE_X_OFFSET) + (cutoutSize / 2.0)}, (Conductor.instance.stepLengthMs * 8) / 1000, {ease: FlxEase.expoOut});
+        FlxTween.tween(opponentStrumline.strumlineScale, {x: 1, y: 1}, (Conductor.instance.stepLengthMs * 8) / 1000, {ease: FlxEase.expoOut});
+      case 596:
+        FlxTween.cancelTweensOf(playerStrumline);
+        FlxTween.cancelTweensOf(opponentStrumline);
+        FlxTween.tween(playerStrumline, {x: FlxG.width / 2 - playerStrumline.width / 2}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.bounceOut});
+        FlxTween.tween(playerStrumline.strumlineScale, {x: 1.25, y: 0.75}, (Conductor.instance.stepLengthMs * 2) / 1000, {ease: FlxEase.linear, onComplete: () ->
+        {
+          FlxTween.tween(playerStrumline.strumlineScale, {x: 0.75, y: 1.25}, (Conductor.instance.stepLengthMs) / 1000, {ease: FlxEase.linear, onComplete: () ->
+          {
+            FlxTween.tween(playerStrumline.strumlineScale, {x: 1, y: 1}, (Conductor.instance.stepLengthMs) / 1000, {ease: FlxEase.bounceOut});    
+          }});
+        }});
+        FlxTween.tween(opponentStrumline.strumlineScale, {x: 0.75, y: 0.75}, (Conductor.instance.stepLengthMs * 4) / 1000, {ease: FlxEase.bounceOut});
+      case 640:
+        final cutoutSize = FullScreenScaleMode.gameCutoutSize.x / 2.5;
+        FlxTween.cancelTweensOf(playerStrumline);
+        FlxTween.cancelTweensOf(opponentStrumline);
+        FlxTween.tween(playerStrumline, {x: (FlxG.width / 2 + Constants.STRUMLINE_X_OFFSET) + (cutoutSize / 2.0)}, (Conductor.instance.stepLengthMs * 8) / 1000, {ease: FlxEase.expoOut});
+        FlxTween.tween(opponentStrumline.strumlineScale, {x: 1, y: 1}, (Conductor.instance.stepLengthMs * 8) / 1000, {ease: FlxEase.expoOut});
+
+    }
+  }
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    isStoryMode = PlayStatePlaylist.isStoryMode;
+    hasPlayedCutscene = hasPlayedEndCutscene = false;
+    hasUsedModChart = false;
+
+    cameraDarken = new FlxSprite(-100, -100).makeGraphic(FlxG.width * 2, FlxG.height * 2, 0xFF000000);
+    currentStage.add(cameraDarken);
+    cameraDarken.cameras = [PlayState.instance.camCutscene];
+    cameraDarken.alpha = 0;
+
+    fourthWall = FunkinSprite.createTextureAtlas(0, 0, 'characters/pico-whitty/PicoFourthWall', 'shared');
+    fourthWall.anim.addByFrameLabel('nahMyTurn', 'nahMyTurn', 24, false);
+    PlayState.instance.add(fourthWall);
+    fourthWall.screenCenter();
+    fourthWall.cameras = [PlayState.instance.camCutscene];
+    fourthWall.scale.set(0.7, 0.7);
+    fourthWall.alpha = 0;
+
+    cameraDarken.zIndex = 2;
+    fourthWall.zIndex = 3;
+    currentStage.refresh();
+
+    fourthWall.animation.onFinish.add(function(animName:String)
+    {
+        if (animName == "nahMyTurn") {
+          fourthWall.alpha = 0;
+          currentStage.getBoyfriend().visible = true;
+          currentStage.getBoyfriend().playAnimation('cheese', false, false);
+          FlxTween.tween(cameraDarken, {alpha: 0}, 0.2);
+        }
+    });
+
+    diagonalStage = new FunkinSprite().loadTexture('whitty/erect/diagonalStage');
+    diagonalStage.zIndex = 48;
+    diagonalStage.setPosition(110, -20);
+    diagonalStage.visible = false;
+    PlayState.instance.currentStage.add(diagonalStage);
+
+    picoGunfight = new FunkinSprite().loadTextureAtlas('characters/pico-whitty/PicoGunfight', 'shared');
+
+    picoGunfight.anim.addByFrameLabel('picoGunfightWrestle', 'picoGunfightWrestle', 24, false);
+    picoGunfight.anim.addByFrameLabel('picoGunfightIdle', 'picoGunfightIdle', 24, true);
+    picoGunfight.anim.addByFrameLabel('picoGunfightRecoil', 'picoGunfightRecoil', 24, false);
+    picoGunfight.anim.addByFrameLabel('picoGunfightCalm', 'picoGunfightCalm', 24, false);
+    picoGunfight.zIndex = 80;
+    picoGunfight.visible = false;
+    picoGunfight.setPosition(550, 230);
+    trace('[WHITTY XP] created overhead pico');
+    PlayState.instance.currentStage.add(picoGunfight);
+
+    if (save.data.whittyShaders)
+    {
+      picoShader = new AdjustColorShader();
+      picoShader.brightness = -12;
+      picoShader.hue = -15;
+      picoShader.contrast = -12;
+      picoShader.saturation = -25;
+      fourthWall.shader = picoShader;
+      picoGunfight.shader = picoShader;
+    }
+
+
+    thefunnyeffect = new FunkinSprite(0, 0).loadSparrow('whitty/thefunnyeffect');
+    thefunnyeffect.animation.addByPrefix('RoaringKnightAhOverlay', 'RoaringKnightAhOverlay', 12, true);
+    thefunnyeffect.animation.play('RoaringKnightAhOverlay');
+    PlayState.instance.add(thefunnyeffect);
+    thefunnyeffect.cameras = [PlayState.instance.camHUD];
+    thefunnyeffect.setGraphicSize(FlxG.width, FlxG.height);
+    thefunnyeffect.updateHitbox();
+    thefunnyeffect.zIndex = 200;
+    thefunnyeffect.alpha = 0;
+    thefunnyeffect.blend = 9;
+
+    setupRageMeter();
+    PlayState.instance.currentStage.refresh();
+
+    if (modchartEnabled)
+    {
+      var noteStyle:NoteStyle = PlayState.instance.noteStyle;
+      final cutoutSize = FullScreenScaleMode.gameCutoutSize.x / 2.5;
+
+      for (strumline in [PlayState.instance.playerStrumline, PlayState.instance.opponentStrumline])
+      {
+        var isBotPlay:Bool = (strumline != PlayState.instance.opponentStrumline && PlayState.instance.isBotPlayMode);
+        trace(isBotPlay);
+        var modChartStrumline:Strumline = new ModChartStrumline(PlayState.instance.noteStyle, isBotPlay, PlayState.instance.currentChart?.scrollSpeed);
+        modChartStrumline.onNoteIncoming.add(PlayState.instance.onStrumlineNoteIncoming);
+        modChartStrumline.x = strumline.x;
+        modChartStrumline.y = strumline.y;
+        modChartStrumline.applyNoteData(strumline.noteData);
+        modChartStrumline.zIndex = strumline.zIndex;
+        modChartStrumline.cameras = strumline.cameras;
+
+        if (strumline == PlayState.instance.playerStrumline)
+        {
+          strumline.destroy();
+          PlayState.instance.playerStrumline = modChartStrumline;
+          PlayState.instance.add(PlayState.instance.playerStrumline);
+          PlayState.instance.playerStrumline.fadeInArrows();
+        }
+        else
+        {
+          strumline.destroy();
+          PlayState.instance.opponentStrumline = modChartStrumline;
+          PlayState.instance.add(PlayState.instance.opponentStrumline);
+          PlayState.instance.opponentStrumline.fadeInArrows();
+        }  
+      }
+      PlayState.instance.refresh();
+    }
+
+    for (txtr in [
+      'characters/whitty/whittyOverheadPicoCutscene/spritemap1',
+      'whitty/erect/twoTrucksHavingSex',
+      'whitty/erect/diagonalStage',
+      'whitty/erect/ballistic/alleyRim',
+      'whitty/erect/ballistic/ballisticAlleyErect',
+      'whitty/erect/ballistic/bridgeErect',
+      'whitty/erect/ballistic/city1',
+      'whitty/erect/ballistic/city1windows',
+      'whitty/erect/ballistic/city2',
+      'whitty/erect/ballistic/city2windows',
+      'whitty/erect/ballistic/city3',
+      'whitty/erect/ballistic/city3windows',
+      'whitty/erect/ballistic/floorLight',
+      'whitty/erect/ballistic/lampLight',
+      'whitty/erect/ballistic/overlay1',
+      'whitty/erect/ballistic/overlay2',
+      'whitty/erect/ballistic/overlay3',
+      'whitty/erect/ballistic/overlay4',
+      'whitty/erect/ballistic/sketchErect',
+      'whitty/erect/ballistic/skyErect',
+      'characters/nene-whitty/neneOverheadEnding/spritemap1',
+      'characters/whitty/whittyPicoOverheadEnding/spritemap1',
+      'characters/pico-whitty/picoOverheadEnding/spritemap1',
+      'characters//darnellSpeakerIntro/spritemap1',
+      'characters/pico-whitty/picoBallisticIntro/spritemap1',
+      'characters/whitty/whittyBallisticPicoIntro/spritemap1',
+      'whitty/xplodeTimer/bombGraphic/spritemap1',
+      'whitty/xplodeTimer/fuse',
+      'whitty/xplodeTimer/fuseBurn',
+      'whitty/erect/whitRoute',
+      'whitty/erect/doomsday',
+      'whitty/erect/flashback',
+      'whitty/erect/ballistic/imSoOurple',
+      'whitty/erect/endOfDemo',
+      'whitty/erect/continued',
+      'whitty/thefunnyeffect'
+    ]) FunkinMemory.cacheTexture(Paths.image(txtr, 'shared'));
+
+    FunkinMemory.cacheSound(Paths.music('whitty/overheadPicoEnding', 'shared'));
+  }
+
+  public override function onDestroy(event:Dynamic)
+  {
+    super.onDestroy(event);
+    rageMeterFull?.clipRect?.put();
+  }
+
+  function setupRageMeter():Void
+  {
+    rageMeterGroup = new FlxTypedSpriteGroup();
+    rageMeterGroup.cameras = [PlayState.instance.camCutscene];
+    PlayState.instance.add(rageMeterGroup);
+
+    rageMeterHearts = FunkinSprite.createTextureAtlas(0, 0, 'whitty/erect/rageMeter/rageHearts', 'shared');
+    rageMeterHearts.anim.addByFrameLabel('normalBeat', 'normalBeat', 24, true);
+    rageMeterHearts.anim.addByFrameLabel('angryBeat', 'angryBeat', 24, true);
+    rageMeterHearts.anim.addByFrameLabel('ooooImEVILandKeepingTheBarInThisOne', 'ooooImEVILandKeepingTheBarInThisOne', 24, false);
+    rageMeterHearts.anim.addByFrameLabel('evilLoop', 'evilLoop', 24, true);
+    rageMeterHearts.scale.set(0.85, 0.85);
+    rageMeterHearts.updateHitbox();
+    rageMeterHearts.screenCenter(0x10);
+    rageMeterHearts.x -= 70;
+    rageMeterHearts.y -= 65;
+    rageMeterGroup.add(rageMeterHearts);
+    rageMeterHearts.zIndex = 3;
+
+    rageMeterHearts.animation.play('normalBeat');
+    rageMeterHearts.animation.onFinish.add(function(animName:String)
+    {
+      if (animName == "ooooImEVILandKeepingTheBarInThisOne") {
+        rageMeterHearts.animation.play('evilLoop');
+      }
+    });
+
+    rageMeter = new FunkinSprite(0, 0).loadTexture('whitty/erect/rageMeter/rageMeter', 'shared');
+    rageMeter.scale.set(0.85, 0.85);
+    rageMeter.updateHitbox();
+    rageMeter.screenCenter(0x10);
+    rageMeter.y += 60;
+    rageMeter.zIndex = 1;
+    rageMeterGroup.add(rageMeter);
+
+    rageMeterFull = new FunkinSprite(0, 0).loadTexture('whitty/erect/rageMeter/redStuff', 'shared');
+    rageMeterFull.scale.set(0.85, 0.85);
+    rageMeterFull.updateHitbox();
+    rageMeterFull.y = rageMeter.y;
+    rageMeterFull.clipRect = FlxRect.get(0, rageMeterFull.height, rageMeterFull.width * 2, rageMeterFull.height * 2); //one line banger happened here
+    rageMeterFull.zIndex = 2;
+    rageMeterGroup.add(rageMeterFull);
+
+    rageMeterGroup.x = -rageMeter.width - 50;
+  }
+
+  //---------------------------------------------------------------------------- CUTSCENE STUFF
+
+  function setupConversation()
+  {
+    fakeWhitty = FunkinSprite.createTextureAtlas(0, 0, 'characters/whitty/whittyOverheadPicoCutscene', 'shared');
+    fakeWhitty.anim.addByFrameLabel('whosThisBonusWeekend', 'whosThisBonusWeekend', 24, false);
+    fakeWhitty.anim.addByFrameLabel('wetty', 'wetty', 24, true);
+    fakeWhitty.anim.addByFrameLabel('boiIfYouDontShutYoAssUp', 'boiIfYouDontShutYoAssUp', 24, false);
+    fakeWhitty.anim.addByFrameLabel('WhittyTalk-WTF', 'whatTheFUCKtalk', 24, false);
+    fakeWhitty.anim.addByFrameLabel('WhittyTalk-reallyPissed', 'reallyPissedTalk', 24, false);
+    fakeWhitty.anim.addByFrameLabel('WhittyTalk-whatever', 'whateverTalk', 24, false);
+    fakeWhitty.anim.addByFrameLabel('WhittyTalk-fuckyou', 'whateverFuckYouTalk', 24, false);
+    fakeWhitty.anim.addByFrameLabel('isThisGoldenAgeSimpsonsBecause', 'imAboutToChokeAChild', 24, false);
+    fakeWhitty.anim.addByFrameLabel('snapToIdle', 'snapToIdle', 24, false);
+    fakeWhitty.setPosition(currentStage.getDad().x - 694, currentStage.getDad().y - 37);
+    currentStage.add(fakeWhitty);
+    fakeWhitty.zIndex = 71;
+    if (currentStage.getDad().shader != null) fakeWhitty.shader = currentStage.getDad().shader;
+    fakeWhitty.animation.onFinish.add(function(animName:String)
+    {
+      if (animName == "whosThisBonusWeekend") fakeWhitty.animation.play('wetty', false);
+    });
+    currentStage.getDad().visible = false;
+
+    motherTrucker = new FunkinSprite(-2000, 650).loadTexture('whitty/erect/twoTrucksHavingSex', 'shared');
+    currentStage.add(motherTrucker);
+    motherTrucker.zIndex = 111;
+
+    darkness = new FunkinSprite(0, 0).loadTexture('whitty/erect/darkness', 'shared');
+    currentStage.add(darkness);
+    darkness.cameras = [PlayState.instance.camCutscene];
+    darkness.alpha = 0.001;
+    darkness.setGraphicSize(FlxG.width, FlxG.height);
+    darkness.updateHitbox();
+    darkness.zIndex = 1001;
+
+    waterScreenSplash = new FunkinSprite(0, 0).loadTexture('whitty/erect/waterScreenSplash', 'shared');
+    currentStage.add(waterScreenSplash);
+    waterScreenSplash.cameras = [PlayState.instance.camCutscene];
+    waterScreenSplash.alpha = 0.001;
+    waterScreenSplash.zIndex = 1001;
+    waterScreenSplash.blend = 9;
+    waterScreenSplash.scale.set(0.8, 0.8);
+    waterScreenSplash.setPosition(-200, -200);
+
+    PlayState.instance.currentStage.getNamedProp("lampLight").visible = false;
+    PlayState.instance.currentStage.getNamedProp('floorLight').visible = false;
+
+    conversation = new WhittyConvoSystem('overhead-pico', fakeWhitty, true);
+    conversation.playerBopping = false;
+
+    var whittyDialogueSequence:Map<Int, Dynamic> = [
+      1 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              conversation.playPlayerBubbleAnim('SpeechClose');
+              PlayState.instance.currentStage.getBoyfriend().playAnimation('picoOverheadReload', true, false);
+            }
+          },
+          {
+            time: 0.4,
+            callback: () ->
+            {
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/overhead/pico/picoClipFall'), 1.0);
+              darkness.alpha = 0.5;
+              FlxTween.tween(darkness, {
+                alpha: 0.2
+              }, 0.8);
+            }
+          },
+          {
+            time: 1.35,
+            callback: () ->
+            {
+              darkness.alpha = 0.7;
+              FlxTween.tween(darkness, {
+                alpha: 0
+              }, 1);
+            }
+          },
+          {
+            time: 2.2,
+            callback: () -> conversation.playPlayerBubbleAnim('SpeechOpen')
+          },
+          {
+            time: 2.5,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.8, 3, true, -100, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+              conversation.playPlayerBubbleAnim('SpeechBubble');
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      2 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.5, 2, false, 200, 0, 2, FlxEase.expoOut, FlxEase.expoOut);
+              conversation.playPlayerBubbleAnim('SpeechClose');
+              fakeWhitty.animation.play('boiIfYouDontShutYoAssUp', false);
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/overhead/pico/whittyShakeOff'), 1.0);
+            }
+          },
+          {
+            time: 0.68,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.75, 0.7, false, 0, 0, 0.7, FlxEase.elasticOut, FlxEase.elasticOut);
+              PlayState.instance.currentStage.getNamedProp("lampLight").alpha = 0;
+              PlayState.instance.currentStage.getNamedProp('floorLight').alpha = 0;
+              PlayState.instance.currentStage.getNamedProp("lampLight").visible = true;
+              PlayState.instance.currentStage.getNamedProp('floorLight').visible = true;
+            }
+          },
+          {
+            time: 0.8,
+            callback: () -> conversation.playOpponentBubbleAnim('PissedOpen')
+          },
+          {
+            time: 1,
+            callback: () ->
+            {
+              conversation.playMusic('whitty/talkingSmackTension', 'shared', 0.6);
+              conversation.playOpponentBubbleAnim('PissedBubble');
+
+              conversation.playNextDialogue();
+              PlayState.instance.currentStage.getGirlfriend().dance(false);
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      13 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('PissedClose');
+              PlayState.instance.currentStage.getBoyfriend().playAnimation('picoCocking', true, false);
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/overhead/pico/picoClipReload'), 1.0);
+              whittyCutsceneCamera(0.7, 1.5, true, 0, 0, 1.5, FlxEase.expoOut, FlxEase.expoOut);
+            }
+          },
+          {
+            time: 0.45,
+            callback: () ->
+            {
+              conversation.opponentBubble.x = 920;
+              conversation.opponentBubble.y = 100;
+              whittyCutsceneCamera(0.95, 0, true, 100, 0, 0, FlxEase.expoIn, FlxEase.expoIn);
+              darkness.alpha = 1;
+              FlxTween.tween(darkness, {
+                alpha: 0
+              }, 1);
+              PlayState.instance.camGame.scrollAngle = -5;
+              FlxTween.tween(PlayState.instance.camGame, {scrollAngle: 0}, 3, {ease: FlxEase.expoOut});
+            }
+          },
+          {
+            time: 0.46,
+            callback: () -> whittyCutsceneCamera(0.8, 3, true, -100, 0, 3, FlxEase.expoOut, FlxEase.expoOut)
+          },
+          {
+            time: 1,
+            callback: () -> conversation.playPlayerBubbleAnim('SpeechOpen')
+          },
+          {
+            time: 1.2,
+            callback: () ->
+            {
+              conversation.playPlayerBubbleAnim('SpeechBubble');
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      14 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.8, 3, true, -120, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+              PlayState.instance.currentStage.getBoyfriend().playAnimation('picoCockToTalk', true, false);
+            }
+          },
+          {
+            time: 0.3,
+            callback: () ->
+            {
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      15 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.75, 3, false, 100, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+              conversation.playPlayerBubbleAnim('SpeechClose');
+              conversation.playOpponentBubbleAnim('SpeechOpen');
+            }
+          },
+          {
+            time: 0.2,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('SpeechBubble');
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      17 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.8, 3, true, -100, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+              conversation.playOpponentBubbleAnim('SpeechClose');
+              conversation.playPlayerBubbleAnim('SpeechOpen');
+            }
+          },
+          {
+            time: 0.2,
+            callback: () ->
+            {
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      20 => () ->
+      {
+        conversation.playPlayerBubbleAnim('SpeechClose');
+        whittyCutsceneCamera(0.75, 3, false, 200, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+        whittyCutSequenceData = [
+          {
+            time: 5 / 24,
+            callback: () -> conversation.playOpponentBubbleAnim('SpeechOpen')
+          },
+          {
+            time: 10 / 24,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('SpeechBubble');
+              conversation.playNextDialogue();
+              conversation.allowFastForwarding = false;
+            }
+          },
+          {
+            time: 1,
+            callback: () -> conversation.playPlayerBubbleAnim('SpeechOpen')
+          },
+          {
+            time: 1.2,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.8, 3, true, -100, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+              conversation.playNextDialogue();
+              // neneCanBop = true;
+              conversation.playPlayerBubbleAnim('SpeechBubble');
+              // picoIsTalking = true;
+              // picoTalk('');
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      21 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              conversation.allowFastForwarding = true;
+              conversation.playPlayerBubbleAnim('SpeechClose');
+              conversation.playOpponentBubbleAnim('SpeechClose');
+              fakeWhitty.animation.play('isThisGoldenAgeSimpsonsBecause', false);
+              FlxTween.tween(conversation.music, {
+                pitch: 2
+              }, 0.75);
+              FlxTween.tween(darkness, {
+                alpha: 0.5
+              }, 0.8);
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/overhead/pico/whittyPiss'), 1.0);
+              whittyCutsceneCamera(0.9, 3, false, 0, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+            }
+          },
+          {
+            time: 0.8,
+            callback: () ->
+            {
+              darkness.alpha = 1;
+              FlxTween.tween(darkness, {
+                alpha: 0.5
+              }, 1);
+              conversation.music.pitch = 1;
+              tensionAlt = FunkinSound.load(Paths.music("whitty/tensionAlt", "shared"), 1, true);
+              tensionAlt.play();
+              conversation.music.volume = 0;
+              tensionAlt.volume = 1;
+              setRageMeter(true, 45, 1.5, true, FlxEase.cubeOut);
+              whittyCutsceneCamera(1, 1, false, -100, 0, 1, FlxEase.elasticOut, FlxEase.elasticOut);
+            }
+          },
+          {
+            time: 1.5,
+            callback: () ->
+            {
+              darkness.alpha = 0.7;
+              FlxTween.tween(darkness, {
+                alpha: 0.2
+              }, 1);
+            }
+          },
+          {
+            time: 2.3,
+            callback: () -> whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/overhead/pico/whittyHuh'), 1.0)
+          },
+          {
+            time: 3.5,
+            callback: () -> whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/overhead/pico/whittyCalm'), 1.0)
+          },
+          {
+            time: 3.925,
+            callback: () -> setRageMeter(true, 100, 2, true, FlxEase.cubeInOut)
+          },
+          {
+            time: 4.2,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.75, 2, false, 0, 0, 2, FlxEase.cubeInOut, FlxEase.cubeInOut);
+              FlxTween.tween(darkness, {alpha: 0}, 2);
+            }
+          },
+          {
+            time: 4.8,
+            callback: () -> setRageMeter(false, 100, 2, false, FlxEase.cubeInOut)
+          },
+          {
+            time: 6,
+            callback: () -> conversation.playOpponentBubbleAnim('SpeechOpen')
+          },
+          {
+            time: 6.2,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('SpeechBubble');
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      22 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.8, 3, true, -100, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+              conversation.playOpponentBubbleAnim('SpeechClose');
+              conversation.playPlayerBubbleAnim('SpeechOpen');
+            }
+          },
+          {
+            time: 0.2,
+            callback: () ->
+            {
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      23 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              whittyCutsceneCamera(0.75, 3, false, 100, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+              conversation.playPlayerBubbleAnim('SpeechClose');
+              conversation.playOpponentBubbleAnim('SpeechOpen');
+            }
+          },
+          {
+            time: 0.2,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('SpeechBubble');
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      24 => () ->
+      {
+        conversation.hideDialogueStuff();
+        fakeWhitty.animation.play('snapToIdle', false);
+        PlayState.instance.currentStage.getBoyfriend().playAnimation('picoSwagToIdle', true, false);
+        // whittyDialogue("lookie im fly and you are BASIC", 520, 50, 90, 230);
+        conversation.playOpponentBubbleAnim('SpeechClose');
+        tensionAlt.fadeOut(1, 0);
+        whittyCutsceneCamera(0.6, 3, false, 0, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+        new FlxTimer().start(0.5, _ ->
+        {
+          PlayState.instance.currentStage.getDad().visible = true;
+          fakeWhitty.alpha = 0;
+          PlayState.instance.currentStage.getDad().playAnimation('idle', true);
+          hasPlayedCutscene = true;
+          PlayState.instance.isInCutscene = false;
+          PlayState.instance.startCountdown();
+          FlxTween.tween(PlayState.instance.camHUD, {
+            alpha: 1
+          }, 1);
+        });
+        new FlxTimer().start(1, _ ->
+        {
+          tensionAlt.stop();
+          fakeWhitty.destroy();
+          darkness.destroy();
+          motherTrucker.destroy();
+          waterScreenSplash.destroy();
+          conversation.destroy();
+        });
+      }
+    ];
+    conversation.setEntry(whittyDialogueSequence);
+    conversation.onDialogueSkip = () ->
+    {
+      // whittyDialogue("daddy dearest more like", 520, 50, 90, 230);
+      // picoDialogue("daddy queerest", 550, 60, 160, 125);
+      // thats not very nice boyfriend
+      // sorry daddy
+      conversation.hideDialogueStuff();
+      if (tensionAlt != null) tensionAlt.fadeOut(0.5, 0);
+      if (conversation.music != null) conversation.music.fadeOut(0.5, 0);
+      whittyCutsceneCamera(PlayState.instance.stageZoom, 3, false, 0, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+      new FlxTimer().start(0.5, _ ->
+      {
+        PlayState.instance.currentStage.getDad().visible = true;
+        fakeWhitty.alpha = 0;
+        PlayState.instance.currentStage.getDad().playAnimation('idle', true);
+        hasPlayedCutscene = true;
+        PlayState.instance.isInCutscene = false;
+        PlayState.instance.currentStage.getNamedProp("lampLight").alpha = 0;
+        PlayState.instance.currentStage.getNamedProp('floorLight').alpha = 0;
+        PlayState.instance.currentStage.getNamedProp("lampLight").visible = true;
+        PlayState.instance.currentStage.getNamedProp('floorLight').visible = true;
+        PlayState.instance.startCountdown();
+        FlxTween.tween(PlayState.instance.camHUD, {
+          alpha: 1
+        }, 1);
+      });
+      new FlxTimer().start(1, _ ->
+      {
+        conversation.destroy();
+        fakeWhitty.destroy();
+        darkness.destroy();
+        motherTrucker.destroy();
+        waterScreenSplash.destroy();
+      });
+    };
+    currentStage.refresh();
+  }
+
+  function setRageMeter(changeValue:Bool, newValue:Float, changeTime:Float, meterVisible:Bool, easeFill:FlxEase):Void
+  {
+    if (changeValue)
+    {
+      FlxTween.cancelTweensOf(rageMeterFull);
+      FlxTween.tween(rageMeterFull.clipRect, {y: rageMeterFull.height * (newValue / 100)}, changeTime, {ease: easeFill});
+    }
+
+    newMeterVisibility = meterVisible;
+    if (newMeterVisibility != oldMeterVisibility)
+    {
+      // Using group width makes it pop too far
+      if (newMeterVisibility) {
+        FlxTween.cancelTweensOf(rageMeterGroup);
+        FlxTween.tween(rageMeterGroup, {x: rageMeter.width - 60}, 1.5, {ease: FlxEase.expoOut});
+      } else {
+        FlxTween.cancelTweensOf(rageMeterGroup);
+        FlxTween.tween(rageMeterGroup, {x: -rageMeter.width - 60}, 1.5, {ease: FlxEase.expoIn});
+      }
+    }
+    oldMeterVisibility = newMeterVisibility;
+  }
+
+  // Yea fuck it i'm being lazy
+  function whittyCutsceneCamera(zoom:Float, durZoom:Float, onPlayer:Bool, offsetX:Float, offsetY:Bool, durCam:Float, easeZoom:FlxEase, easeCam:FlxEase):Void
+  {
+    var char:BaseCharacter = onPlayer ? currentStage.getBoyfriend() : currentStage.getDad();
+    var camPos:FlxPoint = char.cameraFocusPoint;
+    conversation.setCameraPosition(FlxPoint.weak(camPos.x + offsetX, camPos.y + offsetY), durCam, easeCam);
+    conversation.setCameraZoom(zoom, durZoom, easeZoom);
+  }
+  
+  function whittyCutIntro()
+  {
+    PlayState.instance.isInCutscene = true;
+    // FlxG.camera.fade(0xFF000000, 1, true);
+    setupConversation();
+
+    var gfPos:Array<Float> = [
+      currentStage.getGirlfriend().cameraFocusPoint.x,
+      currentStage.getGirlfriend().cameraFocusPoint.y
+    ];
+    PlayState.instance.tweenCameraToPosition(gfPos[0], gfPos[1] - 90, 0);
+    PlayState.instance.tweenCameraZoom(PlayState.instance.stageZoom, 0, true);
+    PlayState.instance.camHUD.alpha = 0;
+    // currentStage.getDad().playAnimation('WhittyPissedStand', true);
+
+    whittyCutSequenceData = [
+      {
+        time: 0,
+        callback: () ->
+        {
+          // whittyCutsceneCamera(0.75, 3, false, 200, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+          fakeWhitty.animation.play('whosThisBonusWeekend', true);
+          currentStage.getGirlfriend().playAnimation('neneSplashBlock', true, false);
+          currentStage.getBoyfriend().playAnimation('picoSplashBlock', true, false);
+          whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/overhead/pico/YOUSTINK'), 1.0);
+        }
+      },
+      {
+        time: 2.7,
+        callback: () -> FlxTween.tween(motherTrucker, {
+          x: 4000
+        }, 0.4)
+      },
+      {
+        time: 2.85,
+        callback: () -> FlxTween.tween(waterScreenSplash, {
+          alpha: 0.5
+        }, 0.3, {
+          ease: FlxEase.expoOut
+        })
+      },
+      {
+        time: 4,
+        callback: () -> FlxTween.tween(waterScreenSplash, {
+          alpha: 0
+        }, 2)
+      },
+      {
+        time: 5.5,
+        callback: () -> conversation.playPlayerBubbleAnim('SpeechOpen')
+      },
+      {
+        time: 5.7,
+        callback: () ->
+        {
+          whittyCutsceneCamera(0.8, 3, true, -100, 0, 3, FlxEase.expoOut, FlxEase.expoOut);
+          conversation.playPlayerBubbleAnim('SpeechBubble');
+          conversation.start();
+        }
+      }
+    ];
+    whittyCutSequence = new Sequence(whittyCutSequenceData);
+  }
+
+
+  public override function onSongEnd(event:CountdownScriptEvent):Void
+  {
+    super.onSongEnd(event);
+    if (!isStoryMode) hasPlayedEndCutscene = true;
+
+    if (!hasPlayedEndCutscene)
+    {
+      hasPlayedEndCutscene = true;
+
+      event.cancel();
+      whittyBallisticCutscene();
+    }
+  }
+
+  var stabbedPico:FunkinSprite;
+  var pissedWhitty:FunkinSprite;
+  var neneDies:FunkinSprite;
+  var behindWhittyDarkness:FlxSprite;
+
+  function whittyEndCutsceneProps():Void
+  {
+    var bf:BaseCharacter = currentStage.getBoyfriend();
+    var dad:BaseCharacter = currentStage.getDad();
+    var gf:BaseCharacter = currentStage.getGirlfriend();
+
+    gf.canPlayOtherAnims = true;
+    if (gf.getCurrentAnimation().indexOf('dance') == -1) gf.dance(true);
+    if (dad.getCurrentAnimation() != 'stabbed')
+    {
+      dad.canPlayOtherAnims = true;
+      dad.playAnimation('stabbed', true);
+    }
+
+    FlxTween.cancelTweensOf(PlayState.instance.camHUD);
+    FlxTween.tween(PlayState.instance.camHUD, {alpha: 0}, 0.5);
+    setRageMeter(false, null, null, false, null);
+
+    stabbedPico = FunkinSprite.createTextureAtlas(bf.x - 340, bf.y - 98, 'characters/pico-whitty/picoOverheadEnding', 'shared');
+    stabbedPico.anim.addByFrameLabel('picoCut', 'picoCut', 24, false);
+    stabbedPico.animation.play('picoCut');
+    stabbedPico.shader = bf.shader;
+    stabbedPico.zIndex = bf.zIndex + 1;
+    currentStage.add(stabbedPico);
+    bf.visible = false;
+
+    pissedWhitty = FunkinSprite.createTextureAtlas(dad.x - 155, dad.y, 'characters/whitty/whittyPicoOverheadEnding', 'shared');
+    pissedWhitty.anim.addByFrameLabel('whittyCut', 'whittyCut', 24, false);
+    pissedWhitty.animation.play('whittyCut');
+    if (currentStage.getDad().shader != null) pissedWhitty.shader = currentStage.getDad().shader;
+    pissedWhitty.visible = false;
+    pissedWhitty.zIndex = dad.zIndex + 1;
+    currentStage.add(pissedWhitty);
+
+    neneDies = FunkinSprite.createTextureAtlas(gf.x - 1495, gf.y + 25, 'characters/nene-whitty/neneOverheadEnding', 'shared');
+    neneDies.anim.addByFrameLabel('neneCut', 'neneCut', 24, false);
+    neneDies.animation.play('neneCut'); //ohfuckohnonenegettheFUCKoutofthereholyshitpleasenenefuckfuckohfuck
+    neneDies.shader = gf.shader;
+    neneDies.visible = false;
+    neneDies.zIndex = gf.zIndex + 1;
+    currentStage.add(neneDies);
+
+    carLightTween = FunkinSprite.createTextureAtlas(-400, 1000, 'whitty/erect/carLightTween', 'shared');
+    carLightTween.anim.addByFrameLabel('carLight', 'carLight', 24, false);
+    carLightTween.blend = 0;
+    carLightTween.zIndex = neneDies.zIndex + 1;
+    carLightTween.visible = false;
+    currentStage.add(carLightTween);
+
+
+
+    bulletOverhead = FunkinSprite.createTextureAtlas(1100, 500, 'whitty/erect/bulletOverhead', 'shared');
+    bulletOverhead.anim.addByFrameLabel('bulletOverhead', 'bulletOverhead', 24, false);
+    currentStage.add(bulletOverhead);
+    bulletOverhead.zIndex = 52;
+    bulletOverhead.alpha = 0;
+
+    wallKnife = new FunkinSprite(630, 160).loadTexture('whitty/erect/wallKnife');
+    PlayState.instance.currentStage.add(wallKnife);
+    wallKnife.zIndex = 41;
+    wallKnife.scale.set(0.8, 0.8);
+    wallKnife.alpha = 0;
+    
+    behindWhittyDarkness = new FlxSprite(-3000, -3000).makeGraphic(8000, 8000, 0xFF000000);
+    currentStage.add(behindWhittyDarkness);
+    behindWhittyDarkness.zIndex = 53;
+    behindWhittyDarkness.alpha = 0.01;
+
+
+    doomsday = new FunkinSprite(0, 0).loadTexture('whitty/erect/doomsday', 'shared');
+    currentStage.add(doomsday);
+    doomsday.cameras = [PlayState.instance.camCutscene];
+    doomsday.alpha = 0;
+    doomsday.setGraphicSize(FlxG.width, FlxG.height);
+    doomsday.updateHitbox();
+    doomsday.zIndex = 1002;
+    doomsday.blend = 3;
+
+    flashback = new FunkinSprite(0, 0).loadTexture('whitty/erect/flashback', 'shared');
+    currentStage.add(flashback);
+    flashback.cameras = [PlayState.instance.camCutscene];
+    flashback.alpha = 0;
+    flashback.setGraphicSize(FlxG.width, FlxG.height);
+    flashback.updateHitbox();
+    flashback.zIndex = 1002;
+    flashback.blend = 3;
+
+    PlayState.instance.currentStage.refresh();
+  }
+
+  var colorShaderBf:AdjustColorShader;
+  var colorShaderDad:AdjustColorShader;
+  var colorShaderGf:AdjustColorShader;
+
+  var fakeBallisticWhitty:FunkinSprite;
+  var djDarnell:FunkinSprite;
+
+
+  var imSoOurple:FunkinSprite;
+
+  var rim:DropShadowShader;
+
+  var ballisticShader:FlxRuntimeShader;
+
+  var whittyDefCamPos = 200; // we will just set these as a similar number for now just in case it loads smth before countdown
+  var playerDefCamPos = 900; 
+  var cameraPosVal; 
+
+  function onUpdate(ev)
+  {
+    super.onUpdate(ev);
+    if (inBallisticTeaser)
+    {
+    if (save.data.whittyShaders)
+    {
+      cameraPosVal = FlxG.camera.scroll.x;
+      ballisticShader.setFloat("force", FlxMath.remapToRange(cameraPosVal, playerDefCamPos, whittyDefCamPos, 0.04, 0.3));
+    }
+    }
+  }
+
+  function setBallisticStage()
+  {
+    PlayState.instance.currentStage.getNamedProp('bottle').visible = false;
+
+    PlayState.instance.currentStage.getNamedProp('sky').loadGraphic(Paths.image('whitty/erect/ballistic/skyErect', 'shared'));
+    PlayState.instance.currentStage.getNamedProp('city3').loadGraphic(Paths.image('whitty/erect/ballistic/city3', 'shared'));
+    PlayState.instance.currentStage.getNamedProp('city2').loadGraphic(Paths.image('whitty/erect/ballistic/city2', 'shared'));
+    PlayState.instance.currentStage.getNamedProp('city1').loadGraphic(Paths.image('whitty/erect/ballistic/city1', 'shared'));
+    PlayState.instance.currentStage.getNamedProp('city3windows').loadGraphic(Paths.image('whitty/erect/ballistic/city3windows', 'shared'));
+    PlayState.instance.currentStage.getNamedProp('city2windows').loadGraphic(Paths.image('whitty/erect/ballistic/city2windows', 'shared'));
+    PlayState.instance.currentStage.getNamedProp('city1windows').loadGraphic(Paths.image('whitty/erect/ballistic/city1windows', 'shared'));
+    PlayState.instance.currentStage.getNamedProp('bridge').loadGraphic(Paths.image('whitty/erect/ballistic/bridgeErect', 'shared'));
+    PlayState.instance.currentStage.getNamedProp('lampLight').loadGraphic(Paths.image('whitty/erect/ballistic/lampLight', 'shared'));
+    PlayState.instance.currentStage.getNamedProp('floorLight').loadGraphic(Paths.image('whitty/erect/ballistic/floorLight', 'shared'));
+
+    fakeBallisticBG = new FunkinSprite(-1000, -410).loadSparrow('whitty/erect/ballistic/ballisticAlleyErect');
+    fakeBallisticBG.animation.addByPrefix('idle', 'mainBGMAINBASE', 24, true);
+    fakeBallisticBG.animation.play('idle');
+    currentStage.add(fakeBallisticBG);
+    fakeBallisticBG.zIndex = 41;
+
+    sketch = new FunkinSprite(-1005, -330).loadSparrow('whitty/erect/ballistic/sketchErect');
+    sketch.animation.addByPrefix('idle', 'sketch', 24, true);
+    sketch.animation.play('idle');
+    PlayState.instance.currentStage.add(sketch);
+    sketch.zIndex = 41;
+    sketch.blend = 0;
+    sketch.alpha = 0;
+
+    imSoOurple = new FunkinSprite(-1012, -420).loadTexture('whitty/erect/ballistic/imSoOurple');
+    currentStage.add(imSoOurple);
+    imSoOurple.zIndex = 41;
+    imSoOurple.alpha = 0;
+
+    alleyRim = new FunkinSprite(-1000, -500).loadTexture('whitty/erect/ballistic/alleyRim');
+    alleyRim.zIndex = 41;
+    currentStage.add(alleyRim);
+
+    overlay1 = new FunkinSprite(1210, -620).loadTexture('whitty/erect/ballistic/overlay1');
+    overlay1.zIndex = 120;
+    PlayState.instance.currentStage.add(overlay1);
+    overlay1.blend = 11;
+
+    overlay2 = new FunkinSprite(1210, -620).loadTexture('whitty/erect/ballistic/overlay2');
+    overlay2.zIndex = 121;
+    PlayState.instance.currentStage.add(overlay2);
+    overlay2.blend = 9;
+
+    overlay3 = new FunkinSprite(1210, -620).loadTexture('whitty/erect/ballistic/overlay3');
+    overlay3.zIndex = 122;
+    PlayState.instance.currentStage.add(overlay3);
+    overlay3.blend = 11;
+
+    overlay4 = new FunkinSprite(1210, -620).loadTexture('whitty/erect/ballistic/overlay4');
+    overlay4.zIndex = 123;
+    PlayState.instance.currentStage.add(overlay4);
+    overlay4.blend = 11;
+
+
+    PlayState.instance.currentStage.refresh();
+    
+    if (save.data.whittyShaders)
+    {
+      colorShaderDad = new AdjustColorShader();
+      colorShaderGf = new AdjustColorShader();
+
+      colorShaderGf.brightness = 3;
+      colorShaderGf.hue = -15;
+      colorShaderGf.contrast = 10;
+      colorShaderGf.saturation = 14;
+
+      colorShaderDad.brightness = -27;
+      colorShaderDad.hue = -8;
+      colorShaderDad.contrast = 33;
+      colorShaderDad.saturation = 10;
+
+    
+      var rim = new DropShadowShader();
+      rim.setAdjustColor(-12, -15, -6, -25);
+      // brightness  hue  contrast  saturation
+      rim.color = 0xFF91005A;
+      currentStage?.getBoyfriend()?.shader = rim;
+      rim.attachedSprite = currentStage?.getBoyfriend();
+      // rim.threshold = -1;
+
+      rim.angle = 180;
+
+      fakeBallisticWhitty.shader = colorShaderDad;
+      pissedWhitty.shader = colorShaderDad;
+      djDarnell.shader = colorShaderGf;
+    }
+  }
+
+  var cameraCutShader = new AdjustColorShader();
+
+  function whittyBallisticCutscene()
+  {
+
+    var bf:BaseCharacter = currentStage.getBoyfriend();
+    var dad:BaseCharacter = currentStage.getDad();
+    var gf:BaseCharacter = currentStage.getGirlfriend();
+
+    whittyEndCutsceneProps();
+
+    PlayState.instance.isInCutscene = true;
+
+    //FlxG.camera.fade(0xFF000000, 0, false);
+
+
+    blackScreen = new FlxSprite(-100, -100).makeGraphic(FlxG.width * 2, FlxG.height * 2, 0xFF000000);
+    blackScreen.cameras = [PlayState.instance.camCutscene];
+    PlayState.instance.add(blackScreen);
+    blackScreen.alpha = 0;
+    blackScreen.zIndex = 400;
+
+    endOfDemo = new FunkinSprite(0, 0).loadTexture('whitty/erect/endOfDemo');
+    endOfDemo.cameras = [PlayState.instance.camCutscene];
+    PlayState.instance.add(endOfDemo);
+    endOfDemo.setPosition(FlxG.width - endOfDemo.width - 15, FlxG.height - endOfDemo.height - 15);
+    endOfDemo.zIndex = 401;
+    endOfDemo.alpha = 0;
+
+    continued = new FunkinSprite(0, 0).loadTexture('whitty/erect/continued');
+    continued.cameras = [PlayState.instance.camCutscene];
+    PlayState.instance.add(continued);
+    continued.setPosition(FlxG.width - continued.width - 15, FlxG.height - continued.height - 15);
+    continued.zIndex = 402;
+    continued.alpha = 0;
+
+    //-------------------------------------------------------------------------------------------------------------------- character fakes
+
+    fakeBallisticWhitty = FunkinSprite.createTextureAtlas(0, 0, 'characters/whitty/whittyBallisticPicoIntro', 'shared');
+    fakeBallisticWhitty.anim.addByFrameLabel('whittyBallisticPicoStand', 'whittyBallisticPicoStand', 24, true);
+    fakeBallisticWhitty.anim.addByFrameLabel('whittyBallisticPicoLighter', 'whittyBallisticPicoLighter', 24, false);
+    fakeBallisticWhitty.setPosition(currentStage.getDad().x - 20, currentStage.getDad().y + 70);
+    currentStage.add(fakeBallisticWhitty);
+    fakeBallisticWhitty.animation.play('whittyBallisticPicoStand');
+    fakeBallisticWhitty.zIndex = 71;
+    //currentStage.getDad().visible = false;
+
+    fakeBallisticWhitty.visible = false;
+
+    djDarnell = FunkinSprite.createTextureAtlas(0, 0, 'characters/darnellSpeakerIntro', 'shared');
+    djDarnell.anim.addByFrameLabel('darnellBallisticIntroSpeaker', 'darnellBallisticIntroSpeaker', 24, false);
+    djDarnell.anim.addByFrameLabel('darnellBallisticIntroTransform', 'darnellBallisticIntroTransform', 24, false);
+    djDarnell.anim.addByFrameLabel('darnellBallisticIntroIdle', 'darnellBallisticIntroIdle', 24, true);
+    djDarnell.setPosition(currentStage.getGirlfriend().x - 300, currentStage.getGirlfriend().y - 600);
+    currentStage.add(djDarnell);
+    djDarnell.animation.onFinish.add(function(animName:String)
+    {
+      if (animName == "darnellBallisticIntroTransform") djDarnell.animation.play('darnellBallisticIntroIdle', false);
+    });
+    djDarnell.animation.play('darnellBallisticIntroSpeaker');
+    djDarnell.zIndex = 51;
+    djDarnell.visible = false;
+
+    bombGraphic = FunkinSprite.createTextureAtlas(0, 0, 'whitty/xplodeTimer/bombGraphic', 'shared');
+    bombGraphic.anim.addByFrameLabel('bombIdle', 'bombIdle', 24, false);
+    bombGraphic.anim.addByFrameLabel('bombIntro', 'bombIntro', 24, false);
+    bombGraphic.anim.addByFrameLabel('bombPanic1', 'bombPanic1', 24, false);
+    bombGraphic.anim.addByFrameLabel('bombPanic2', 'bombPanic2', 24, false);
+    bombGraphic.anim.addByFrameLabel('bombExplode', 'bombExplode', 24, false);
+    bombGraphic.setPosition(FlxG.width - 200, FlxG.height - bombGraphic.height + 25);
+    PlayState.instance.add(bombGraphic);
+    bombGraphic.zIndex = 310;
+    bombGraphic.cameras = [PlayState.instance.camCutscene];
+
+    theFuseBar = new FlxBar(bombGraphic.x + 114, bombGraphic.y - 333, FlxBarFillDirection.BOTTOM_TO_TOP, 19, 411);
+    theFuseBar.createImageBar(null, Paths.image('whitty/xplodeTimer/fuse', 'shared'), 0x0);
+    theFuseBar.value = 0;
+    PlayState.instance.add(theFuseBar);
+    theFuseBar.zIndex = 308;
+    theFuseBar.cameras = [PlayState.instance.camCutscene];
+
+    fuseBurn = new FunkinSprite(0, 0).loadSparrow('whitty/xplodeTimer/fuseBurn');
+    fuseBurn.animation.addByPrefix('fuseBurn', 'fuseBurn', 24, true);
+    fuseBurn.animation.play('fuseBurn');
+    PlayState.instance.add(fuseBurn);
+    fuseBurn.setPosition(theFuseBar.x - 49, theFuseBar.y - 70);
+    fuseBurn.cameras = [PlayState.instance.camCutscene];
+    fuseBurn.zIndex = 309;
+
+    fuseBurn.alpha = 0;
+    bombGraphic.alpha = 0;
+
+    PlayState.instance.currentStage.refresh();
+
+    PlayState.instance.currentStage.getBoyfriend().playAnimation('picoBallisticIntroDead', true, false);
+    rageMeterHearts.visible = false;
+
+    waitAsecondImWhite = new FunkinSprite(-100, -100).makeSolidColor(FlxG.width * 2, FlxG.height * 2, 0xFFFFFFFF);
+    waitAsecondImWhite.zIndex = 201;
+    waitAsecondImWhite.cameras = [PlayState.instance.camCutscene];
+    PlayState.instance.add(waitAsecondImWhite);
+    waitAsecondImWhite.alpha = 0;
+
+    whitRoute = new FunkinSprite(0, 0).loadSparrow('whitty/erect/whitRoute');
+    whitRoute.animation.addByPrefix('thankYou', 'thankYou', 1, true);
+    whitRoute.animation.addByPrefix('proceed', 'proceed', 24, false);
+    whitRoute.setPosition(400, 40);
+    PlayState.instance.add(whitRoute);
+    whitRoute.cameras = [PlayState.instance.camCutscene];
+    whitRoute.zIndex = 406;
+    whitRoute.alpha = 0;
+
+    if (save.data.whittyShaders) {
+			var cameraCutShader = new AdjustColorShader();
+			cameraCutShader.hue = 0;
+			cameraCutShader.saturation = 0;
+			cameraCutShader.brightness = 0;
+			cameraCutShader.contrast = 0;
+			PlayState.instance.camGame.filters = [new ShaderFilter(cameraCutShader)];
+		}
+
+    var whittyText:FunkinTypeText = new FunkinTypeText(0, 0);
+    whittyText.visible = false;
+    whittyText.sounds = [];
+    currentStage.add(whittyText);
+    var sound:String = 'whittyBallistic';
+    for (i in 1...7)
+    {
+      if (Assets.exists(Paths.sound('textSound/$sound/$sound-$i')))
+      {
+        whittyText.sounds.push(FunkinSound.load(Paths.sound('textSound/$sound/$sound-$i'), 0));
+      }
+    }
+
+    //---------------------------------------------------------- CONVO
+
+
+      var whittyDialogueSequence:Map<Int, Dynamic> = [
+      15 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              PlayState.instance.currentStage.getBoyfriend().playAnimation('picoBallisticIntroStandUp', true, false);
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/ballistic/pico/picoStand'), 1.0);
+              conversation.playNextDialogue();
+            }
+          },
+          {
+            time: 0.3,
+            callback: () ->
+            {
+              PlayState.instance.currentStage.getBoyfriend().playAnimation('picoBallisticIntroStandIdle1', true, false);
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      17 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              conversation.allowFastForwarding = false;
+              conversation.playNextDialogue();
+            }
+          },
+          {
+            time: 0.8,
+            callback: () ->
+            {
+              PlayState.instance.currentStage.getBoyfriend().playAnimation('picoBallisticIntroHuh', true, false);
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/ballistic/pico/picoRemorse'), 1.0);
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      18 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              PlayState.instance.currentStage.getBoyfriend().playAnimation('picoBallisticIntroThink', true, false);
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/ballistic/pico/picoShuffle'), 1.0);
+              conversation.allowFastForwarding = true;
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      27 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('GlitchClose');
+              conversation.allowFastForwarding = false;
+              PlayState.instance.currentStage.getBoyfriend().playAnimation('picoBallisticIntroAuraFarm', true, false);
+              whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/ballistic/pico/picoBallisticSounds'), 1.0);
+              whittyCutsceneCamera(1, 2.3, true, 120, 90, 2.3, FlxEase.smootherStepInOut, FlxEase.smootherStepInOut);
+            }
+          },
+          {
+            time: 2.4,
+            callback: () ->
+              conversation.music.fadeOut(0.2, 0)
+          },
+          {time: 2.5, callback: () -> whittyCutsceneCamera(1.15, 1, true, 120, 90, 1, FlxEase.expoOut, FlxEase.expoOut)},
+          {time: 4.7, callback: () -> whittyCutsceneCamera(0.9, 1, true, 50, 60, 1, FlxEase.expoOut, FlxEase.expoOut)},
+          {time: 5.7, callback: () -> whittyCutsceneCamera(1.3, 1.8, true, -330, 100, 1.8, FlxEase.smootherStepInOut, FlxEase.smootherStepInOut)},
+          {
+            time: 6.3,
+            callback: () ->
+            {
+              djDarnell.animation.play('darnellBallisticIntroTransform');
+            }
+          },
+          {time: 7.2, callback: () -> whittyCutsceneCamera(0.65, 1.5, true, -330, -90, 1.5, FlxEase.cubicInOut, FlxEase.cubicInOut)},
+          {time: 8.2, callback: () -> whittyCutsceneCamera(0.8, 0.7, true, -330, -60, 0.7, FlxEase.backInOut, FlxEase.backInOut)},
+          {time: 8.6, callback: () -> PlayState.instance.camGame.shake(0.01, 0.2)},
+          {
+            time: 8.7,
+            callback: () ->
+            {
+              conversation.playMusic('whitty/nawww', 'shared', 0.8);
+            }
+          },
+          {time: 9.3, callback: () -> whittyCutsceneCamera(0.85, 1, true, -330, -60, 1, FlxEase.expoOut, FlxEase.expoOut)},
+          {time: 10.5, callback: () -> whittyCutsceneCamera(0.75, 1.5, true, -180, -100, 1.5, FlxEase.backOut, FlxEase.backOut)},
+          {time: 11.4, callback: () -> whittyCutsceneCamera(0.85, 1, true, -100, -10, 1, FlxEase.quartInOut, FlxEase.quartInOut)},
+          {time: 11.9, callback: () -> whittyCutsceneCamera(0.85, 2, true, -100, -10, 2, FlxEase.expoOut, FlxEase.expoOut)},
+          {
+            time: 12.3,
+            callback: () ->
+            {
+              conversation.playPlayerBubbleAnim('SpeechOpen');
+            }
+          },
+          {
+            time: 12.5,
+            callback: () ->
+            {
+              conversation.playPlayerBubbleAnim('SpeechBubble');
+              conversation.playNextDialogue();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+      30 => () ->
+      {
+        whittyCutSequenceData = [
+          {
+            time: 0,
+            callback: () ->
+            {
+              conversation.playPlayerBubbleAnim('SpeechClose');
+              PlayState.instance.currentStage.getBoyfriend().playAnimation('picoBallisticIntroIdle', true, false);
+              whittyCutsceneCamera(1.1, 3.5, false, 50, -70, 3.5, FlxEase.smoothStepInOut, FlxEase.smoothStepInOut);
+            }
+          },
+          {
+            time: 0.3,
+            callback: () -> conversation.playOpponentBubbleAnim('GlitchOpen')
+          },
+          {
+            time: 0.5,
+            callback: () ->
+            {
+              conversation.playOpponentBubbleAnim('GlitchBubble');
+              conversation.playNextDialogue();
+              whittyText.resetText("You're about to be part of the answer.");
+              whittyText.start(0.04 * 1.5);
+              for (sound in whittyText.sounds)
+              {
+                FlxTween.tween(sound, {volume: 1}, 2.8);
+              }
+              for (sound in conversation.opponentText.sounds)
+              {
+                FlxTween.tween(sound, {volume: 0}, 2.8);
+              }
+            }
+          },
+          {
+            time: 1.5,
+            callback: () ->
+            {
+              fakeBallisticWhitty.animation.play('whittyBallisticPicoLighter');
+              FlxTween.tween(PlayState.instance.camHUD, {alpha: 1}, 2.5);
+            }
+          },
+          {
+            time: 2.8,
+            callback: () ->
+            {
+              bombGraphic.alpha = 1;
+              bombGraphic?.anim?.play('bombIntro', true);
+              fuseBurn.alpha = 1;
+              fuseBurn.scale.x = 0.1;
+              fuseBurn.scale.y = 0.1;
+              FlxTween.tween(theFuseBar, {value: 100}, 1, {ease: FlxEase.expoOut});
+              FlxTween.tween(fuseBurn.scale, {x: 1, y: 1}, 1, {ease: FlxEase.elasticOut});   
+              fuseBurn.y += 400;
+              FlxTween.tween(fuseBurn, {y: fuseBurn.y - 400}, 1, {ease: FlxEase.expoOut});
+            }
+          },
+          {time: 3.5, callback: () -> whittyCutsceneCamera(1.15, 0.51, false, 30, -70, 0.51, FlxEase.expoIn, FlxEase.expoIn)},
+          {
+            time: 4,
+            callback: () ->
+            {
+              PlayState.instance.camCutscene.filters = [];
+              PlayState.instance.camHUD.filters = [];
+              blackScreen.alpha = 1;
+              endOfDemo.alpha = 1;
+            }
+          },
+          {
+            time: 7,
+            callback: () ->
+            {
+              continued.alpha = 1;
+              endOfDemo.alpha = 0;
+            }
+          },
+          {
+            time: 10,
+            callback: () ->
+            {
+              FlxTween.tween(continued, {alpha: 0}, 4);
+              conversation.music.fadeOut(5, 0);
+            }
+          },
+          {
+            time: 16,
+            callback: () ->
+            {
+              var bgSprite = new FunkinSprite(-100, -100);
+              bgSprite.makeSolidColor(2000, 2500, 0xFF000000);
+              bgSprite.cameras = [PlayState.instance.camHUD]; // Show over the HUD.
+              bgSprite.zIndex = 1000000;
+              PlayState.instance.add(bgSprite);
+              PlayState.instance.refresh();
+              fuseBurn.alpha = 0;
+              bombGraphic.alpha = 0;
+              theFuseBar.value = 0;
+              blackScreen.alpha = 0;
+              startVideo();
+            }
+          }
+        ];
+        whittyCutSequence = new Sequence(whittyCutSequenceData);
+      },
+    ];
+    
+    conversation = new WhittyConvoSystem('ballistic-pico', fakeBallisticWhitty, true);
+    conversation.playerBopping = false;
+    conversation.allowDialogueSkipping = false;
+    conversation.setEntry(whittyDialogueSequence);
+
+    //PlayState.instance.camHUD.alpha = 0;
+
+    whittyCutSequenceData = [
+      {
+        time: 0,
+        callback: () ->
+        {
+          conversation.playMusic('whitty/overheadPicoEnding', 'shared', 1, 0);
+        }
+      },
+      {
+        time: 95 / 24,
+        callback: () ->
+        {
+          neneDies.visible = true;
+          gf.visible = false;
+        }
+      },
+      {
+        time: 169 / 24,
+        callback: () ->
+        {
+          if (thefunnyeffect != null)
+          {
+            thefunnyeffect.cameras = [PlayState.instance.camCutscene];
+            thefunnyeffect.alpha = 0;
+            thefunnyeffect.color = 0xFF000000;
+            FlxTween.cancelTweensOf(thefunnyeffect);
+            FlxTween.tween(thefunnyeffect, {alpha: 1}, 266 / 24, {ease: FlxEase.cubeIn});
+            whittyCutsceneCamera(1.2, 218 / 24, false, -90, -70, 218 / 24, FlxEase.smoothStepInOut, FlxEase.smoothStepInOut);
+            
+            if (save.data.whittyShaders){
+            PlayState.instance.camGame.filters = [new ShaderFilter(cameraCutShader)];
+					  FlxTween.num(0, -25, 9, {ease: FlxEase.smoothStepIn}, function(num) {
+						  cameraCutShader.brightness = num;
+						  cameraCutShader.saturation = num;
+              cameraCutShader.contrast = num * -1;
+					  });}
+          }
+        }
+      },
+      {
+        time: 274 / 24,
+        callback: () ->
+        {
+          flashback.alpha = 0.2;
+          FlxTween.tween(flashback, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+        }
+      },
+      {
+        time: 325 / 24,
+        callback: () ->
+        {
+          flashback.alpha = 0.3;
+          FlxTween.tween(flashback, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+        }
+      },
+      {
+        time: 365 / 24,
+        callback: () ->
+        {
+          flashback.alpha = 0.4;
+          FlxTween.tween(flashback, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+        }
+      },
+      {
+        time: 385 / 24,
+        callback: () ->
+        {
+          pissedWhitty.visible = true;
+          dad.visible = false;
+          flashback.alpha = 0.5;
+          FlxTween.tween(flashback, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+        }
+      },
+      {
+        time: 388 / 24,
+        callback: () ->
+        {
+          FlxTween.cancelTweensOf(thefunnyeffect);
+          FlxTween.tween(thefunnyeffect, {alpha: 0}, 2, {ease: FlxEase.cubeIn}); 
+          whittyCutsceneCamera(0.7, 3.3, true, -300, -60, 3.3, FlxEase.expoInOut, FlxEase.expoInOut);
+          if (save.data.whittyShaders){
+          FlxTween.num(-25, 0, 3, {ease: FlxEase.expoInOut}, function(num) {
+						  cameraCutShader.brightness = num;
+						  cameraCutShader.saturation = num;
+              cameraCutShader.contrast = num * -1;
+					});}
+        }
+      },
+      {
+        time: 400 / 24,
+        callback: () ->
+        {
+          flashback.alpha = 0.5;
+          FlxTween.tween(flashback, {alpha: 0}, 8 / 24, {ease: FlxEase.cubeIn});
+        }
+      },
+      {
+        time: 411 / 24,
+        callback: () ->
+        {
+          flashback.alpha = 0.6;
+          FlxTween.tween(flashback, {alpha: 0}, 5 / 24, {ease: FlxEase.cubeIn});
+        }
+      },
+      {
+        time: 424 / 24,
+        callback: () ->
+        {
+          flashback.alpha = 0.8;
+          FlxTween.tween(flashback, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+        }
+      },
+      {
+        time: 529 / 24,
+        callback: () ->
+        {
+          whittyCutsceneCamera(0.6, 2, true, -300, -60, 2, FlxEase.expoOut, FlxEase.expoOut);
+          thefunnyeffect.color = 0xFFFFFFFF;
+          if (save.data.whittyShaders){
+          FlxTween.num(-25, 0, 2, {ease: FlxEase.smoothStepOut}, function(num) {
+						  cameraCutShader.brightness = num;
+              cameraCutShader.contrast = num * -1;
+					});}
+        }
+      },
+      {
+        time: 575 / 24,
+        callback: () ->
+        {
+          FlxTween.tween(thefunnyeffect, {alpha: 1}, 18, {ease: FlxEase.smoothStepInOut}); 
+          PlayState.instance.camGame.shake(0.0015, 10);
+          diagonalStage.visible = true;
+          PlayState.instance.currentStage.getNamedProp('bottle').visible = false;
+          neneDies.visible = false;
+          stabbedPico.visible = false;
+          whittyCutsceneCamera(0.8, 0.5, true, -300, -90, 0.5, FlxEase.elasticOut, FlxEase.elasticOut);
+          PlayState.instance.currentStage.getNamedProp("lampLight").visible = false;
+          PlayState.instance.currentStage.getNamedProp("floorLight").visible = false;
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 0}, 1.5, {ease: FlxEase.sineOut});
+          if (save.data.whittyShaders){
+          FlxTween.num(0, -50, 20, {ease: FlxEase.smoothStepOut}, function(num) {
+              cameraCutShader.saturation = num;
+              cameraCutShader.brightness = num;
+					});
+          FlxTween.num(0, -12, 20, {ease: FlxEase.smoothStepOut}, function(num) {
+              cameraCutShader.contrast = num;
+					});
+          FlxTween.num(0, 15, 20, {ease: FlxEase.smoothStepOut}, function(num) {
+              cameraCutShader.hue = num;
+					});}
+
+        }
+      },
+      {
+        time: 599 / 24,
+        callback: () ->
+        {
+          whittyCutsceneCamera(1.4, 20, true, -250, -250, 20, FlxEase.smoothStepInOut, FlxEase.smoothStepInOut);
+        }
+      },
+      {
+        time: 699 / 24,
+        callback: () ->
+        {
+          doomsday.alpha = 0.1;
+          FlxTween.tween(doomsday, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 0}, 1.5, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 797 / 24,
+        callback: () ->
+        {
+          doomsday.alpha = 0.2;
+          FlxTween.tween(doomsday, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 0}, 1.5, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 815 / 24,
+        callback: () ->
+        {
+          PlayState.instance.camGame.shake(0.003, 10);
+        }
+      },
+      {
+        time: 868 / 24,
+        callback: () ->
+        {
+          doomsday.alpha = 0.4;
+          FlxTween.tween(doomsday, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 0}, 1.5, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 927 / 24,
+        callback: () ->
+        {
+          doomsday.alpha = 0.6;
+          FlxTween.tween(doomsday, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 0}, 1, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 975 / 24,
+        callback: () ->
+        {
+          doomsday.alpha = 0.8;
+          FlxTween.tween(doomsday, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 0.2}, 0.6, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 1010 / 24,
+        callback: () ->
+        {
+          doomsday.alpha = 0.9;
+          FlxTween.tween(doomsday, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 0.3}, 0.4, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 1032 / 24,
+        callback: () ->
+        {
+          doomsday.alpha = 1;
+          FlxTween.tween(doomsday, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 0.3}, 0.4, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 1044 / 24,
+        callback: () ->
+        {
+          doomsday.alpha = 1;
+          FlxTween.tween(doomsday, {alpha: 0}, 0.2, {ease: FlxEase.cubeIn});
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 0.4}, 0.2, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 1056 / 24,
+        callback: () ->
+        {
+          PlayState.instance.camGame.flash(0x60FF0000, 1);
+          thefunnyeffect.alpha = 0;
+          diagonalStage.visible = false;
+          whittyCutsceneCamera(0.6, 2, true, -300, 60, 2, FlxEase.expoOut, FlxEase.expoOut);
+          //PlayState.instance.currentStage.getNamedProp('bottle').visible = true; lets just say the bottle broke here
+          neneDies.zIndex = currentStage.getNamedProp('bottle').zIndex + 1;
+          currentStage.refresh();
+          neneDies.visible = true;
+          djDarnell.visible = true;
+          stabbedPico.visible = true;
+          wallKnife.alpha = 1;
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 0}, 1.5, {ease: FlxEase.sineOut});
+          if (save.data.whittyShaders){
+          FlxTween.num(10, 0, 3, {ease: FlxEase.expoOut}, function(num) {
+              cameraCutShader.saturation = num;
+              cameraCutShader.hue = num;
+              cameraCutShader.contrast = num;
+              cameraCutShader.brightness = num;
+					});}
+        }
+      },
+      {
+        time: 1192 / 24,
+        callback: () ->
+        {
+          carLightTween.visible = true;
+          carLightTween.animation.play('carLight');
+        }
+      },
+      {
+        time: 1217 / 24,
+        callback: () ->
+        {
+          whittyCutsceneCamera(0.75, 1.1, true, -450, 140, 1.1, FlxEase.quintIn, FlxEase.quintIn);
+          if (save.data.whittyShaders){
+          FlxTween.num(0, 30, 1, {ease: FlxEase.quintIn}, function(num) {
+              cameraCutShader.contrast = num;
+              cameraCutShader.brightness = num * -1;
+					});}
+        }
+      },
+      {
+        time: 1243 / 24,
+        callback: () ->
+        {
+          whittyCutsceneCamera(0.6, 0.9, true, -300, 60, 0.9, FlxEase.elasticOut, FlxEase.elasticOut);
+          PlayState.instance.camGame.flash(0x60FFFFFF, 1);
+          if (save.data.whittyShaders){
+            FlxTween.num(30, 0, 0.9, {ease: FlxEase.expoOut}, function(num) {
+              cameraCutShader.contrast = num;
+              cameraCutShader.brightness = num * -1;
+					});}
+        }
+      },
+      {
+        time: 1311 / 24,
+        callback: () ->
+        {
+          FlxTween.tween(behindWhittyDarkness, {alpha: 1}, 3, {ease: FlxEase.smoothStepInOut});
+          whittyCutsceneCamera(0.7, 3, true, -270, -60, 3, FlxEase.smoothStepInOut, FlxEase.smoothStepInOut);
+        }
+      },
+      {
+        time: 1386 / 24,
+        callback: () ->
+        {
+          whittyCutsceneCamera(1.2, 0.8, true, 100, 90, 0.8, FlxEase.cubeInOut, FlxEase.cubeInOut);
+        }
+      },
+      {
+        time: 1422 / 24,
+        callback: () ->
+        {
+          PlayState.instance.camGame.flash(0x40FFFFFF, 1);
+        }
+      },
+      {
+        time: 1487 / 24,
+        callback: () ->
+        {
+          whittyCutsceneCamera(0.75, 0, false, 250, 100, 0, FlxEase.expoOut, FlxEase.expoOut);
+        }
+      },
+      {
+        time: 1488 / 24,
+        callback: () ->
+        {
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 1}, 1.5, {ease: FlxEase.sineOut});
+          whittyCutsceneCamera(0.8, 4.6, false, 0, 100, 4.6, FlxEase.sineOut, FlxEase.sineOut);
+          bulletOverhead.alpha = 1;
+          bulletOverhead.animation.play('bulletOverhead');
+        }
+      },
+      {
+        time: 1524 / 24,
+        callback: () ->
+        {
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 1}, 1.5, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 1569 / 24,
+        callback: () ->
+        {
+          setBallisticStage();
+          wallKnife.alpha = 0;
+          behindWhittyDarkness.alpha = 0.5;
+          FlxTween.tween(behindWhittyDarkness, {alpha: 1}, 1.5, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 1601 / 24,
+        callback: () ->
+        {
+          whittyCutsceneCamera(1, 6, false, -90, -10, 6, FlxEase.quadInOut, FlxEase.quadInOut);
+        }
+      },
+      {
+        time: 1652 / 24,
+        callback: () ->
+        {
+          FlxTween.tween(behindWhittyDarkness, {alpha: 0}, 2.5, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 1715 / 24,
+        callback: () ->
+        {
+          whittyCutsceneCamera(0.6, 1.5, false, -90, -10, 1.5, FlxEase.expoOut, FlxEase.expoOut);
+          FlxTween.tween(waitAsecondImWhite, {alpha: 1}, 4.5, {ease: FlxEase.sineOut});
+          FlxTween.tween(imSoOurple, {alpha: 1}, 3, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 1811 / 24,
+        callback: () ->
+        {
+          FlxTween.tween(whitRoute, {alpha: 1}, 3, {ease: FlxEase.sineOut});
+        }
+      },
+      {
+        time: 1875 / 24,
+        callback: () ->
+        {
+          blackScreen.alpha = 1;
+          waitAsecondImWhite.alpha = 0;
+          whitRoute.animation.play('proceed');
+        }
+      },
+      {
+        time: 1889 / 24,
+        callback: () ->
+        {
+          carLightTween.destroy();
+          stabbedPico.destroy();
+          whitRoute.destroy();
+          imSoOurple.destroy();
+          pissedWhitty.destroy();
+          neneDies.destroy();
+          bulletOverhead.destroy();
+          wallKnife.destroy();
+          flashback.destroy();
+          doomsday.destroy();
+          conversation.music.fadeOut(0.1, 0);
+          bf.visible = true;
+          
+          if (save.data.whittyShaders)
+        {
+          ballisticShader = new FlxRuntimeShader(Assets.getText(Paths.frag("chromaticAberrationShader")));
+          PlayState.instance.camGame.filters = [new ShaderFilter(ballisticShader)];
+          PlayState.instance.camHUD.filters = [new ShaderFilter(ballisticShader)];
+          PlayState.instance.camCutscene.filters = [new ShaderFilter(ballisticShader)];
+          ballisticShader.setFloat("force", 0.1);
+
+          whittyDefCamPos = PlayState.instance.currentStage.getDad().cameraFocusPoint.x - FlxG.camera.width * 0.5 - 1000;
+          playerDefCamPos = PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.x - FlxG.camera.width * 0.5;
+        }
+
+          fakeScoreText = new FlxBitmapText(0, 0, 'Score: 0', FlxBitmapFont.fromAngelCode(Paths.font("vcr-bmp.png"), Paths.font("vcr-bmp.fnt")));
+          fakeScoreText.x = PlayState.instance.healthBarBG.x + PlayState.instance.healthBarBG.width - 190;
+          fakeScoreText.y = PlayState.instance.healthBarBG.y + 30;
+          fakeScoreText.alignment = 'right';
+          fakeScoreText.borderStyle = FlxTextBorderStyle.OUTLINE;
+          fakeScoreText.borderColor = 0xFF000000;
+          fakeScoreText.letterSpacing = -1;
+          fakeScoreText.scrollFactor.set();
+          fakeScoreText.zIndex = 802;
+          PlayState.instance.add(fakeScoreText);
+          fakeScoreText.cameras = [PlayState.instance.camHUD];
+
+          PlayState.instance.iconP2.configure({id: "whitty-ballistic"});
+
+          PlayState.instance.scoreText.visible = false;
+          PlayState.instance.health = PlayState.instance.healthLerp = 1;
+
+          inBallisticTeaser = true;
+
+          whittyCutsceneCamera(1.4, 0, true, 170, 140, 0, FlxEase.expoOut, FlxEase.expoOut);
+          //FlxG.camera.fade(0xFF000000, 1, true);
+          fakeBallisticWhitty.visible = true;
+          blackScreen.alpha = 0;
+
+          PlayState.instance.currentStage.getNamedProp("lampLight").visible = true;
+          PlayState.instance.currentStage.getNamedProp("floorLight").visible = true;
+          sketch.alpha = 1;
+        }
+      },
+      {
+        time: 1889 / 24 + 0.1,
+        callback: () ->
+        {
+          whittyCutSound = FunkinSound.playOnce(Paths.sound('cutscene/ballistic/pico/picoGasp'), 1.0);
+          PlayState.instance.currentStage.getBoyfriend().playAnimation('picoBallisticIntroGasp', true, false);
+          conversation.playMusic('whitty/siren', 'shared', 0.6, 3);
+        }
+      },
+      {
+        time: 1889 / 24 + 1.6,
+        callback: () ->
+        {
+          whittyCutsceneCamera(0.7, 5, false, 250, 100, 5, FlxEase.smoothStepInOut, FlxEase.smoothStepInOut);
+        }
+      },
+      {
+        time: 1889 / 24 + 2.7,
+        callback: () ->
+        {
+          PlayState.instance.currentStage.getBoyfriend().playAnimation('picoBallisticIntroSit', true, false);
+        }
+      },
+      {
+        time: 1889 / 24 + 4.6,
+        callback: () -> conversation.playOpponentBubbleAnim('GlitchOpen')
+      },
+      {
+        time: 1889 / 24 + 4.8,
+        callback: () ->
+        {
+          conversation.playOpponentBubbleAnim('GlitchBubble');
+          conversation.start();
+        }
+      }
+    ];
+    var whittyCutSequence = new Sequence(whittyCutSequenceData);
+  }
+
+  function startVideo()
+  {
+    VideoCutscene.play(Paths.videos('whittyDemoCredits'), CutsceneType.ENDING);
+  }
+}
+
+class ModChartStrumline extends Strumline
+{
+  
+  public function new(noteStyle:NoteStyle, isPlayer:Bool, ?scrollSpeed:Float)
+  {
+    super(noteStyle, isPlayer, scrollSpeed);
+  }
+  
+  override function strumlineScaleCallback(scale:FlxPoint):Void
+  {
+    this.strumlineNotes.forEach(function(note:StrumlineNote):Void
+    {
+      var styleScale = this.noteStyle.getStrumlineScale();
+      note.scale.set(styleScale * scale.x, styleScale * scale.y);
+    });
+
+    this.notes.forEach(function(noteSprite:NoteSprite):Void
+    {
+      var styleScale = this.noteStyle.getNoteScale();
+      noteSprite.scale.set(styleScale * scale.x, styleScale * scale.y);
+      noteSprite.updateHitbox();
+
+      noteSprite.x = this.x;
+      noteSprite.x += getXPos(Strumline.DIRECTIONS[noteSprite.noteData.getDirection() % Strumline.KEY_COUNT]);
+      noteSprite.x -= (noteSprite.width - Strumline.STRUMLINE_SIZE) / 2; // Center it
+      noteSprite.x -= Strumline.NUDGE;
+    });
+
+    this.holdNotes.forEach(function(holdNote:SustainTrail):Void
+    {
+      holdNote.zoom = scale.x ?? 1;
+      holdNote.zoom *= (noteStyle.fetchHoldNoteScale());
+      holdNote.graphicWidth = holdNote.graphic.width / 8 * holdNote.zoom; // amount of notes * 2
+      holdNote.updateHitbox();
+      holdNote.triggerRedraw();
+
+      holdNote.x = this.x;
+      holdNote.x += getXPos(Strumline.DIRECTIONS[holdNote.noteDirection % Strumline.KEY_COUNT]);
+      holdNote.x += Strumline.STRUMLINE_SIZE / 2;
+      holdNote.x -= holdNote.width / 2;  
+    });  
+    this.setNoteSpacing(this.noteSpacingScale);
+  }
+
+  /**
+   * Build a hold note sprite for a given note data.
+   * This is a CUSTOM version cuz FUCK v-slice.
+   * This custom version also edits it scale cuz V-Slice is DUMB and doesn't do that already.
+   * @param note The note data to build the hold note sprite for.
+   * @return The hold note sprite. Will recycle a hold note sprite from the pool if available for performance.
+   */
+  public function buildHoldNoteSprite(note:SongNoteData):SustainTrail
+  {
+    var holdNoteSprite:SustainTrail = super.buildHoldNoteSprite(note);
+
+    if (holdNoteSprite != null)
+    {
+      holdNoteSprite.zoom = strumlineScale.x;
+      holdNoteSprite.zoom *= (noteStyle.fetchHoldNoteScale());
+      holdNoteSprite.graphicWidth = holdNoteSprite.graphic.width / 8 * holdNoteSprite.zoom; // amount of notes * 2
+      holdNoteSprite.updateHitbox();
+      holdNoteSprite.triggerRedraw();
+
+      holdNoteSprite.x = this.x;
+      holdNoteSprite.x += getXPos(Strumline.DIRECTIONS[note.getDirection() % Strumline.KEY_COUNT]);
+      holdNoteSprite.x += Strumline.STRUMLINE_SIZE / 2;
+      holdNoteSprite.x -= holdNoteSprite.width / 2;
+    }
+
+    return holdNoteSprite;
+  }
+}

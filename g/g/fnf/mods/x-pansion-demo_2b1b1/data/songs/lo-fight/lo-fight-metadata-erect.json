@@ -1,0 +1,31 @@
+{
+  "version": "2.2.4",
+  "songName": "Lo-Fight Erect",
+  "artist": "ChuckySkullHead",
+  "charter": "Golden + LeGooey",
+  "timeFormat": "ms",
+  "divisions": 96,
+  "offsets": { "instrumental": 0 },
+  "timeChanges": [{ "t": 0, "bpm": 110, "n": 4, "d": 4, "bt": [4, 4, 4, 4] }],
+  "looped": false,
+  "playData": {
+    "difficulties": ["erect", "nightmare"],
+    "characters": {
+      "player": "bf",
+      "girlfriend": "gf-standing",
+      "opponent": "whitty",
+      "instrumental": "erect",
+      "opponentVocals": ["whitty"],
+      "playerVocals": ["bf"]
+    },
+    "stage": "whittyAlleyErect",
+    "noteStyle": "funkin",
+    "ratings": { "erect": 4, "nightmare": 5 },
+    "album": "whittyvol1erect",
+    "stickerPack": "bonus-bonusWeek",
+    "discordRPCImage": "https://raw.githubusercontent.com/FNF-Gooey-Mix/GooeyMixDiscordIcons/refs/heads/main/assets/icons/whitty.png"
+  },
+  "previewStart": 0,
+  "previewEnd": 15000,
+  "generatedBy": "LeGooey (by hand)"
+}

@@ -1,0 +1,23 @@
+package whitty.stages;
+
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+
+class WhittyAlleyBallisticStage extends Stage
+{
+  public function new()
+  {
+    super('whittyAlleyBallistic');
+  }
+
+  function buildStage()
+  {
+    super.buildStage();
+
+    thefunnyeffect = getNamedProp('thefunnyeffect');
+    thefunnyeffect.cameras = [PlayState.instance.camHUD];
+    thefunnyeffect.setGraphicSize(FlxG.width, FlxG.height);
+    thefunnyeffect.updateHitbox();
+    thefunnyeffect.zIndex = 200;
+  }
+}
