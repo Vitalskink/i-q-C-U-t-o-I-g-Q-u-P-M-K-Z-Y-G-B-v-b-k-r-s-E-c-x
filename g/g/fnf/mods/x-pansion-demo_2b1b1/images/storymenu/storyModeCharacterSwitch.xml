@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="storyModeCharacterSwitch.png">
+	<!-- Created with Adobe Animate version 23.0.0.407 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<!--VSC
+	kinda fucked up the formatting of this file..... sorry in advance!!! :P -requazr -->
+	<SubTexture name="LeftIdle0000" x="96" y="10" width="69" height="83" frameX="-2" frameY="-2"
+		frameWidth="76" frameHeight="91" />
+	<SubTexture name="LeftToggle0000" x="10" y="10" width="76" height="91" />
+	<SubTexture name="LeftToggle0001" x="10" y="10" width="76" height="91" />
+	<SubTexture name="LeftToggle0002" x="96" y="10" width="69" height="83" frameX="-2" frameY="-2"
+		frameWidth="76" frameHeight="91" />
+	<SubTexture name="RightIdle0000" x="99" y="103" width="66" height="73" frameX="-4" frameY="-4"
+		frameWidth="79" frameHeight="85" />
+	<SubTexture name="RightToggle0000" x="10" y="111" width="79" height="85" />
+	<SubTexture name="RightToggle0001" x="10" y="111" width="79" height="85" />
+	<SubTexture name="RightToggle0002" x="99" y="103" width="66" height="73" frameX="-4" frameY="-4"
+		frameWidth="79" frameHeight="85" />
+</TextureAtlas>

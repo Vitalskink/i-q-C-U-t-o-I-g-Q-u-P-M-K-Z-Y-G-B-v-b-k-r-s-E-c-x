@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="characterSwitchStoryMode.png">
+	<!-- Created with Adobe Animate version 23.0.0.407 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="storyModeCharacterSwitch0000" x="10" y="208" width="434" height="83" frameX="-2" frameY="-2" frameWidth="445" frameHeight="91"/>
+	<SubTexture name="storyModeCharacterSwitch0001" x="10" y="208" width="434" height="83" frameX="-2" frameY="-2" frameWidth="445" frameHeight="91"/>
+	<SubTexture name="storyModeCharacterSwitch0002" x="10" y="10" width="436" height="91" frameX="0" frameY="0" frameWidth="445" frameHeight="91"/>
+	<SubTexture name="storyModeCharacterSwitch0003" x="10" y="10" width="436" height="91" frameX="0" frameY="0" frameWidth="445" frameHeight="91"/>
+	<SubTexture name="storyModeCharacterSwitch0004" x="10" y="208" width="434" height="83" frameX="-2" frameY="-2" frameWidth="445" frameHeight="91"/>
+	<SubTexture name="storyModeCharacterSwitch0005" x="10" y="208" width="434" height="83" frameX="-2" frameY="-2" frameWidth="445" frameHeight="91"/>
+	<SubTexture name="storyModeCharacterSwitch0006" x="10" y="111" width="443" height="87" frameX="-2" frameY="-2" frameWidth="445" frameHeight="91"/>
+	<SubTexture name="storyModeCharacterSwitch0007" x="10" y="111" width="443" height="87" frameX="-2" frameY="-2" frameWidth="445" frameHeight="91"/>
+	<SubTexture name="storyModeCharacterSwitch0008" x="10" y="208" width="434" height="83" frameX="-2" frameY="-2" frameWidth="445" frameHeight="91"/>
+	<SubTexture name="storyModeCharacterSwitch0009" x="10" y="208" width="434" height="83" frameX="-2" frameY="-2" frameWidth="445" frameHeight="91"/>
+</TextureAtlas>
