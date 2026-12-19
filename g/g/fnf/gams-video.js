@@ -512,6 +512,37 @@
     return true;
   }
 
+  /* The engine only loads the "shared" library (assets/shared/manifest) the
+     first time a song is started, via LoadingState.checkLibrary.  Mod menus
+     and freeplay popups can ask for shared: assets earlier (for example
+     x-pansion's pico story warning).  Ask for the library as soon as mods are
+     loaded so the mod-support wrapper can register it and decode its images
+     while the preloader is still running. */
+  function requestSharedLibrary() {
+    if (window.__gamsSharedLibRequested) return;
+    var A = hx('lime.utils.Assets');
+    if (!A || typeof A.loadLibrary !== 'function') return;
+    try {
+      if (A.libraries && A.libraries.h && A.libraries.h.shared) {
+        window.__gamsSharedLibRequested = true;
+        return;
+      }
+      if (A.libraryPaths && A.libraryPaths.h && !Object.prototype.hasOwnProperty.call(A.libraryPaths.h, 'shared')) return;
+    } catch (e) { return; }
+    var keys = modKeys();
+    if (!keys) return;
+    var hasShared = false;
+    for (var i = 0; i < keys.length; i++) {
+      if (stripModPrefix(keys[i]).indexOf('shared/') === 0) { hasShared = true; break; }
+    }
+    if (!hasShared) return;
+    window.__gamsSharedLibRequested = true;
+    try {
+      var future = A.loadLibrary('shared');
+      if (future && typeof future.onError === 'function') future.onError(function () {});
+    } catch (e) { /* ignore */ }
+  }
+
   /* Decoding has to happen before the engine asks for the image.  These
      folders are small (a couple of MB) and are only read at the results
      screen or from gameplay scripts, so start decoding them as soon as the
@@ -523,6 +554,8 @@
     var ids = [];
     try { ids = loader.getLoadedModIds() || []; } catch (e) { ids = []; }
     if (!ids.length) return false;
+
+    requestSharedLibrary();
 
     var keys = Object.keys(fs.files.h);
     var primed = 0;
@@ -685,4 +718,38 @@
       if ((a && b) || listTries > 1200) clearInterval(listTimer);
     }, 50);
   }
+})();
+
+/* Re-run Polymod's scripted-class import validation once the game reaches its
+ * first real state. On web, mod scripts finish registering asynchronously after
+ * Polymod's one-time validation pass, so imports of other scripted classes
+ * (e.g. a song importing a mod's dialogue class) stay unresolved and fail at
+ * runtime. All classes are registered by the time the title/main menu appears. */
+(function () {
+  if (window.__gamsScriptImportFix) return;
+  window.__gamsScriptImportFix = true;
+  var lastCount = -1, stable = 0;
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    var classes = (typeof globalThis !== 'undefined' && globalThis.__hx) || window.__hx;
+    if (!classes) return;
+    var PIE = classes['polymod.hscript._internal.PolymodInterpEx'];
+    var G = classes['flixel.FlxG'];
+    if (!PIE || !PIE._scriptClassDescriptors || !G || typeof G.get_state !== 'function') {
+      if (tries > 6000) clearInterval(timer);
+      return;
+    }
+    var state = null;
+    try { state = G.get_state(); } catch (e) {}
+    if (!state || !state.__class__) return;
+    var stateName = state.__class__.__name__ || '';
+    if (!/TitleState|MainMenuState|PlayState/.test(stateName)) return;
+    var count = Object.keys(PIE._scriptClassDescriptors.h).length;
+    if (count === 0) return;
+    if (count === lastCount) stable++; else { lastCount = count; stable = 0; }
+    if (stable < 2) return;
+    try { PIE.validateImports(); } catch (e) { /* ignore */ }
+    clearInterval(timer);
+  }, 300);
 })();
