@@ -1,0 +1,27 @@
+{"ATLAS":{"SPRITES":[
+{"SPRITE":{"name":"0","x":344,"y":1448,"w":43,"h":113,"rotated":false}},
+{"SPRITE":{"name":"1","x":248,"y":1510,"w":51,"h":78,"rotated":false}},
+{"SPRITE":{"name":"2","x":969,"y":4,"w":472,"h":814,"rotated":false}},
+{"SPRITE":{"name":"3","x":1440,"y":821,"w":468,"h":812,"rotated":false}},
+{"SPRITE":{"name":"4","x":969,"y":821,"w":468,"h":818,"rotated":false}},
+{"SPRITE":{"name":"5","x":1444,"y":4,"w":466,"h":814,"rotated":false}},
+{"SPRITE":{"name":"6","x":4,"y":4,"w":490,"h":842,"rotated":false}},
+{"SPRITE":{"name":"7","x":497,"y":4,"w":469,"h":824,"rotated":false}},
+{"SPRITE":{"name":"8","x":4,"y":1448,"w":241,"h":99,"rotated":false}},
+{"SPRITE":{"name":"9","x":4,"y":849,"w":476,"h":596,"rotated":false}},
+{"SPRITE":{"name":"10","x":483,"y":849,"w":162,"h":464,"rotated":false}},
+{"SPRITE":{"name":"11","x":483,"y":1316,"w":272,"h":271,"rotated":false}},
+{"SPRITE":{"name":"12","x":248,"y":1448,"w":93,"h":59,"rotated":false}},
+{"SPRITE":{"name":"13","x":390,"y":1448,"w":26,"h":98,"rotated":false}},
+{"SPRITE":{"name":"14","x":302,"y":1510,"w":26,"h":100,"rotated":false}},
+{"SPRITE":{"name":"15","x":419,"y":1543,"w":24,"h":94,"rotated":false}},
+{"SPRITE":{"name":"16","x":419,"y":1448,"w":25,"h":92,"rotated":false}}]},
+"meta":{
+"app":"Adobe Animate (Better TA Extension)",
+"version":"23.0.0.407",
+"image":"spritemap1.png",
+"format":"RGBA8888",
+"size":{"w":1920,"h":1649},
+"resolution":"1"
+}
+}
