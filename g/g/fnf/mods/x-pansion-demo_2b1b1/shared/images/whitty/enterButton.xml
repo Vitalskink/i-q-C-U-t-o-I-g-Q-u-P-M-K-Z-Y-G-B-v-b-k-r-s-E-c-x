@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="enterButton.png">
+	<!-- Created with Adobe Animate version 23.0.0.407 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="pressEnter0000" x="10" y="342" width="219" height="82" frameX="-34" frameY="-39" frameWidth="280" frameHeight="165"/>
+	<SubTexture name="EnterPressed0000" x="10" y="10" width="276" height="165" frameX="-4" frameY="0" frameWidth="280" frameHeight="165"/>
+	<SubTexture name="EnterPressed0001" x="10" y="10" width="276" height="165" frameX="-4" frameY="0" frameWidth="280" frameHeight="165"/>
+	<SubTexture name="EnterPressed0002" x="10" y="185" width="275" height="147" frameX="0" frameY="-10" frameWidth="280" frameHeight="165"/>
+</TextureAtlas>

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sketchErect.png">
+	<!-- Created with Adobe Animate version 23.0.0.407 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="sketch0000" x="10" y="10" width="2653" height="1895" frameX="0" frameY="-1" frameWidth="2653" frameHeight="1897"/>
+	<SubTexture name="sketch0001" x="10" y="10" width="2653" height="1895" frameX="0" frameY="-1" frameWidth="2653" frameHeight="1897"/>
+	<SubTexture name="sketch0002" x="10" y="3820" width="2642" height="1894" frameX="0" frameY="-1" frameWidth="2653" frameHeight="1897"/>
+	<SubTexture name="sketch0003" x="10" y="3820" width="2642" height="1894" frameX="0" frameY="-1" frameWidth="2653" frameHeight="1897"/>
+	<SubTexture name="sketch0004" x="2665" y="1915" width="2641" height="1896" frameX="-1" frameY="0" frameWidth="2653" frameHeight="1897"/>
+	<SubTexture name="sketch0005" x="2665" y="1915" width="2641" height="1896" frameX="-1" frameY="0" frameWidth="2653" frameHeight="1897"/>
+	<SubTexture name="sketch0006" x="10" y="1915" width="2645" height="1895" frameX="0" frameY="-2" frameWidth="2653" frameHeight="1897"/>
+	<SubTexture name="sketch0007" x="10" y="1915" width="2645" height="1895" frameX="0" frameY="-2" frameWidth="2653" frameHeight="1897"/>
+</TextureAtlas>

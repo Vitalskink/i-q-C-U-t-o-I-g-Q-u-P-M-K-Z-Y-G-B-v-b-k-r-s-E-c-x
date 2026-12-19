@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="speechBubblePico.png">
+	<!-- Created with Adobe Animate version 23.0.0.407 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="picoOpen0000" x="1156" y="336" width="84" height="60" frameX="-444" frameY="-305" frameWidth="619" frameHeight="378"/>
+	<SubTexture name="picoOpen0001" x="10" y="10" width="575" height="375" frameX="0" frameY="0" frameWidth="619" frameHeight="378"/>
+	<SubTexture name="picoOpen0002" x="595" y="10" width="562" height="316" frameX="-56" frameY="-62" frameWidth="619" frameHeight="378"/>
+	<SubTexture name="picoOpen0003" x="10" y="395" width="563" height="316" frameX="-56" frameY="-62" frameWidth="619" frameHeight="378"/>
+	<SubTexture name="picoOpen0004" x="583" y="395" width="563" height="316" frameX="-56" frameY="-62" frameWidth="619" frameHeight="378"/>
+	<SubTexture name="picoBubble0000" x="595" y="10" width="562" height="316" frameX="-56" frameY="-62" frameWidth="619" frameHeight="378"/>
+	<SubTexture name="picoBubble0001" x="10" y="395" width="563" height="316" frameX="-56" frameY="-62" frameWidth="619" frameHeight="378"/>
+	<SubTexture name="picoBubble0002" x="583" y="395" width="563" height="316" frameX="-56" frameY="-62" frameWidth="619" frameHeight="378"/>
+	<SubTexture name="picoClose0000" x="10" y="10" width="575" height="375" frameX="0" frameY="0" frameWidth="619" frameHeight="378"/>
+	<SubTexture name="picoClose0001" x="1156" y="336" width="84" height="60" frameX="-444" frameY="-305" frameWidth="619" frameHeight="378"/>
+	<SubTexture name="picoClose0002" x="10" y="10" width="0" height="0" frameX="0" frameY="0" frameWidth="619" frameHeight="378"/>
+	<SubTexture name="Blank0000" x="10" y="10" width="0" height="0" frameX="0" frameY="0" frameWidth="619" frameHeight="378"/>
+</TextureAtlas>

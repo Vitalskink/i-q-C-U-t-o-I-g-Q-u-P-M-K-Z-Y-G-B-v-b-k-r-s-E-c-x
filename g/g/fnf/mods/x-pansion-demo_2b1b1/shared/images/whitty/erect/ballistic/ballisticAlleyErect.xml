@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="ballisticAlleyErect.png">
+	<!-- Created with Adobe Animate version 23.0.0.407 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="mainBGMAINBASE0000" x="10" y="10" width="2974" height="2264"/>
+	<SubTexture name="mainBGMAINBASE0001" x="2994" y="2281" width="2974" height="2257" frameX="0" frameY="-7" frameWidth="2974" frameHeight="2264"/>
+	<SubTexture name="mainBGMAINBASE0002" x="10" y="2284" width="2974" height="2249" frameX="0" frameY="-15" frameWidth="2974" frameHeight="2264"/>
+	<SubTexture name="mainBGMAINBASE0003" x="2994" y="10" width="2974" height="2261" frameX="0" frameY="-3" frameWidth="2974" frameHeight="2264"/>
+	<SubTexture name="mainBGMAINBASE0004" x="10" y="10" width="2974" height="2264"/>
+	<SubTexture name="mainBGMAINBASE0005" x="2994" y="2281" width="2974" height="2257" frameX="0" frameY="-7" frameWidth="2974" frameHeight="2264"/>
+	<SubTexture name="mainBGMAINBASE0006" x="10" y="2284" width="2974" height="2249" frameX="0" frameY="-15" frameWidth="2974" frameHeight="2264"/>
+	<SubTexture name="mainBGMAINBASE0007" x="2994" y="10" width="2974" height="2261" frameX="0" frameY="-3" frameWidth="2974" frameHeight="2264"/>
+</TextureAtlas>

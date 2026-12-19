@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Funkin Packer v0.1.3 https://neeeoo.github.io/funkin-packer/
+-->
+<TextureAtlas imagePath="whitRoute.png" width="1252" height="1173">
+	<SubTexture name="thankYou0000" x="775" y="890" width="120" height="101" frameX="-3" frameY="-253" frameWidth="1251" frameHeight="728"/>
+	<SubTexture name="proceed0000" x="775" y="731" width="299" height="156" frameX="-7" frameY="-239" frameWidth="1251" frameHeight="728"/>
+	<SubTexture name="proceed0001" x="898" y="890" width="1" height="1" frameX="-0" frameY="-0" frameWidth="1251" frameHeight="728"/>
+	<SubTexture name="proceed0002" x="1" y="731" width="771" height="441" frameX="-7" frameY="-120" frameWidth="1251" frameHeight="728"/>
+	<SubTexture name="proceed0003" x="898" y="890" width="1" height="1" frameX="-0" frameY="-0" frameWidth="1251" frameHeight="728"/>
+	<SubTexture name="proceed0004" x="1" y="1" width="1250" height="727" frameX="-0" frameY="-0" frameWidth="1251" frameHeight="728"/>
+	<SubTexture name="proceed0005" x="1" y="1" width="1250" height="727" frameX="-0" frameY="-0" frameWidth="1251" frameHeight="728"/>
+	<SubTexture name="proceed0006" x="898" y="890" width="1" height="1" frameX="-0" frameY="-0" frameWidth="1251" frameHeight="728"/>
+</TextureAtlas>

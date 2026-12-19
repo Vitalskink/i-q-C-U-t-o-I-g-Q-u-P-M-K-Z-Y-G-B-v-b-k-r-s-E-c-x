@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="tapButton.png">
+	<!-- Created with Adobe Animate version 24.0.0.305 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="pressEnter0000" x="269" y="176" width="204" height="110" frameX="-35" frameY="-28" frameWidth="269" frameHeight="166"/>
+	<SubTexture name="EnterPressed0000" x="5" y="5" width="266" height="166" frameX="-3" frameY="0" frameWidth="269" frameHeight="166"/>
+	<SubTexture name="EnterPressed0001" x="5" y="5" width="266" height="166" frameX="-3" frameY="0" frameWidth="269" frameHeight="166"/>
+	<SubTexture name="EnterPressed0002" x="5" y="176" width="259" height="152" frameX="0" frameY="-10" frameWidth="269" frameHeight="166"/>
+</TextureAtlas>

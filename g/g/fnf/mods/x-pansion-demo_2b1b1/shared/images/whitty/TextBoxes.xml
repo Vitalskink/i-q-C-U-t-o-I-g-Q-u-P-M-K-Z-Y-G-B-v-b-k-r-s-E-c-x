@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="TextBoxes.png">
+	<!-- Created with Adobe Animate version 23.0.0.407 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="SpikeyOpen0000" x="756" y="1579" width="157" height="91" frameX="-88" frameY="-320" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpikeyOpen0001" x="10" y="10" width="873" height="465" frameX="-111" frameY="0" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpikeyOpen0002" x="10" y="485" width="806" height="423" frameX="-107" frameY="-52" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpikeyOpen0003" x="893" y="10" width="837" height="441" frameX="-99" frameY="-43" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpikeyOpen0004" x="893" y="461" width="815" height="440" frameX="-103" frameY="-42" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpikeyBubble0000" x="10" y="485" width="806" height="423" frameX="-107" frameY="-52" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpikeyBubble0001" x="893" y="10" width="837" height="441" frameX="-89" frameY="-43" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpikeyBubble0002" x="893" y="461" width="815" height="440" frameX="-103" frameY="-42" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpikeyClose0000" x="756" y="1579" width="157" height="91" frameX="-88" frameY="-320" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpikeyClose0001" x="10" y="10" width="0" height="0" frameX="-117" frameY="-473" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechOpen0000" x="923" y="1579" width="83" height="59" frameX="-19" frameY="-319" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechOpen0001" x="10" y="1711" width="651" height="327" frameX="-5" frameY="-135" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechOpen0002" x="1300" y="1579" width="614" height="253" frameX="-2" frameY="-159" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0000" x="1300" y="1579" width="614" height="253" frameX="-2" frameY="-159" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0001" x="1300" y="1579" width="614" height="253" frameX="-2" frameY="-159" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0002" x="1300" y="1579" width="614" height="253" frameX="-2" frameY="-159" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0003" x="1300" y="1579" width="614" height="253" frameX="-2" frameY="-159" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0004" x="1300" y="1579" width="614" height="253" frameX="-2" frameY="-159" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0005" x="671" y="1711" width="619" height="254" frameX="1" frameY="-159" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0006" x="671" y="1711" width="619" height="254" frameX="1" frameY="-159" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0007" x="671" y="1711" width="619" height="254" frameX="1" frameY="-159" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0008" x="671" y="1711" width="619" height="254" frameX="1" frameY="-159" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0009" x="671" y="1711" width="619" height="254" frameX="1" frameY="-159" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0010" x="756" y="1316" width="617" height="253" frameX="0" frameY="-161" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0011" x="756" y="1316" width="617" height="253" frameX="0" frameY="-161" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0012" x="756" y="1316" width="617" height="253" frameX="0" frameY="-161" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0013" x="756" y="1316" width="617" height="253" frameX="0" frameY="-161" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechBubble0014" x="756" y="1316" width="617" height="253" frameX="0" frameY="-161" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechClose0000" x="923" y="1579" width="83" height="59" frameX="-19" frameY="-319" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="SpeechClose0001" x="10" y="10" width="0" height="0" frameX="-117" frameY="-473" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="PissedOpen0000" x="756" y="1579" width="157" height="91" frameX="-88" frameY="-320" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="PissedOpen0001" x="10" y="1316" width="736" height="385" frameX="49" frameY="-72" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="PissedOpen0002" x="826" y="911" width="737" height="395" frameX="49" frameY="-67" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="PissedOpen0003" x="10" y="918" width="739" height="388" frameX="50" frameY="-70" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="PissedBubble0000" x="10" y="1316" width="736" height="385" frameX="49" frameY="-72" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="PissedBubble0001" x="826" y="911" width="737" height="395" frameX="49" frameY="-67" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="PissedBubble0002" x="10" y="918" width="739" height="388" frameX="50" frameY="-70" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="PissedClose0000" x="923" y="1579" width="83" height="59" frameX="-19" frameY="-319" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="PissedClose0001" x="10" y="10" width="0" height="0" frameX="-117" frameY="-473" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="Blank0000" x="10" y="10" width="0" height="0" frameX="-117" frameY="-473" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="GlitchOpen0000" x="923" y="1579" width="83" height="59" frameX="-19" frameY="-319" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="GlitchOpen0001" x="2629" y="264" width="617" height="253" frameX="-1" frameY="-152" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchOpen0002" x="2627" y="780" width="614" height="253" frameX="-3" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchOpen0003" x="2005" y="781" width="614" height="253" frameX="-3" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchOpen0004" x="2005" y="5" width="619" height="254" frameX="0" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0000" x="3251" y="522" width="614" height="253" frameX="-3" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0001" x="2627" y="780" width="614" height="253" frameX="-3" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0002" x="2005" y="781" width="614" height="253" frameX="-3" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0003" x="2005" y="5" width="619" height="254" frameX="0" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0004" x="2629" y="5" width="619" height="254" frameX="0" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0005" x="3253" y="5" width="619" height="254" frameX="0" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0006" x="2005" y="264" width="619" height="254" frameX="0" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0007" x="3251" y="264" width="617" height="253" frameX="-1" frameY="-152" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0008" x="2629" y="522" width="617" height="253" frameX="-1" frameY="-152" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0009" x="2005" y="523" width="617" height="253" frameX="-1" frameY="-152" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0010" x="2629" y="264" width="617" height="253" frameX="-1" frameY="-152" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0011" x="3251" y="522" width="614" height="253" frameX="-3" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0012" x="2627" y="780" width="614" height="253" frameX="-3" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0013" x="2005" y="781" width="614" height="253" frameX="-3" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchBubble0014" x="2005" y="5" width="619" height="254" frameX="0" frameY="-150" frameWidth="619" frameHeight="255"/>
+	<SubTexture name="GlitchClose0000" x="923" y="1579" width="83" height="59" frameX="-19" frameY="-319" frameWidth="1034" frameHeight="484"/>
+	<SubTexture name="GlitchClose0001" x="2005" y="5" width="0" height="0" frameX="-118" frameY="-314" frameWidth="619" frameHeight="255"/>
+</TextureAtlas>

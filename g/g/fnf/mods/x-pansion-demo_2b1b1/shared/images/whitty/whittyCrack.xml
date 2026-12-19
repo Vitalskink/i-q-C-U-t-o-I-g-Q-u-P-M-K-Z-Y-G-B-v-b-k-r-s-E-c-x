@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="whittyCrack.png">
+<SubTexture name="blank0000" x="0" y="0" width="1" height="1" frameX="0" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="whittySharted0000" x="0" y="0" width="129" height="198" frameX="-1594" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="whittySharted0001" x="129" y="0" width="239" height="722" frameX="-1586" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="whittySharted0002" x="368" y="0" width="223" height="1145" frameX="-1568" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="whittySharted0003" x="591" y="0" width="284" height="1606" frameX="-1518" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="whittySharted0004" x="875" y="0" width="271" height="1606" frameX="-1524" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="whittySharted0005" x="0" y="1606" width="264" height="1606" frameX="-1527" frameY="0" frameWidth="3500" frameHeight="1600" />
+<SubTexture name="theCrack0000" x="0" y="1606" width="264" height="1606" frameX="-1527" frameY="0" frameWidth="3500" frameHeight="1600" />
+</TextureAtlas>
