@@ -1630,6 +1630,7 @@ class OverheadPicoMixSong extends Song
 		}
 
     var whittyText:FunkinTypeText = new FunkinTypeText(0, 0);
+    whittyText.resetText('');
     whittyText.visible = false;
     whittyText.sounds = [];
     currentStage.add(whittyText);
