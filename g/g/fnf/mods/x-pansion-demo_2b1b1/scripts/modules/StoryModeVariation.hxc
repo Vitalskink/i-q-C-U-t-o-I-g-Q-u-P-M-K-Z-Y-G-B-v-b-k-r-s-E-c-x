@@ -37,7 +37,9 @@ class StoryModeVariation extends Module
   override function onSongEnd(event:ScriptEvent)
   {
     super.onSongEnd(event);
-    if (PS?.currentStage == null || PS.isMinimalMode) return;
+    var songState = PlayState.instance;
+    var songStage = songState != null ? songState.currentStage : null;
+    if (songState == null || songStage == null || songState.isMinimalMode) return;
     if (!PlayStatePlaylist.isStoryMode) return;
 
     var isWhittyWeek = (PlayStatePlaylist.campaignId?.startsWith('bonusweek') ?? false);
@@ -45,9 +47,11 @@ class StoryModeVariation extends Module
     {
       FlxG.signals.postUpdate.addOnce(() ->
       {
-        if (!PlayState.instance.members.contains(PlayState.instance.currentStage))
+        var liveState = PlayState.instance;
+        if (liveState == null || songStage == null || !songStage.exists) return;
+        if (!liveState.members.contains(songStage))
         {
-          PlayState.instance.add(PlayState.instance.currentStage);
+          liveState.add(songStage);
         }
       });
     }

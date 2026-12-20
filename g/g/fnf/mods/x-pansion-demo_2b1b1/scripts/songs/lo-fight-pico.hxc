@@ -24,6 +24,9 @@ import funkin.FunkinMemory;
 import flixel.math.FlxPoint;
 import funkin.play.cutscene.VideoCutscene;
 import funkin.play.cutscene.CutsceneType;
+import flixel.addons.transition.FlxTransitionableState;
+import funkin.ui.transition.LoadingState;
+import funkin.util.Constants;
 
 class LoFightPicoMixSong extends Song
 {
@@ -50,6 +53,46 @@ class LoFightPicoMixSong extends Song
   {
     super.onSongRetry(event);
     if (!PlayState.instance.isChartingMode && PlayStatePlaylist.isStoryMode) PlayState.instance.camHUD.alpha = 1;
+  }
+
+  public override function onSongEnd(event:CountdownScriptEvent):Void
+  {
+    super.onSongEnd(event);
+    if (!PlayStatePlaylist.isStoryMode) return;
+    var songState = PlayState.instance;
+    if (songState == null || songState.currentVariation == null || songState.currentVariation == Constants.DEFAULT_VARIATION) return;
+    if (PlayStatePlaylist.playlistSongIds.length == 0) return;
+
+    var nextSongId = PlayStatePlaylist.playlistSongIds[0];
+    var variation = songState.currentVariation;
+    var difficulty = PlayStatePlaylist.campaignDifficulty;
+    var nextSong = SongRegistry.instance.fetchEntry(nextSongId, {variation: variation});
+    if (nextSong == null) return;
+
+    // The stock story-mode transition fetches the next song without its variation,
+    // which drops the Pico Mix script for the second song. Load it ourselves instead.
+    event.cancel();
+    PlayStatePlaylist.playlistSongIds.shift();
+
+    if (!nextSong.hasDifficulty(difficulty, variation))
+    {
+      var fallbackVariation = nextSong.getFirstValidVariation(difficulty);
+      variation = fallbackVariation != null ? fallbackVariation : Constants.DEFAULT_VARIATION;
+      nextSong = SongRegistry.instance.fetchEntry(nextSongId, {variation: variation});
+    }
+
+    FlxTransitionableState.skipNextTransIn = true;
+    FlxTransitionableState.skipNextTransOut = true;
+    if (FlxG.sound.music != null) FlxG.sound.music.cleanup(FlxG.sound.music.autoDestroy, true);
+    if (songState.vocals != null) songState.vocals.stop();
+    if (songState.currentStage != null) songState.remove(songState.currentStage);
+
+    LoadingState.loadPlayState({
+      targetSong: nextSong,
+      targetDifficulty: difficulty,
+      targetVariation: variation,
+      cameraFollowPoint: songState.cameraFollowPoint.getPosition()
+    });
   }
 
   var isStoryMode:Bool;
