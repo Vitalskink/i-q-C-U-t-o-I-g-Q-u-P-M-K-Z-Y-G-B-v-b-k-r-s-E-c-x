@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="NOTE_nmrunassets.png">
+	<!-- Created with Adobe Animate version 21.0.1.37179 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="blue alone0000" x="1051" y="10" width="208" height="204" frameX="24" frameY="24" frameWidth="208" frameHeight="204"/>
+	<SubTexture name="green alone0000" x="321" y="256" width="212" height="209"  frameX="25" frameY="23" frameWidth="212" frameHeight="209"/>
+	<SubTexture name="purple alone0000" x="1551" y="256" width="222" height="226"  frameX="32" frameY="32" frameWidth="222" frameHeight="226"/>
+	<SubTexture name="red alone0000" x="10" y="499" width="219" height="217"  frameX="32" frameY="29" frameWidth="219" frameHeight="217"/>
+</TextureAtlas>
