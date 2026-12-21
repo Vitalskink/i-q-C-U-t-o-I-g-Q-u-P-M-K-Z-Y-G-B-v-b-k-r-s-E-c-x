@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "name": "Boyfriend (Chara)",
+  "renderType": "multisparrow",
+  "assetPath": "characters/Chara",
+  "healthIcon": {
+    "id": "bf"
+  },
+  "death": {
+  },
+  "flipX": true,
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "0Idle",
+      "offsets": [-5, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "0UPPP",
+      "offsets": [-29, 47]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "0EERR",
+      "offsets": [72, -6]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "0EEEE",
+      "offsets": [-28, -7]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "0Ouu",
+      "offsets": [-10, -30]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "U-Miss",
+      "offsets": [-39, 107]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "R-Miss",
+      "offsets": [40, 21]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "L-Miss",
+      "offsets": [2, 24]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "D-Miss",
+      "offsets": [-10, -20]
+    },
+    {
+      "name": "attack",
+      "prefix": "0BF attack copy instance 1",
+      "offsets": [1117, -13]
+    },
+    {
+      "name": "firstDeath",
+      "prefix": "BF dies",
+      "assetPath": "characters/BOYFRIEND",
+      "offsets": [11, 4]
+    },
+    {
+      "name": "deathLoop",
+      "prefix": "BF Dead Loop",
+      "assetPath": "characters/BOYFRIEND",
+      "looped": true,
+      "offsets": [11, -2]
+    },
+    {
+      "name": "deathConfirm",
+      "prefix": "BF Dead confirm",
+      "assetPath": "characters/BOYFRIEND",
+      "offsets": [11, 61]
+    }
+  ]
+}

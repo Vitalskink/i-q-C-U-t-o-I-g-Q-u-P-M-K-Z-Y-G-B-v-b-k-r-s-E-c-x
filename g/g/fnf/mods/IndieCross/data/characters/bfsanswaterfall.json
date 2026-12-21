@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "name": "Boyfriend (Sans's Waterfall)",
+  "renderType": "multisparrow",
+  "assetPath": "characters/BoyFriend_SansWT",
+  "healthIcon": {
+    "id": "bf"
+  },
+  "flipX": true,
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "BF idle dance instance 1",
+      "offsets": [-4, 2]
+    },
+    {
+      "name": "singUP",
+      "prefix": "BF NOTE UP instance 1",
+      "offsets": [-51, 55]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "BF NOTE LEFT instance 1",
+      "offsets": [24, 3]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "BF NOTE RIGHT instance 1",
+      "offsets": [-38, 1]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "BF NOTE DOWN instance 1",
+      "offsets": [-32, -35]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "BF NOTE UP MISS instance 1",
+      "offsets": [-60, 17]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "BF NOTE LEFT MISS instance 1",
+      "offsets": [-27, 19]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "BF NOTE RIGHT MISS instance 1",
+      "offsets": [-60, 24]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "BF NOTE DOWN MISS instance 1",
+      "offsets": [-37, -17]
+    },
+    {
+      "name": "attack",
+      "prefix": "0BF attack instance 1",
+      "offsets": [1083, -7]
+    },
+    {
+      "name": "hurt",
+      "prefix": "BF hit instance 1",
+      "offsets": [42, 53]
+    },
+    {
+      "name": "dodge",
+      "prefix": "boyfriend dodge instance 1",
+      "offsets": [-20, -7]
+    }
+  ]
+}

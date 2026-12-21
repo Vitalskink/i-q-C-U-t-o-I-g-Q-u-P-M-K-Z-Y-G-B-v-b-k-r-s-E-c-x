@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "name": "Bendy (Chase)",
+  "assetPath": "characters/Bendy_run_Remastered",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Bendy Run instance 1",
+      "offsets": [-150, 20],
+      "looped": true
+    },
+    {
+      "name": "singUP",
+      "prefix": "Upp instance 1",
+      "offsets": [-160, 105],
+      "looped": true
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right instance 1",
+      "offsets": [-150, 10],
+      "looped": true
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Dowwn instance 1",
+      "offsets": [-160, -30],
+      "looped": true
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Leftr instance 1",
+      "offsets": [-90, 90],
+      "looped": true
+    }
+  ],
+    "scale": 2.5
+}

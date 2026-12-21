@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+
+  "backdrop": {
+    "type": "solid",
+    "color": "0x00000000"
+  },
+
+  "music": {
+    "asset": ""
+  },
+
+  "outro": {
+    "type": "none"
+  },
+
+  "dialogue": [
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "normal",
+
+      "text": ["hmm"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "normal",
+
+      "text": ["that expression..."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "gay",
+
+      "text": ["that's the expression of someone who's died eleven times in a row."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "wink",
+
+      "text": ["well, give or take."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "gay",
+
+      "text": ["there's nuance to this stuff."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "wink",
+
+      "text": ["don't think i'll be able to count from here."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "gay",
+
+      "text": ["count for me, ok?"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "noeyes",
+
+      "text": ["we'll start from 12"]
+    }
+  ]
+}

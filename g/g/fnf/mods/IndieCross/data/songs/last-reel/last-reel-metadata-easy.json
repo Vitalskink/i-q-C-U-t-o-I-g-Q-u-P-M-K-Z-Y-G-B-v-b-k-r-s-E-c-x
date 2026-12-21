@@ -1,0 +1,33 @@
+{
+    "version": "2.2.2",
+    "songName": "Last-Reel",
+    "artist": "Joan Atlas",
+    "looped": false,
+    "offsets": {},
+    "playData": {
+        "difficulties": [
+            "easy"
+        ],
+        "characters": {
+            "player": "bfFUCKINWHATTHEFUCKBITCH",
+            "opponent": "bendy",
+            "instrumental": "easy"
+        },
+        "stage": "factory",
+        "noteStyle": "funkin",
+        "ratings": {
+            "easy": 6
+        },
+        "album": "indiecross",
+        "previewStart": 0,
+        "previewEnd": 0
+    },
+    "generatedBy": "FelixBand's Legacy Chart Converter",
+    "timeFormat": "ms",
+    "timeChanges": [
+        {
+            "t": 0,
+            "bpm": 180
+        }
+    ]
+}

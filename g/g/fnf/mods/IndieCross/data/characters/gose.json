@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "name": "Gose",
+  "assetPath": "hiddenContent/goose",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Goose Idle0",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "idle-alt",
+      "prefix": "Gose Idle Dank",
+      "offsets": [30, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "Goose Up",
+      "offsets": [-16, 170]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Goose Right",
+      "offsets": [-10, -3]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Goose Down",
+      "offsets": [-10, -30]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Goose Left",
+      "offsets": [170, 50]
+    },
+    {
+      "name": "singUP-alt",
+      "prefix": "Gose Up Dank",
+      "offsets": [24, 170]
+    },
+    {
+      "name": "singRIGHT-alt",
+      "prefix": "Gose Right Dank",
+      "offsets": [-40, 7]
+    },
+    {
+      "name": "singDOWN-alt",
+      "prefix": "Gose Down Dank",
+      "offsets": [-10, -30]
+    },
+    {
+      "name": "singLEFT-alt",
+      "prefix": "Gose Left Dank",
+      "offsets": [130, 50]
+    },
+    {
+      "name": "mlg",
+      "prefix": "Goose MLG Anim",
+      "offsets": [27, 162]
+    }
+  ]
+}

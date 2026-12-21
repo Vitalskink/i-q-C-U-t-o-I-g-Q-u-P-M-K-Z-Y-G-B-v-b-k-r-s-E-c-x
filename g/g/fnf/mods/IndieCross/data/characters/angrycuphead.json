@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "name": "Cuphead (Angry)",
+  "assetPath": "characters/Cuphead Pissed",
+  "singTime": 8.0,
+"offsets": [0, 0],
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "1 instance 1",
+      "offsets": [0, 0],
+      "looped": true
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up instance 1",
+      "offsets": [20.5882352941, 73.5294117647]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right instance 1",
+      "offsets": [-17.6470588235, 17.6470588235]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left instance 1",
+      "offsets": [70.5882352941, -5.88235294118]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down instance 1",
+      "offsets": [-18.2352941176, -23.5294117647]
+    },
+    {
+      "name": "idle-attack1",
+      "prefix": "DIE BITCH instance 1",
+      "offsets": [0, -7.64705882353],
+      "looped": true
+    },
+    {
+      "name": "attack2",
+      "prefix": "Hadoken!! instance 1",
+      "offsets": [205.882352941, 158.823529412]
+    },
+    {
+      "name": "hit",
+      "prefix": "Ouch instance 1",
+      "offsets": [64.7058823529, -11.7647058824]
+    },
+    {
+      "name": "roundAttack",
+      "prefix": "Roundattack instance 1",
+      "offsets": [12.3529411765, 0]
+    },
+    {
+      "name": "pewUP",
+      "prefix": "PewUp instance 1",
+      "offsets": [29.4117647059, 47.0588235294]
+    },
+    {
+      "name": "pewDOWN",
+      "prefix": "pewdown instance 1",
+      "offsets": [-17.6470588235, -20.5882352941]
+    },
+    {
+      "name": "pewLEFT",
+      "prefix": "Pewleft instance 1",
+      "offsets": [65.8823529412, -22.3529411765]
+    },
+    {
+      "name": "pewRIGHT",
+      "prefix": "PewRight instance 1",
+      "offsets": [-17.0588235294, 15.2941176471]
+    },
+    {
+      "name": "regret",
+      "prefix": "Phase 2 starts instance 1",
+      "frameIndices": [0],
+      "offsets": [-17.6470588235, -20.5882352941],
+      "looped": true
+    }
+  ],
+    "scale": 1.7
+}

@@ -1,0 +1,86 @@
+{
+  "version": "1.0.0",
+  "name": "Papyrus",
+  "assetPath": "characters/Papyrus",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "bruh",
+      "prefix": "Bruh instance 1",
+      "offsets": [-4, -25],
+      "looped": true
+    },
+    {
+      "name": "singUP-alt",
+      "prefix": "ISTG instance 1",
+      "offsets": [97, 69]
+    },
+    {
+      "name": "ohyoumotherfucker",
+      "prefix": "Oh Sans you Mother fuc- instance 1",
+      "offsets": [7, 52]
+    },
+    {
+      "name": "singLEFT-alt",
+      "prefix": "SANS WAKE UP BITCH instance 1",
+      "offsets": [160, -71]
+    },
+    {
+      "name": "letsgo",
+      "prefix": "Sans lessgo instance 1",
+      "offsets": [40, 30]
+    },
+    {
+      "name": "maboi",
+      "prefix": "That's ma boi instance 1",
+      "offsets": [34, -1],
+      "looped": true
+    },
+    {
+      "name": "gzezy",
+      "prefix": "gzezy instance 1",
+      "offsets": [60, -25]
+    },
+    {
+      "name": "idle-alt",
+      "prefix": "gzezy instance 1",
+      "offsets": [59, -25]
+    },
+    {
+      "name": "singDOWN-alt",
+      "prefix": "jghrue instance 1",
+      "offsets": [157, 7]
+    },
+    {
+      "name": "singRIGHT-alt",
+      "prefix": "upahgn instance 1",
+      "offsets": [70, 20]
+    },
+    {
+      "name": "idle",
+      "prefix": "Idle instance 1",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up instance 1",
+      "offsets": [-1, 84]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right copy instance 1",
+      "offsets": [114, -39]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "fzt instance 1",
+      "offsets": [81, -80]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "left instance 1",
+      "offsets": [89, 5]
+    }
+  ],
+    "scale": 1.45
+}

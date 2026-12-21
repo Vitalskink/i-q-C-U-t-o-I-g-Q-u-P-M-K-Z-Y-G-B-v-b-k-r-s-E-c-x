@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "name": "Boyfriend (Sammy)",
+  "renderType": "multisparrow",
+  "assetPath": "characters/BoyFriend_Sammy",
+  "healthIcon": {
+    "id": "bf"
+  },
+  "death": {
+  },
+  "flipX": true,
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "BF idle dance instance 1",
+      "offsets": [-5, 0]
+    },
+    {
+      "name": "singUPA",
+      "prefix": "BF NOTE UP instance 1",
+      "offsets": [-53, 58]
+    },
+    {
+      "name": "singDOWNA",
+      "prefix": "BF NOTE DOWN instance 1",
+      "offsets": [-38, -32]
+    },
+    {
+      "name": "singLEFTA",
+      "prefix": "BF NOTE LEFT instance 1",
+      "offsets": [25, -2]
+    },
+    {
+      "name": "singRIGHTA",
+      "prefix": "BF NOTE RIGHT instance 1",
+      "offsets": [-37, 3]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "U-Miss instance 1",
+      "offsets": [-57, 112]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "D-Miss instance 1",
+      "offsets": [-50, -22]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "R-Miss instance 1",
+      "offsets": [7, 21]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "L-Miss instance 1",
+      "offsets": [-33, 25]
+    },
+    {
+      "name": "dodge",
+      "prefix": "Dodge instance 1",
+      "offsets": [-9, 15]
+    },
+    {
+      "name": "damage",
+      "prefix": "Ouch instance 1",
+      "offsets": [-10, 148]
+    },
+    {
+      "name": "firstDeath",
+      "prefix": "BF dies",
+      "assetPath": "characters/BOYFRIEND",
+      "offsets": [11, 4]
+    },
+    {
+      "name": "deathLoop",
+      "prefix": "BF Dead Loop",
+      "assetPath": "characters/BOYFRIEND",
+      "looped": true,
+      "offsets": [11, -2]
+    },
+    {
+      "name": "deathConfirm",
+      "prefix": "BF Dead confirm",
+      "assetPath": "characters/BOYFRIEND",
+      "offsets": [11, 61]
+    }
+  ]
+}

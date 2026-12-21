@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "name": "Saness",
+  "assetPath": "hiddenContent/characters/Saness",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Sans instance 1",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up instance 1",
+      "offsets": [-10, 90]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right instance 1",
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down instance 1",
+      "offsets": [30, 10]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left instance 1",
+      "offsets": [60, -40]
+    },
+    {
+      "name": "aaa",
+      "prefix": "AAAAA instance 1",
+      "offsets": [20, 60]
+    },
+    {
+      "name": "ded",
+      "prefix": "Ded instance 1",
+      "offsets": [-20, 10]
+    },
+    {
+      "name": "singDOWN-alt",
+      "prefix": "Table sfx instance 1",
+      "offsets": [20, -30]
+    },
+    {
+      "name": "singUP-alt",
+      "prefix": "Up instance 1",
+      "offsets": [-10, 90]
+    },
+    {
+      "name": "singRIGHT-alt",
+      "prefix": "Right instance 1",
+      "offsets": [-30, -20]
+    },
+    {
+      "name": "singLEFT-alt",
+      "prefix": "Left instance 1",
+      "offsets": [60, -40]
+    }
+  ],
+    "scale": 1.5
+}

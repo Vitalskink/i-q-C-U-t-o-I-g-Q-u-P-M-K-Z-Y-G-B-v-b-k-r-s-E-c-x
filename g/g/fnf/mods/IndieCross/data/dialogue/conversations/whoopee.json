@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+
+  "backdrop": {
+    "type": "solid",
+    "color": "0x00000000"
+  },
+
+  "music": {
+    "asset": ""
+  },
+
+  "outro": {
+    "type": "none"
+  },
+
+  "dialogue": [
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "normalOpen",
+
+      "text": ["welcome to the underground"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "funne",
+
+      "text": ["how was your fall?"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "gay",
+
+      "text": ["..."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "eyesclosed",
+
+      "text": ["you know, i was hired to tear you to shreds"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "noeyes",
+
+      "text": ["and spread those pieces across 6 different suns."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "noeyes",
+
+      "text": ["..."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "wink",
+
+      "text": ["after a few rounds of rap battling"]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "funne",
+
+      "text": ["for some reason..."]
+    },
+    {
+      "speaker": "bf-pixel",
+      "speakerAnimation": "talk",
+      "box": "sansdialoguebox",
+      "boxAnimation": "noeyes",
+
+      "text": ["Ready yourself Human."]
+    }
+  ]
+}

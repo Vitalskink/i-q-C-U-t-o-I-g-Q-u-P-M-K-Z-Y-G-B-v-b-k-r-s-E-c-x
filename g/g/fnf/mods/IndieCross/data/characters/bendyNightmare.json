@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "name": "Bendy (Nightmare)",
+  "assetPath": "characters/NMB",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "DeathBendy instance 1",
+      "frameRate": 25,
+      "offsets": [0, 0],
+      "looped": true
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up instance 1",
+      "frameRate": 25,
+      "offsets": [30, 140]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "FUCK YOU instance 1",
+      "frameRate": 25,
+      "offsets": [-37, 30]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down instance 1",
+      "frameRate": 25,
+      "offsets": [-43, -156]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left instance 1",
+      "frameRate": 25,
+      "offsets": [136, 8]
+    },
+    {
+      "name": "ink",
+      "prefix": "bye bitch instance 1",
+      "frameRate": 25,
+      "offsets": [167, -48]
+    },
+    {
+      "name": "fall",
+      "prefix": "Intro instance 1",
+      "frameRate": 25,
+      "offsets": [-130, 1100]
+    }
+  ],
+    "scale": 3
+}

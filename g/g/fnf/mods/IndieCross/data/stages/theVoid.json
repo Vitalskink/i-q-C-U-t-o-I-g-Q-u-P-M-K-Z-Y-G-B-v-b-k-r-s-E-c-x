@@ -1,0 +1,24 @@
+{
+  "props": [
+  ],
+  "cameraZoom": 0.575,
+  "version": "1.0.0",
+  "characters": {
+    "bf": {
+      "zIndex": 300,
+      "position": [770, 450],
+      "cameraOffsets": [0, 0]
+    },
+    "dad": {
+      "zIndex": 200,
+      "position": [100, 100],
+      "cameraOffsets": [0, 0]
+    },
+    "gf": {
+      "zIndex": 100,
+      "cameraOffsets": [0, 0],
+      "position": [100, 100]
+    }
+  },
+  "name": "The Void"
+}
