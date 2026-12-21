@@ -113,9 +113,39 @@
     Assets.exists = patched;
   }
 
+  /* FlxSound only fires onComplete from a real soundComplete event when its
+     tracked _time is within 3 seconds of the end. If the frame loop stalls
+     (background tab, slow device), _time can be stale when the audio finishes,
+     so the completion is dropped, _time resets to 0, and the song never ends.
+     The channel is already disposed by the time this event arrives, which is
+     proof the audio really finished, so restore the end time before letting
+     FlxSound run its normal completion/loop handling. */
+  function installSoundCompleteFix() {
+    var FS = hx('flixel.sound.FlxSound');
+    if (!FS || !FS.prototype || typeof FS.prototype.stopped !== 'function') return false;
+    if (FS.prototype.stopped.__gamsPatched) return true;
+    var originalStopped = FS.prototype.stopped;
+    var patchedStopped = function (event) {
+      try {
+        var end = (this.endTime == null || this.endTime <= 0) ? this._length : this.endTime;
+        if (event != null && end > 0 && this._time < end - 3000) {
+          var channel = this._channel;
+          if (channel == null || channel.__isValid === false) {
+            this._time = end;
+          }
+        }
+      } catch (e) { /* ignore */ }
+      return originalStopped.apply(this, arguments);
+    };
+    patchedStopped.__gamsPatched = true;
+    FS.prototype.stopped = patchedStopped;
+    return true;
+  }
+
   function install() {
     var NetStream = hx('openfl.net.NetStream');
     if (!NetStream || !NetStream.prototype || typeof NetStream.prototype.play !== 'function') return false;
+    installSoundCompleteFix();
     hasVideoAsset(hx('openfl.utils.Assets'));
     if (NetStream.prototype.play.__gamsPatched) return true;
 
@@ -678,15 +708,32 @@
 
     A.getAsset = function (id, type, useCache) {
       /* If the engine thinks this asset exists but cannot hand it over
-         synchronously, skip its error branch and use the mod file directly. */
-      var exists = false, local = true;
+         synchronously, skip its error branch and use the mod file directly.
+         The engine checks the library's own isLocal(), not Assets.isLocal(),
+         so ask the library directly; otherwise its original lookup logs an
+         "exists, but only asynchronously" error before we fall back. */
       if (typeof id === 'string') {
-        try { exists = originalExists.call(this, id, type); } catch (e) { exists = false; }
-        try { local = !exists || this.isLocal(id, typeOf(type)); } catch (e) { local = true; }
-        if (exists && !local) {
-          var mod = makeAsset(id, type);
-          if (mod != null) return mod;
-        }
+        try {
+          var colon = id.indexOf(':');
+          var libraryName = id.substring(0, colon);
+          var symbolName = id.substring(colon + 1);
+          var library = A.getLibrary(libraryName);
+          if (library) {
+            var present = false;
+            try { present = library.exists(symbolName, type); } catch (e) { present = false; }
+            var readable = true;
+            if (present) {
+              try { readable = library.isLocal(symbolName, type); } catch (e) { readable = true; }
+            }
+            if (present && !readable) {
+              var mod = makeAsset(id, type);
+              if (mod != null) return mod;
+            }
+          } else if (modFileExists(id)) {
+            var orphan = makeAsset(id, type);
+            if (orphan != null) return orphan;
+          }
+        } catch (e) { /* ignore */ }
       }
       var value = null;
       try { value = originalGet.apply(this, arguments); } catch (e) { value = null; }
@@ -699,6 +746,7 @@
 
     patchAtlasListing();
     patchAtlasGraphic();
+    installSoundCompleteFix();
     return true;
   }
 
@@ -715,7 +763,8 @@
       listTries++;
       var a = patchAtlasListing();
       var b = patchAtlasGraphic();
-      if ((a && b) || listTries > 1200) clearInterval(listTimer);
+      var c = installSoundCompleteFix();
+      if ((a && b && c) || listTries > 1200) clearInterval(listTimer);
     }, 50);
   }
 })();
