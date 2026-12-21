@@ -26,7 +26,7 @@ const MOD_SKIP = new Set(['__MACOSX', '.git', 'node_modules', '.DS_Store']);
 
 /* Mods kept on disk but hidden from the Gams listing/menu. Their files are
    never touched; delete the folder name from this set to list it again. */
-const MOD_EXCLUDE = new Set(['IndieCross']);
+const MOD_EXCLUDE = new Set();
 
 const BETA_FILE = path.join(MODS_DIR, 'beta.txt');
 
