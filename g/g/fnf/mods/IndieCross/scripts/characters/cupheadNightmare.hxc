@@ -1,0 +1,85 @@
+import funkin.play.character.SparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.Paths;
+
+class CupheadNightmareCharacter extends SparrowCharacter {
+	function new() {
+		super('cupheadNightmare');
+	}
+
+	public override function initHealthIcon(isOpponent:Bool):Void
+	{
+	super.initHealthIcon(isOpponent);
+	if(this.characterType == CharacterType.DAD)
+	{
+	PlayState.instance.iconP2.frames = Paths.getSparrowAtlas('NewIcons');
+	
+	PlayState.instance.iconP2.animation.addByPrefix('idle', 'C-Nightmare instance 1', 24, true);
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+	PlayState.instance.iconP1.frames = Paths.getSparrowAtlas('NewIcons');
+	
+	PlayState.instance.iconP1.animation.addByPrefix('idle', 'C-Nightmare instance 1', 24, true);
+	}
+	}
+
+	function onCountdownStart(event:CountdownScriptEvent):Void
+	{
+	if(this.characterType == CharacterType.DAD)
+	{
+	PlayState.instance.iconP2.frames = Paths.getSparrowAtlas('NewIcons');
+	
+	PlayState.instance.iconP2.animation.addByPrefix('idle', 'C-Nightmare instance 1', 24, true);
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+	PlayState.instance.iconP1.frames = Paths.getSparrowAtlas('NewIcons');
+	
+	PlayState.instance.iconP1.animation.addByPrefix('idle', 'C-Nightmare instance 1', 24, true);
+	}
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+	if(this.characterType == CharacterType.DAD)
+	{
+		if(PlayState.instance.iconP2.getCurrentAnimation() == 'idle')
+		{
+		PlayState.instance.iconP2.offset.x = 0;
+		PlayState.instance.iconP2.offset.y = 0;
+		}
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+		if(PlayState.instance.iconP1.getCurrentAnimation() == 'idle')
+		{
+		PlayState.instance.iconP1.offset.x = 0;
+		PlayState.instance.iconP1.offset.y = 0;
+		}
+	}
+
+		this.offset.x = 0;
+		this.offset.y = 0;
+	}
+
+	function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false) {
+		if(!this.canPlayOtherAnims && name == 'singLEFT') return;
+		if(!this.canPlayOtherAnims && name == 'singDOWN') return;
+		if(!this.canPlayOtherAnims && name == 'singUP') return;
+		if(!this.canPlayOtherAnims && name == 'singRIGHT') return;
+		if(!this.canPlayOtherAnims && name == 'singLEFT-alt') return;
+		if(!this.canPlayOtherAnims && name == 'singDOWN-alt') return;
+		if(!this.canPlayOtherAnims && name == 'singUP-alt') return;
+		if(!this.canPlayOtherAnims && name == 'singRIGHT-alt') return;
+		super.playAnimation(name, restart, ignoreOther);
+	}
+
+	public override function updateHitbox():Void {
+		return;
+		super.updateHitbox();
+	}
+}

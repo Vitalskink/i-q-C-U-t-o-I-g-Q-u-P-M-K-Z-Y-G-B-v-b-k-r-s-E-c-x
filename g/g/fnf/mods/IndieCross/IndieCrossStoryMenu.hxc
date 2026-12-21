@@ -1,0 +1,495 @@
+import funkin.play.PlayState;
+import funkin.modding.module.Module;
+import funkin.util.Constants;
+import funkin.play.event.SongEvent;
+import funkin.modding.events.ScriptEvent;
+import funkin.play.cutscene.VideoCutscene;
+import flixel.FlxG;
+import funkin.Paths;
+import funkin.ui.title.TitleState;
+import funkin.modding.base.ScriptedMusicBeatState;
+import funkin.ui.MusicBeatState;
+import flixel.util.FlxSave;
+import funkin.modding.base.ScriptedMusicBeatSubState;
+import funkin.ui.MusicBeatSubState;
+import Main;
+import Std;
+import flixel.FlxSprite;
+import funkin.play.PauseSubState;
+import flixel.FlxSubState;
+import funkin.ui.story.StoryMenuState;
+import funkin.PlayerSettings;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.text.FlxText;
+import funkin.audio.FunkinSound;
+import funkin.util.TouchUtil;
+import funkin.util.SwipeUtil;
+import funkin.ui.FullScreenScaleMode;
+import lime.app.Application;
+
+class IndieCrossStoryMenu extends Module {
+	public function new(){
+		super('IndieCrossStoryMenu');
+	}
+
+	var daScaling:Float = 0.675;
+	var actualBG:FlxSprite;
+	var gamingCup:FlxSprite;
+	var leftpanel:FlxSprite;
+	var bottompannel:FlxSprite;
+	var diffifSpr:FlxSprite;
+	var diffOrigX:Float = 0;
+	var storyPanel:FlxSprite;
+	var scoreText:FlxText;
+	var options:Array<FlxSprite>;
+	var optFlashes:Array<FlxSprite>;
+	var optionShit:Array<String> = ['Week1', 'Week2', 'Week3'];
+	var actualLeft:Float = 0; // doing this only bc the screen zero isn't the real left side
+	var curWeek:Int = 0;
+	var black:FlxSprite;
+	var menuItem2:FlxSprite;
+	var menuItem3:FlxSprite;
+	var menuItem4:FlxSprite;
+
+	override function onCreate(event):Void
+	{
+		super.onCreate(event);
+	}
+
+var state2;
+
+  override function onStateChangeEnd(event)
+  {
+    super.onStateChangeEnd(event);
+
+    state2 = event.targetState;
+
+    addedObjects = false;
+  }
+
+	override function onUpdate(event:UpdateScriptEvent)
+	{
+		super.onUpdate(event);
+
+    if (Std.isOfType(state2, StoryMenuState))
+    {
+      if (!addedObjects)
+      {
+        addedObjects = true;
+
+FlxG.camera.filters = [];
+
+		black = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF000000);
+		state2.add(black);
+black.zIndex = 1000;
+
+		actualBG = new FlxSprite().loadGraphic(Paths.image('story mode/BG'));
+		actualBG.scrollFactor.set();
+		actualBG.setGraphicSize(Std.int(actualBG.width * daScaling));
+		actualBG.updateHitbox();
+		actualBG.screenCenter();
+		actualBG.antialiasing = true;
+		state2.add(actualBG);
+		actualBG.x = FlxG.width - actualBG.width;
+actualBG.zIndex = 1000;
+
+		gamingSands = new FlxSprite();
+		gamingSands.frames = Paths.getSparrowAtlas('story mode/SansStorymodeMenu');
+		gamingSands.animation.addByPrefix('bruh', 'Saness instance 1', 24, true);
+		gamingSands.animation.play('bruh');
+		gamingSands.scrollFactor.set();
+		gamingSands.setGraphicSize(Std.int(gamingSands.width * (daScaling * 1.5)));
+		gamingSands.updateHitbox();
+		gamingSands.x = -13;
+		gamingSands.y = -41;
+		gamingSands.antialiasing = true;
+		state2.add(gamingSands);
+		gamingSands.x = FlxG.width - actualBG.width;
+gamingSands.zIndex = 2000;
+
+		bendoBG = new FlxSprite();
+		bendoBG.frames = Paths.getSparrowAtlas('story mode/Bendy_Gaming');
+		bendoBG.animation.addByPrefix('bruh', 'Creepy shit instance 1');
+		bendoBG.animation.play('bruh');
+		bendoBG.scrollFactor.set();
+		bendoBG.setGraphicSize(Std.int(bendoBG.width * daScaling));
+		bendoBG.updateHitbox();
+		bendoBG.screenCenter();
+		bendoBG.antialiasing = true;
+		state2.add(bendoBG);
+		bendoBG.x = FlxG.width - actualBG.width;
+bendoBG.zIndex = 2000;
+
+		gamingCup = new FlxSprite();
+		gamingCup.frames = Paths.getSparrowAtlas('story mode/Cuphead_Gaming');
+		gamingCup.animation.addByPrefix('bruh', 'Cuphead Gaming instance 1', 24, true);
+		gamingCup.animation.play('bruh');
+		gamingCup.scrollFactor.set();
+		gamingCup.setGraphicSize(Std.int(gamingCup.width * daScaling));
+		gamingCup.updateHitbox();
+		gamingCup.x = (FlxG.width / 2) + 120;
+		gamingCup.y = 233;
+		gamingCup.antialiasing = true;
+		state2.add(gamingCup);
+gamingCup.zIndex = 2000;
+
+		leftpanel = new FlxSprite().loadGraphic(Paths.image('story mode/Left-Panel_above BGs'));
+		leftpanel.scrollFactor.set();
+		leftpanel.setGraphicSize(FlxG.width, FlxG.height);
+		leftpanel.updateHitbox();
+		leftpanel.screenCenter();
+		leftpanel.antialiasing = true;
+		state2.add(leftpanel);
+leftpanel.zIndex = 3000;
+
+		bottompannel = new FlxSprite().loadGraphic(Paths.image('story mode/Score_bottom panel'));
+		bottompannel.scrollFactor.set();
+		bottompannel.setGraphicSize(Std.int(bottompannel.width * daScaling));
+		bottompannel.scale.x *= FullScreenScaleMode.wideScale.x;
+		bottompannel.scale.y *= FullScreenScaleMode.wideScale.y;
+		bottompannel.updateHitbox();
+		bottompannel.screenCenter();
+		bottompannel.antialiasing = true;
+		state2.add(bottompannel);
+bottompannel.zIndex = 4000;
+
+		diffifSpr = new FlxSprite();
+		diffifSpr.frames = Paths.getSparrowAtlas('story mode/Difficulties');
+		diffifSpr.animation.addByPrefix('EASY', 'Chart Easy instance 1', 24, true);
+		diffifSpr.animation.addByPrefix('NORMAL', 'Chart Normal instance 1', 24, true);
+		diffifSpr.animation.addByPrefix('HARD', 'Chart Hard instance 1', 24, true);
+		diffifSpr.animation.play('NORMAL');
+		diffifSpr.scrollFactor.set();
+		diffifSpr.setGraphicSize(Std.int(diffifSpr.width * 1.0));
+		diffifSpr.updateHitbox();
+		diffOrigX = -2;
+		diffifSpr.y = 128 * FullScreenScaleMode.wideScale.y;
+		diffifSpr.antialiasing = true;
+		state2.add(diffifSpr);
+diffifSpr.zIndex = 5000;
+
+		storyPanel = new FlxSprite().loadGraphic(Paths.image('story mode/Storymode'));
+		storyPanel.scrollFactor.set();
+		storyPanel.setGraphicSize(Std.int(storyPanel.width * daScaling));
+		storyPanel.scale.x *= FullScreenScaleMode.wideScale.x;
+		storyPanel.scale.y *= FullScreenScaleMode.wideScale.y;
+		storyPanel.updateHitbox();
+		storyPanel.screenCenter();
+		storyPanel.antialiasing = true;
+		state2.add(storyPanel);
+storyPanel.zIndex = 6000;
+
+		options = [];
+		optFlashes = [];
+
+		for (i in 0...optionShit.length)
+		{
+			var menuItem:FlxSprite = new FlxSprite().loadGraphic(Paths.image('story mode/Weeks/' + optionShit[i]));
+			menuItem.setGraphicSize(Std.int(menuItem.width * daScaling));
+			menuItem.scale.x *= FullScreenScaleMode.wideScale.x;
+			menuItem.scale.y *= FullScreenScaleMode.wideScale.y;
+			state2.add(menuItem);
+menuItem.zIndex = 7000;
+			options.push(menuItem);
+			menuItem.alpha = 0.5;
+			menuItem.scrollFactor.set();
+			menuItem.antialiasing = true;
+			menuItem.updateHitbox();
+			menuItem.screenCenter();
+			actualLeft = menuItem.x;
+
+			var flash = new FlxSprite().loadGraphic(Paths.image('story mode/Weeks/' + optionShit[i] + '_selected'));
+			flash.setGraphicSize(Std.int(flash.width * daScaling));
+			state2.add(flash);
+flash.zIndex = 8000;
+			optFlashes.push(flash);
+			flash.alpha = 0;
+			flash.scrollFactor.set();
+			flash.antialiasing = true;
+			flash.updateHitbox();
+		}
+
+			menuItem2 = new FlxSprite(80, 335).makeGraphic(170, 40, 0xFF000000);
+			menuItem2.scale.x *= FullScreenScaleMode.wideScale.x;
+			menuItem2.scale.y *= FullScreenScaleMode.wideScale.y;
+			state2.add(menuItem2);
+menuItem2.zIndex = 7000;
+menuItem2.visible = false;
+
+			menuItem3 = new FlxSprite(80, 400).makeGraphic(185, 40, 0xFF000000);
+			menuItem3.scale.x *= FullScreenScaleMode.wideScale.x;
+			menuItem3.scale.y *= FullScreenScaleMode.wideScale.y;
+			state2.add(menuItem3);
+menuItem3.zIndex = 7000;
+menuItem3.visible = false;
+
+			menuItem4 = new FlxSprite(80, 460).makeGraphic(185, 40, 0xFF000000);
+			menuItem4.scale.x *= FullScreenScaleMode.wideScale.x;
+			menuItem4.scale.y *= FullScreenScaleMode.wideScale.y;
+			state2.add(menuItem4);
+menuItem4.zIndex = 7000;
+menuItem4.visible = false;
+
+		scoreText = new FlxText(10, 10, 0, "SCORE: 49324858", 36);
+		scoreText.setFormat(Paths.font('Bronx.otf'), 32, 0xFFFFFFFF, 'center');
+		scoreText.screenCenter();
+		scoreText.borderSize = 2.4;
+		scoreText.y += 335;
+		scoreText.y = FlxG.height - 40 * FullScreenScaleMode.wideScale.y;
+		state2.add(scoreText);
+scoreText.zIndex = 9000;
+
+		cupTea = new FlxSprite();
+		cupTea.frames = Paths.getSparrowAtlas('cup/the_thing2.0');
+		cupTea.animation.addByPrefix('start', "BOO instance 1", 24, false);
+		cupTea.setGraphicSize(Std.int((FlxG.width / FlxG.camera.zoom) * 1.1), Std.int((FlxG.height / FlxG.camera.zoom) * 1.1));
+		cupTea.updateHitbox();
+		cupTea.screenCenter();
+		cupTea.antialiasing = true;
+		cupTea.scrollFactor.set();
+		if (StoryMenuState.rememberedLevelId == '0cuphead')
+		{
+			cupTea.alpha = 1;
+			cupTea.animation.play('start', true);
+			cupTea.animation.finishCallback = function(name)
+			{
+				cupTea.alpha = 0.00001;
+				cupTea.animation.finishCallback = function(name)
+				{
+				}
+			}
+		}
+		else
+		{
+			cupTea.alpha = 0.00001;
+		}
+		state2.add(cupTea);
+cupTea.zIndex = 10000;
+      }
+
+      if (addedObjects)
+      {
+if(StoryMenuState.rememberedLevelId == '0cuphead')
+{
+black.visible = true;
+actualBG.visible = true;
+bendoBG.visible = false;
+gamingSands.visible = false;
+gamingCup.visible = true;
+leftpanel.visible = true;
+bottompannel.visible = true;
+diffifSpr.visible = true;
+storyPanel.visible = true;
+scoreText.visible = true;
+		for (i in 0...options.length)
+		{
+				options[i].visible = true;
+		}
+curWeek = 0;
+}
+else if(StoryMenuState.rememberedLevelId == '1sans')
+{
+black.visible = true;
+actualBG.visible = false;
+bendoBG.visible = false;
+gamingSands.visible = true;
+gamingCup.visible = false;
+leftpanel.visible = true;
+bottompannel.visible = true;
+diffifSpr.visible = true;
+storyPanel.visible = true;
+scoreText.visible = true;
+		for (i in 0...options.length)
+		{
+				options[i].visible = true;
+		}
+curWeek = 1;
+}
+else if(StoryMenuState.rememberedLevelId == '4bendy')
+{
+black.visible = true;
+actualBG.visible = false;
+bendoBG.visible = true;
+gamingSands.visible = false;
+gamingCup.visible = false;
+leftpanel.visible = true;
+bottompannel.visible = true;
+diffifSpr.visible = true;
+storyPanel.visible = true;
+scoreText.visible = true;
+		for (i in 0...options.length)
+		{
+				options[i].visible = true;
+		}
+curWeek = 2;
+}
+else
+{
+black.visible = false;
+actualBG.visible = false;
+bendoBG.visible = false;
+gamingSands.visible = false;
+gamingCup.visible = false;
+leftpanel.visible = false;
+bottompannel.visible = false;
+diffifSpr.visible = false;
+storyPanel.visible = false;
+scoreText.visible = false;
+		for (i in 0...options.length)
+		{
+				options[i].visible = false;
+		}
+curWeek = 0;
+}
+
+if(diffifSpr.animation.name != StoryMenuState.rememberedDifficulty.toUpperCase())
+{
+FlxTween.cancelTweensOf(diffifSpr);
+diffifSpr.x = diffOrigX - 20;
+FlxTween.tween(diffifSpr, {x: diffOrigX}, 0.2, {ease: FlxEase.quadOut});
+diffifSpr.animation.play(StoryMenuState.rememberedDifficulty.toUpperCase());
+}
+
+var controls = PlayerSettings.player1.controls;
+
+if(FlxG.onMobile)
+{
+			if (TouchUtil.overlapsComplex(menuItem2) && TouchUtil.justPressed && options[0].visible == true && options[0].alpha == 1)
+			{
+			FlxG.state.selectLevel();
+			aaaaa();
+			}
+
+			if (TouchUtil.overlapsComplex(menuItem3) && TouchUtil.justPressed && options[1].visible == true && options[1].alpha == 1)
+			{
+			FlxG.state.selectLevel();
+			aaaaa();
+			}
+
+			if (TouchUtil.overlapsComplex(menuItem4) && TouchUtil.justPressed && options[2].visible == true && options[2].alpha == 1)
+			{
+			FlxG.state.selectLevel();
+			aaaaa();
+			}
+}
+
+		scoreText.text = state2.scoreText.text;
+		scoreText.x = FlxG.width / 2 - scoreText.width / 2;
+
+		for (i in 0...options.length)
+		{
+			if (i != curWeek && options[i].alpha > 0.5)
+				options[i].alpha -= 0.01;
+			options[i].x += (actualLeft - options[i].x) / 6;
+
+			if (optFlashes[i].alpha > 0)
+				optFlashes[i].alpha -= 0.01;
+			optFlashes[i].x = options[i].x;
+			optFlashes[i].y = options[i].y;
+		}
+
+        if (controls.UI_UP_P)
+        {
+changeWeek(curWeek - 1);
+        }
+
+        if (controls.UI_DOWN_P)
+        {
+changeWeek(curWeek + 1);
+        }
+
+        if (FlxG.onMobile && TouchUtil.pressed && TouchUtil.justMoved)
+        {
+changeWeek(curWeek);
+        }
+
+        if (FlxG.mouse.wheel != 0)
+        {
+          changeWeek(-Math.round(FlxG.mouse.wheel));
+        }
+
+      if (controls.ACCEPT_P)
+      {
+        aaaaa();
+      }
+
+      }
+    }
+	}
+
+	function changeWeek(change:Int = 0):Void
+	{
+		optionUpdate(curWeek, '');
+		//optionUpdate(curWeek, '_selected');
+
+		options[curWeek].x -= 40;
+		options[curWeek].alpha = 1;
+	}
+
+	function optionUpdate(num:Int, type:String)
+	{
+		options[num].loadGraphic(Paths.image('story mode/Weeks/' + optionShit[num] + type));
+		options[num].updateHitbox();
+		options[num].x = (FlxG.width / 2) - (options[num].width / 2);
+	}
+
+	function aaaaa()
+	{
+		switch (StoryMenuState.rememberedLevelId)
+		{
+			case '0cuphead':
+				FlxG.sound.pause();
+				cupTea.alpha = 1;
+				cupTea.animation.play('start', true, true);
+				FlxG.sound.play(Paths.sound('cup/boing'), 1);
+				FlxG.sound.music.volume = 0;
+			case '1sans':
+				if (FlxG.sound.music != null)
+				{
+					FlxG.sound.music.fadeOut(1, 0);
+				}
+
+				options[curWeek].x -= 15;
+				optFlashes[curWeek].alpha = 1;
+
+				for (i in 0...options.length)
+				{
+					var spr = options[i];
+					if (curWeek != i)
+					{
+						FlxTween.tween(spr, {alpha: 0}, 1.3, {
+							ease: FlxEase.quadOut,
+							onComplete: function(twn:FlxTween)
+							{
+								spr.kill();
+							}
+						});
+					}
+				}
+			case '4bendy':
+				if (FlxG.sound.music != null)
+				{
+					FlxG.sound.music.fadeOut(1, 0);
+				}
+
+				options[curWeek].x -= 15;
+				optFlashes[curWeek].alpha = 1;
+
+				for (i in 0...options.length)
+				{
+					var spr = options[i];
+					if (curWeek != i)
+					{
+						FlxTween.tween(spr, {alpha: 0}, 1.3, {
+							ease: FlxEase.quadOut,
+							onComplete: function(twn:FlxTween)
+							{
+								spr.kill();
+							}
+						});
+					}
+				}
+		}
+	}
+}

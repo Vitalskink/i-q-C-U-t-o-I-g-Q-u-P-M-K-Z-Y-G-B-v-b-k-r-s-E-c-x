@@ -1,0 +1,122 @@
+import funkin.play.character.SparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.Paths;
+
+class SansScaredCharacter extends SparrowCharacter {
+	function new() {
+		super('sansScared');
+	}
+
+	public override function initHealthIcon(isOpponent:Bool):Void
+	{
+	super.initHealthIcon(isOpponent);
+	if(this.characterType == CharacterType.DAD)
+	{
+	PlayState.instance.iconP2.frames = Paths.getSparrowAtlas('UI_assets');
+	
+	PlayState.instance.iconP2.animation.addByPrefix('idle', 'sans scared normal', 24, true);
+	PlayState.instance.iconP2.animation.addByPrefix('losing', 'sans scared lose', 24, true);
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+	PlayState.instance.iconP1.frames = Paths.getSparrowAtlas('UI_assets');
+	
+	PlayState.instance.iconP1.animation.addByPrefix('idle', 'sans scared normal', 24, true);
+	PlayState.instance.iconP1.animation.addByPrefix('losing', 'sans scared lose', 24, true);
+	}
+	}
+
+	function onCountdownStart(event:CountdownScriptEvent):Void
+	{
+	if(this.characterType == CharacterType.DAD)
+	{
+	PlayState.instance.iconP2.frames = Paths.getSparrowAtlas('UI_assets');
+	
+	PlayState.instance.iconP2.animation.addByPrefix('idle', 'sans scared normal', 24, true);
+	PlayState.instance.iconP2.animation.addByPrefix('losing', 'sans scared lose', 24, true);
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+	PlayState.instance.iconP1.frames = Paths.getSparrowAtlas('UI_assets');
+	
+	PlayState.instance.iconP1.animation.addByPrefix('idle', 'sans scared normal', 24, true);
+	PlayState.instance.iconP1.animation.addByPrefix('losing', 'sans scared lose', 24, true);
+	}
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+	if(this.characterType == CharacterType.DAD)
+	{
+		if(PlayState.instance.iconP2.getCurrentAnimation() == 'idle')
+		{
+		PlayState.instance.iconP2.offset.x = 0 - 15;
+		PlayState.instance.iconP2.offset.y = 0 + 30;
+		}
+		if(PlayState.instance.iconP2.getCurrentAnimation() == 'losing')
+		{
+		PlayState.instance.iconP2.offset.x = 0 - 15;
+		PlayState.instance.iconP2.offset.y = 0 + 30;
+		}
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+		if(PlayState.instance.iconP1.getCurrentAnimation() == 'idle')
+		{
+		PlayState.instance.iconP1.offset.x = 0 + 15;
+		PlayState.instance.iconP1.offset.y = 0 + 30;
+		}
+		if(PlayState.instance.iconP1.getCurrentAnimation() == 'losing')
+		{
+		PlayState.instance.iconP1.offset.x = 0 + 15;
+		PlayState.instance.iconP1.offset.y = 0 + 30;
+		}
+	}
+	}
+
+	private var danced:Bool = false;
+
+	override function dance(force:Bool) {
+		super.dance(force);
+
+	if (!force)
+	{
+	// Prevent dancing while a singing animation is playing.
+	if (isSinging()) return;
+	}
+
+	danced = !danced;
+
+	if (danced)
+	{
+	if(this.animation != null)
+	playAnimation('idleRight' + this.idleSuffix, false, false);
+	}
+	else
+	{
+	if(this.animation != null)
+	playAnimation('idleLeft' + this.idleSuffix, false, false);
+	}
+	}
+
+	function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false) {
+		if(!this.canPlayOtherAnims && name == 'singLEFT') return;
+		if(!this.canPlayOtherAnims && name == 'singDOWN') return;
+		if(!this.canPlayOtherAnims && name == 'singUP') return;
+		if(!this.canPlayOtherAnims && name == 'singRIGHT') return;
+		if(!this.canPlayOtherAnims && name == 'singRIGHT') return;
+		if(!this.canPlayOtherAnims && name == 'singLEFT-alt') return;
+		if(!this.canPlayOtherAnims && name == 'singDOWN-alt') return;
+		if(!this.canPlayOtherAnims && name == 'singUP-alt') return;
+		if(!this.canPlayOtherAnims && name == 'singRIGHT-alt') return;
+		super.playAnimation(name, restart, ignoreOther);
+	}
+
+	public override function updateHitbox():Void {
+		return;
+		super.updateHitbox();
+	}
+}

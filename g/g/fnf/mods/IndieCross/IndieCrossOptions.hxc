@@ -1,0 +1,405 @@
+import funkin.play.PlayState;
+import funkin.modding.module.Module;
+import funkin.util.Constants;
+import funkin.play.event.SongEvent;
+import funkin.modding.events.ScriptEvent;
+import funkin.play.cutscene.VideoCutscene;
+import flixel.FlxG;
+import funkin.Paths;
+import funkin.ui.title.TitleState;
+import funkin.modding.base.ScriptedMusicBeatState;
+import funkin.ui.MusicBeatState;
+import flixel.util.FlxSave;
+import funkin.modding.base.ScriptedMusicBeatSubState;
+import funkin.ui.MusicBeatSubState;
+import Main;
+import Std;
+import flixel.FlxSprite;
+import funkin.play.PauseSubState;
+import flixel.FlxSubState;
+import funkin.ui.story.StoryMenuState;
+import funkin.PlayerSettings;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.text.FlxText;
+import funkin.audio.FunkinSound;
+import funkin.ui.mainmenu.MainMenuState;
+import flixel.FlxCamera;
+import flixel.group.FlxTypedSpriteGroup;
+import funkin.modding.base.ScriptedFlxRuntimeShader;
+import funkin.util.ReflectUtil;
+import openfl.Lib;
+import flixel.text.FlxTextBorderStyle;
+import funkin.ui.options.OptionsState;
+import funkin.modding.module.ModuleHandler;
+import funkin.ui.ButtonStyle;
+import funkin.ui.Prompt;
+import funkin.ui.AtlasText;
+import funkin.ui.options.ControlsMenu;
+import funkin.save.Save;
+import funkin.util.InputUtil;
+import funkin.ui.TextMenuItem;
+import lime.app.Application;
+
+class IndieCrossOptions extends Module {
+	public function new(){
+		super('IndieCrossOptions');
+
+		// Set the save key to use the default values, if the player doesn't have any.
+		if (!Save.instance.modOptions.exists(SAVE_KEY_KEYBIND))
+		{
+		Save.instance.modOptions.set(SAVE_KEY_KEYBIND, SAVE_DEFAULT_VALUE);
+		}
+
+		if (!Save.instance.modOptions.exists(SAVE_KEY_KEYBIND2))
+		{
+		Save.instance.modOptions.set(SAVE_KEY_KEYBIND2, SAVE_DEFAULT_VALUE2);
+		}
+
+		if (!Save.instance.modOptions.exists(SAVE_KEY_KEYBIND3))
+		{
+		Save.instance.modOptions.set(SAVE_KEY_KEYBIND3, SAVE_DEFAULT_VALUE3);
+		}
+
+		if(Save.instance.modOptions["mechanicType"] == null)
+		Save.instance.modOptions["mechanicType"] = 1;
+
+		if(Save.instance.modOptions["specialNotes"] == null)
+		Save.instance.modOptions["specialNotes"] = true;
+
+		if(Save.instance.modOptions["attackHudX"] == null)
+		Save.instance.modOptions["attackHudX"] = 6;
+
+		if(Save.instance.modOptions["attackHudY"] == null)
+		Save.instance.modOptions["attackHudY"] = 235;
+
+		if(Save.instance.modOptions["dodgeHudX"] == null)
+		Save.instance.modOptions["dodgeHudX"] = 6;
+
+		if(Save.instance.modOptions["dodgeHudY"] == null)
+		Save.instance.modOptions["dodgeHudY"] = 304;
+
+		if(Save.instance.modOptions["HudMultiplier"] == null)
+		Save.instance.modOptions["HudMultiplier"] = 1;
+
+		if (Save.instance.modOptions["boneshit"] == null)
+		Save.instance.modOptions["boneshit"] = 0;
+
+		if (Save.instance.modOptions["inkshit"] == null)
+		Save.instance.modOptions["inkshit"] = 0;
+
+		if (Save.instance.modOptions["despairdeaths"] == null)
+		Save.instance.modOptions["despairdeaths"] = 0;
+
+		if (Save.instance.modOptions["achievementsIndie"] == null)
+		defaultAchievements();
+
+		if(Save.instance.modOptions["achievementAnimation"] == null)
+		Save.instance.modOptions["achievementAnimation"] = 0;
+
+		if(Save.instance.modOptions["givenCode"] == null)
+		Save.instance.modOptions["givenCode"] = false;
+
+		if(Save.instance.modOptions["nobackground"] == null)
+		Save.instance.modOptions["nobackground"] = false;
+	}
+
+	public function defaultAchievements()
+	{
+		Save.instance.modOptions.set("achievementsIndie", [
+			//bronze achievements
+			false,
+			//silver achievements
+			false,
+			false,
+			false,
+			false,
+			false,
+			//gold achievements
+			false,
+			false,
+			false,
+			false,
+			//platinum achievements
+			false,
+			false,
+			false,
+			false,
+			false,
+			false,
+			false
+		]);
+		Save.instance.flush();
+	}
+
+	override function onCreate(event):Void
+	{
+		super.onCreate(event);
+	}
+
+  var state2;
+
+    var SAVE_KEY_KEYBIND:String = "IndieCrossDodgeKeybind"; // Where the keybind for the dodge mechanic is located in the save file.
+    var SAVE_KEY_KEYBIND2:String = "IndieCrossLeftAttackKeybind"; // Where the keybind for the left attack mechanic is located in the save file.
+    var SAVE_KEY_KEYBIND3:String = "IndieCrossRightAttackKeybind"; // Where the keybind for the right attack mechanic is located in the save file.
+    var UNBOUND_TEXT:String = "---"; // The text to display if there isn't a key bound.
+    var SAVE_DEFAULT_VALUE:Array<Int> = [32, 0]; // Default keybinds for the dodge mechanic (space, empty).
+    var SAVE_DEFAULT_VALUE2:Array<Int> = [16, 0]; // Default keybinds for the left attack mechanic (shift, empty).
+    var SAVE_DEFAULT_VALUE3:Array<Int> = [16, 0]; // Default keybinds for the right attack mechanic (shift, empty).
+
+  override function onStateChangeEnd(event)
+  {
+    super.onStateChangeEnd(event);
+
+    state2 = event.targetState;
+
+    addedObjects = false;
+
+		var play = ModuleHandler.getModule('IndieCrossPlay');
+		if(play != null)
+		{
+		play.scriptSet('mechanicType', Save.instance.modOptions["mechanicType"]);
+		play.scriptSet('mechanicsEnabled', play.scriptGet('mechanicType') < 2);
+		}
+
+        if (!Std.isOfType(FlxG.state, OptionsState)) return;
+
+        // Add a custom keybind setting if available.
+
+        var controlsPage:Page = FlxG.state.optionsCodex.pages["controls"];
+        if (controlsPage == null) return;
+
+         var labels:FlxTypedGroup = controlsPage.labels;
+        var headers:FlxTypedGroup = controlsPage.members[1]; // VERY janky
+        var lastItemY:Float = labels.members[labels.members.length - 1].y;
+
+        // Create the prompt for rebinding.
+        rebindPrompt = new Prompt("\nPress any key to rebind\n\n\nBackspace to unbind\n    Escape to cancel", ButtonStyle.None);
+        rebindPrompt.create();
+        rebindPrompt.createBgFromMargin(100, 0xFFfafd6d);
+        rebindPrompt.back.scrollFactor.set(0, 0);
+        rebindPrompt.exists = false;
+        controlsPage.add(rebindPrompt);
+
+        // Add the texts for the dodge control with a new header and all.
+        lastItemY += 70;
+        headers.add(new AtlasText(0, lastItemY, "INDIE CROSS", "bold")).screenCenter(0x01);
+
+        lastItemY += 70;
+        var label = labels.add(new AtlasText(ControlsMenu.CONTROL_BASE_X, lastItemY, "DODGE", "bold"));
+        label.alpha = 0.6;
+
+        var currentKeys:Array<Int> = Save.instance.modOptions.get(SAVE_KEY_KEYBIND);
+        for (i in 0...currentKeys.length)
+        {
+            var keyName:String = InputUtil.getKeyName(currentKeys[i]);
+            var keyNameReal:String = (currentKeys[i] == 0 ? UNBOUND_TEXT : keyName);
+
+            var item:TextMenuItem = new TextMenuItem(label.x + ControlsMenu.CONTROL_MARGIN_X + i * ControlsMenu.CONTROL_SPACING_X, lastItemY, keyNameReal, "default", () -> openPrompt(i));
+            item.fireInstantly = true;
+            controlsPage.controlGrid.addItem(item.name, item);
+        }
+
+        lastItemY += 70;
+        var label2 = labels.add(new AtlasText(ControlsMenu.CONTROL_BASE_X, lastItemY, "LEFT ATTACK", "bold"));
+        label2.alpha = 0.6;
+
+        var currentKeys2:Array<Int> = Save.instance.modOptions.get(SAVE_KEY_KEYBIND2);
+        for (i in 0...currentKeys2.length)
+        {
+            var keyName:String = InputUtil.getKeyName(currentKeys2[i]);
+            var keyNameReal:String = (currentKeys2[i] == 0 ? UNBOUND_TEXT : keyName);
+
+            var item:TextMenuItem = new TextMenuItem(label2.x + ControlsMenu.CONTROL_MARGIN_X + i * ControlsMenu.CONTROL_SPACING_X, lastItemY, keyNameReal, "default", () -> openPrompt(i));
+            item.fireInstantly = true;
+            controlsPage.controlGrid.addItem(item.name, item);
+        }
+
+        lastItemY += 70;
+        var label3 = labels.add(new AtlasText(ControlsMenu.CONTROL_BASE_X, lastItemY, "RIGHT ATTACK", "bold"));
+        label3.alpha = 0.6;
+
+        var currentKeys3:Array<Int> = Save.instance.modOptions.get(SAVE_KEY_KEYBIND3);
+        for (i in 0...currentKeys3.length)
+        {
+            var keyName:String = InputUtil.getKeyName(currentKeys3[i]);
+            var keyNameReal:String = (currentKeys3[i] == 0 ? UNBOUND_TEXT : keyName);
+
+            var item:TextMenuItem = new TextMenuItem(label3.x + ControlsMenu.CONTROL_MARGIN_X + i * ControlsMenu.CONTROL_SPACING_X, lastItemY, keyNameReal, "default", () -> openPrompt(i));
+            item.fireInstantly = true;
+            controlsPage.controlGrid.addItem(item.name, item);
+        }
+
+        // Update the onChange function to account for the new items.
+        controlsPage.controlGrid.onChange.removeAll();
+        controlsPage.controlGrid.onChange.add(function(selected:TextMenuItem)
+        {
+            controlsPage.camFollow.y = selected.y;
+
+            labels.forEach((label:FlxSprite) -> label.alpha = 0.6);
+            labels.members[Std.int(controlsPage.controlGrid.selectedIndex / 2)].alpha = 1.0;
+        });
+  }
+
+    function updateOptions()
+    {
+        if (rebindPrompt?.exists)
+        {
+            var key = FlxG.keys.firstJustReleased();
+
+            // If there's a key pressed and it's different from the one used to open the prompt, close it.
+            // Perform some additional behavior when using different keys.
+            if (key != -1 && key != keyUsedToEnterPrompt)
+            {
+                switch (key)
+                {
+                    case 27: // Escape
+                    case 8: // Back
+                        bindKey(0);
+                    default: // Bind
+                        bindKey(key);
+                }
+
+                closePrompt();
+            }
+        }
+    }
+
+    function bindKey(to:Int)
+    {
+        var bindTo:Int = to;
+        var controlsPage:Page = FlxG.state.optionsCodex.pages["controls"];
+var labels:FlxTypedGroup = controlsPage.labels;
+        var controlGrid:FlxTypedGroup<AtlasText> = controlsPage.controlGrid;
+
+var labeltext = controlsPage.labels.members[controlGrid.selectedIndex / 2].text;
+        // Save the newly binded key.
+        var keyArray:Array<Int> = Save.instance.modOptions.get(SAVE_KEY_KEYBIND);
+if(labeltext == 'LEFT ATTACK')
+keyArray = Save.instance.modOptions.get(SAVE_KEY_KEYBIND2);
+if(labeltext == 'RIGHT ATTACK')
+keyArray = Save.instance.modOptions.get(SAVE_KEY_KEYBIND3);
+        keyArray[storedIndex] = bindTo;
+
+        // Update the current label.
+        var item:AtlasText = controlsPage.controlGrid.selectedItem;
+        var keyName:String = (bindTo == 0 ? UNBOUND_TEXT : InputUtil.getKeyName(bindTo));
+        item.label.text = keyName;
+
+        // Swap left and right items if left is bound and right isn't.
+        if ((bindTo != 0 && keyArray[0] == 0) || (bindTo == 0 && keyArray[1] != 0))
+        {
+            keyArray.reverse();
+
+            if (controlsPage.controlGrid.selectedIndex % 2 == 1)
+            {
+                // Right item was changed.
+                var leftItem:AtlasText = controlsPage.controlGrid.members[controlsPage.controlGrid.selectedIndex - 1];
+
+                leftItem.label.text = (keyArray[0] == 0 ? UNBOUND_TEXT : InputUtil.getKeyName(keyArray[0]));
+                item.label.text = UNBOUND_TEXT;
+            }
+            else
+            {
+                // Left item was changed.
+                var rightItem:AtlasText = controlsPage.controlGrid.members[controlsPage.controlGrid.selectedIndex + 1];
+
+                item.label.text = (keyArray[0] == 0 ? UNBOUND_TEXT : InputUtil.getKeyName(keyArray[0]));
+                rightItem.label.text = UNBOUND_TEXT;
+            }
+        }
+
+        // Save the new input.
+        Save.instance.flush();
+    }
+
+    function openPrompt(index:Int)
+    {
+        var controlsPage:Page = FlxG.state.optionsCodex.pages["controls"];
+        storedIndex = index;
+
+        // Disable input.
+        controlsPage.controlGrid.enabled = false;
+        controlsPage.canExit = false;
+        rebindPrompt.exists = true;
+
+        // Save the key that was used to open the prompt so that we don't accidentally bind to it.
+        keyUsedToEnterPrompt = FlxG.keys.firstJustPressed();
+    }
+
+    function closePrompt()
+    {
+        var controlsPage:Page = FlxG.state.optionsCodex.pages["controls"];
+
+        // Re-enable input.
+        rebindPrompt.exists = false;
+        controlsPage.controlGrid.enabled = true;
+        controlsPage.canExit = true;
+
+        keyUsedToEnterPrompt = null;
+    }
+
+	override function onUpdate(event:UpdateScriptEvent)
+	{
+		super.onUpdate(event);
+
+    if (Std.isOfType(state2, OptionsState))
+    {
+      updateOptions();
+      if (!addedObjects)
+      {
+        addedObjects = true;
+        FlxG.sound.music.stop();
+        FlxG.sound.playMusic(Paths.music('settin'), 1);
+
+            var prefs = FlxG.state.optionsCodex.pages.get("preferences");
+
+			prefs.createPrefItemNumber("Mechanics","0: HELL, 1: STANDARD, 2: OFF",function(value){
+				Save.instance.modOptions["mechanicType"] = value;
+				Save.instance.flush();
+			},null,Save.instance.modOptions["mechanicType"], 0, 2, 1, 1);
+
+			prefs.createPrefItemCheckbox("Enable Special Notes","Does Not Affect Parry Notes",function(value){
+				Save.instance.modOptions["specialNotes"] = value;
+				Save.instance.flush();
+			},Save.instance.modOptions["specialNotes"]);
+
+			prefs.createPrefItemNumber("Achievement Animation Type","0: Normal, 1: Inspect",function(value){
+				Save.instance.modOptions["achievementAnimation"] = value;
+				Save.instance.flush();
+			},null,Save.instance.modOptions["achievementAnimation"], 0, 1, 1, 1);
+
+			prefs.createPrefItemNumber("Attack Hud X","Default X: 6",function(value){
+				Save.instance.modOptions["attackHudX"] = value;
+				Save.instance.flush();
+			},null,Save.instance.modOptions["attackHudX"], 0, FlxG.width, 1, 1);
+
+			prefs.createPrefItemNumber("Attack Hud Y","Default Y: 235",function(value){
+				Save.instance.modOptions["attackHudY"] = value;
+				Save.instance.flush();
+			},null,Save.instance.modOptions["attackHudY"], 0, FlxG.height, 1, 1);
+
+			prefs.createPrefItemNumber("Dodge Hud X","Default X: 6",function(value){
+				Save.instance.modOptions["dodgeHudX"] = value;
+				Save.instance.flush();
+			},null,Save.instance.modOptions["dodgeHudX"], 0, FlxG.width, 1, 1);
+
+			prefs.createPrefItemNumber("Dodge Hud Y","Default Y: 304",function(value){
+				Save.instance.modOptions["dodgeHudY"] = value;
+				Save.instance.flush();
+			},null,Save.instance.modOptions["dodgeHudY"], 0, FlxG.height, 1, 1);
+
+			prefs.createPrefItemNumber("Attack And Dodge Hud Size Multiplier","Default: 1",function(value){
+				Save.instance.modOptions["HudMultiplier"] = value;
+				Save.instance.flush();
+			},null,Save.instance.modOptions["HudMultiplier"], 0, 2, 0.1, 1);
+
+			prefs.createPrefItemCheckbox("No Background","Doesn't Add Background In Indie Cross Backgrounds, Good For Optimization",function(value){
+				Save.instance.modOptions["nobackground"] = value;
+				Save.instance.flush();
+			},Save.instance.modOptions["nobackground"]);
+
+      }
+    }
+	}
+}

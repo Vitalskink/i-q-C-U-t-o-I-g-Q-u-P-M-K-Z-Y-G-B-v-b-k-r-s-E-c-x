@@ -1,0 +1,226 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.math.FlxBasePoint;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.util.FlxTimer;
+import funkin.Conductor;
+import funkin.graphics.adobeanimate.FlxAtlasSprite;
+import funkin.graphics.FunkinSprite;
+import funkin.modding.base.ScriptedFlxAtlasSprite;
+import funkin.Paths;
+import funkin.data.song.SongRegistry;
+import funkin.play.GameOverSubState;
+import funkin.play.PlayState;
+import funkin.play.song.Song;
+import funkin.play.stage.StageProp;
+import funkin.save.Save;
+import funkin.audio.FunkinSound;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+import funkin.play.PlayStatePlaylist;
+import funkin.modding.module.ScriptedModule;
+import funkin.modding.module.Module;
+import funkin.modding.module.ModuleHandler;
+
+class SanessSong extends Song {
+	public function new() {
+		super('saness');
+
+    altAnim = false;
+	}
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    altAnim = false;
+  }
+
+	function onCountdownStart(event:CountdownScriptEvent)
+	{
+		super.onCountdownStart(event);
+
+		altAnim = false;
+	}
+
+	var altAnim = false;
+
+	function onStepHit(event:SongTimeScriptEvent)
+	{
+		super.onStepHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+		if(event.step == 32)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 48)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 160)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 176)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 288)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 304)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 416)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 432)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 544)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 560)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 608)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 624)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 768)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 784)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 1312)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 1328)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 1440)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 1456)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 1648)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 1664)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 1792)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 1840)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 1856)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 1872)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 2080)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 2096)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 2208)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 2224)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 2336)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 2352)
+		{
+		altAnim = false;
+		}
+
+		if(event.step == 2464)
+		{
+		altAnim = true;
+		}
+
+		if(event.step == 2480)
+		{
+		altAnim = false;
+		}
+	}
+
+	function onNoteHit(event) {
+		if (!event.note.noteData.getMustHitNote()) {
+		if(altAnim)
+		{
+		PlayState.instance.currentStage.getDad().playSingAnimation(event.note.noteData.getDirection(), false, 'alt');
+		PlayState.instance.currentStage.getDad().holdTimer = 0;
+		event.note.kind = 'noanim';
+		}
+		}
+	}
+}

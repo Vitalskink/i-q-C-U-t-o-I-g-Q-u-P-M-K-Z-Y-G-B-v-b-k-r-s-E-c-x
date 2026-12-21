@@ -1,0 +1,60 @@
+import flixel.FlxG;
+import funkin.Paths;
+import funkin.play.notes.notekind.NoteKind;
+import funkin.Preferences;
+import funkin.mobile.input.ControlsHandler;
+
+class TunnelInk extends NoteKind
+{
+	public function new(noteKind:String, description:String = "", ?noteStyleId:String, ?params:Array<NoteKindParam>)
+	{
+		super("tunnelink", "Tunnel Ink", "funkin", []);
+		this.scoreable = false;
+	}
+
+	function onNoteIncoming(event)
+	{
+		super.onNoteIncoming(event);
+		var downscroll = Preferences.downscroll;
+		if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+		downscroll = true;
+
+		event.note.frames = Paths.getSparrowAtlas('notes/NOTE_ink_notes2');
+
+		if(!downscroll) {
+			event.note.animation.addByPrefix('blueScroll', 'down');
+			event.note.animation.addByPrefix('greenScroll', 'up');
+			event.note.animation.addByPrefix('redScroll', 'right');
+			event.note.animation.addByPrefix('purpleScroll', 'left');
+		} else {
+			event.note.animation.addByPrefix('blueScroll', 'upFLIP');
+			event.note.animation.addByPrefix('greenScroll', 'downFLIP');
+			event.note.animation.addByPrefix('redScroll', 'rightFLIP');
+			event.note.animation.addByPrefix('purpleScroll', 'leftFLIP');
+		}
+
+		if(downscroll)
+			event.note.flipY = true;
+
+		var penis:String;
+
+		if(event.note.noteData.data % 4 == 0)
+			penis = "purpleScroll";
+		if(event.note.noteData.data % 4 == 1)
+			penis = "blueScroll";
+		if(event.note.noteData.data % 4 == 2)
+			penis = "greenScroll";
+		if(event.note.noteData.data % 4 == 3)
+			penis = "redScroll";
+
+		event.note.animation.play(penis);
+
+		event.note.updateHitbox();
+	}
+
+	public override function onNoteMiss(event:NoteScriptEvent):Void
+	{
+		super.onNoteMiss(event);
+		event.cancel();
+	}
+}

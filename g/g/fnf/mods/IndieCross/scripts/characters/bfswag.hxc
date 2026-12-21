@@ -1,0 +1,103 @@
+import funkin.play.character.MultiSparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.Paths;
+import funkin.graphics.video.FlxVideo;
+import funkin.play.GameOverSubState;
+import flixel.FlxCamera;
+import flixel.FlxG;
+import flixel.util.FlxTimer;
+
+class BfSwagYouCharacter extends MultiSparrowCharacter {
+	function new() {
+		super('bfswag');
+	}
+
+	override function onSongLoaded(event:SongLoadScriptEvent):Void
+	{
+		super.onSongLoaded(event);
+		if (PlayState.instance.currentChart.songName.toLowerCase() == 'gose' || PlayState.instance.currentChart.songName.toLowerCase() == 'gose-classic')
+		{
+		GameOverSubState.musicSuffix = '-gose';
+		GameOverSubState.blueBallSuffix = '-gose';
+		}
+	}
+
+	function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false) {
+		if (name == "firstDeath") {
+				if (PlayState.instance.currentChart.songName.toLowerCase() == 'gose' || PlayState.instance.currentChart.songName.toLowerCase() == 'gose-classic')
+				doGoseDeath();
+				if (PlayState.instance.currentStage.getDad().characterId == 'saness')
+				doSanessDeath();
+		}
+
+		if(!this.canPlayOtherAnims && name == 'singLEFT') return;
+		if(!this.canPlayOtherAnims && name == 'singDOWN') return;
+		if(!this.canPlayOtherAnims && name == 'singUP') return;
+		if(!this.canPlayOtherAnims && name == 'singRIGHT') return;
+		if(!this.canPlayOtherAnims && name == 'singLEFTmiss') return;
+		if(!this.canPlayOtherAnims && name == 'singDOWNmiss') return;
+		if(!this.canPlayOtherAnims && name == 'singUPmiss') return;
+		if(!this.canPlayOtherAnims && name == 'singRIGHTmiss') return;
+
+		super.playAnimation(name, restart, ignoreOther);
+	}
+
+	var video:FlxVideo;
+	var camOVERLAY:FlxCamera;
+
+	function doGoseDeath() {
+						if (video != null) return;
+						video = new FlxVideo(Paths.stripLibrary(Paths.videos('gose')));
+						camOVERLAY = new FlxCamera();
+						FlxG.cameras.add(camOVERLAY, false);
+						video.cameras = [camOVERLAY];
+						video.finishCallback = finishGoseVideo;
+						GameOverSubState.instance.add(video);
+						GameOverSubState.instance.mustNotExit = true;
+	}
+
+	var hasVOfinished:Bool = true;
+
+	function doSanessDeath() {
+					new FlxTimer().start(3.4, function(tmr:FlxTimer)
+					{
+						if (PlayState.instance.currentStage.getDad().characterId == 'saness')
+						{
+							hasVOfinished = false;
+							var maxRand:Int = 16;
+							var random = FlxG.random.int(1, maxRand);
+
+							trace('random line: ' + random);
+
+							FlxG.sound.music.fadeOut(0.5, 0.1, function(twn:FlxTween)
+							{
+									trace('playing normal deathlines');
+									FlxG.sound.play(Paths.sound('deathlines/normal/' + random, 'shared'), 1, false, null, true, function()
+									{
+										trace('finished sound');
+										FlxG.sound.music.fadeOut(0.5, 1);
+										hasVOfinished = true;
+									});
+							});
+						}
+					});
+	}
+
+  public function finishGoseVideo()
+  {
+    if (video != null)
+    {
+      if (GameOverSubState.instance != null) GameOverSubState.instance.remove(video);
+      video.destroy();
+      video = null;
+    }
+    if (camOVERLAY != null) camOVERLAY.visible = false;
+    if (GameOverSubState.instance != null) GameOverSubState.instance.mustNotExit = false;
+  }
+
+	public override function updateHitbox():Void {
+		return;
+		super.updateHitbox();
+	}
+}

@@ -1,0 +1,78 @@
+import flixel.FlxG;
+import funkin.Paths;
+import funkin.play.notes.notekind.NoteKind;
+import funkin.Preferences;
+import funkin.mobile.input.ControlsHandler;
+
+class TunnelDeath extends NoteKind
+{
+	public function new(noteKind:String, description:String = "", ?noteStyleId:String, ?params:Array<NoteKindParam>)
+	{
+		super("tunneldeath", "Tunnel Death", "tunneldeath", []);
+		this.scoreable = false;
+	}
+
+	public function onUpdate(event:UpdateScriptEvent):Void
+	{
+		var downscroll = Preferences.downscroll;
+		if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+		downscroll = true;
+
+		if(downscroll)
+		this.noteStyleId = 'tunneldeath_downscroll';
+		else
+		this.noteStyleId = 'tunneldeath';
+	}
+
+	function onNoteIncoming(event)
+	{
+		super.onNoteIncoming(event);
+		var downscroll = Preferences.downscroll;
+		if(FlxG.onMobile && Preferences.controlsScheme == 'Arrows' && !ControlsHandler.usingExternalInputDevice)
+		downscroll = true;
+
+		if(downscroll)
+		event.note.frames = Paths.getSparrowAtlas('notes/NOTE_sin_notes_downscroll');
+		else
+		event.note.frames = Paths.getSparrowAtlas('notes/NOTE_sin_notes');
+
+		if(!downscroll) {
+			event.note.animation.addByPrefix('blueScroll', 'D-Down');
+			event.note.animation.addByPrefix('greenScroll', 'D-Up');
+		} else {
+			event.note.animation.addByPrefix('greenScroll', 'downscrollup');
+			event.note.animation.addByPrefix('blueScroll', 'downscrolldown');
+		}
+
+		if(!downscroll) {
+		event.note.animation.addByPrefix('redScroll', 'D-Right');
+		event.note.animation.addByPrefix('purpleScroll', 'D-Left');
+		} else {
+		event.note.animation.addByPrefix('redScroll', 'downscrollright');
+		event.note.animation.addByPrefix('purpleScroll', 'downscrollleft');
+		}
+
+		var penis:String;
+
+		if(event.note.noteData.data % 4 == 0)
+			penis = "purpleScroll";
+		if(event.note.noteData.data % 4 == 1)
+			penis = "blueScroll";
+		if(event.note.noteData.data % 4 == 2)
+			penis = "greenScroll";
+		if(event.note.noteData.data % 4 == 3)
+			penis = "redScroll";
+
+		event.note.animation.play(penis);
+
+		event.note.updateHitbox();
+
+		event.note.active = true;
+	}
+
+	public override function onNoteMiss(event:NoteScriptEvent):Void
+	{
+		super.onNoteMiss(event);
+		event.cancel();
+	}
+}

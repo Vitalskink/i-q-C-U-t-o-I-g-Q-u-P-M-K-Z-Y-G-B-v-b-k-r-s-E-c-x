@@ -1,0 +1,40 @@
+import flixel.FlxG;
+import funkin.Paths;
+import funkin.play.notes.notekind.NoteKind;
+
+class OrangeBounce extends NoteKind
+{
+	public function new(noteKind:String, description:String = "", ?noteStyleId:String, ?params:Array<NoteKindParam>)
+	{
+		super("orangebounce", "Orange Bounce", "funkin", []);
+	}
+
+	function onNoteIncoming(event)
+	{
+		super.onNoteIncoming(event);
+		event.note.frames = Paths.getSparrowAtlas('notes/NOTE_bounce');
+
+		event.note.animation.addByPrefix('blueScroll', 'Down Orenji instance 1 alone');
+		event.note.animation.addByPrefix('greenScroll', 'Up Orang instance 1 alone');
+
+		event.note.animation.addByPrefix('redScroll', 'Right Orng instance 1 alone');
+		event.note.animation.addByPrefix('purpleScroll', 'Left Orng instance 1 alone');
+
+		var penis:String;
+
+		if(event.note.noteData.data % 4 == 0)
+			penis = "purpleScroll";
+		if(event.note.noteData.data % 4 == 1)
+			penis = "blueScroll";
+		if(event.note.noteData.data % 4 == 2)
+			penis = "greenScroll";
+		if(event.note.noteData.data % 4 == 3)
+			penis = "redScroll";
+
+		event.note.animation.play(penis);
+
+		event.note.length = 0;
+
+		event.note.updateHitbox();
+	}
+}

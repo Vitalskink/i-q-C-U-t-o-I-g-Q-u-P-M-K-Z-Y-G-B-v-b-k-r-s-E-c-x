@@ -1,0 +1,92 @@
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.math.FlxBasePoint;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.util.FlxTimer;
+import funkin.Conductor;
+import funkin.graphics.adobeanimate.FlxAtlasSprite;
+import funkin.graphics.FunkinSprite;
+import funkin.modding.base.ScriptedFlxAtlasSprite;
+import funkin.Paths;
+import funkin.data.song.SongRegistry;
+import funkin.play.GameOverSubState;
+import funkin.play.PlayState;
+import funkin.play.song.Song;
+import funkin.play.stage.StageProp;
+import funkin.save.Save;
+import funkin.audio.FunkinSound;
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.cutscene.CutsceneType;
+import funkin.play.PlayStatePlaylist;
+import funkin.modding.module.ScriptedModule;
+import funkin.modding.module.Module;
+import funkin.modding.module.ModuleHandler;
+
+class GoseSong extends Song {
+	public function new() {
+		super('gose');
+
+    altAnim = false;
+	}
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    altAnim = false;
+  }
+
+	function onCountdownStart(event:CountdownScriptEvent)
+	{
+		super.onCountdownStart(event);
+
+		altAnim = false;
+		PlayState.instance.currentStage.getDad().idleSuffix = '';
+	}
+
+	var altAnim = false;
+
+	function onStepHit(event:SongTimeScriptEvent)
+	{
+		super.onStepHit(event);
+
+if(PlayState.instance.isPlayerDying) return;
+
+		if(event.step == 112)
+		{
+						PlayState.instance.currentStage.getDad().playAnimation('mlg',true,true);
+						altAnim = true;
+						PlayState.instance.currentStage.getDad().idleSuffix = '-alt';
+		}
+
+		if(event.step == 768)
+		{
+						altAnim = false;
+						PlayState.instance.currentStage.getDad().idleSuffix = '';
+		}
+
+		if(event.step == 1024)
+		{
+						altAnim = true;
+						PlayState.instance.currentStage.getDad().idleSuffix = '-alt';
+		}
+
+		if(event.step == 1536)
+		{
+						altAnim = false;
+						PlayState.instance.currentStage.getDad().idleSuffix = '';
+		}
+	}
+
+	function onNoteHit(event) {
+		if (!event.note.noteData.getMustHitNote()) {
+		if(altAnim)
+		{
+		PlayState.instance.currentStage.getDad().playSingAnimation(event.note.noteData.getDirection(), false, 'alt');
+		PlayState.instance.currentStage.getDad().holdTimer = 0;
+		event.note.kind = 'noanim';
+		}
+		}
+	}
+}

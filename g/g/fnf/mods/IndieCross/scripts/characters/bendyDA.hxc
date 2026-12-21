@@ -1,0 +1,47 @@
+import funkin.play.character.SparrowCharacter;
+import funkin.play.character.CharacterType;
+import funkin.play.PlayState;
+import funkin.Paths;
+
+class bendyDACharacter extends SparrowCharacter {
+	function new() {
+		super('bendyDA');
+	}
+
+	public override function initHealthIcon(isOpponent:Bool):Void
+	{
+	super.initHealthIcon(isOpponent);
+	this.updateHitbox();
+
+	if(this.characterType == CharacterType.DAD)
+	{
+	PlayState.instance.iconP2.loadGraphic(Paths.image('BendyIcon'));
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+	PlayState.instance.iconP1.loadGraphic(Paths.image('BendyIcon'));
+	}
+	}
+
+	function onCountdownStart(event:CountdownScriptEvent):Void
+	{
+	this.updateHitbox();
+
+	if(this.characterType == CharacterType.DAD)
+	{
+	PlayState.instance.iconP2.loadGraphic(Paths.image('BendyIcon'));
+	}
+	if(this.characterType == CharacterType.BF)
+	{
+	PlayState.instance.iconP1.loadGraphic(Paths.image('BendyIcon'));
+	}
+	}
+
+	function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+		this.offset.x = 0;
+		this.offset.y = 0;
+	}
+}
