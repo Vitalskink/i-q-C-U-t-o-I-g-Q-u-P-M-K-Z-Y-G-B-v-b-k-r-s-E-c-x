@@ -65,6 +65,7 @@ dialog::backdrop{background:#000a}
 </script>
 </head>
 <body>
+<p id="offline" role="alert" hidden style="padding:8px 16px;background:#3a2020;color:#fff">Can’t connect right now. The chat may be full, or your internet may be down. Still trying…</p>
 <dialog id="menu"><h1 id="who"></h1><div class="people" style="max-height:none;margin:14px 0"><button id="rename">Change username</button><button id="profile">Profile picture</button><button id="privacy">Who can add me</button><button id="block">Blocked people</button><button id="notify">Notifications</button><button id="out">Log out</button><button id="kill" class="danger">Delete account</button></div><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="dlg"><h1 id="dtitle"></h1><div id="dbody"></div><p id="derr" role="alert"></p><button id="dok"></button> <button id="dno">Cancel</button></dialog>
 <form id="auth" class="card">
@@ -191,6 +192,18 @@ $('block').onclick=async()=>{
     await db.ref('blocks/'+me.uid).set(list);
   });
 };
+const LIFE=30*864e5,now=()=>Date.now()+offset;
+let offTimer;
+db.ref('.info/connected').on('value',s=>{
+  clearTimeout(offTimer);$('offline').hidden=true;
+  if(!s.val())offTimer=setTimeout(()=>$('offline').hidden=false,8000);
+});
+async function purge(id){
+  const old=await db.ref('messages/'+id).orderByChild('at').endAt(now()-LIFE-60000).get(),gone={};
+  old.forEach(m=>{gone[m.key]=null});
+  if(old.exists())await db.ref('messages/'+id).update(gone);
+}
+setInterval(()=>{for(const id in chats)purge(id).catch(()=>{});if(current)show(current)},36e5);
 async function enter(user){
   const profile=await get('users/'+user.uid);
   if(!profile){await user.delete();return say('That sign up did not finish. Create the account again.')}
@@ -221,6 +234,7 @@ function watch(id){
   c.ref.on('value',s=>{
     const d=s.val();if(!d)return;
     c.data=d;
+    if(!c.purged){c.purged=true;purge(id).catch(()=>{})}
     if(!d.group&&Object.keys(d.members||{}).length<2)return void endChat(id).catch(()=>{});
     if(d.group){c.name=d.title;c.pic=d.pic;return draw()}
     if(c.other)return;
@@ -248,11 +262,11 @@ function show(id){
     const out=[];
     snap.forEach(s=>{
       const m=s.val();
-      if(blocked[m.uid])return;
+      if(blocked[m.uid]||m.at<now()-LIFE)return;
       if(m.system)return void out.push(el('div',{className:'sys'},m.name+' left the chat'));
       const mine=m.uid===me.uid, ref=db.ref('messages/'+id+'/'+s.key);
       out.push(el('div',{className:'m'+(mine?' me':''),tabIndex:0},
-        el('small',{},m.name+', '+new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(m.edited?' (edited)':'')),
+        el('small',{},m.name+', '+new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(m.edited?' (edited)':'')+', deletes in '+Math.max(1,Math.ceil((m.at+LIFE-now())/864e5))+'d'),
         m.text,mine&&el('div',{},
           el('button',{onclick:()=>{
             const box=el('input',{value:m.text,maxLength:2000});
@@ -260,7 +274,7 @@ function show(id){
           }},'Edit'),
           el('button',{onclick:()=>modal('Delete this message?',[],'Delete',()=>ref.remove())},'Delete'))));
     });
-    $('log').replaceChildren(...out);$('log').scrollTop=$('log').scrollHeight;
+    $('log').replaceChildren(el('div',{className:'sys'},'Messages are saved for 30 days, then deleted.'),...out);$('log').scrollTop=$('log').scrollHeight;
   });
 }
 
@@ -304,12 +318,13 @@ async function settings(id){
   });
 }
 function endChat(id){
-  const other=id.slice(3).split('_').find(u=>u!==me.uid);
+  const other=id.startsWith('dm_')&&id.slice(3).split('_').find(u=>u!==me.uid);
   if(current===id)show(null);
-  return db.ref().update({['messages/'+id]:null,['chats/'+id]:null,['inbox/'+me.uid+'/'+id]:null,['inbox/'+other+'/'+id]:null});
+  return db.ref().update({['messages/'+id]:null,['chats/'+id]:null,['inbox/'+me.uid+'/'+id]:null,...(other&&{['inbox/'+other+'/'+id]:null})});
 }
 async function leave(id,nextOwner){
-  if(id.startsWith('dm_'))return endChat(id);
+  const d=chats[id].data;
+  if(id.startsWith('dm_')||(d.owner===me.uid&&Object.keys(d.members).length<2))return endChat(id);
   await db.ref('messages/'+id).push({uid:me.uid,name:me.name,text:'left',system:true,at:firebase.database.ServerValue.TIMESTAMP});
   const change={['members/'+me.uid]:null};
   if(nextOwner)change.owner=nextOwner;
