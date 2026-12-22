@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#090c11;--bar:#0b0f15;--card:#12161e;--btn:#1c2330;--line:#242b37;--ink:#e8ecf3;--mute:#7d8796;--blue:#4ea1ff;--green:#34d399}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0,#131a27,var(--bg) 60%);color:var(--ink);font:14px "Segoe UI",system-ui,sans-serif}
+nav{flex-wrap:wrap;display:flex;align-items:center;gap:12px;padding:8px 20px;background:var(--bar);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:.35em}.logo i{font-style:normal;color:var(--blue)}
+#who{margin-left:auto;color:var(--green)}
+input,button{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:9px;padding:9px 14px}
+button{font-weight:600;cursor:pointer}button:hover,.on{border-color:var(--blue)}
+input{background:var(--bar);min-width:0}
+h1{font-size:20px;margin:0}p{color:var(--mute);margin:0;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+#auth{margin:auto;width:min(380px,92%);padding:24px;display:flex;flex-direction:column;gap:12px}
+#app{flex:1;display:flex;gap:12px;padding:16px;min-height:0}
+aside{width:280px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+aside button{text-align:left;padding:14px;background:var(--card);border-radius:12px;flex-shrink:0}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+#title{padding:14px 16px;border-bottom:1px solid var(--line)}
+#log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:75%;align-self:flex-start;background:var(--btn);border:1px solid var(--line);border-radius:12px;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;border-color:#2d5f99;background:#14263d}
+small{display:block;color:var(--mute)}
+#send{display:flex;gap:8px;padding:12px}#text{flex:1}
+@media(max-width:600px){#app{flex-direction:column;padding:8px}aside{width:auto;max-height:35%}main{min-height:0}}
+#title{display:flex;align-items:center;gap:10px}#title b{flex:1}
+.av{width:32px;height:32px;border-radius:9px;object-fit:cover;background:#26344d;display:inline-grid;place-items:center;font-weight:700;flex-shrink:0}
+#list button,.row{display:flex;align-items:center;gap:10px}
+.sys{align-self:center;color:var(--mute)}
+.m button{font-size:12px;padding:2px 8px;margin:4px 4px 0 0}
+dialog{width:min(400px,92%);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+dialog::backdrop{background:#000a}
+#dbody{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.people{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.row{padding:8px;border:1px solid var(--line);border-radius:9px}
+.danger{color:#ff8080}
+#foot{margin-top:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
+#foot #mebtn{display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;min-width:0;overflow:hidden}
+.m>div{display:none}.m:hover>div,.m:focus-within>div{display:block}
+</style>
+<script>
+// Gams tab disguise: uses the same saved title and icon as Settings.
+(function(){
+  const ogTitle=document.title;
+  function apply(){
+    let d={};try{d=JSON.parse(localStorage.getItem('gams'))||{}}catch{}
+    document.title=d.title||ogTitle;
+    document.querySelectorAll('link[rel*="icon"]').forEach(l=>l.remove());
+    const link=document.createElement('link');link.rel='icon';link.href=d.icon||'data:,';
+    document.head.append(link);
+    if(window.top!==window.self)window.top.postMessage({gamsDisguise:{title:d.title||'',icon:d.icon?link.href:''}},'*');
+  }
+  apply();
+  addEventListener('storage',apply);
+  try{new BroadcastChannel('BroadcastDisguise').onmessage=apply}catch{}
+})();
+</script>
+</head>
+<body>
+<dialog id="menu"><h1 id="who"></h1><div class="people" style="max-height:none;margin:14px 0"><button id="rename">Change username</button><button id="profile">Profile picture</button><button id="privacy">Who can add me</button><button id="block">Blocked people</button><button id="notify">Notifications</button><button id="out">Log out</button><button id="kill" class="danger">Delete account</button></div><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="dlg"><h1 id="dtitle"></h1><div id="dbody"></div><p id="derr" role="alert"></p><button id="dok"></button> <button id="dno">Cancel</button></dialog>
+<form id="auth" class="card">
+  <h1>Log in or sign up</h1>
+  <input id="user" placeholder="Username (or your linked email)" autocomplete="username" required>
+  <input id="pass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" required>
+  <input id="mail" type="email" placeholder="Recovery email (optional, sign up only)">
+  <button>Log in</button>
+  <button type="button" id="signup">Create account</button>
+  <button type="button" id="forgot">Reset password</button>
+  <p>If you add a recovery email, log in with that email instead of your username.</p>
+  <p id="msg" role="alert"></p>
+</form>
+<div id="app" hidden>
+  <aside><button id="dm">＋ New private chat</button><button id="group">＋ New group chat</button><div id="list" style="display:contents"></div><div id="foot"><button id="mebtn" title="Settings"></button></div></aside>
+  <main class="card"><div id="title">Pick or start a chat</div><div id="log"></div>
+    <form id="send" hidden><input id="text" placeholder="Message" maxlength="2000" autocomplete="off"><button>Send</button></form></main>
+</div>
+<script>
+// Your Firebase project config
+const config={
+  apiKey:"AIzaSyDjLCH6ZZc0Cll3kBTqCbBzdGf9G34hYeo",
+  authDomain:"complex-chat-3fcb0.firebaseapp.com",
+  databaseURL:"https://complex-chat-3fcb0-default-rtdb.firebaseio.com",
+  projectId:"complex-chat-3fcb0",
+  storageBucket:"complex-chat-3fcb0.firebasestorage.app",
+  messagingSenderId:"675459619782",
+  appId:"1:675459619782:web:664845fb9088770bfdb0c7"
+};
+const $=id=>document.getElementById(id);
+const say=t=>$('msg').textContent=t;
+firebase.initializeApp(config);
+const auth=firebase.auth(), db=firebase.database();
+let me=null, busy=false, current=null, messages=null;
+const chats={};
+const loginEmail=async v=>{
+  if(v.includes('@'))return v;
+  const n=v.toLowerCase();
+  return (/^[a-z0-9_]{3,20}$/.test(n)&&await get('logins/'+n))||n+'@users.example.com';
+};
+const get=async path=>(await db.ref(path).get()).val();
+
+const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(Boolean));return e};
+const avatar=(pic,name)=>pic?el('img',{className:'av',src:pic,alt:''}):el('span',{className:'av'},(name||'?')[0].toUpperCase());
+
+function modal(title,parts,ok,action){
+  $('dtitle').textContent=title;$('dbody').replaceChildren(...parts.filter(Boolean));$('derr').textContent='';
+  $('dok').textContent=ok;$('dok').disabled=false;
+  return new Promise(done=>{
+    $('dok').onclick=async()=>{
+      $('dok').disabled=true;
+      try{await action();$('dlg').onclose=null;$('dlg').close();done(true)}
+      catch(e){$('derr').textContent=e.message;$('dok').disabled=false}
+    };
+    $('dlg').onclose=()=>{if(!$('dlg').open)done(false)};$('dno').onclick=()=>$('dlg').close();
+    $('dlg').showModal();
+  });
+}
+const picInput=()=>el('input',{type:'file',accept:'image/*'});
+async function shrink(input){
+  const file=input.files[0];if(!file)return null;
+  const img=await createImageBitmap(file),side=Math.min(img.width,img.height),c=el('canvas',{width:96,height:96});
+  c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,96,96);
+  return c.toDataURL('image/jpeg',.8);
+}
+async function picker(skip={}){
+  const users=await get('users')||{};
+  const rows=Object.entries(users).filter(([id])=>id!==me.uid&&!skip[id]).map(([id,u])=>{
+    const box=el('input',{type:'checkbox',value:id});
+    return el('label',{className:'row'},box,avatar(u.pic,u.name),u.name);
+  });
+  const list=el('div',{className:'people'},...rows);
+  const search=el('input',{placeholder:'Search people',oninput:()=>rows.forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(search.value.toLowerCase()))});
+  const chosen=()=>Object.fromEntries([...list.querySelectorAll(':checked')].map(b=>[b.value,users[b.value].name]));
+  return {parts:[search,list],chosen};
+}
+
+let offset=0;
+db.ref('.info/serverTimeOffset').on('value',s=>offset=s.val()||0);
+const prefs=()=>{try{return JSON.parse(localStorage.getItem('notify-'+me.uid))||{mode:'off',ids:[]}}catch{return {mode:'off',ids:[]}}};
+function notifyMe(id,m){
+  const p=prefs();
+  if(p.mode==='off'||(p.mode==='some'&&!p.ids.includes(id)))return;
+  if(current===id&&document.hasFocus())return;
+  try{
+    const c=chats[id];
+    const n=new Notification(c.data?.group?m.name+' in '+c.name:m.name,{body:m.text,tag:id});
+    n.onclick=()=>{window.focus();show(id);n.close()};
+  }catch{}
+}
+$('mebtn').onclick=()=>$('menu').showModal();
+for(const b of ['privacy','block','rename','profile','notify','out','kill'])$(b).addEventListener('click',()=>$('menu').close());
+$('notify').onclick=()=>{
+  const p=prefs();
+  const mode=el('select',{},...[['off','Off'],['all','All chats'],['some','Only the chats I tick']].map(([v,t])=>el('option',{value:v},t)));
+  mode.value=p.mode;mode.style.cssText='background:#1c2330;color:#e8ecf3;padding:9px';
+  const rows=Object.entries(chats).map(([id,c])=>el('label',{className:'row'},el('input',{type:'checkbox',value:id,checked:p.ids.includes(id)}),c.name||'Chat'));
+  const list=el('div',{className:'people'},...rows);
+  list.hidden=p.mode!=='some';mode.onchange=()=>list.hidden=mode.value!=='some';
+  modal('Notifications',[mode,list],'Save',async()=>{
+    if(mode.value!=='off'){
+      if(!window.Notification)throw Error('This browser does not support notifications.');
+      if(await Notification.requestPermission()!=='granted')throw Error('Notifications are blocked. Allow them in your browser settings.');
+    }
+    localStorage.setItem('notify-'+me.uid,JSON.stringify({mode:mode.value,ids:[...list.querySelectorAll(':checked')].map(b=>b.value)}));
+  });
+};
+let blocked={};
+const saved=()=>{try{return JSON.parse(localStorage.getItem('accounts'))||{}}catch{return {}}};
+const keep=a=>{try{localStorage.setItem('accounts',JSON.stringify(a))}catch{}};
+async function canAdd(people){
+  for(const [uid,name] of Object.entries(people))
+    if(await get('users/'+uid+'/closed')||await get('blocks/'+uid+'/'+me.uid))throw Error(name+" doesn't want to be added to anything for now.");
+}
+$('privacy').onclick=async()=>{
+  const box=el('input',{type:'checkbox',checked:!await get('users/'+me.uid+'/closed')});
+  modal('Who can add me',[el('label',{className:'row'},box,'Let people add me to private and group chats')],'Save',()=>db.ref('users/'+me.uid+'/closed').set(!box.checked));
+};
+$('block').onclick=async()=>{
+  const p=await picker();
+  p.parts[1].querySelectorAll('input').forEach(b=>b.checked=!!blocked[b.value]);
+  modal('Blocked people',[el('p',{},'Tick a username to block it.'),...p.parts],'Save',async()=>{
+    const list={};for(const u in p.chosen())list[u]=true;
+    await db.ref('blocks/'+me.uid).set(list);
+  });
+};
+async function enter(user){
+  const profile=await get('users/'+user.uid);
+  if(!profile){await user.delete();return say('That sign up did not finish. Create the account again.')}
+  if(await get('banned/'+user.uid)){await auth.signOut();return say('This account has been banned.')}
+  me={uid:user.uid,name:profile.name};
+  db.ref('blocks/'+me.uid).on('value',v=>{blocked=v.val()||{};if(current)show(current)});
+  const all=saved();all[me.uid]={name:me.name,last:Date.now()};keep(all);
+  const old=Object.entries(all).find(([u,a])=>u!==me.uid&&Date.now()-a.last>30*864e5);
+  if(old)modal('Unused account',[el('p',{},old[1].name+" hasn't been used on this device for over 30 days. To get rid of it, log out, log in to it and choose Delete account.")],'OK',async()=>{});
+  $('who').textContent=me.name;
+  db.ref('users/'+me.uid+'/pic').on('value',s=>$('mebtn').replaceChildren(avatar(s.val(),me.name),el('span',{},me.name)));$('auth').hidden=true;
+  for(const id of ['app'])$(id).hidden=false;
+  const inbox=db.ref('inbox/'+me.uid);
+  inbox.on('child_added',s=>watch(s.key));
+  inbox.on('child_removed',s=>drop(s.key));
+}
+function watch(id){
+  const c=chats[id]={};
+  c.ref=db.ref('chats/'+id);
+  const seen=new Set();
+  c.note=db.ref('messages/'+id).limitToLast(1);
+  const since=Date.now()+offset;
+  c.note.on('child_added',s=>{
+    const m=s.val();
+    if(blocked[m.uid]||m.at<since||seen.has(s.key)||m.uid===me.uid||m.system)return;
+    seen.add(s.key);notifyMe(id,m);
+  },()=>{});
+  c.ref.on('value',s=>{
+    const d=s.val();if(!d)return;
+    c.data=d;
+    if(!d.group&&Object.keys(d.members||{}).length<2)return void endChat(id).catch(()=>{});
+    if(d.group){c.name=d.title;c.pic=d.pic;return draw()}
+    if(c.other)return;
+    c.other=db.ref('users/'+id.slice(3).split('_').find(u=>u!==me.uid));
+    c.other.on('value',u=>{c.name=u.val()?.name||'Deleted user';c.pic=u.val()?.pic;draw()});
+  },()=>{});
+}
+function drop(id){
+  chats[id]?.ref.off();chats[id]?.other?.off();chats[id]?.note?.off();delete chats[id];
+  if(current===id)show(null);draw();
+}
+function draw(){
+  $('list').replaceChildren(...Object.entries(chats).filter(([,c])=>c.name).map(([id,c])=>
+    el('button',{className:id===current?'on':'',onclick:()=>show(id)},avatar(c.pic,c.name),c.name)));
+  const c=chats[current];
+  $('title').replaceChildren(...(c?[avatar(c.pic,c.name),el('b',{},c.name),
+    c.data.owner===me.uid&&el('button',{onclick:()=>settings(current)},'Edit group'),
+    el('button',{className:'danger',onclick:()=>leaveAsk(current)},'Leave')].filter(Boolean):['Pick or start a chat']));
+}
+function show(id){
+  messages?.off();current=id;$('log').replaceChildren();$('send').hidden=!id;draw();
+  if(!id)return;
+  messages=db.ref('messages/'+id).limitToLast(100);
+  messages.on('value',snap=>{
+    const out=[];
+    snap.forEach(s=>{
+      const m=s.val();
+      if(blocked[m.uid])return;
+      if(m.system)return void out.push(el('div',{className:'sys'},m.name+' left the chat'));
+      const mine=m.uid===me.uid, ref=db.ref('messages/'+id+'/'+s.key);
+      out.push(el('div',{className:'m'+(mine?' me':''),tabIndex:0},
+        el('small',{},m.name+', '+new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(m.edited?' (edited)':'')),
+        m.text,mine&&el('div',{},
+          el('button',{onclick:()=>{
+            const box=el('input',{value:m.text,maxLength:2000});
+            modal('Edit message',[box],'Save',async()=>{if(box.value.trim())await ref.update({text:box.value.trim(),edited:true})});
+          }},'Edit'),
+          el('button',{onclick:()=>modal('Delete this message?',[],'Delete',()=>ref.remove())},'Delete'))));
+    });
+    $('log').replaceChildren(...out);$('log').scrollTop=$('log').scrollHeight;
+  });
+}
+
+async function addInbox(id,members){
+  for(const uid in members)await db.ref('inbox/'+uid+'/'+id).set(true);
+}
+$('dm').onclick=async()=>{
+  const p=await picker();
+  p.parts[1].onchange=e=>p.parts[1].querySelectorAll('input').forEach(b=>b.checked=b===e.target);
+  modal('New private chat',p.parts,'Start chat',async()=>{
+    const [[uid,name]=[]]=Object.entries(p.chosen());
+    if(!uid)throw Error('Pick a person.');
+    const id='dm_'+[me.uid,uid].sort().join('_'),members={[me.uid]:me.name,[uid]:name};
+    if(chats[id]?.data?.members?.[uid])return show(id);
+    await canAdd({[uid]:name});
+    try{await db.ref('chats/'+id).set({group:false,members})}
+    catch{for(const u in members)await db.ref('chats/'+id+'/members/'+u).set(members[u])}
+    await addInbox(id,members);
+  });
+};
+$('group').onclick=async()=>{
+  const p=await picker(),title=el('input',{placeholder:'Group name',maxLength:40}),file=picInput();
+  modal('New group chat',[title,el('label',{},'Group picture (optional) ',file),...p.parts],'Create group',async()=>{
+    const chosen=p.chosen(),pic=await shrink(file);
+    if(!title.value.trim()||!Object.keys(chosen).length)throw Error('Add a name and at least one person.');
+    await canAdd(chosen);
+    const id=db.ref('chats').push().key,members={[me.uid]:me.name,...chosen};
+    await db.ref('chats/'+id).set({group:true,title:title.value.trim(),pic,owner:me.uid,members});
+    await addInbox(id,members);
+  });
+};
+async function settings(id){
+  const d=chats[id].data,p=await picker(d.members),title=el('input',{value:d.title,maxLength:40}),file=picInput();
+  modal('Edit group',[title,el('label',{},'New picture ',file),el('p',{},'Add people'),...p.parts],'Save',async()=>{
+    const change={title:title.value.trim()||d.title},pic=await shrink(file),added=p.chosen();
+    await canAdd(added);
+    if(pic)change.pic=pic;
+    for(const u in added)change['members/'+u]=added[u];
+    await db.ref('chats/'+id).update(change);
+    await addInbox(id,added);
+  });
+}
+function endChat(id){
+  const other=id.slice(3).split('_').find(u=>u!==me.uid);
+  if(current===id)show(null);
+  return db.ref().update({['messages/'+id]:null,['chats/'+id]:null,['inbox/'+me.uid+'/'+id]:null,['inbox/'+other+'/'+id]:null});
+}
+async function leave(id,nextOwner){
+  if(id.startsWith('dm_'))return endChat(id);
+  await db.ref('messages/'+id).push({uid:me.uid,name:me.name,text:'left',system:true,at:firebase.database.ServerValue.TIMESTAMP});
+  const change={['members/'+me.uid]:null};
+  if(nextOwner)change.owner=nextOwner;
+  if(current===id)show(null);
+  await db.ref('chats/'+id).update(change);
+  await db.ref('inbox/'+me.uid+'/'+id).remove();
+}
+function leaveAsk(id){
+  const c=chats[id],others=Object.entries(c.data.members||{}).filter(([u])=>u!==me.uid);
+  const pick=c.data.owner===me.uid&&others.length&&el('select',{},...others.map(([u,n])=>el('option',{value:u},n)));
+  if(pick)pick.style.cssText='background:#1c2330;color:#e8ecf3;padding:9px';
+  const dm=!c.data.group;
+  return modal((dm?'Delete your chat with ':'Leave ')+c.name+'?',dm?[el('p',{},'This deletes the chat and all its messages for both of you.')]:pick?[el('p',{},'Choose the next owner'),pick]:[],dm?'Delete chat':'Leave',()=>leave(id,pick?pick.value:null));
+}
+auth.onAuthStateChanged(u=>{if(u&&!busy)enter(u).catch(e=>say(e.message))});
+
+$('auth').onsubmit=e=>{
+  e.preventDefault();say('');
+  loginEmail($('user').value.trim()).then(email=>auth.signInWithEmailAndPassword(email,$('pass').value))
+    .catch(()=>say('Login failed. Check your details. If you linked an email, use the email.'));
+};
+$('signup').onclick=async()=>{
+  const name=$('user').value.trim(),key=name.toLowerCase();
+  if(!/^[A-Za-z0-9_]{3,20}$/.test(name))return say('Usernames are 3 to 20 letters, numbers or _.');
+  busy=true;say('Creating account…');
+  try{
+    const {user}=await auth.createUserWithEmailAndPassword($('mail').value.trim()||crypto.randomUUID()+'@users.example.com',$('pass').value);
+    {
+      const all=saved();
+      for(const u in all)if(!await get('users/'+u))delete all[u];
+      keep(all);
+      if(Object.keys(all).length>=5){await user.delete();throw Error('You already have 5 accounts on this device. Delete one to create a new one.')}
+    }
+    try{
+      await db.ref('usernames/'+key).set(user.uid);
+    }catch{await user.delete();throw Error('That username is taken.')}
+    await db.ref('users/'+user.uid).set({name});
+    if(user.email.endsWith('@users.example.com'))await db.ref('logins/'+key).set(user.email);
+    say('');await enter(user);
+  }catch(e){say(e.code==='auth/email-already-in-use'?'That username or email is already used.':e.message)}
+  busy=false;
+};
+$('forgot').onclick=()=>{
+  const email=$('user').value.trim();
+  if(!email.includes('@'))return say('Type your linked email in the first box. Accounts without one cannot be recovered.');
+  auth.sendPasswordResetEmail(email).then(()=>say('If that email has an account, a reset link is on its way.')).catch(e=>say(e.message));
+};
+$('out').onclick=()=>auth.signOut().then(()=>location.reload());
+$('rename').onclick=()=>{
+  const box=el('input',{value:me.name,maxLength:20});
+  modal('Change username',[box],'Save',async()=>{
+    const name=box.value.trim(),old=me.name.toLowerCase(),key=name.toLowerCase(),email=auth.currentUser.email;
+    if(!/^[A-Za-z0-9_]{3,20}$/.test(name))throw Error('Usernames are 3 to 20 letters, numbers or _.');
+    const change={['users/'+me.uid+'/name']:name};
+    if(key!==old){
+      change['usernames/'+key]=me.uid;change['usernames/'+old]=null;
+      if(email.endsWith('@users.example.com')){change['logins/'+key]=email;change['logins/'+old]=null}
+    }
+    try{await db.ref().update(change)}catch{throw Error('That username is taken.')}
+    me.name=$('who').textContent=$('mebtn').lastChild.textContent=name;
+    for(const id in chats)await db.ref('chats/'+id+'/members/'+me.uid).set(name);
+  });
+};
+$('profile').onclick=()=>{
+  const file=picInput();
+  modal('Profile picture',[file],'Save',async()=>{
+    const pic=await shrink(file);if(!pic)throw Error('Choose an image first.');
+    await db.ref('users/'+me.uid+'/pic').set(pic);
+  });
+};
+$('kill').onclick=()=>{
+  const pass=el('input',{type:'password',placeholder:'Your password'});
+  modal('Delete account',[el('p',{},'This cannot be undone. Messages you sent stay in chats.'),pass],'Delete account',async()=>{
+    const u=auth.currentUser;
+    await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pass.value));
+    setTimeout(async()=>{
+      try{
+        for(const id of Object.keys(chats))if(!await leaveAsk(id))return;
+        await db.ref().update({['usernames/'+me.name.toLowerCase()]:null,['logins/'+me.name.toLowerCase()]:null,['users/'+me.uid]:null});
+        await u.delete();const all=saved();delete all[me.uid];keep(all);location.reload();
+      }catch(e){modal('Could not delete the account',[el('p',{},e.message)],'OK',async()=>{})}
+    });
+  });
+};
+$('send').onsubmit=e=>{
+  e.preventDefault();
+  const text=$('text').value.trim();if(!text)return;
+  $('text').value='';
+  db.ref('messages/'+current).push({uid:me.uid,name:me.name,text,at:firebase.database.ServerValue.TIMESTAMP}).catch(e=>$('text').value=text);
+};
+</script>
+</body>
+</html>

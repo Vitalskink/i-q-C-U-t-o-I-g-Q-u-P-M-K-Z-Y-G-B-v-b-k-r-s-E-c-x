@@ -170,32 +170,6 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
   .toast.err { border-color: #7f1d1d; color: #fecaca; }
 
-  .modal {
-    position: fixed; inset: 0; z-index: 60; display: flex;
-    align-items: center; justify-content: center; padding: 20px;
-    background: rgba(3, 6, 12, .72);
-  }
-  .modal[hidden] { display: none; }
-  .modal-card {
-    width: min(560px, 100%); max-height: 90vh; overflow: auto;
-    background: var(--panel2); border: 1px solid var(--line);
-    border-radius: 16px; padding: 22px 22px 18px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
-  }
-  .modal-card h2 { margin: 0 0 6px; font-size: 18px; }
-  .modal-card p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
-  .modal-card code { color: #c7d2fe; }
-  #betaText {
-    width: 100%; min-height: 190px; resize: vertical;
-    background: #0d1422; color: var(--text);
-    border: 1px solid var(--line); border-radius: 10px;
-    padding: 10px 12px; font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
-  }
-  .modal-actions {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
-    justify-content: flex-end;
-  }
-
   @media (max-width: 640px) {
     header, main, footer { padding-left: 16px; padding-right: 16px; }
     .grid { grid-template-columns: 1fr; }
@@ -238,29 +212,11 @@
   <footer>
     <div id="selInfo">No mods selected</div>
     <div class="foot-actions">
-      <button id="betaBtn" class="ghost" title="Choose which mods show the Beta badge">Beta list</button>
       <button id="refreshBtn" class="ghost" title="Re-read the mod list">Refresh</button>
       <button id="saveBtn" class="ghost" title="Download the selected mods into this browser so they play offline">Save offline</button>
       <button id="startBtn" class="start">Start &#9654;</button>
     </div>
   </footer>
-</div>
-
-<div id="betaModal" class="modal" hidden>
-  <div class="modal-card">
-    <h2>Beta list</h2>
-    <p>
-      One mod folder per line. Lines starting with <code>#</code> are ignored.
-      The blue <b>Beta</b> badge comes from <code>mods/beta.txt</code>.
-    </p>
-    <textarea id="betaText" spellcheck="false"></textarea>
-    <div class="modal-actions">
-      <button id="betaClose" class="ghost">Close</button>
-      <button id="betaReset" class="ghost" title="Ignore the saved copy and use mods/beta.txt again">Use shipped file</button>
-      <button id="betaDownload" title="Save this list as beta.txt, then put it in g/g/fnf/mods/">Download beta.txt</button>
-      <button id="betaSave" class="primary" title="Use this list in this browser right now">Save on this device</button>
-    </div>
-  </div>
 </div>
 
 <div id="toast" class="toast"></div>
@@ -271,7 +227,6 @@
 
   var MODS_KEY = 'gamsFnfMods';
   var MANAGED_KEY = 'gamsFnfManaged';
-  var BETA_KEY = 'gamsFnfBetaList';
   var DB_NAME = 'gams-fnf-offline';
   var DB_STORE = 'zips';
   var WARNING = 'More than 1 mod can potentially cause bugs and/or crashes.';
@@ -287,7 +242,6 @@
     hosted: {},
     hostedVersion: null,
     betaFile: new Set(),
-    betaOverride: null,
     loading: false,
     saving: false
   };
@@ -302,9 +256,6 @@
   var startBtn = document.getElementById('startBtn');
   var saveBtn = document.getElementById('saveBtn');
   var refreshBtn = document.getElementById('refreshBtn');
-  var betaBtn = document.getElementById('betaBtn');
-  var betaModal = document.getElementById('betaModal');
-  var betaText = document.getElementById('betaText');
   var toastTimer = null;
 
   function lsGet(key) {
@@ -325,10 +276,7 @@
   }
 
   /* ---- beta badge list ------------------------------------------------
-     The badge is controlled by mods/beta.txt, one mod folder per line.
-     A list saved in this browser overrides the shipped file so it can be
-     changed without editing the site; "Download beta.txt" writes the file
-     back out to put in the repo. */
+     The badge is controlled by mods/beta.txt, one mod folder per line. */
   function parseBetaList(text) {
     var set = new Set();
     String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).forEach(function (line) {
@@ -339,27 +287,8 @@
     return set;
   }
 
-  function formatBetaList(set) {
-    return Array.from(set || []).sort(function (a, b) {
-      return a.localeCompare(b);
-    }).join('\n');
-  }
-
-  function readBetaOverride() {
-    var raw = lsGet(BETA_KEY);
-    if (!raw) return null;
-    try {
-      var value = JSON.parse(raw);
-      return Array.isArray(value) ? new Set(value.filter(Boolean)) : null;
-    } catch (e) { return null; }
-  }
-
-  function betaList() {
-    return state.betaOverride || state.betaFile;
-  }
-
   function applyBeta() {
-    var list = betaList();
+    var list = state.betaFile;
     state.mods.forEach(function (mod) { mod.beta = list.has(mod.folder); });
   }
 
@@ -371,38 +300,6 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.text();
     }).then(parseBetaList);
-  }
-
-  function refreshBeta() {
-    state.betaOverride = readBetaOverride();
-    applyBeta();
-    render();
-  }
-
-  function openBetaEditor() {
-    betaText.value = formatBetaList(betaList());
-    betaModal.hidden = false;
-    betaText.focus();
-  }
-
-  function closeBetaEditor() {
-    betaModal.hidden = true;
-  }
-
-  function downloadBeta() {
-    var text = '# Friday Night Funkin\' \u2014 Beta mods\n' +
-      '# One mod folder per line. Lines starting with # are ignored.\n\n' +
-      betaText.value.replace(/\r\n/g, '\n').replace(/^\n+|\n+$/g, '') + '\n';
-    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'beta.txt';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-    toast('Put the downloaded beta.txt in g/g/fnf/mods/.');
   }
 
   function fmtBytes(n) {
@@ -608,39 +505,46 @@
       var filesOk = both[0];
       var mods = both[1];
 
-      if (!mods) {
-        if (filesOk) {
-          mods = Object.keys(state.hosted).map(function (folder) {
-            var entry = state.hosted[folder] || {};
-            return {
-              folder: folder,
-              title: entry.title || folder,
-              author: '',
-              description: '',
-              hasIcon: true,
-              bytes: entry.bytes || 0,
-              files: (entry.files || []).length
-            };
-          });
-        } else {
-          mods = [];
+      var offlineP = filesOk ? Promise.resolve([]) : readOfflineMods();
+      return offlineP.then(function (savedMods) {
+        if (!mods) {
+          if (filesOk) {
+            mods = Object.keys(state.hosted).map(function (folder) {
+              var entry = state.hosted[folder] || {};
+              return {
+                folder: folder,
+                title: entry.title || folder,
+                author: '',
+                description: '',
+                hasIcon: true,
+                bytes: entry.bytes || 0,
+                files: (entry.files || []).length
+              };
+            });
+          } else if (savedMods.length) {
+            mods = savedMods;
+          } else {
+            mods = [];
+          }
         }
-      }
 
-      state.mods = mods;
-      state.betaOverride = readBetaOverride();
-      applyBeta();
-      state.selected = new Set(readSaved());
-      if (filesOk) {
-        setStatus('Ready', 'ok',
-          (LOCAL ? 'Mods load from this folder. ' : 'Mods load from the website, so they work on any device with internet. ') +
-          'Press Start to play, or Save offline to keep a copy in this browser.');
-      } else {
-        setStatus('Offline', 'warn',
-          'Could not reach the mod files. Check your internet connection, then press Refresh.');
-      }
-      done();
-      return filesOk;
+        state.mods = mods;
+        applyBeta();
+        state.selected = new Set(readSaved());
+        if (filesOk) {
+          setStatus('Ready', 'ok',
+            (LOCAL ? 'Mods load from this folder. ' : 'Mods load from the website, so they work on any device with internet. ') +
+            'Press Start to play, or Save offline to keep a copy in this browser.');
+        } else if (mods.length) {
+          setStatus('Offline', 'warn',
+            'Showing mods saved in this browser. Press Refresh when you have a connection.');
+        } else {
+          setStatus('Offline', 'warn',
+            'Could not reach the mod files. Check your internet connection, then press Refresh.');
+        }
+        done();
+        return filesOk;
+      });
     }).catch(function () {
       state.mods = [];
       state.selected = new Set(readSaved());
@@ -648,6 +552,38 @@
         'Could not reach the mod list. Check your internet connection, then press Refresh.');
       done();
       return false;
+    });
+  }
+
+  /* When the mod server cannot be reached, list the mods that were kept in
+     this browser by "Save offline" so they stay visible and playable. */
+  function readOfflineMods() {
+    return dbAll().then(function (records) {
+      var byFolder = {};
+      (records || []).forEach(function (record) {
+        if (!record || !Array.isArray(record.mods)) return;
+        var metaBy = {};
+        (Array.isArray(record.meta) ? record.meta : []).forEach(function (m) {
+          if (m && m.folder) metaBy[m.folder] = m;
+        });
+        record.mods.forEach(function (folder) {
+          if (!folder || byFolder[folder]) return;
+          var m = metaBy[folder] || {};
+          byFolder[folder] = {
+            folder: folder,
+            title: m.title || folder,
+            author: m.author || '',
+            description: m.description || '',
+            apiVersion: m.apiVersion || '',
+            modVersion: m.modVersion || '',
+            hasIcon: false,
+            bytes: Number(m.bytes) || 0,
+            files: Number(m.files) || 0,
+            offlineOnly: true
+          };
+        });
+      });
+      return Object.keys(byFolder).map(function (key) { return byFolder[key]; });
     });
   }
 
@@ -673,9 +609,14 @@
 
   function render() {
     grid.innerHTML = '';
-    empty.hidden = state.mods.length > 0;
+    var visibleMods = state.mods.filter(function (mod) {
+      if (!mod.offlineOnly) return true;
+      var info = modSavedState(mod.folder);
+      return info.saved || info.stale;
+    });
+    empty.hidden = visibleMods.length > 0;
 
-    state.mods.forEach(function (mod) {
+    visibleMods.forEach(function (mod) {
       var card = document.createElement('article');
       card.className = 'card' + (state.selected.has(mod.folder) ? ' on' : '');
 
@@ -743,8 +684,9 @@
         onlineChip.title = 'Loads from the website, so it works without a local copy';
         meta.appendChild(onlineChip);
       }
-      var modSaved = state.saved.has(mod.folder);
-      var modStale = modSaved && state.savedStale.has(mod.folder);
+      var modSavedInfo = modSavedState(mod.folder);
+      var modSaved = modSavedInfo.saved || modSavedInfo.stale;
+      var modStale = modSavedInfo.stale;
       if (modSaved) {
         var savedChip = chip(modStale ? 'Offline copy is old' : 'Saved offline');
         savedChip.className += modStale ? ' stale' : ' saved';
@@ -949,6 +891,18 @@
     });
   }
 
+  /* A mod can be part of a saved selection with several mods, whose key
+     joins every folder with NUL. Check membership in any matching record. */
+  function modSavedState(folder) {
+    var saved = false, stale = false;
+    Array.from(state.saved).forEach(function (key) {
+      if (key.split('\u0000').indexOf(folder) < 0) return;
+      if (state.savedStale.has(key)) stale = true;
+      else saved = true;
+    });
+    return { saved: saved, stale: !saved && stale };
+  }
+
   function refreshSaved() {
     return dbAll().then(function (records) {
       state.saved = new Set();
@@ -995,9 +949,18 @@
     })
       .then(function (blob) {
         if (!blob || !blob.size) throw new Error('the download was empty');
+        var meta = state.mods.filter(function (m) { return list.indexOf(m.folder) >= 0; })
+          .map(function (m) {
+            return {
+              folder: m.folder, title: m.title, author: m.author,
+              description: m.description, apiVersion: m.apiVersion,
+              modVersion: m.modVersion, bytes: m.bytes, files: m.files
+            };
+          });
         return dbPut({
           key: selKey(list),
           mods: list,
+          meta: meta,
           blob: blob,
           size: blob.size,
           version: state.hostedVersion,
@@ -1013,6 +976,12 @@
           restoreStatus();
           render();
           toast((label || 'Mod') + ' saved for offline play (' + fmtBytes(size) + ').');
+          /* Keeps the FNF menu+engine offline so the saved mod stays playable. */
+          try {
+            if (window.parent && window.parent !== window && typeof window.parent.__gamsCacheFnf === 'function') {
+              window.parent.__gamsCacheFnf();
+            }
+          } catch (e) { /* not inside the hub shell */ }
         });
       })
       .catch(function (err) {
@@ -1084,29 +1053,6 @@
     else saveOffline(list, 'Selection');
   });
   startBtn.addEventListener('click', startGame);
-
-  betaBtn.addEventListener('click', openBetaEditor);
-  document.getElementById('betaClose').addEventListener('click', closeBetaEditor);
-  document.getElementById('betaSave').addEventListener('click', function () {
-    var set = parseBetaList(betaText.value);
-    lsSet(BETA_KEY, JSON.stringify(Array.from(set)));
-    refreshBeta();
-    closeBetaEditor();
-    toast('Beta list saved on this device.');
-  });
-  document.getElementById('betaReset').addEventListener('click', function () {
-    try { localStorage.removeItem(BETA_KEY); } catch (e) { /* ignore */ }
-    refreshBeta();
-    closeBetaEditor();
-    toast('Using mods/beta.txt again.');
-  });
-  document.getElementById('betaDownload').addEventListener('click', downloadBeta);
-  betaModal.addEventListener('click', function (event) {
-    if (event.target === betaModal) closeBetaEditor();
-  });
-  document.addEventListener('keydown', function (event) {
-    if ((event.key === 'Escape' || event.keyCode === 27) && !betaModal.hidden) closeBetaEditor();
-  });
 
   load();
 })();

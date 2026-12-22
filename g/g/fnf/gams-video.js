@@ -142,6 +142,10 @@
     return true;
   }
 
+  /* The asset-fallback block below runs in its own closure and also needs
+     this fix, so make it reachable there. */
+  window.__gamsSoundCompleteFix = installSoundCompleteFix;
+
   function install() {
     var NetStream = hx('openfl.net.NetStream');
     if (!NetStream || !NetStream.prototype || typeof NetStream.prototype.play !== 'function') return false;
@@ -205,6 +209,8 @@
   'use strict';
   if (window.__gamsAssetFallback) return;
   window.__gamsAssetFallback = true;
+
+  var installSoundCompleteFix = window.__gamsSoundCompleteFix || function () { return false; };
 
   function hx(name) {
     var classes = (typeof globalThis !== 'undefined' && globalThis.__hx) || window.__hx;
