@@ -240,7 +240,7 @@
     saved: new Set(),
     savedStale: new Set(),
     hosted: {},
-    hostedVersion: null,
+    hostedOk: false,
     betaFile: new Set(),
     loading: false,
     saving: false
@@ -452,6 +452,46 @@
   /* ---- per-mod file lists ---------------------------------------------
      hosted.json lists every file of every mod (the same files that are
      already in the repo), so the zip can be rebuilt on demand. */
+  /* The site-wide hosted.json hash changes on every push, even when a mod
+     did not change. An offline copy is only old when one of its own mods
+     has a different file list. */
+  function modSignature(entry) {
+    if (!entry || !Array.isArray(entry.files)) return '';
+    var parts = entry.files.map(function (file) {
+      var p = String((file && file.path) || '').replace(/^mods\//, '');
+      return p + '\u0000' + (Number(file && file.size) || 0);
+    });
+    parts.sort();
+    return parts.join('\n');
+  }
+
+  function savedModStale(folder, record, current) {
+    var entry = current && current[folder];
+    if (!entry || !Array.isArray(entry.files) || !entry.files.length) return true;
+    if (record.signatures && typeof record.signatures === 'object') {
+      return record.signatures[folder] !== modSignature(entry);
+    }
+    /* Saves from before per-mod signatures only have overall size/count. */
+    var meta = null;
+    (Array.isArray(record.meta) ? record.meta : []).forEach(function (m) {
+      if (m && m.folder === folder) meta = m;
+    });
+    if (meta) {
+      if (meta.bytes != null && Number(meta.bytes) !== Number(entry.bytes || 0)) return true;
+      if (meta.files != null && Number(meta.files) !== entry.files.length) return true;
+    }
+    return false;
+  }
+
+  function recordStale(record, current) {
+    if (!state.hostedOk || !record || !Array.isArray(record.mods) || !record.mods.length) return false;
+    current = current || state.hosted || {};
+    for (var i = 0; i < record.mods.length; i++) {
+      if (savedModStale(record.mods[i], record, current)) return true;
+    }
+    return false;
+  }
+
   function readHosted() {
     var url;
     try { url = new URL('mods/hosted.json', document.baseURI).href; }
@@ -460,8 +500,8 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function (data) {
-      state.hostedVersion = (data && (data.contentHash || data.generatedAt)) || null;
-      return (data && data.mods && typeof data.mods === 'object') ? data.mods : {};
+      state.hostedOk = !!(data && data.mods && typeof data.mods === 'object');
+      return state.hostedOk ? data.mods : {};
     });
   }
 
@@ -495,7 +535,7 @@
 
     var filesP = readHosted()
       .then(function (map) { state.hosted = map; return true; })
-      .catch(function () { state.hosted = {}; return false; });
+      .catch(function () { state.hosted = {}; state.hostedOk = false; return false; });
     var listP = readManifest().catch(function () { return null; });
     var betaP = readBetaFile()
       .then(function (set) { state.betaFile = set; return true; })
@@ -910,9 +950,7 @@
       (records || []).forEach(function (record) {
         if (!record || typeof record.key !== 'string') return;
         state.saved.add(record.key);
-        if (state.hostedVersion && record.version !== state.hostedVersion) {
-          state.savedStale.add(record.key);
-        }
+        if (recordStale(record)) state.savedStale.add(record.key);
       });
       return true;
     }).catch(function () {
@@ -957,13 +995,18 @@
               modVersion: m.modVersion, bytes: m.bytes, files: m.files
             };
           });
+        var signatures = {};
+        list.forEach(function (folder) {
+          var entry = hostedEntry(folder);
+          if (entry) signatures[folder] = modSignature(entry);
+        });
         return dbPut({
           key: selKey(list),
           mods: list,
           meta: meta,
+          signatures: signatures,
           blob: blob,
           size: blob.size,
-          version: state.hostedVersion,
           savedAt: Date.now()
         }).then(function (ok) {
           if (!ok) throw new Error('the browser refused to store it (storage full?)');

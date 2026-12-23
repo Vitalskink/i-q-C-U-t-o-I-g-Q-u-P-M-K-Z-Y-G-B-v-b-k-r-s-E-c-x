@@ -161,17 +161,56 @@
 
 		/* ---- per-mod file lists ---------------------------------------- */
 		var hostedPromise = null;
-		var hostedVersion = null;
+		var hostedOk = false;
 		function hostedMap() {
 			if (hostedPromise) return hostedPromise;
 			hostedPromise = fetch(new URL('mods/hosted.json', document.baseURI).href, { cache: 'no-store' })
 				.then(function (res) { return res.ok ? res.json() : null; })
 				.then(function (data) {
-					hostedVersion = (data && (data.contentHash || data.generatedAt)) || null;
-					return (data && data.mods && typeof data.mods === 'object') ? data.mods : {};
+					var ok = !!(data && data.mods && typeof data.mods === 'object');
+					hostedOk = ok;
+					return ok ? data.mods : {};
 				})
-				.catch(function () { return {}; });
+				.catch(function () { hostedOk = false; return {}; });
 			return hostedPromise;
+		}
+
+		/* An offline copy is old only when one of its own mods changed.
+		   hosted.json's site-wide contentHash changes on every push, so it
+		   must not be used to discard copies of untouched mods. */
+		function modSignature(entry) {
+			if (!entry || !Array.isArray(entry.files)) return '';
+			var parts = entry.files.map(function (file) {
+				var p = String((file && file.path) || '').replace(/^mods\//, '');
+				return p + '\u0000' + (Number(file && file.size) || 0);
+			});
+			parts.sort();
+			return parts.join('\n');
+		}
+
+		function savedModStale(folder, record, current) {
+			var entry = current && current[folder];
+			if (!entry || !Array.isArray(entry.files) || !entry.files.length) return true;
+			if (record.signatures && typeof record.signatures === 'object') {
+				return record.signatures[folder] !== modSignature(entry);
+			}
+			var meta = null;
+			(Array.isArray(record.meta) ? record.meta : []).forEach(function (m) {
+				if (m && m.folder === folder) meta = m;
+			});
+			if (meta) {
+				if (meta.bytes != null && Number(meta.bytes) !== Number(entry.bytes || 0)) return true;
+				if (meta.files != null && Number(meta.files) !== entry.files.length) return true;
+			}
+			return false;
+		}
+
+		function recordStale(record, current) {
+			if (!hostedOk || !record || !Array.isArray(record.mods) || !record.mods.length) return false;
+			for (var i = 0; i < record.mods.length; i++) {
+				if (savedModStale(record.mods[i], record, current || {})) return true;
+			}
+			return false;
 		}
 
 		var zipCache = {};
@@ -266,17 +305,16 @@
 			if (urlCache[key] !== undefined) return Promise.resolve(urlCache[key]);
 			/* Check the current index first. A copy saved before a mod update
 			   would otherwise keep loading the old scripts forever. */
-			return hostedMap().then(function () {
-				return dbGet(key);
-			}).then(function (record) {
-				if (record && record.blob && hostedVersion &&
-				    record.version !== hostedVersion) {
-					urlCache[key] = null;
-					return null;
-				}
-				var url = (record && record.blob) ? URL.createObjectURL(record.blob) : null;
-				urlCache[key] = url;
-				return url;
+			return hostedMap().then(function (map) {
+				return dbGet(key).then(function (record) {
+					if (record && record.blob && recordStale(record, map)) {
+						urlCache[key] = null;
+						return null;
+					}
+					var url = (record && record.blob) ? URL.createObjectURL(record.blob) : null;
+					urlCache[key] = url;
+					return url;
+				});
 			}).catch(function () { urlCache[key] = null; return null; });
 		}
 
