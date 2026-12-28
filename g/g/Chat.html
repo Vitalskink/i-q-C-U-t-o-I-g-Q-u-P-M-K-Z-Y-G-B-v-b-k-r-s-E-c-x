@@ -79,8 +79,12 @@ dialog::backdrop{background:#000a}
   <p>If you add a recovery email, log in with that email instead of your username.</p>
   <p id="msg" role="alert"></p>
 </form>
+<div id="banned" class="card" hidden style="margin:auto;width:min(380px,92%);padding:24px;text-align:center">
+  <h1 class="danger">You are banned</h1>
+  <p>You can't log in or create a new account until an admin unbans you.</p>
+</div>
 <div id="app" hidden>
-  <aside><button id="dm">＋ New private chat</button><button id="group">＋ New group chat</button><div id="list" style="display:contents"></div><div id="foot"><button id="mebtn" title="Settings"></button></div></aside>
+  <aside><button id="dm">＋ New private chat</button><button id="group">＋ New group chat</button><div id="list" style="display:contents"></div><div id="foot"><button id="mebtn" title="Settings"></button><button id="admin" hidden>Admin</button></div></aside>
   <main class="card"><div id="title">Pick or start a chat</div><div id="log"></div>
     <form id="send" hidden><input id="text" placeholder="Message" maxlength="2000" autocomplete="off"><button>Send</button></form></main>
 </div>
@@ -173,7 +177,68 @@ $('notify').onclick=()=>{
     localStorage.setItem('notify-'+me.uid,JSON.stringify({mode:mode.value,ids:[...list.querySelectorAll(':checked')].map(b=>b.value)}));
   });
 };
-let blocked={};
+let blocked={},names={};
+function lock(uid){
+  try{localStorage.setItem('banned',uid)}catch{}
+  me=null;messages?.off();
+  if($('dlg').open)$('dlg').close();
+  if($('menu').open)$('menu').close();
+  $('auth').hidden=$('app').hidden=true;$('banned').hidden=false;
+  auth.signOut();
+  db.ref('banned/'+uid).on('value',s=>{
+    if(s.val())return;
+    try{localStorage.removeItem('banned')}catch{}
+    location.reload();
+  });
+}
+// Is any account that was used in this browser banned?
+async function checkBanned(){
+  let mark=null;try{mark=localStorage.getItem('banned')}catch{}
+  for(const uid of [mark,...Object.keys(saved())].filter(Boolean))
+    if(await get('banned/'+uid).catch(()=>uid===mark)){lock(uid);return true}
+  return false;
+}
+async function editUser(uid,user){
+  const title=el('input',{value:user.name,maxLength:20}),file=picInput();
+  const remove=el('input',{type:'checkbox'}),reason=el('input',{placeholder:'Reason (the user will see this)',maxLength:300});
+  await modal('Edit '+user.name,[el('label',{},'Username ',title),el('label',{},'New picture ',file),
+    el('label',{className:'row'},remove,'Remove picture'),reason],'Save',async()=>{
+    const name=title.value.trim(),old=user.name.toLowerCase(),key=name.toLowerCase(),why=reason.value.trim();
+    if(!/^[A-Za-z0-9_]{3,20}$/.test(name))throw Error('Usernames are 3 to 20 letters, numbers or _.');
+    const pic=remove.checked?null:await shrink(file);
+    const newName=name!==user.name,newPic=remove.checked?!!user.pic:!!pic;
+    if(!newName&&!newPic)throw Error('Nothing to change.');
+    if(!why)throw Error('Give a reason.');
+    const change={};
+    if(newName){
+      change['users/'+uid+'/name']=name;
+      // The old name stays reserved and still works for logging in.
+      if(key!==old){
+        change['usernames/'+key]=uid;
+        change['logins/'+key]=await get('logins/'+old)||old+'@users.example.com';
+      }
+    }
+    if(newPic)change['users/'+uid+'/pic']=pic;
+    change['notices/'+uid+'/'+db.ref('notices').push().key]={name:newName,pic:newPic,reason:why,at:firebase.database.ServerValue.TIMESTAMP};
+    try{await db.ref().update(change)}catch{throw Error('That did not work. The name may be taken, or this is an admin.')}
+    if(newName){
+      const theirs=await get('inbox/'+uid)||{};
+      for(const id in theirs)await db.ref('chats/'+id+'/members/'+uid).set(name).catch(()=>{});
+    }
+  });
+}
+async function showNotices(){
+  const all=await get('notices/'+me.uid);
+  if(!all)return false;
+  const lines=Object.values(all).map(n=>{
+    const what=[n.name&&'username',n.pic&&'profile picture'].filter(Boolean).join(' and ');
+    return el('p',{},'An admin has changed your '+what+' because: '+n.reason);
+  });
+  await modal('Account changed',[...lines,el('p',{},'Your username is now '+me.name+'.')],'OK',async()=>{
+    for(const k in all)await db.ref('notices/'+me.uid+'/'+k).remove();
+  });
+  return true;
+}
 const saved=()=>{try{return JSON.parse(localStorage.getItem('accounts'))||{}}catch{return {}}};
 const keep=a=>{try{localStorage.setItem('accounts',JSON.stringify(a))}catch{}};
 async function canAdd(people){
@@ -204,15 +269,43 @@ async function purge(id){
   if(old.exists())await db.ref('messages/'+id).update(gone);
 }
 setInterval(()=>{for(const id in chats)purge(id).catch(()=>{});if(current)show(current)},36e5);
+$('admin').onclick=async()=>{
+  const users=await get('users')||{},banned=await get('banned')||{};
+  const rows=Object.entries(users).filter(([u])=>u!==me.uid).map(([u,p])=>{
+    const b=el('button',{type:'button'}),label=()=>{b.textContent=banned[u]?'Unban':'Ban';b.className=banned[u]?'':'danger'};
+    label();
+    const edit=el('button',{type:'button',onclick:()=>{$('dlg').close();editUser(u,p)}},'Edit');
+    edit.style.marginLeft='auto';
+    b.onclick=async()=>{
+      b.disabled=true;$('derr').textContent='';
+      try{await db.ref('banned/'+u).set(banned[u]?null:true);banned[u]=!banned[u];label()}
+      catch{$('derr').textContent='That did not work. Admins cannot be banned.'}
+      b.disabled=false;
+    };
+    return el('div',{className:'row'},avatar(p.pic,p.name),p.name,edit,b);
+  });
+  const search=el('input',{placeholder:'Search people',oninput:()=>rows.forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(search.value.toLowerCase()))});
+  modal('Admin: edit, ban or unban',[search,el('div',{className:'people'},...rows)],'Done',async()=>{});
+};
 async function enter(user){
   const profile=await get('users/'+user.uid);
   if(!profile){await user.delete();return say('That sign up did not finish. Create the account again.')}
-  if(await get('banned/'+user.uid)){await auth.signOut();return say('This account has been banned.')}
+  if(await get('banned/'+user.uid))return lock(user.uid);
   me={uid:user.uid,name:profile.name};
   db.ref('blocks/'+me.uid).on('value',v=>{blocked=v.val()||{};if(current)show(current)});
+  db.ref('banned/'+me.uid).on('value',v=>{if(v.val())lock(user.uid)});
+  db.ref('users').on('value',s=>{
+    const next={};s.forEach(u=>{next[u.key]=u.val().name});
+    if(JSON.stringify(next)===JSON.stringify(names))return;
+    names=next;
+    if(!me)return;
+    if(names[me.uid]){me.name=$('who').textContent=names[me.uid];const tag=$('mebtn').querySelector('span:last-child');if(tag)tag.textContent=me.name}
+    if(current)show(current);
+  });
+  get('admins/'+me.uid).then(a=>$('admin').hidden=a!==true).catch(()=>{});
   const all=saved();all[me.uid]={name:me.name,last:Date.now()};keep(all);
   const old=Object.entries(all).find(([u,a])=>u!==me.uid&&Date.now()-a.last>30*864e5);
-  if(old)modal('Unused account',[el('p',{},old[1].name+" hasn't been used on this device for over 30 days. To get rid of it, log out, log in to it and choose Delete account.")],'OK',async()=>{});
+  if(!await showNotices()&&old)modal('Unused account',[el('p',{},old[1].name+" hasn't been used on this device for over 30 days. To get rid of it, log out, log in to it and choose Delete account.")],'OK',async()=>{});
   $('who').textContent=me.name;
   db.ref('users/'+me.uid+'/pic').on('value',s=>$('mebtn').replaceChildren(avatar(s.val(),me.name),el('span',{},me.name)));$('auth').hidden=true;
   for(const id of ['app'])$(id).hidden=false;
@@ -263,14 +356,14 @@ function show(id){
     snap.forEach(s=>{
       const m=s.val();
       if(blocked[m.uid]||m.at<now()-LIFE)return;
-      if(m.system)return void out.push(el('div',{className:'sys'},m.name+' left the chat'));
+      if(m.system)return void out.push(el('div',{className:'sys'},(names[m.uid]||m.name)+' left the chat'));
       const mine=m.uid===me.uid, ref=db.ref('messages/'+id+'/'+s.key);
       out.push(el('div',{className:'m'+(mine?' me':''),tabIndex:0},
-        el('small',{},m.name+', '+new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(m.edited?' (edited)':'')+', deletes in '+Math.max(1,Math.ceil((m.at+LIFE-now())/864e5))+'d'),
+        el('small',{},(names[m.uid]||m.name)+', '+new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(m.edited?' (edited)':'')+', deletes in '+Math.max(1,Math.ceil((m.at+LIFE-now())/864e5))+'d'),
         m.text,mine&&el('div',{},
           el('button',{onclick:()=>{
             const box=el('input',{value:m.text,maxLength:2000});
-            modal('Edit message',[box],'Save',async()=>{if(box.value.trim())await ref.update({text:box.value.trim(),edited:true})});
+            modal('Edit message',[box],'Save',async()=>{if(box.value.trim())await ref.update({text:box.value.trim(),edited:true,name:me.name})});
           }},'Edit'),
           el('button',{onclick:()=>modal('Delete this message?',[],'Delete',()=>ref.remove())},'Delete'))));
     });
@@ -339,6 +432,7 @@ function leaveAsk(id){
   const dm=!c.data.group;
   return modal((dm?'Delete your chat with ':'Leave ')+c.name+'?',dm?[el('p',{},'This deletes the chat and all its messages for both of you.')]:pick?[el('p',{},'Choose the next owner'),pick]:[],dm?'Delete chat':'Leave',()=>leave(id,pick?pick.value:null));
 }
+checkBanned();
 auth.onAuthStateChanged(u=>{if(u&&!busy)enter(u).catch(e=>say(e.message))});
 
 $('auth').onsubmit=e=>{
@@ -351,6 +445,7 @@ $('signup').onclick=async()=>{
   if(!/^[A-Za-z0-9_]{3,20}$/.test(name))return say('Usernames are 3 to 20 letters, numbers or _.');
   busy=true;say('Creating account…');
   try{
+    if(await checkBanned()){busy=false;return}
     const {user}=await auth.createUserWithEmailAndPassword($('mail').value.trim()||crypto.randomUUID()+'@users.example.com',$('pass').value);
     {
       const all=saved();
