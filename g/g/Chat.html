@@ -45,6 +45,8 @@ dialog::backdrop{background:#000a}
 #foot{margin-top:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
 #foot #mebtn{display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;min-width:0;overflow:hidden}
 .m>div{display:none}.m:hover>div,.m:focus-within>div{display:block}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);flex-shrink:0;margin:0 4px}
+#toast{position:fixed;right:16px;top:64px;max-width:min(320px,90%);text-align:left;z-index:9;border-color:var(--blue);overflow-wrap:anywhere}
 </style>
 <script>
 // Gams tab disguise: uses the same saved title and icon as Settings.
@@ -66,6 +68,7 @@ dialog::backdrop{background:#000a}
 </head>
 <body>
 <p id="offline" role="alert" hidden style="padding:8px 16px;background:#3a2020;color:#fff">Can’t connect right now. The chat may be full, or your internet may be down. Still trying…</p>
+<button id="toast" type="button" hidden></button>
 <dialog id="menu"><h1 id="who"></h1><div class="people" style="max-height:none;margin:14px 0"><button id="rename">Change username</button><button id="profile">Profile picture</button><button id="privacy">Who can add me</button><button id="block">Blocked people</button><button id="notify">Notifications</button><button id="out">Log out</button><button id="kill" class="danger">Delete account</button></div><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="dlg"><h1 id="dtitle"></h1><div id="dbody"></div><p id="derr" role="alert"></p><button id="dok"></button> <button id="dno">Cancel</button></dialog>
 <form id="auth" class="card">
@@ -135,11 +138,26 @@ async function shrink(input){
   c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,96,96);
   return c.toDataURL('image/jpeg',.8);
 }
+let online={},presence=null;
+const dot=uid=>{const d=el('i',{className:'dot',title:'Online',hidden:!online[uid]});d.dataset.uid=uid;d.setAttribute('aria-label','online');return d};
+const other=id=>id?.startsWith('dm_')?id.slice(3).split('_').find(u=>u!==me.uid):null;
+function goOnline(){
+  db.ref('presence').on('value',s=>{
+    online=s.val()||{};
+    document.querySelectorAll('.dot').forEach(d=>d.hidden=!online[d.dataset.uid]);
+  },()=>{});
+  db.ref('.info/connected').on('value',s=>{
+    if(!s.val()||!me)return;
+    const ref=presence=db.ref('presence/'+me.uid).push();
+    ref.onDisconnect().remove().then(()=>ref.set(true)).catch(()=>{});
+  });
+}
+const goAway=async()=>{try{await presence?.remove()}catch{}presence=null};
 async function picker(skip={}){
   const users=await get('users')||{};
   const rows=Object.entries(users).filter(([id])=>id!==me.uid&&!skip[id]).map(([id,u])=>{
     const box=el('input',{type:'checkbox',value:id});
-    return el('label',{className:'row'},box,avatar(u.pic,u.name),u.name);
+    return el('label',{className:'row'},box,avatar(u.pic,u.name),u.name,dot(id));
   });
   const list=el('div',{className:'people'},...rows);
   const search=el('input',{placeholder:'Search people',oninput:()=>rows.forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(search.value.toLowerCase()))});
@@ -154,11 +172,18 @@ function notifyMe(id,m){
   const p=prefs();
   if(p.mode==='off'||(p.mode==='some'&&!p.ids.includes(id)))return;
   if(current===id&&document.hasFocus())return;
+  const c=chats[id],head=c.data?.group?m.name+' in '+c.name:m.name;
   try{
-    const c=chats[id];
-    const n=new Notification(c.data?.group?m.name+' in '+c.name:m.name,{body:m.text,tag:id});
+    if(Notification.permission!=='granted')throw 0;
+    const n=new Notification(head,{body:m.text,tag:id});
     n.onclick=()=>{window.focus();show(id);n.close()};
-  }catch{}
+  }catch{toast(id,head+': '+m.text)}
+}
+let toastTimer;
+function toast(id,text){
+  const t=$('toast');t.textContent=text.slice(0,140);t.hidden=false;
+  t.onclick=()=>{t.hidden=true;show(id)};
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,8000);
 }
 $('mebtn').onclick=()=>$('menu').showModal();
 for(const b of ['privacy','block','rename','profile','notify','out','kill'])$(b).addEventListener('click',()=>$('menu').close());
@@ -170,21 +195,22 @@ $('notify').onclick=()=>{
   const list=el('div',{className:'people'},...rows);
   list.hidden=p.mode!=='some';mode.onchange=()=>list.hidden=mode.value!=='some';
   modal('Notifications',[mode,list],'Save',async()=>{
-    if(mode.value!=='off'){
-      if(!window.Notification)throw Error('This browser does not support notifications.');
-      if(await Notification.requestPermission()!=='granted')throw Error('Notifications are blocked. Allow them in your browser settings.');
-    }
     localStorage.setItem('notify-'+me.uid,JSON.stringify({mode:mode.value,ids:[...list.querySelectorAll(':checked')].map(b=>b.value)}));
-    if(mode.value!=='off'){
-      try{new Notification('Notifications are on',{body:'This is a test.'})}
-      catch(e){throw Error('This browser would not show a notification: '+e.message)}
+    if(mode.value==='off')return;
+    const fallback='Saved, but you will only get alerts inside the chat page. ';
+    try{
+      const answer=Notification.permission==='default'?await Notification.requestPermission():Notification.permission;
+      if(answer!=='granted')throw Error('Permission was not granted.');
+      new Notification('Notifications are on',{body:'This is a test.'});
+    }catch(e){
+      throw Error(fallback+(location.protocol==='file:'?'This page is opened as a file, so host it online to get pop-ups. ':'')+e.message);
     }
   });
 };
 let blocked={},names={};
 function lock(uid){
   try{localStorage.setItem('banned',uid)}catch{}
-  me=null;messages?.off();
+  goAway();me=null;messages?.off();
   if($('dlg').open)$('dlg').close();
   if($('menu').open)$('menu').close();
   $('auth').hidden=$('app').hidden=true;$('banned').hidden=false;
@@ -286,7 +312,7 @@ $('admin').onclick=async()=>{
       catch{$('derr').textContent='That did not work. Admins cannot be banned.'}
       b.disabled=false;
     };
-    return el('div',{className:'row'},avatar(p.pic,p.name),p.name,edit,b);
+    return el('div',{className:'row'},avatar(p.pic,p.name),p.name,dot(u),edit,b);
   });
   const search=el('input',{placeholder:'Search people',oninput:()=>rows.forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(search.value.toLowerCase()))});
   modal('Admin: edit, ban or unban',[search,el('div',{className:'people'},...rows)],'Done',async()=>{});
@@ -311,6 +337,7 @@ async function enter(user){
   const old=Object.entries(all).find(([u,a])=>u!==me.uid&&Date.now()-a.last>30*864e5);
   if(!await showNotices()&&old)modal('Unused account',[el('p',{},old[1].name+" hasn't been used on this device for over 30 days. To get rid of it, log out, log in to it and choose Delete account.")],'OK',async()=>{});
   $('who').textContent=me.name;
+  goOnline();
   db.ref('users/'+me.uid+'/pic').on('value',s=>$('mebtn').replaceChildren(avatar(s.val(),me.name),el('span',{},me.name)));$('auth').hidden=true;
   for(const id of ['app'])$(id).hidden=false;
   const inbox=db.ref('inbox/'+me.uid);
@@ -345,9 +372,9 @@ function drop(id){
 }
 function draw(){
   $('list').replaceChildren(...Object.entries(chats).filter(([,c])=>c.name).map(([id,c])=>
-    el('button',{className:id===current?'on':'',onclick:()=>show(id)},avatar(c.pic,c.name),c.name)));
+    el('button',{className:id===current?'on':'',onclick:()=>show(id)},avatar(c.pic,c.name),c.name,other(id)&&dot(other(id)))));
   const c=chats[current];
-  $('title').replaceChildren(...(c?[avatar(c.pic,c.name),el('b',{},c.name),
+  $('title').replaceChildren(...(c?[avatar(c.pic,c.name),el('b',{},c.name,other(current)&&dot(other(current))),
     c.data.owner===me.uid&&el('button',{onclick:()=>settings(current)},'Edit group'),
     el('button',{className:'danger',onclick:()=>leaveAsk(current)},'Leave')].filter(Boolean):['Pick or start a chat']));
 }
@@ -363,7 +390,7 @@ function show(id){
       if(m.system)return void out.push(el('div',{className:'sys'},(names[m.uid]||m.name)+' left the chat'));
       const mine=m.uid===me.uid, ref=db.ref('messages/'+id+'/'+s.key);
       out.push(el('div',{className:'m'+(mine?' me':''),tabIndex:0},
-        el('small',{},(names[m.uid]||m.name)+', '+new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(m.edited?' (edited)':'')+', deletes in '+Math.max(1,Math.ceil((m.at+LIFE-now())/864e5))+'d'),
+        el('small',{},(names[m.uid]||m.name),!mine&&dot(m.uid),', '+new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(m.edited?' (edited)':'')+', deletes in '+Math.max(1,Math.ceil((m.at+LIFE-now())/864e5))+'d'),
         m.text,mine&&el('div',{},
           el('button',{onclick:()=>{
             const box=el('input',{value:m.text,maxLength:2000});
@@ -471,7 +498,7 @@ $('forgot').onclick=()=>{
   if(!email.includes('@'))return say('Type your linked email in the first box. Accounts without one cannot be recovered.');
   auth.sendPasswordResetEmail(email).then(()=>say('If that email has an account, a reset link is on its way.')).catch(e=>say(e.message));
 };
-$('out').onclick=()=>auth.signOut().then(()=>location.reload());
+$('out').onclick=()=>goAway().then(()=>auth.signOut()).then(()=>location.reload());
 $('rename').onclick=()=>{
   const box=el('input',{value:me.name,maxLength:20});
   modal('Change username',[box],'Save',async()=>{
