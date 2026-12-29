@@ -175,6 +175,10 @@ $('notify').onclick=()=>{
       if(await Notification.requestPermission()!=='granted')throw Error('Notifications are blocked. Allow them in your browser settings.');
     }
     localStorage.setItem('notify-'+me.uid,JSON.stringify({mode:mode.value,ids:[...list.querySelectorAll(':checked')].map(b=>b.value)}));
+    if(mode.value!=='off'){
+      try{new Notification('Notifications are on',{body:'This is a test.'})}
+      catch(e){throw Error('This browser would not show a notification: '+e.message)}
+    }
   });
 };
 let blocked={},names={};
