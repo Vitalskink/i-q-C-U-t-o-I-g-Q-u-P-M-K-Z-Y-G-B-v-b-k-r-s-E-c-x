@@ -157,7 +157,7 @@ async function picker(skip={}){
   const users=await get('users')||{};
   const rows=Object.entries(users).filter(([id])=>id!==me.uid&&!skip[id]).map(([id,u])=>{
     const box=el('input',{type:'checkbox',value:id});
-    return el('label',{className:'row'},box,avatar(u.pic,u.name),u.name,dot(id));
+    return el('label',{className:'row'},box,avatar(u.pic,u.name),u.name);
   });
   const list=el('div',{className:'people'},...rows);
   const search=el('input',{placeholder:'Search people',oninput:()=>rows.forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(search.value.toLowerCase()))});
@@ -177,13 +177,28 @@ function notifyMe(id,m){
     if(Notification.permission!=='granted')throw 0;
     const n=new Notification(head,{body:m.text,tag:id});
     n.onclick=()=>{window.focus();show(id);n.close()};
-  }catch{toast(id,head+': '+m.text)}
+  }catch{toast(id,head+': '+m.text);ping()}
 }
+// Alerts that work from a file: a sound, and an unread count on the tab.
+let unread=0,audio;
+const unlock=()=>{try{audio=audio||new AudioContext();audio.resume()}catch{}};
+addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
+const count=()=>document.title=(unread?'('+unread+') ':'')+document.title.replace(/^\(\d+\) /,'');
+function ping(){
+  if(document.hasFocus())return;
+  unread++;count();
+  try{
+    const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+    o.frequency.value=880;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);
+    o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.4);
+  }catch{}
+}
+addEventListener('focus',()=>{if(unread){unread=0;count();$('toast').hidden=true}});
 let toastTimer;
 function toast(id,text){
   const t=$('toast');t.textContent=text.slice(0,140);t.hidden=false;
   t.onclick=()=>{t.hidden=true;show(id)};
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,8000);
+  clearTimeout(toastTimer);if(document.hasFocus())toastTimer=setTimeout(()=>t.hidden=true,8000);
 }
 $('mebtn').onclick=()=>$('menu').showModal();
 for(const b of ['privacy','block','rename','profile','notify','out','kill'])$(b).addEventListener('click',()=>$('menu').close());
@@ -197,13 +212,13 @@ $('notify').onclick=()=>{
   modal('Notifications',[mode,list],'Save',async()=>{
     localStorage.setItem('notify-'+me.uid,JSON.stringify({mode:mode.value,ids:[...list.querySelectorAll(':checked')].map(b=>b.value)}));
     if(mode.value==='off')return;
-    const fallback='Saved, but you will only get alerts inside the chat page. ';
+    const fallback='Saved. Pop-ups are not available, so you will get a sound and a count on the tab instead. ';
     try{
       const answer=Notification.permission==='default'?await Notification.requestPermission():Notification.permission;
       if(answer!=='granted')throw Error('Permission was not granted.');
       new Notification('Notifications are on',{body:'This is a test.'});
     }catch(e){
-      throw Error(fallback+(location.protocol==='file:'?'This page is opened as a file, so host it online to get pop-ups. ':'')+e.message);
+      throw Error(fallback+e.message);
     }
   });
 };
@@ -312,7 +327,7 @@ $('admin').onclick=async()=>{
       catch{$('derr').textContent='That did not work. Admins cannot be banned.'}
       b.disabled=false;
     };
-    return el('div',{className:'row'},avatar(p.pic,p.name),p.name,dot(u),edit,b);
+    return el('div',{className:'row'},avatar(p.pic,p.name),p.name,edit,b);
   });
   const search=el('input',{placeholder:'Search people',oninput:()=>rows.forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(search.value.toLowerCase()))});
   modal('Admin: edit, ban or unban',[search,el('div',{className:'people'},...rows)],'Done',async()=>{});
@@ -374,7 +389,7 @@ function draw(){
   $('list').replaceChildren(...Object.entries(chats).filter(([,c])=>c.name).map(([id,c])=>
     el('button',{className:id===current?'on':'',onclick:()=>show(id)},avatar(c.pic,c.name),c.name,other(id)&&dot(other(id)))));
   const c=chats[current];
-  $('title').replaceChildren(...(c?[avatar(c.pic,c.name),el('b',{},c.name,other(current)&&dot(other(current))),
+  $('title').replaceChildren(...(c?[avatar(c.pic,c.name),el('b',{},c.name),
     c.data.owner===me.uid&&el('button',{onclick:()=>settings(current)},'Edit group'),
     el('button',{className:'danger',onclick:()=>leaveAsk(current)},'Leave')].filter(Boolean):['Pick or start a chat']));
 }
@@ -390,7 +405,7 @@ function show(id){
       if(m.system)return void out.push(el('div',{className:'sys'},(names[m.uid]||m.name)+' left the chat'));
       const mine=m.uid===me.uid, ref=db.ref('messages/'+id+'/'+s.key);
       out.push(el('div',{className:'m'+(mine?' me':''),tabIndex:0},
-        el('small',{},(names[m.uid]||m.name),!mine&&dot(m.uid),', '+new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(m.edited?' (edited)':'')+', deletes in '+Math.max(1,Math.ceil((m.at+LIFE-now())/864e5))+'d'),
+        el('small',{},(names[m.uid]||m.name)+', '+new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(m.edited?' (edited)':'')+', deletes in '+Math.max(1,Math.ceil((m.at+LIFE-now())/864e5))+'d'),
         m.text,mine&&el('div',{},
           el('button',{onclick:()=>{
             const box=el('input',{value:m.text,maxLength:2000});
