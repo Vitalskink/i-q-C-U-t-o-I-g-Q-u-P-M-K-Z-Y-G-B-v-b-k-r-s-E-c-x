@@ -86,7 +86,7 @@ dialog::backdrop{background:#000a}
   <p>You can't log in or create a new account until an admin unbans you.</p>
 </div>
 <div id="app" hidden>
-  <aside><button id="dm">＋ New private chat</button><button id="group">＋ New group chat</button><div id="list" style="display:contents"></div><div id="foot"><button id="mebtn" title="Settings">⚙ Settings</button><button id="admin" hidden>Admin</button></div></aside>
+  <aside><button id="dm">＋ New private chat</button><button id="group">＋ New group chat</button><div id="list" style="display:contents"></div><div id="foot"><button id="admin" hidden>Admin</button></div></aside>
   <main class="card"><div id="title">Pick or start a chat</div><div id="log"></div>
     <form id="send" hidden><input id="text" placeholder="Message" maxlength="2000" autocomplete="off"><button>Send</button></form></main>
 </div>
@@ -204,7 +204,11 @@ function toast(id,text){
   t.onclick=()=>{t.hidden=true;show(id)};
   clearTimeout(toastTimer);if(document.hasFocus())toastTimer=setTimeout(()=>t.hidden=true,8000);
 }
-$('mebtn').onclick=()=>$('menu').showModal();
+// Settings open when the username on the Gams bar is clicked.
+function openSettings(){
+  let asked=0;try{asked=+localStorage.getItem('gamsOpenSettings');localStorage.removeItem('gamsOpenSettings')}catch{}
+  if(Date.now()-asked<6e4&&!$('menu').open&&!$('dlg').open)$('menu').showModal();
+}
 for(const b of ['privacy','block','rename','profile','notify','out','kill'])$(b).addEventListener('click',()=>$('menu').close());
 $('notify').onclick=()=>{
   const p=prefs();
@@ -363,6 +367,7 @@ async function enter(user){
   const inbox=db.ref('inbox/'+me.uid);
   inbox.on('child_added',s=>watch(s.key));
   inbox.on('child_removed',s=>drop(s.key));
+  openSettings();
 }
 function watch(id){
   const c=chats[id]={};
