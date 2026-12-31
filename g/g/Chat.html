@@ -43,7 +43,6 @@ dialog::backdrop{background:#000a}
 .row{padding:8px;border:1px solid var(--line);border-radius:9px}
 .danger{color:#ff8080}
 #foot{margin-top:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
-#foot #mebtn{display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;min-width:0;overflow:hidden}
 .m>div{display:none}.m:hover>div,.m:focus-within>div{display:block}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);flex-shrink:0;margin:0 4px}
 #toast{position:fixed;right:16px;top:64px;max-width:min(320px,90%);text-align:left;z-index:9;border-color:var(--blue);overflow-wrap:anywhere}
@@ -87,7 +86,7 @@ dialog::backdrop{background:#000a}
   <p>You can't log in or create a new account until an admin unbans you.</p>
 </div>
 <div id="app" hidden>
-  <aside><button id="dm">＋ New private chat</button><button id="group">＋ New group chat</button><div id="list" style="display:contents"></div><div id="foot"><button id="mebtn" title="Settings"></button><button id="admin" hidden>Admin</button></div></aside>
+  <aside><button id="dm">＋ New private chat</button><button id="group">＋ New group chat</button><div id="list" style="display:contents"></div><div id="foot"><button id="mebtn" title="Settings">⚙ Settings</button><button id="admin" hidden>Admin</button></div></aside>
   <main class="card"><div id="title">Pick or start a chat</div><div id="log"></div>
     <form id="send" hidden><input id="text" placeholder="Message" maxlength="2000" autocomplete="off"><button>Send</button></form></main>
 </div>
@@ -114,6 +113,11 @@ const loginEmail=async v=>{
   return (/^[a-z0-9_]{3,20}$/.test(n)&&await get('logins/'+n))||n+'@users.example.com';
 };
 const get=async path=>(await db.ref(path).get()).val();
+// The Gams bar shows the username: share it with the page around this one.
+const tellShell=name=>{
+  try{name?localStorage.setItem('gamsAccount',name):localStorage.removeItem('gamsAccount')}catch{}
+  try{if(window.parent!==window)window.parent.postMessage({gamsAccount:name||''},'*')}catch{}
+};
 
 const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(Boolean));return e};
 const avatar=(pic,name)=>pic?el('img',{className:'av',src:pic,alt:''}):el('span',{className:'av'},(name||'?')[0].toUpperCase());
@@ -225,7 +229,7 @@ $('notify').onclick=()=>{
 let blocked={},names={};
 function lock(uid){
   try{localStorage.setItem('banned',uid)}catch{}
-  goAway();me=null;messages?.off();
+  goAway();tellShell(null);me=null;messages?.off();
   if($('dlg').open)$('dlg').close();
   if($('menu').open)$('menu').close();
   $('auth').hidden=$('app').hidden=true;$('banned').hidden=false;
@@ -344,7 +348,7 @@ async function enter(user){
     if(JSON.stringify(next)===JSON.stringify(names))return;
     names=next;
     if(!me)return;
-    if(names[me.uid]){me.name=$('who').textContent=names[me.uid];const tag=$('mebtn').querySelector('span:last-child');if(tag)tag.textContent=me.name}
+    if(names[me.uid]){me.name=$('who').textContent=names[me.uid];tellShell(me.name)}
     if(current)show(current);
   });
   get('admins/'+me.uid).then(a=>$('admin').hidden=a!==true).catch(()=>{});
@@ -352,8 +356,9 @@ async function enter(user){
   const old=Object.entries(all).find(([u,a])=>u!==me.uid&&Date.now()-a.last>30*864e5);
   if(!await showNotices()&&old)modal('Unused account',[el('p',{},old[1].name+" hasn't been used on this device for over 30 days. To get rid of it, log out, log in to it and choose Delete account.")],'OK',async()=>{});
   $('who').textContent=me.name;
+  tellShell(me.name);
   goOnline();
-  db.ref('users/'+me.uid+'/pic').on('value',s=>$('mebtn').replaceChildren(avatar(s.val(),me.name),el('span',{},me.name)));$('auth').hidden=true;
+  $('auth').hidden=true;
   for(const id of ['app'])$(id).hidden=false;
   const inbox=db.ref('inbox/'+me.uid);
   inbox.on('child_added',s=>watch(s.key));
@@ -479,7 +484,7 @@ function leaveAsk(id){
   return modal((dm?'Delete your chat with ':'Leave ')+c.name+'?',dm?[el('p',{},'This deletes the chat and all its messages for both of you.')]:pick?[el('p',{},'Choose the next owner'),pick]:[],dm?'Delete chat':'Leave',()=>leave(id,pick?pick.value:null));
 }
 checkBanned();
-auth.onAuthStateChanged(u=>{if(u&&!busy)enter(u).catch(e=>say(e.message))});
+auth.onAuthStateChanged(u=>{if(!u)tellShell(null);else if(!busy)enter(u).catch(e=>say(e.message))});
 
 $('auth').onsubmit=e=>{
   e.preventDefault();say('');
@@ -525,7 +530,7 @@ $('rename').onclick=()=>{
       if(email.endsWith('@users.example.com')){change['logins/'+key]=email;change['logins/'+old]=null}
     }
     try{await db.ref().update(change)}catch{throw Error('That username is taken.')}
-    me.name=$('who').textContent=$('mebtn').lastChild.textContent=name;
+    me.name=$('who').textContent=name;tellShell(name);
     for(const id in chats)await db.ref('chats/'+id+'/members/'+me.uid).set(name);
   });
 };
